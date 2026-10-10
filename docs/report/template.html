@@ -1,0 +1,176 @@
+<title>Allineamento DSM_LAS v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~68ch), figures break out to a wider plate; numbered sections = report order */
+:root {
+  --bg: #f7f7f5;
+  --fg: #1d2127;
+  --muted: #5a6068;
+  --rule: #dcdcd6;
+  --accent: #2a78d6;
+  --plate: #fcfcfb;
+  --plate-edge: #e4e2dc;
+  --warn-bg: #fdf1e7;
+  --warn-fg: #8a3b12;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17191c; --fg: #e8e7e3; --muted: #a3a7ad; --rule: #34373c; --accent: #5598e7;
+    --plate: #fcfcfb; --plate-edge: #3a3d42; --warn-bg: #3a2416; --warn-fg: #f2b48c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17191c; --fg: #e8e7e3; --muted: #a3a7ad; --rule: #34373c; --accent: #5598e7;
+  --plate: #fcfcfb; --plate-edge: #3a3d42; --warn-bg: #3a2416; --warn-fg: #f2b48c; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font-body); }
+.page { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 72px; display: grid; gap: 40px; }
+.col { max-width: 68ch; }
+header { display: grid; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+.eyebrow { font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+h2 { font: 600 24px/1.25 var(--font-display); margin: 0; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font: 500 14px/1 var(--font-mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--font-body); margin: 0; }
+p { margin: 0; }
+section { display: grid; gap: 16px; }
+.meta { font: 400 13px/1.5 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.summary { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.summary div { border-top: 2px solid var(--accent); padding-top: 10px; display: grid; gap: 4px; }
+.summary b { font: 500 22px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.summary span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+figure { margin: 0; display: grid; gap: 8px; }
+figure img { width: 100%; height: auto; display: block; background: var(--plate); border: 1px solid var(--plate-edge); border-radius: 4px; }
+figcaption { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 12px/1.3 var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; }
+ol.steps li::before { content: counter(s); grid-row: span 2; font: 500 15px/28px var(--font-mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 28px; height: 28px; text-align: center; }
+ol.steps .what { font-weight: 600; }
+ol.steps .how { color: var(--muted); font-size: 15px; min-width: 0; }
+.note { background: var(--warn-bg); color: var(--warn-fg); padding: 14px 16px; border-radius: 4px; font-size: 15px; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+code { font: 400 13px var(--font-mono); }
+footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--muted); }
+</style>
+
+<div class="page">
+<header>
+  <div class="eyebrow">MORFEO · LOR WFS module · simulatore DSM · 10 ottobre 2026</div>
+  <h1>Allineamento del relay DSM_LAS v1</h1>
+  <p class="col">Analisi di sensibilità dei gradi di libertà meccanici sul modello Zemax, per scegliere i compensatori e una sequenza di allineamento ripetibile. Primo caso d'uso del toolkit <code>relay_align</code>.</p>
+  <p class="meta">Modello: DSM_LAS_260318/260318_DMS_LAS_v1.zmx (copia di lavoro, originale non modificato) · OpticStudio 2025 R2 + ZOSPy 2.1.2 · 1 sessione di licenza</p>
+</header>
+
+<section>
+  <h2><span class="n">00</span>Sintesi</h2>
+  <div class="summary">
+    <div><b>52 × 26</b><span>matrice di sensibilità: 52 osservabili simulate, 26 DoF delle montature reali</span></div>
+    <div><b>solo astig</b><span>è l'unica aberrazione che il banco d'ingresso produce; la coma resta sotto 1.5 nm per passo</span></div>
+    <div><b>7 DoF</b><span>fibra XYZ + tilt DM + tilt OAP2 controllano fuoco, astigmatismo, spot e foro senza modi nulli</span></div>
+    <div><b>460 nm</b><span>RMS di astigmatismo sul canale REF già a progetto: viene dal dicroico, non dall'allineamento</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">01</span>Il banco</h2>
+  <figure>
+    <img src="{{layout}}" alt="Vista dall'alto del banco Zemax con fibre e dicroico, OAP1, DM in pupilla, OAP2, fuoco nel foro dello specchio a 45 gradi e specchio sferico.">
+    <figcaption>Vista dall'alto della board (canale LO). La fibra illumina OAP1 tramite il dicroico, il fascio collimato (Ø 9.2 mm) va al DM in pupilla, OAP2 lo focalizza nel foro dello specchio a 45°, la sfera lo rimanda sullo specchio forato che lo piega verso il basso al fuoco finale (F/17.7).</figcaption>
+  </figure>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Elemento</th><th>DoF regolabili</th><th>Risoluzione assunta</th></tr></thead>
+    <tbody>
+      <tr><td>Fibre REF e LO</td><td>X, Y, Z</td><td class="num">10 µm</td></tr>
+      <tr><td>OAP1, OAP2 (f = 125 mm, off-axis 67 mm)</td><td>X, Y, tip, tilt</td><td class="num">10 µm · 1/16 giro su 40 mm = 0.40 mrad</td></tr>
+      <tr><td>DM / piano in pupilla</td><td>tip, tilt</td><td class="num">1/16 giro su 40 mm = 0.40 mrad</td></tr>
+      <tr><td>Specchio forato 45° (riferimento)</td><td>X, Y, Z, tip, tilt</td><td class="num">10 µm · 1/16 giro su 100 mm = 0.16 mrad</td></tr>
+      <tr><td>Sfera (R = 863 mm)</td><td>X, Y, Z, tip, tilt</td><td class="num">10 µm · 1/16 giro su 100 mm = 0.16 mrad</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="col">Viti 100 TPI (0.254 mm/giro). I bracci di leva da 40 e 100 mm sono da confermare.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Metodo</h2>
+  <ul class="col">
+    <li>Ogni elemento è racchiuso in coordinate break che lo ruotano attorno al suo centro meccanico (per le OAP il centro del segmento off-axis). Il modello perturbato coincide con l'originale a tutte le cifre stampate.</li>
+    <li>Le osservabili riproducono le misure del log di allineamento ERIS 2019: Zernike (shear plate, SHS o fit di PSF), centroide dello spot su camera al fuoco intermedio e finale, impronta del fascio sul DM e centratura dell'ombra del foro.</li>
+    <li>Il fuoco intermedio si misura su una copia del sistema troncata a quel piano (camera dietro il pellicle): l'analisi Zernike su una superficie intermedia perde il defocus.</li>
+    <li>Ogni colonna della matrice è una differenza centrata (±10 µm, ±0.1 mrad); le sensibilità sono poi scalate a un passo reale della montatura.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Sensibilità per passo di regolazione</h2>
+  <figure>
+    <img src="{{heatmap}}" alt="Mappa di calore delle aberrazioni in nanometri prodotte da un passo di ciascun grado di libertà, al fuoco intermedio e al fuoco finale.">
+    <figcaption>nm RMS di Zernike prodotti da un passo di ogni DoF (10 µm per le traslazioni, 1/16 di giro per i tilt), canale LO a 1.5 µm. Celle vuote: sotto 0.5 nm. Il banco d'ingresso genera quasi solo astigmatismo; il relay a valle (sfera, specchio forato) è quasi trasparente alle aberrazioni e agisce su fuoco e puntamento.</figcaption>
+  </figure>
+  <ul class="col">
+    <li><b>OAP1 X/Y è identico alla fibra con segno opposto</b>: conta solo la posizione relativa. I 5 assi sull'OAP sono ridondanti; la fibra su XYZ basta.</li>
+    <li><b>OAP2 X sposta lo spot senza aberrare</b>: una parabola traslata in fascio collimato resta perfetta.</li>
+    <li><b>I tilt sono grossolani</b>: 1/16 di giro vale 30–47 nm di astigmatismo e circa 100 µm di spot al fuoco intermedio (270–500 µm al finale).</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Chi corregge cosa</h2>
+  <figure>
+    <img src="{{astig}}" alt="Grafico log-log: astigmatismo per passo contro spostamento dello spot per passo, per fibra, tilt OAP1, tilt DM, tilt OAP2 e OAP2 x.">
+    <figcaption>Ogni regolazione muove insieme spot e astigmatismo, con un rapporto diverso. La fibra dà 0.6 nm di astigmatismo per µm di spot, il tilt di OAP2 solo 0.16: combinandoli si annulla l'astigmatismo e si riporta lo spot sul foro in modo indipendente.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Condizionamento</h2>
+  <figure>
+    <img src="{{singular}}" alt="Valori singolari della matrice di sensibilità: tutti i 26 DoF scendono a 1e-6, il set scelto di 7 DoF resta sopra 0.4.">
+    <figcaption>Valori singolari della matrice scalata (1 = un passo produce una variazione pari al rumore di misura: 5 nm per gli Zernike, 1–2 µm per gli spot, 20 µm per le impronte). Con tutti i DoF compaiono combinazioni invisibili (fibra contro OAP1, sfera X contro tilt). Il set scelto non ne ha: ogni modo è osservabile.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Sequenza proposta</h2>
+  <ol class="steps col">
+    <li><span class="what">Fissare i riferimenti</span><span class="how">Specchio forato e OAP1 non si toccano; decentri delle OAP solo per la posa iniziale.</span></li>
+    <li><span class="what">Spot sul foro</span><span class="how">Camera al fuoco intermedio (pellicle). Tilt di OAP2: circa 100 µm per 1/16 di giro.</span></li>
+    <li><span class="what">Ombra del foro centrata nella pupilla</span><span class="how">Immagine fuori fuoco al piano finale. Tilt di DM e OAP2 nello stesso verso, a passi uguali: lo spot resta fermo (−103 e +99 µm per passo) e cambia solo la direzione del fascio. Aggiunge circa 15 nm di astigmatismo per passo, che si toglie al passo successivo.</span></li>
+    <li><span class="what">Annullare l'astigmatismo</span><span class="how">Shear plate o SHS in collimato, oppure fit della PSF. Fibra LO X/Y: 5.9 nm per 10 µm, spot 10 µm per 10 µm.</span></li>
+    <li><span class="what">Fuoco</span><span class="how">Fibra LO Z: 7.8 nm di Z4 per 10 µm.</span></li>
+    <li><span class="what">Co-allineare REF</span><span class="how">Fibra REF XYZ sullo stesso spot e fuoco di LO al fuoco intermedio (sistema 3 × 3 ben condizionato).</span></li>
+    <li><span class="what">Relay e fuoco finale</span><span class="how">Sfera Z per il fuoco (9 nm per 10 µm). Il tilt della sfera sposta insieme lo spot finale (500 µm per 1/16 di giro) e l'ombra del foro: usarlo solo nella posa iniziale e far seguire lo spot alla camera.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">07</span>Che cosa si vede sulla PSF</h2>
+  <figure>
+    <img src="{{psf}}" alt="Quattro PSF simulate: LO nominale, LO con tilt OAP1 di un quarto di giro, LO corretta muovendo la fibra, REF nominale con forte astigmatismo.">
+    <figcaption>PSF calcolate dagli Zernike del modello lineare (scala in λF/D, intensità in radice quadrata, ostruzione centrale non inclusa). Un quarto di giro sul tilt di OAP1 porta lo Strehl LO a 0.59; spostare la fibra di +290 µm (29 scatti) lo riporta a 1.00 nel modello lineare. Il canale REF a 632 nm parte con 460 nm di astigmatismo.</figcaption>
+  </figure>
+  <p class="note col">Il canale REF attraversa il dicroico da 3 mm inclinato a 45° nel fascio divergente: ne nasce un astigmatismo di progetto di circa 460 nm RMS (Strehl ≈ 0.02 a 632 nm) che nessun DoF di allineamento corregge. Nel 2019 lo si compensava con il DM (−250 nm su Z6). Va deciso se fare lo stesso o usare REF solo per co-puntamento e co-fuoco.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>Limiti e prossimi passi</h2>
+  <ul class="col">
+    <li>Modello lineare attorno al nominale: va verificato su disallineamenti grandi con un Monte Carlo sul modello Zemax.</li>
+    <li>Bracci di leva delle montature (40 e 100 mm) e rumore di misura (5 nm sugli Zernike) sono assunti: da confermare in laboratorio.</li>
+    <li>Le sensibilità vanno validate sul banco con piccoli movimenti noti (poke) prima di usare la matrice per correggere.</li>
+    <li>Le analisi successive (Monte Carlo lineare, report, guida passo-passo) non richiedono Zemax e possono girare nel cloud a partire dalla matrice salvata.</li>
+  </ul>
+</section>
+
+<footer>Generato da <code>relay_align</code> · figure: <code>scripts/report_figures.py</code> · matrice: <code>out/dsm_las_v1.npz</code></footer>
+</div>

@@ -1,0 +1,64 @@
+# Bench description: MORFEO LOR WFS – DSM simulator (LAS), Zemax model v1.
+# Elements are located in the Zemax file by their surface COMMENT, so the
+# description stays valid when perturbation surfaces are inserted.
+
+model: "H:/Shared drives/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/Optics/Zemax/DSM_Simulator/DSM_LAS_260318/260318_DMS_LAS_v1.zmx"
+
+channels:
+  REF: {config: 1, wave: 2}   # 0.632 um, fiber transmitted through the 3 mm dichroic
+  LO:  {config: 2, wave: 4}   # 1.5 um, fiber reflected by the dichroic
+
+# Measurement planes, located by surface comment ("IMAGE" = image surface).
+planes:
+  # intermediate (trapped) focus, beam-normal plane after the CB following OAP2
+  # truncate: measured on a copy whose image is this plane (camera behind pellicle)
+  trapped: {dummy_after: "OAP2", offset: 1, truncate: true}
+  final:   {surface: "IMAGE"}            # REF/LO focal plane
+
+# Mount mechanics used to convert motions into screw turns.
+# tilt resolution = pitch / lever; 100 TPI -> 0.254 mm per turn.
+mounts:
+  micrometer: {resolution_mm: 0.010}
+  tt_40mm:  {pitch_mm: 0.254, lever_mm: 40.0}    # lever to be confirmed
+  tt_100mm: {pitch_mm: 0.254, lever_mm: 100.0}   # lever to be confirmed
+
+elements:
+  fiber_REF:
+    kind: fiber
+    channel: REF
+    dofs: {x: micrometer, y: micrometer, z: micrometer}
+  fiber_LO:
+    kind: fiber
+    channel: LO
+    dofs: {x: micrometer, y: micrometer, z: micrometer}
+  OAP1:
+    kind: mirror
+    surface: "OAP1"
+    pivot_mm: [0.0, -67.0, 8.978]     # centre of the off-axis segment (OBDC, sag)
+    dofs: {x: micrometer, y: micrometer, rx: tt_40mm, ry: tt_40mm}
+  DM:
+    kind: mirror
+    surface: "DM"
+    pivot_mm: [0.0, 0.0, 0.0]
+    dofs: {rx: tt_40mm, ry: tt_40mm}
+  OAP2:
+    kind: mirror
+    surface: "OAP2"
+    pivot_mm: [0.0, 67.0, 8.978]
+    dofs: {x: micrometer, y: micrometer, rx: tt_40mm, ry: tt_40mm}
+  HOLED_FLAT:
+    kind: mirror
+    surface: "FOLD M"
+    pivot_mm: [0.0, 0.0, 0.0]
+    reference: true                   # mechanical hole = bench reference (2019 log)
+    dofs: {x: micrometer, y: micrometer, z: micrometer, rx: tt_100mm, ry: tt_100mm}
+  SPHERE:
+    kind: mirror
+    surface: "Spherical M"
+    pivot_mm: [0.0, 0.0, 0.0]
+    dofs: {x: micrometer, y: micrometer, z: micrometer, rx: tt_100mm, ry: tt_100mm}
+
+# Finite-difference steps for the sensitivity analysis.
+steps:
+  translation_mm: 0.010
+  tilt_rad: 1.0e-4
