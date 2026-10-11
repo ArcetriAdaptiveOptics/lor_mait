@@ -50,11 +50,11 @@ def jacobian(set_dof: Callable[[str, str, float], None],
 
 
 def resolution(dof: str, element: dict, mounts: dict) -> float:
-    """Smallest practical motion of a DoF: micrometer step or 1/16 screw turn."""
+    """Smallest practical motion of a DoF: micrometer step or a screw-turn fraction."""
     m = mounts[element["dofs"][dof]]
     if "resolution_mm" in m:
         return m["resolution_mm"]
-    return m["pitch_mm"] / m["lever_mm"] / 16.0
+    return m["pitch_mm"] / m["lever_mm"] / m.get("turn_fraction", 16)
 
 
 def turns_per_rad(dof: str, element: dict, mounts: dict) -> float | None:

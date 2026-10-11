@@ -56,3 +56,11 @@ Practical notes collected while building sensitivity matrices on OpticStudio
   (`REAX/REAY` position, `REAA/REAB` direction cosines, `RAG*` global).
 - Standard Zernike numbering in OpticStudio: Z4 focus, Z5 astig 45°, Z6 astig
   0°, Z7/Z8 coma, Z11 spherical.
+
+## Monte Carlo with Zemax as the bench
+- Keep one `BenchModel` in the worker `ctx` and reuse it across jobs: building
+  it (load + wrap + truncated copy) costs ~20 s, each full measurement ~2 s.
+- Budget ~11 measurements per trial when the loop runs to its iteration cap:
+  30 trials took ~12-15 min, not the 7 min estimated from a 3-trial smoke test.
+- Wrap each trial in try/except: a large random misalignment can lose rays and
+  the analysis returns empty text.

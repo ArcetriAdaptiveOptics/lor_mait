@@ -225,3 +225,58 @@ def main(bench_file, prefix, figdir, layout=None):
 
 if __name__ == "__main__":
     main(*sys.argv[1:5])
+
+
+AQUA = "#1baf7a"
+
+
+def _ecdf(ax, v, **kw):
+    v = np.sort(v)
+    ax.step(v, np.arange(1, len(v) + 1) / len(v), where="post", **kw)
+
+
+def fig_mc(prefix, path_wfe, path_iter):
+    """Monte Carlo figures from the saved linear and Zemax runs."""
+    lin = {tf: np.load(f"{prefix}.mc_linear_t{tf}.npy") for tf in (16, 32)}
+    zmx = {tf: np.load(f"{prefix}.mc_zemax_t{tf}.npy") for tf in (16, 32)
+           if Path(f"{prefix}.mc_zemax_t{tf}.npy").exists()}
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    _ecdf(ax, lin[16][:, 0], color=ORANGE, lw=2, label="prima (posa manuale)")
+    _ecdf(ax, lin[16][:, 1], color=BLUE, lw=2, label="dopo, tilt 1/16 giro")
+    _ecdf(ax, lin[32][:, 1], color=AQUA, lw=2, label="dopo, tilt 1/32 giro")
+    for tf, col in ((16, BLUE), (32, AQUA)):
+        if tf in zmx:
+            v = np.sort(zmx[tf][:, 1])
+            ax.scatter(v, np.arange(1, len(v) + 1) / len(v), s=28, color=col,
+                       edgecolor=SURF, linewidth=1.5, zorder=3)
+    if 16 in zmx:
+        v = np.sort(zmx[16][:, 0])
+        ax.scatter(v, np.arange(1, len(v) + 1) / len(v), s=28, color=ORANGE,
+                   edgecolor=SURF, linewidth=1.5, zorder=3)
+    ax.set_xscale("log")
+    ax.set_xlabel("WFE del canale LO al fuoco finale, Z4–Z11 [nm RMS]")
+    ax.set_ylabel("frazione dei casi")
+    ax.grid(True, which="major", color=GRID, lw=0.8)
+    ax.axvline(107, color=INK2, lw=1, ls=":")
+    ax.text(112, 0.05, "λ/14 a 1.5 µm", color=INK2, fontsize=8)
+    ax.legend(frameon=False, fontsize=9, loc="center right")
+    ax.text(0.01, 1.02, "linee: modello lineare (2000 casi) · punti: Zemax (30 casi)",
+            transform=ax.transAxes, color=INK2, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path_wfe, dpi=160)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    bins = np.arange(0, 12)
+    for k, (tf, col) in enumerate(((16, BLUE), (32, AQUA))):
+        h = np.bincount(lin[tf][:, 3].astype(int), minlength=len(bins))[:len(bins)] / len(lin[tf])
+        ax.bar(bins + (k - 0.5) * 0.4, h, width=0.38, color=col,
+               label=f"tilt 1/{tf} giro", edgecolor=SURF, linewidth=1)
+    ax.set_xlabel("iterazioni misura → correzione")
+    ax.set_ylabel("frazione dei casi")
+    ax.set_xticks(bins[1:])
+    ax.grid(True, axis="y", color=GRID, lw=0.8)
+    ax.legend(frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(path_iter, dpi=160)
+    plt.close(fig)

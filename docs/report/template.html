@@ -64,7 +64,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
 
 <div class="page">
 <header>
-  <div class="eyebrow">MORFEO · LOR WFS module · simulatore DSM · 10 ottobre 2026</div>
+  <div class="eyebrow">MORFEO · LOR WFS module · simulatore DSM · 10–11 ottobre 2026</div>
   <h1>Allineamento del relay DSM_LAS v1</h1>
   <p class="col">Analisi di sensibilità dei gradi di libertà meccanici sul modello Zemax, per scegliere i compensatori e una sequenza di allineamento ripetibile. Primo caso d'uso del toolkit <code>relay_align</code>.</p>
   <p class="meta">Modello: DSM_LAS_260318/260318_DMS_LAS_v1.zmx (copia di lavoro, originale non modificato) · OpticStudio 2025 R2 + ZOSPy 2.1.2 · 1 sessione di licenza</p>
@@ -163,12 +163,39 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
 </section>
 
 <section>
-  <h2><span class="n">08</span>Limiti e prossimi passi</h2>
+  <h2><span class="n">08</span>Monte Carlo della procedura</h2>
+  <p class="col">Posa manuale con errori casuali (1σ: 50 µm sulle fibre, 0.1 mm sulle traslazioni, 0.3 mm sulla sfera in Z, 0.3–0.5 mrad sui tilt), poi il loop misura → correzione che conosce solo la matrice: rumore di misura (5 nm sugli Zernike, 1 µm sugli spot, 20 µm sulle impronte), passi arrotondati alla risoluzione delle viti, guadagno 0.7, stop quando tutti i bersagli sono in tolleranza. Lo stesso loop è stato eseguito sul modello lineare (2000 casi) e con Zemax nel ruolo del banco reale (30 casi per configurazione).</p>
+  <figure>
+    <img src="{{mc_wfe}}" alt="Distribuzione cumulativa della WFE del canale LO prima e dopo l'allineamento, modello lineare e Zemax.">
+    <figcaption>WFE del canale LO al fuoco finale (Z4–Z11). Da 250 nm di mediana dopo la posa manuale si scende a 10–15 nm, sempre sotto 30 nm: Strehl &gt; 0.99 a 1.5 µm. I punti Zemax seguono le curve lineari: le non linearità del banco reale non peggiorano la convergenza.</figcaption>
+  </figure>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Risultato</th><th>Tilt 1/16 giro<br>lineare · Zemax</th><th>Tilt 1/32 giro<br>lineare · Zemax</th></tr></thead>
+    <tbody>
+      <tr><td>WFE LO dopo, mediana / 95% [nm]</td><td class="num">15 / 26 · 13 / 23</td><td class="num">13 / 20 · 10 / 21</td></tr>
+      <tr><td>Iterazioni, mediana / 95%</td><td class="num">6 / 10 · 6 / 10</td><td class="num">4 / 6 · 4 / 7</td></tr>
+      <tr><td>Casi in tolleranza su tutti i bersagli</td><td class="num">52% · 60%</td><td class="num">75% · 83%</td></tr>
+      <tr><td>Ombra del foro, 95% [mm]</td><td class="num">0.26 · 0.25</td><td class="num">0.16 · 0.17</td></tr>
+      <tr><td>Spot REF − LO al fuoco intermedio, 95% [µm]</td><td class="num">7.2 · 7.8</td><td class="num">7.5 · 6.8</td></tr>
+      <tr><td>Casi persi per raggi vignettati (Zemax)</td><td class="num">0 / 30</td><td class="num">0 / 30</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure>
+    <img src="{{mc_iter}}" alt="Istogramma del numero di iterazioni per tilt da 1/16 e 1/32 di giro.">
+    <figcaption>Iterazioni necessarie (modello lineare; 10 = limite raggiunto). Con passi da 1/16 di giro un caso su quattro oscilla fino al limite: un passo di tilt sposta lo spot di circa 100 µm e l'ombra del foro di circa 0.6 mm, più delle tolleranze. Con 1/32 di giro bastano 3–5 iterazioni; scendere a 1/64 non migliora oltre, perché dominano il rumore di misura e il passo di 10 µm delle fibre.</figcaption>
+  </figure>
+  <p class="col"><b>Indicazione pratica:</b> la procedura funziona con le montature attuali, ma conviene regolare i tilt a 1/32 di giro (manopola graduata o indice sulla vite). La WFE finale è comunque dominata dal rumore di misura e non dalla meccanica.</p>
+</section>
+
+<section>
+  <h2><span class="n">09</span>Limiti e prossimi passi</h2>
   <ul class="col">
-    <li>Modello lineare attorno al nominale: va verificato su disallineamenti grandi con un Monte Carlo sul modello Zemax.</li>
+    <li>Il Monte Carlo usa errori di posa assunti; con errori molto più grandi (millimetri, gradi) serve prima un allineamento grossolano come nella procedura 2019.</li>
     <li>Bracci di leva delle montature (40 e 100 mm) e rumore di misura (5 nm sugli Zernike) sono assunti: da confermare in laboratorio.</li>
     <li>Le sensibilità vanno validate sul banco con piccoli movimenti noti (poke) prima di usare la matrice per correggere.</li>
-    <li>Le analisi successive (Monte Carlo lineare, report, guida passo-passo) non richiedono Zemax e possono girare nel cloud a partire dalla matrice salvata.</li>
+    <li>Prossimo passo: una guida interattiva per il banco (misura inserita → quale vite girare e di quanto), che non richiede Zemax.</li>
   </ul>
 </section>
 

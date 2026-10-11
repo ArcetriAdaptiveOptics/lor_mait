@@ -62,3 +62,29 @@ elements:
 steps:
   translation_mm: 0.010
   tilt_rad: 1.0e-4
+
+# Closed-loop alignment used by the Monte Carlo (scripts/run_mc.py).
+alignment:
+  compensators: [fiber_LO.x, fiber_LO.y, fiber_LO.z, DM.rx, DM.ry, OAP2.rx, OAP2.ry,
+                 fiber_REF.x, fiber_REF.y, fiber_REF.z, SPHERE.z]
+  targets: [LO.trapped.Z4, LO.trapped.Z5, LO.trapped.Z6, LO.trapped.x_um, LO.trapped.y_um,
+            LO.HOLE.fx_mm, LO.HOLE.fy_mm,
+            REF.trapped.Z4 - LO.trapped.Z4, REF.trapped.x_um - LO.trapped.x_um,
+            REF.trapped.y_um - LO.trapped.y_um, LO.final.Z4]   # "a - b": relative target
+  noise: {Z: 5.0, um: 1.0, mm: 0.02}          # 1-sigma measurement noise
+  # stop when every target is within tolerance (3 sigma of noise, or a physical need)
+  tolerance:
+    Z: 15.0
+    um: 5.0
+    mm: 0.15                                  # hole shadow ~0.5% of the ~28 mm beam
+    overrides: {LO.trapped.x_um: 100.0, LO.trapped.y_um: 100.0}   # well inside r=2.5 mm hole
+  gain: 0.7
+  max_iter: 10
+
+# Placement errors after coarse manual alignment (1 sigma), assumed.
+placement_sigma:
+  fiber:     {x: 0.05, y: 0.05, z: 0.05}      # mm
+  OAP:       {x: 0.10, y: 0.10, rx: 5.0e-4, ry: 5.0e-4}
+  DM:        {rx: 5.0e-4, ry: 5.0e-4}
+  HOLED_FLAT: {x: 0.10, y: 0.10, z: 0.10, rx: 3.0e-4, ry: 3.0e-4}
+  SPHERE:    {x: 0.10, y: 0.10, z: 0.30, rx: 3.0e-4, ry: 3.0e-4}
