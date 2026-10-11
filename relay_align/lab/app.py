@@ -126,13 +126,13 @@ class GuideApp:
         w["Back"].setEnabled(self.i > 0)
         w["Doitformesimulation"].setEnabled(p.sim is not None and not p.done)
         if p.image is not None:
-            self.draw(p.image, p.image_kind)
+            self.draw(p.image, p.image_kind, p.marker)
 
-    def draw(self, img, kind):
+    def draw(self, img, kind, marker=None):
         with self.Ax(self.gui.plot) as ax:
             ax.clear()
             if kind == "camera":
-                self._draw_camera(ax, np.asarray(img, float))
+                self._draw_camera(ax, np.asarray(img, float), marker)
             else:
                 ax.imshow(np.asarray(img, float), cmap="viridis", origin="lower")
                 ax.set_title("SHS light on the lenslets")
@@ -140,7 +140,7 @@ class GuideApp:
                 ax.set_xticks([])
                 ax.set_yticks([])
 
-    def _draw_camera(self, ax, im):
+    def _draw_camera(self, ax, im, marker=None):
         """Zoom on the spot (a focused spot is ~2 pixels on the full sensor)."""
         from matplotlib.patches import Circle
         from relay_align.lab.analysis import spot_stats
@@ -156,17 +156,22 @@ class GuideApp:
                   vmin=np.percentile(crop, 5), vmax=crop.max())
         if s.found:
             ax.plot(s.x_um, s.y_um, "x", color="#2ecc71", ms=14, mew=2, label="spot")
-        ref = self.lab.hole_ref
-        if ref is not None:
+        if marker is None and self.lab.hole_ref is not None:
             tol = self.lab.cfg["observables"]["cam1.spot_x_um"]["tol"]
-            ax.plot(ref[0], ref[1], "r+", ms=18, mew=2, label="hole centre")
-            ax.add_patch(Circle(tuple(ref), tol, fill=False, color="r", ls="--"))
-            ext = [min(ext[0], ref[0] - 1.5 * tol), max(ext[1], ref[0] + 1.5 * tol),
-                   min(ext[2], ref[1] - 1.5 * tol), max(ext[3], ref[1] + 1.5 * tol)]
+            marker = (*self.lab.hole_ref, "hole centre", tol)
+        title = "camera 1 [um]: green x = spot"
+        if marker is not None:
+            mx, my, label, tol = marker
+            col = "#1f77b4" if label == "LO spot" else "r"
+            ax.plot(mx, my, "+", color=col, ms=18, mew=2, label=label)
+            ax.add_patch(Circle((mx, my), tol, fill=False, color=col, ls="--"))
+            ext = [min(ext[0], mx - 1.5 * tol), max(ext[1], mx + 1.5 * tol),
+                   min(ext[2], my - 1.5 * tol), max(ext[3], my + 1.5 * tol)]
+            title += f", {'blue' if label == 'LO spot' else 'red'} + = {label}"
         ax.set_xlim(ext[0], ext[1])
         ax.set_ylim(ext[2], ext[3])
         ax.legend(loc="upper right", fontsize=8)
-        ax.set_title("camera 1 [um]: green x = spot, red + = hole centre")
+        ax.set_title(title)
 
     # ------------------------------------------------------------- buttons
     def on_measure(self, gui, *_):

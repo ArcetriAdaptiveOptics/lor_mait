@@ -35,6 +35,7 @@ class Prompt:
     image_kind: str = ""                        # "camera" | "shs"
     sim: Callable[[], None] | None = None       # what "Do it for me" does in simulation
     warning: str = ""
+    marker: tuple | None = None                 # camera target: (x_um, y_um, label, tol_um)
 
 
 # ====================================================================== lab
@@ -114,11 +115,13 @@ class Lab:
         return lambda: [self.bench.turn(k, v) for k, v in moves.items()]
 
 
-def _table(lab: Lab, vals: dict, targets: list[str], tol: dict) -> list:
+def _table(lab: Lab, vals: dict, targets: list[str], tol: dict, relative: bool = False) -> list:
     rows = []
     for t in targets:
         v = vals.get(t, np.nan)
         name = lab.lm.obs.get(t, {}).get("label", t)
+        if relative and t.startswith("cam1.spot_"):
+            name = f"REF spot vs LO spot, {t[10].upper()} [um]"
         rows.append((name, v, f"< {tol[t]:g}", bool(abs(v) < tol[t])))
     return rows
 
@@ -287,10 +290,17 @@ def step_loop(lab: Lab, spec: dict) -> Iterator[Prompt]:
                      "<b>Measure</b>.", sim=sim)
     tol = {t: (lab.cfg["relative_tolerance_um"] if spot_ref is not None and t.startswith("cam1.")
                else lab.lm.tolerance(t)) for t in targets}
+    if spot_ref is not None:
+        marker = (spot_ref[0], spot_ref[1], "LO spot", tol["cam1.spot_x_um"])
+    elif lab.hole_ref is not None:
+        marker = (lab.hole_ref[0], lab.hole_ref[1], "hole centre", lab.lm.tolerance("cam1.spot_x_um"))
+    else:
+        marker = None
     vals, img, kind = lab.values(targets, spot_ref)
     if all(abs(vals[t]) < tol[t] for t in targets):
         yield Prompt("Already inside the goal: nothing to do.", done=True,
-                     table=_table(lab, vals, targets, tol), image=img, image_kind=kind)
+                     table=_table(lab, vals, targets, tol, spot_ref is not None),
+                     image=img, image_kind=kind, marker=marker)
         return
     J = yield from _calibrate(lab, knobs, targets, spot_ref, spec.get("reuse_calibration", False))
     tol_v = np.array([tol[t] for t in targets])            # weigh each target by its goal
@@ -300,10 +310,11 @@ def step_loop(lab: Lab, spec: dict) -> Iterator[Prompt]:
     for it in range(30):
         vals, img, kind = lab.values(targets, spot_ref)
         y = np.array([vals[t] for t in targets])
-        rows = _table(lab, vals, targets, tol)
+        rows = _table(lab, vals, targets, tol, spot_ref is not None)
         lab.log("measure", step=spec["id"], values=vals)
         if all(r[3] for r in rows):
-            yield Prompt("Goal reached!", done=True, table=rows, image=img, image_kind=kind)
+            yield Prompt("Goal reached!", done=True, table=rows, image=img, image_kind=kind,
+                         marker=marker)
             return
         cost = float(np.sum((y / tol_v) ** 2))
         if prev_x is not None and np.any(prev_x):
@@ -325,7 +336,8 @@ def step_loop(lab: Lab, spec: dict) -> Iterator[Prompt]:
         text = "Turn, one knob at a time:<br>" + "<br>".join(
             lab.knob_text(k, v) for k, v in sorted(moves.items(), key=lambda kv: -abs(kv[1])))
         text += "<br>Then press <b>Measure</b>."
-        yield Prompt(text, table=rows, image=img, image_kind=kind, sim=lab.turn_sim(moves))
+        yield Prompt(text, table=rows, image=img, image_kind=kind, sim=lab.turn_sim(moves),
+                     marker=marker)
     yield Prompt("Too many iterations without reaching the goal: call your supervisor.",
                  warning="not converged")
 

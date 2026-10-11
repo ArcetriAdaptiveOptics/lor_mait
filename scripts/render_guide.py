@@ -4,6 +4,7 @@
 usage: python scripts/render_guide.py [guide.yaml] [lab_config.yaml] [out.html]
 """
 
+import base64
 import html
 import math
 import sys
@@ -64,6 +65,27 @@ def esc(x: str) -> str:
     return html.escape(x)
 
 
+def img(name: str, alt: str) -> str:
+    """Screenshot from docs/guide/img embedded in the page (scripts/capture_gui_screens.py)."""
+    f = ROOT / "docs" / "guide" / "img" / name
+    if not f.exists():
+        return ""
+    b = base64.b64encode(f.read_bytes()).decode()
+    return f'<img src="data:image/png;base64,{b}" alt="{esc(alt)}">'
+
+
+WINDOW_LEGEND = [
+    ("1", "Left panel", "the step: why we do it, how the hardware must look, what you do, the goal."),
+    ("2", "Picture", "what the instruments see: the SHS disc of light with the hole shadow, or a zoom of camera 1 around the spot."),
+    ("3", "Yellow box", "what to do NOW. Do exactly this, one knob at a time, then press Measure."),
+    ("4", "Ready", "tick it when the hardware is set up as written in the left panel. Measure does nothing without it."),
+    ("5", "Measure", "press after every action. The label may change to Done when there is nothing to measure."),
+    ("6", "Table", "every measurement with its goal. Green OK = inside the goal; red 'not yet' = keep going."),
+    ("7", "Next", "grey until the goal is reached, then it unlocks: press it to go to the next step."),
+    ("8", "Back", "goes to the previous step and restarts it; nothing is lost, everything is in the log."),
+]
+
+
 def render(guide: dict, cfg: dict) -> str:
     steps = guide["steps"]
     knobs = "".join(f"<tr><td>{esc(k['label'])}</td><td><code>{esc(name)}</code></td>"
@@ -120,6 +142,13 @@ td, th {{ text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid va
 code {{ font: 13px var(--mono); }} dt {{ font-weight: 700; margin-top: 8px; }} dd {{ margin: 0 0 0 0; color: var(--muted); }}
 .dials {{ display: flex; flex-wrap: wrap; gap: 12px; color: var(--fg); }}
 .start ol {{ margin: 0; padding-left: 22px; display: grid; gap: 6px; }}
+figure {{ margin: 0; display: grid; gap: 6px; }}
+figure img {{ width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }}
+figcaption {{ font-size: 14px; color: var(--muted); }}
+.legend dt {{ display: flex; gap: 8px; align-items: center; }}
+.legend dd {{ margin: 0 0 4px 34px; }}
+.badge {{ display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%;
+          background: #d62728; color: #fff; font: 700 13px var(--mono); }}
 </style>
 <div class="page">
 <header class="box">
@@ -136,6 +165,18 @@ code {{ font: 13px var(--mono); }} dt {{ font-weight: 700; margin-top: 8px; }} d
     <li>Turn knobs <b>one at a time</b>, slowly, without pushing the mount. Count the steps on the paper dial.</li>
     <li>If a message is red, or something is not as described: stop and call your supervisor. Nothing is lost: <b>Back</b> and <b>Next</b> restart a step.</li>
   </ol>
+</section>
+
+<section class="box">
+  <h2>The program window</h2>
+  <figure>{img("screen_loop.png", "Program window during a correction, with numbered parts")}
+    <figcaption>A correction during step 11. The numbers are explained below.</figcaption></figure>
+  <dl class="legend">{''.join(f"<dt><span class='badge'>{n}</span> {esc(a)}</dt><dd>{esc(b)}</dd>" for n, a, b in WINDOW_LEGEND)}</dl>
+  <figure>{img("screen_done.png", "Program window when the goal is reached: Next is unlocked")}
+    <figcaption>Goal reached: the yellow box shows a check mark, every row is OK and Next is active.</figcaption></figure>
+  <figure>{img("screen_camera.png", "Camera 1 view with the spot and the target cross")}
+    <figcaption>Camera 1 view (step 13). Green x = where your spot is now; cross and dashed circle = where it must go (red: hole centre; blue: the LO spot). Bring the x inside the circle.</figcaption></figure>
+  <p>In <b>simulation</b> (training) there is one more button, <b>Do it for me</b>: it turns the knobs of the simulated bench for you, so you can watch a whole session first.</p>
 </section>
 
 <section class="box">
