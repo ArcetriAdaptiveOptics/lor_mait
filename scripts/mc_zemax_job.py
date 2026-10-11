@@ -26,7 +26,10 @@ for mod in (mc, ob, zm, rm):
 
 cfg = ctx.get("mc", {"n": 30, "seed": 7, "turn_fraction": 16})  # noqa: F821
 bench, J, names, dofs, nominal, spec, J_sub = rm.setup(
-    str(ROOT / "bench/dsm_las_v1.yaml"), str(ROOT / "out/dsm_las_v1"), cfg["turn_fraction"])
+    str(ROOT / "bench/dsm_las_v1.yaml"), str(ROOT / "out/dsm_las_v1"), cfg["turn_fraction"],
+    cfg.get("alignment", "alignment"))
+profile = cfg.get("profile", "placement_sigma")
+spec.max_iter = cfg.get("max_iter", spec.max_iter)
 
 if "bm" not in ctx:  # noqa: F821
     ctx["bm"] = zm.BenchModel(bench, Path(tempfile.mkdtemp(prefix="ra_mc_")), oss)  # noqa: F821
@@ -57,7 +60,7 @@ class ZemaxBench:
 rng = np.random.default_rng(cfg["seed"])
 zb, trials, failed = ZemaxBench(), [], 0
 for i in range(cfg["n"]):
-    err = mc.draw_errors(dofs, rm.sigma_fn(bench), rng)
+    err = mc.draw_errors(dofs, rm.sigma_fn(bench, profile), rng)
     try:
         zb.set_errors(err)
         trials.append(mc.run_loop(spec, J_sub, nominal, zb.apply, zb.measure, rng, err))
@@ -65,9 +68,10 @@ for i in range(cfg["n"]):
         failed += 1
         print(f"trial {i}: failed ({type(e).__name__})")
 bm.reset()
-a = rm.summarize(trials, f"ZEMAX bench, tilt step 1/{cfg['turn_fraction']} turn")
+a = rm.summarize(trials, f"ZEMAX bench, tilt step 1/{cfg['turn_fraction']} turn, {profile}")
 print(f"failed trials: {failed}")
-tag = f"t{cfg['turn_fraction']}"
+tag = f"t{cfg['turn_fraction']}" + ("" if profile == "placement_sigma" else "_" + profile.split("_")[-1])
+tag += "" if cfg.get("alignment", "alignment") == "alignment" else "_" + cfg["alignment"].split("_")[-1]
 np.save(ROOT / f"out/dsm_las_v1.mc_zemax_{tag}.npy", a)
 json.dump([{"errors": t.errors, "iterations": t.iterations, "converged": t.converged,
             "history": t.history} for t in trials],

@@ -149,7 +149,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
     <li><span class="what">Annullare l'astigmatismo</span><span class="how">Shear plate o SHS in collimato, oppure fit della PSF. Fibra LO X/Y: 5.9 nm per 10 µm, spot 10 µm per 10 µm.</span></li>
     <li><span class="what">Fuoco</span><span class="how">Fibra LO Z: 7.8 nm di Z4 per 10 µm.</span></li>
     <li><span class="what">Co-allineare REF</span><span class="how">Fibra REF XYZ sullo stesso spot e fuoco di LO al fuoco intermedio (sistema 3 × 3 ben condizionato).</span></li>
-    <li><span class="what">Relay e fuoco finale</span><span class="how">Sfera Z per il fuoco (9 nm per 10 µm). Il tilt della sfera sposta insieme lo spot finale (500 µm per 1/16 di giro) e l'ombra del foro: usarlo solo nella posa iniziale e far seguire lo spot alla camera.</span></li>
+    <li><span class="what">Relay: fuoco e coma finali</span><span class="how">Sfera Z per il fuoco (9 nm per 10 µm); tilt della sfera per annullare la coma al fuoco finale (0.7 nm per 1/16 di giro). Il tilt sposta anche lo spot finale (500 µm per 1/16 di giro, la camera lo segue) e l'ombra del foro, che si ricentra con DM + OAP2: il loop gestisce i due passi insieme.</span></li>
   </ol>
 </section>
 
@@ -186,13 +186,28 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
     <img src="{{mc_iter}}" alt="Istogramma del numero di iterazioni per tilt da 1/16 e 1/32 di giro.">
     <figcaption>Iterazioni necessarie (modello lineare; 10 = limite raggiunto). Con passi da 1/16 di giro un caso su quattro oscilla fino al limite: un passo di tilt sposta lo spot di circa 100 µm e l'ombra del foro di circa 0.6 mm, più delle tolleranze. Con 1/32 di giro bastano 3–5 iterazioni; scendere a 1/64 non migliora oltre, perché dominano il rumore di misura e il passo di 10 µm delle fibre.</figcaption>
   </figure>
+  <h3>Posa a metro</h3>
+  <p class="col">Con errori di posa realistici per un posizionamento a metro (1σ: 1.5 mm sulle traslazioni, 1 mm sulle fibre, 2 mm sulla sfera in Z, 5 mrad sui tilt) la WFE iniziale è di circa 2.5 µm RMS. Il loop parte comunque e converge su Zemax in tutti i 60 casi, ma solo se tra i bersagli c'è anche la coma al fuoco finale, corretta con il tilt della sfera: senza, la coma lasciata da sfera e OAP1 ferma la WFE a circa 66 nm.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Posa a metro, tilt 1/32 giro, Zemax (30 casi)</th><th>Loop base</th><th>Loop + coma con tilt sfera</th></tr></thead>
+    <tbody>
+      <tr><td>WFE LO prima, mediana [nm]</td><td class="num">2830</td><td class="num">2320</td></tr>
+      <tr><td>WFE LO dopo, mediana / 95% [nm]</td><td class="num">66 / 120</td><td class="num">14 / 23</td></tr>
+      <tr><td>Iterazioni, mediana / massimo</td><td class="num">6 / 9</td><td class="num">6 / 14</td></tr>
+      <tr><td>Casi in tolleranza su tutti i bersagli</td><td class="num">70%</td><td class="num">63%</td></tr>
+      <tr><td>Casi persi per raggi vignettati</td><td class="num">0 / 30</td><td class="num">0 / 30</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="col">Nel modello la cattura funziona anche da errori millimetrici. Sul banco reale la prima misura deve però stare nel range dei sensori: con 2.5 µm di WFE e spot spostati di millimetri serve un primo passaggio grossolano su camera (centroide e immagine fuori fuoco) prima di passare a shear plate o SHS.</p>
   <p class="col"><b>Indicazione pratica:</b> la procedura funziona con le montature attuali, ma conviene regolare i tilt a 1/32 di giro (manopola graduata o indice sulla vite). La WFE finale è comunque dominata dal rumore di misura e non dalla meccanica.</p>
 </section>
 
 <section>
   <h2><span class="n">09</span>Limiti e prossimi passi</h2>
   <ul class="col">
-    <li>Il Monte Carlo usa errori di posa assunti; con errori molto più grandi (millimetri, gradi) serve prima un allineamento grossolano come nella procedura 2019.</li>
+    <li>Gli errori di posa sono assunti (profilo fine e profilo a metro); con errori dell'ordine dei gradi serve prima un allineamento grossolano come nella procedura 2019.</li>
     <li>Bracci di leva delle montature (40 e 100 mm) e rumore di misura (5 nm sugli Zernike) sono assunti: da confermare in laboratorio.</li>
     <li>Le sensibilità vanno validate sul banco con piccoli movimenti noti (poke) prima di usare la matrice per correggere.</li>
     <li>Prossimo passo: una guida interattiva per il banco (misura inserita → quale vite girare e di quanto), che non richiede Zemax.</li>

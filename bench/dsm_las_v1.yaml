@@ -88,3 +88,28 @@ placement_sigma:
   DM:        {rx: 5.0e-4, ry: 5.0e-4}
   HOLED_FLAT: {x: 0.10, y: 0.10, z: 0.10, rx: 3.0e-4, ry: 3.0e-4}
   SPHERE:    {x: 0.10, y: 0.10, z: 0.30, rx: 3.0e-4, ry: 3.0e-4}
+
+# Placement with a ruler / by eye (1 sigma), no prior coarse alignment.
+placement_sigma_ruler:
+  fiber:     {x: 1.0, y: 1.0, z: 1.0}
+  OAP:       {x: 1.5, y: 1.5, rx: 5.0e-3, ry: 5.0e-3}
+  DM:        {rx: 5.0e-3, ry: 5.0e-3}
+  HOLED_FLAT: {x: 1.5, y: 1.5, z: 1.5, rx: 5.0e-3, ry: 5.0e-3}
+  SPHERE:    {x: 1.5, y: 1.5, z: 2.0, rx: 5.0e-3, ry: 5.0e-3}
+
+# Variant: also null the final coma with the sphere tilt (needed for ruler placement).
+alignment_coma:
+  compensators: [fiber_LO.x, fiber_LO.y, fiber_LO.z, DM.rx, DM.ry, OAP2.rx, OAP2.ry,
+                 fiber_REF.x, fiber_REF.y, fiber_REF.z, SPHERE.z, SPHERE.rx, SPHERE.ry]
+  targets: [LO.trapped.Z4, LO.trapped.Z5, LO.trapped.Z6, LO.trapped.x_um, LO.trapped.y_um,
+            LO.HOLE.fx_mm, LO.HOLE.fy_mm,
+            REF.trapped.Z4 - LO.trapped.Z4, REF.trapped.x_um - LO.trapped.x_um,
+            REF.trapped.y_um - LO.trapped.y_um, LO.final.Z4, LO.final.Z7, LO.final.Z8]
+  noise: {Z: 5.0, um: 1.0, mm: 0.02}
+  tolerance:
+    Z: 15.0
+    um: 5.0
+    mm: 0.15
+    overrides: {LO.trapped.x_um: 100.0, LO.trapped.y_um: 100.0}
+  gain: 0.7
+  max_iter: 20

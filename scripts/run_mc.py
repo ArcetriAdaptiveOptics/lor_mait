@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Monte Carlo of the alignment loop on the linear model (offline).
 
-usage: python scripts/run_mc.py bench.yaml out/prefix N [seed] [turn_fraction]
+usage: python scripts/run_mc.py bench.yaml out/prefix N [seed] [turn_fraction] [profile] [max_iter]
+
+profile: placement_sigma (default, after coarse alignment) or placement_sigma_ruler
 
 The same machinery runs on Zemax through the worker (see mc_zemax_job.py).
 """
@@ -19,7 +21,7 @@ from relay_align.sensitivity import resolution
 ZS = range(4, 12)
 
 
-def setup(bench_file, prefix, turn_fraction=None):
+def setup(bench_file, prefix, turn_fraction=None, alignment="alignment"):
     bench = yaml.safe_load(open(bench_file, encoding="utf-8"))
     if turn_fraction:
         for m in bench["mounts"].values():
@@ -28,7 +30,7 @@ def setup(bench_file, prefix, turn_fraction=None):
     d = np.load(prefix + ".npz")
     J, names, dofs = d["J"], list(d["names"]), list(d["dofs"])
     nominal = json.load(open(prefix + ".nominal.json"))
-    al = bench["alignment"]
+    al = bench[alignment]
     comp, targ = al["compensators"], al["targets"]
     res = np.array([resolution(c.split(".")[1], bench["elements"][c.split(".")[0]],
                                bench["mounts"]) for c in comp])
@@ -44,8 +46,8 @@ def setup(bench_file, prefix, turn_fraction=None):
     return bench, J, names, dofs, nominal, spec, J_sub
 
 
-def sigma_fn(bench):
-    ps = bench["placement_sigma"]
+def sigma_fn(bench, profile="placement_sigma"):
+    ps = bench[profile]
 
     def sigma(dof):
         el, d = dof.split(".")
@@ -80,20 +82,26 @@ def summarize(trials, label):
     return a
 
 
-def main(bench_file, prefix, n, seed=1, turn_fraction=None):
-    bench, J, names, dofs, nominal, spec, J_sub = setup(bench_file, prefix, turn_fraction)
+def main(bench_file, prefix, n, seed=1, turn_fraction=None, profile="placement_sigma",
+         max_iter=None, alignment="alignment"):
+    bench, J, names, dofs, nominal, spec, J_sub = setup(bench_file, prefix, turn_fraction,
+                                                        alignment)
+    if max_iter:
+        spec.max_iter = int(max_iter)
     rng = np.random.default_rng(int(seed))
     lb = LinearBench(J, names, dofs, nominal)
-    sig = sigma_fn(bench)
+    sig = sigma_fn(bench, profile)
     trials = []
     for _ in range(int(n)):
         err = draw_errors(dofs, sig, rng)
         lb.set_errors(err)
         trials.append(run_loop(spec, J_sub, nominal, lb.apply, lb.measure, rng, err))
     tf = turn_fraction or 16
-    a = summarize(trials, f"linear model, tilt step 1/{tf} turn")
-    np.save(f"{prefix}.mc_linear_t{tf}.npy", a)
+    tag = f"t{tf}" + ("" if profile == "placement_sigma" else "_" + profile.split("_")[-1])
+    tag += "" if alignment == "alignment" else "_" + alignment.split("_")[-1]
+    a = summarize(trials, f"linear model, tilt step 1/{tf} turn, {profile}, {alignment}")
+    np.save(f"{prefix}.mc_linear_{tag}.npy", a)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:9])
