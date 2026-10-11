@@ -191,19 +191,22 @@ def fig_psf(J, names, dofs, res, nominal, path):
 
 
 def fig_layout(src, path):
+    """Annotated top view of the board (Zemax 3D viewer export, both fibers)."""
     img = plt.imread(src)
-    h, w = img.shape[:2]
-    fig, ax = plt.subplots(figsize=(10, 10 * 600 / 1600))
-    ax.imshow(img[300:900, :, :3])
+    top, bottom = 330, 880
+    fig, ax = plt.subplots(figsize=(10, 10 * (bottom - top) / 1600))
+    ax.imshow(img[top:bottom, :, :3])
     ax.axis("off")
-    labels = [((1355, 140), "fibre + dicroico", (1200, 60)),
-              ((1495, 220), "OAP1", (1545, 120)),
-              ((1010, 200), "DM / piano in pupilla", (720, 60)),
-              ((1440, 420), "OAP2", (1500, 520)),
-              ((1205, 415), "fuoco nel foro\n(specchio forato 45°)", (1060, 540)),
-              ((100, 415), "sfera", (130, 300))]
+    labels = [((1275, 412), "fibra REF\n(in trasmissione)", (1050, 345)),
+              ((1395, 382), "fibra LO\n(in riflessione)", (1430, 345)),
+              ((1356, 458), "lamina 50/50\n(dicroico)", (1180, 470)),
+              ((1497, 530), "OAP1", (1540, 470)),
+              ((1010, 505), "DM / piano in pupilla", (700, 380)),
+              ((1430, 720), "OAP2", (1480, 820)),
+              ((1192, 724), "fuoco nel foro\n(specchio forato 45°)", (1020, 840)),
+              ((115, 724), "sfera", (170, 600))]
     for (x, y), text, (tx, ty) in labels:
-        ax.annotate(text, (x, y), xytext=(tx, ty), fontsize=9, color=INK,
+        ax.annotate(text, (x, y - top), xytext=(tx, ty - top), fontsize=9, color=INK,
                     arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     fig.tight_layout(pad=0.2)
     fig.savefig(path, dpi=160)
