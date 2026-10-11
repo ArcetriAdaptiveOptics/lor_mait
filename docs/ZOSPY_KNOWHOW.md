@@ -64,3 +64,15 @@ Practical notes collected while building sensitivity matrices on OpticStudio
   30 trials took ~12-15 min, not the 7 min estimated from a 3-trial smoke test.
 - Wrap each trial in try/except: a large random misalignment can lose rays and
   the analysis returns empty text.
+
+## Lab variants of a design file
+- Build lab configurations on the copy, never in the design file: set every
+  wavelength (SystemData + MCE `WAVE` rows), turn a lens into air (`Material=""`,
+  `Radius=0` = flat, plus MCE `GLSS`/`CRVT` rows that would override it) and
+  shift the final plane with a thickness delta.
+- Evaluating a matrix on a plane far from focus fakes huge Z4/coma sensitivities
+  (tilt -> lateral shift at a defocused plane): always re-focus the variant first.
+- Focus location without analyses: marginal ray at the image,
+  `dz = -REAY * REAC / REAB` (Py = 1); Py ~ 0 gives the paraxial focus.
+- Worker queue: a STOP file created by a waiter can race the next queued job;
+  touch STOP only after the last job's .out exists.

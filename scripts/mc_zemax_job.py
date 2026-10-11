@@ -25,15 +25,17 @@ for mod in (mc, ob, zm, rm):
     importlib.reload(mod)
 
 cfg = ctx.get("mc", {"n": 30, "seed": 7, "turn_fraction": 16})  # noqa: F821
+PREFIX = cfg.get("prefix", "dsm_las_v1")
 bench, J, names, dofs, nominal, spec, J_sub = rm.setup(
-    str(ROOT / "bench/dsm_las_v1.yaml"), str(ROOT / "out/dsm_las_v1"), cfg["turn_fraction"],
-    cfg.get("alignment", "alignment"))
+    str(ROOT / f"bench/{cfg.get('bench', 'dsm_las_v1')}.yaml"), str(ROOT / f"out/{PREFIX}"),
+    cfg["turn_fraction"], cfg.get("alignment", "alignment"))
 profile = cfg.get("profile", "placement_sigma")
 spec.max_iter = cfg.get("max_iter", spec.max_iter)
 
-if "bm" not in ctx:  # noqa: F821
-    ctx["bm"] = zm.BenchModel(bench, Path(tempfile.mkdtemp(prefix="ra_mc_")), oss)  # noqa: F821
-bm = ctx["bm"]  # noqa: F821
+BM_KEY = cfg.get("bm_key", "bm")
+if BM_KEY not in ctx:  # noqa: F821
+    ctx[BM_KEY] = zm.BenchModel(bench, Path(tempfile.mkdtemp(prefix="ra_mc_")), oss)  # noqa: F821
+bm = ctx[BM_KEY]  # noqa: F821
 channels, planes = list(bench["channels"]), bench["planes"]
 
 
@@ -72,7 +74,7 @@ a = rm.summarize(trials, f"ZEMAX bench, tilt step 1/{cfg['turn_fraction']} turn,
 print(f"failed trials: {failed}")
 tag = f"t{cfg['turn_fraction']}" + ("" if profile == "placement_sigma" else "_" + profile.split("_")[-1])
 tag += "" if cfg.get("alignment", "alignment") == "alignment" else "_" + cfg["alignment"].split("_")[-1]
-np.save(ROOT / f"out/dsm_las_v1.mc_zemax_{tag}.npy", a)
+np.save(ROOT / f"out/{PREFIX}.mc_zemax_{tag}.npy", a)
 json.dump([{"errors": t.errors, "iterations": t.iterations, "converged": t.converged,
             "history": t.history} for t in trials],
-          open(ROOT / f"out/dsm_las_v1.mc_zemax_{tag}.json", "w"))
+          open(ROOT / f"out/{PREFIX}.mc_zemax_{tag}.json", "w"))

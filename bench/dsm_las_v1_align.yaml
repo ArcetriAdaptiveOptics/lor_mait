@@ -1,0 +1,152 @@
+# Bench description: MORFEO LOR WFS – DSM simulator (LAS), Zemax model v1,
+# LAB ALIGNMENT configuration: HeNe 632.8 nm in both fibers, no EW field lens,
+# 50/50 plate (same thickness and material) instead of the DMSP1180 dichroic.
+# Elements are located in the Zemax file by their surface COMMENT, so the
+# description stays valid when perturbation surfaces are inserted.
+
+model: "H:/Shared drives/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/Optics/Zemax/DSM_Simulator/DSM_LAS_260318/260318_DMS_LAS_v1.zmx"
+
+variant:
+  wavelength_um: 0.6328
+  air_surfaces: ["EW dummy"]     # field lens removed, spacings kept
+  # without the field lens the LO focus moves 65.76 mm upstream (REF 63.30 mm):
+  # the final plane is put on the LO focus, where the SHS relay lens is centred
+  thickness_delta_mm: {"POM center": -65.76}
+
+channels:
+  REF: {config: 1, wave: 1}   # 632.8 nm, transmitted through the 3 mm 50/50 plate
+  LO:  {config: 2, wave: 1}   # 632.8 nm, reflected by the 50/50 plate
+
+# Measurement planes, located by surface comment ("IMAGE" = image surface).
+planes:
+  # intermediate (trapped) focus, beam-normal plane after the CB following OAP2
+  # truncate: measured on a copy whose image is this plane (camera behind pellicle)
+  trapped: {dummy_after: "OAP2", offset: 1, truncate: true}
+  final:   {surface: "IMAGE"}            # REF/LO focal plane
+
+# Mount mechanics used to convert motions into screw turns.
+# tilt resolution = pitch / lever; 100 TPI -> 0.254 mm per turn.
+mounts:
+  micrometer: {resolution_mm: 0.010}
+  tt_40mm:  {pitch_mm: 0.254, lever_mm: 40.0}    # lever to be confirmed
+  tt_100mm: {pitch_mm: 0.254, lever_mm: 100.0}   # lever to be confirmed
+
+elements:
+  fiber_REF:
+    kind: fiber
+    channel: REF
+    dofs: {x: micrometer, y: micrometer, z: micrometer}
+  fiber_LO:
+    kind: fiber
+    channel: LO
+    dofs: {x: micrometer, y: micrometer, z: micrometer}
+  OAP1:
+    kind: mirror
+    surface: "OAP1"
+    pivot_mm: [0.0, -67.0, 8.978]     # centre of the off-axis segment (OBDC, sag)
+    dofs: {x: micrometer, y: micrometer, rx: tt_40mm, ry: tt_40mm}
+  DM:
+    kind: mirror
+    surface: "DM"
+    pivot_mm: [0.0, 0.0, 0.0]
+    dofs: {rx: tt_40mm, ry: tt_40mm}
+  OAP2:
+    kind: mirror
+    surface: "OAP2"
+    pivot_mm: [0.0, 67.0, 8.978]
+    dofs: {x: micrometer, y: micrometer, rx: tt_40mm, ry: tt_40mm}
+  HOLED_FLAT:
+    kind: mirror
+    surface: "FOLD M"
+    pivot_mm: [0.0, 0.0, 0.0]
+    reference: true                   # mechanical hole = bench reference (2019 log)
+    dofs: {x: micrometer, y: micrometer, z: micrometer, rx: tt_100mm, ry: tt_100mm}
+  SPHERE:
+    kind: mirror
+    surface: "Spherical M"
+    pivot_mm: [0.0, 0.0, 0.0]
+    dofs: {x: micrometer, y: micrometer, z: micrometer, rx: tt_100mm, ry: tt_100mm}
+
+# Finite-difference steps for the sensitivity analysis.
+steps:
+  translation_mm: 0.010
+  tilt_rad: 1.0e-4
+
+# Closed-loop alignment used by the Monte Carlo (scripts/run_mc.py).
+alignment:
+  compensators: [fiber_LO.x, fiber_LO.y, fiber_LO.z, DM.rx, DM.ry, OAP2.rx, OAP2.ry,
+                 fiber_REF.x, fiber_REF.y, fiber_REF.z, SPHERE.z]
+  targets: [LO.trapped.Z4, LO.trapped.Z5, LO.trapped.Z6, LO.trapped.x_um, LO.trapped.y_um,
+            LO.HOLE.fx_mm, LO.HOLE.fy_mm,
+            REF.trapped.Z4 - LO.trapped.Z4, REF.trapped.x_um - LO.trapped.x_um,
+            REF.trapped.y_um - LO.trapped.y_um, LO.final.Z4]   # "a - b": relative target
+  noise: {Z: 5.0, um: 1.0, mm: 0.02}          # 1-sigma measurement noise
+  # stop when every target is within tolerance (3 sigma of noise, or a physical need)
+  tolerance:
+    Z: 15.0
+    um: 5.0
+    mm: 0.15                                  # hole shadow ~0.5% of the ~28 mm beam
+    overrides: {LO.trapped.x_um: 100.0, LO.trapped.y_um: 100.0}   # well inside r=2.5 mm hole
+  gain: 0.7
+  max_iter: 10
+
+# Placement errors after coarse manual alignment (1 sigma), assumed.
+placement_sigma:
+  fiber:     {x: 0.05, y: 0.05, z: 0.05}      # mm
+  OAP:       {x: 0.10, y: 0.10, rx: 5.0e-4, ry: 5.0e-4}
+  DM:        {rx: 5.0e-4, ry: 5.0e-4}
+  HOLED_FLAT: {x: 0.10, y: 0.10, z: 0.10, rx: 3.0e-4, ry: 3.0e-4}
+  SPHERE:    {x: 0.10, y: 0.10, z: 0.30, rx: 3.0e-4, ry: 3.0e-4}
+
+# Placement with a ruler / by eye (1 sigma), no prior coarse alignment.
+placement_sigma_ruler:
+  fiber:     {x: 1.0, y: 1.0, z: 1.0}
+  OAP:       {x: 1.5, y: 1.5, rx: 5.0e-3, ry: 5.0e-3}
+  DM:        {rx: 5.0e-3, ry: 5.0e-3}
+  HOLED_FLAT: {x: 1.5, y: 1.5, z: 1.5, rx: 5.0e-3, ry: 5.0e-3}
+  SPHERE:    {x: 1.5, y: 1.5, z: 2.0, rx: 5.0e-3, ry: 5.0e-3}
+
+# Variant: also null the final coma with the sphere tilt (needed for ruler placement).
+alignment_coma:
+  compensators: [fiber_LO.x, fiber_LO.y, fiber_LO.z, DM.rx, DM.ry, OAP2.rx, OAP2.ry,
+                 fiber_REF.x, fiber_REF.y, fiber_REF.z, SPHERE.z, SPHERE.rx, SPHERE.ry]
+  targets: [LO.trapped.Z4, LO.trapped.Z5, LO.trapped.Z6, LO.trapped.x_um, LO.trapped.y_um,
+            LO.HOLE.fx_mm, LO.HOLE.fy_mm,
+            REF.trapped.Z4 - LO.trapped.Z4, REF.trapped.x_um - LO.trapped.x_um,
+            REF.trapped.y_um - LO.trapped.y_um, LO.final.Z4, LO.final.Z7, LO.final.Z8]
+  noise: {Z: 5.0, um: 1.0, mm: 0.02}
+  tolerance:
+    Z: 15.0
+    um: 5.0
+    mm: 0.15
+    overrides: {LO.trapped.x_um: 100.0, LO.trapped.y_um: 100.0}
+  gain: 0.7
+  max_iter: 20
+
+# Lab loop with the real sensors (no second camera):
+#  camera 1 behind the pellicle at the trapped focus -> LO spot, LO fiber focus,
+#           REF-LO spot and focus (focus from a through-focus scan: 15 nm noise)
+#  SHS + f=50 mm lens after the F/17 focus, LO fiber -> astig, coma, final focus,
+#           hole shadow from the lenslet intensity map (37 lenslets across the
+#           53.4 mm beam on the holed flat; centre to ~0.15 lenslet = 0.22 mm)
+alignment_lab:
+  compensators: [fiber_LO.x, fiber_LO.y, fiber_LO.z, DM.rx, DM.ry, OAP2.rx, OAP2.ry,
+                 fiber_REF.x, fiber_REF.y, fiber_REF.z, SPHERE.z, SPHERE.rx, SPHERE.ry]
+  targets: [LO.trapped.x_um, LO.trapped.y_um, LO.trapped.Z4,
+            REF.trapped.x_um - LO.trapped.x_um, REF.trapped.y_um - LO.trapped.y_um,
+            REF.trapped.Z4 - LO.trapped.Z4,
+            LO.final.Z4, LO.final.Z5, LO.final.Z6, LO.final.Z7, LO.final.Z8,
+            LO.HOLE.fx_mm, LO.HOLE.fy_mm]
+  noise:
+    Z: 5.0
+    um: 1.0
+    mm: 0.22
+    overrides: {LO.trapped.Z4: 15.0, "REF.trapped.Z4 - LO.trapped.Z4": 15.0}
+  tolerance:
+    Z: 15.0
+    um: 5.0
+    mm: 0.53                                  # 1% of the 53 mm beam on the holed flat
+    overrides: {LO.trapped.x_um: 100.0, LO.trapped.y_um: 100.0, LO.trapped.Z4: 40.0,
+                "REF.trapped.Z4 - LO.trapped.Z4": 40.0}
+  gain: 0.7
+  max_iter: 20

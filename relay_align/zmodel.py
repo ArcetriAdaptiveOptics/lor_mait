@@ -90,6 +90,7 @@ class RelayModel:
         self._fiber_thic_row = None
         self._fiber_thic0: dict[int, float] = {}
         self._state: dict[tuple[str, str], float] = {}
+        self._apply_variant(bench.get("variant", {}))
         self._insert_planes()
         if truncate_at:
             self._truncate(truncate_at)
@@ -105,6 +106,45 @@ class RelayModel:
         # 2) resolve indices by comment and write values
         for name, el in mirrors.items():
             self._finalize_wrap(name, el.get("pivot_mm", [0, 0, 0]))
+
+    def _apply_variant(self, variant: dict) -> None:
+        """Lab configuration differing from the design file.
+
+        variant: {wavelength_um: w, air_surfaces: [comments],
+                  thickness_delta_mm: {comment: delta}} sets every wavelength of
+        every configuration to w, turns the listed lens surfaces into air with
+        zero curvature (same spacings) and shifts the given thicknesses (e.g. to
+        put the final plane on the focus of the lab configuration).
+        """
+        mce, lde = self.oss.MCE, self.oss.LDE
+        ncfg = mce.NumberOfConfigurations
+        rows = [mce.GetOperandAt(i) for i in range(1, mce.NumberOfOperands + 1)]
+        wl = variant.get("wavelength_um")
+        if wl:
+            waves = self.oss.SystemData.Wavelengths
+            for k in range(1, waves.NumberOfWavelengths + 1):
+                waves.GetWavelength(k).Wavelength = wl
+            for row in rows:
+                if row.Type == _mce().WAVE:
+                    for c in range(1, ncfg + 1):
+                        row.GetOperandCell(c).DoubleValue = wl
+        air = set(variant.get("air_surfaces", []))
+        idx = [i for i in range(lde.NumberOfSurfaces) if lde.GetSurfaceAt(i).Comment.strip() in air]
+        for i in idx:
+            srf = lde.GetSurfaceAt(i)
+            srf.Material = ""
+            srf.Radius = 0.0                    # 0 = infinite radius in the ZOS-API
+        for comment, delta in variant.get("thickness_delta_mm", {}).items():
+            srf = lde.GetSurfaceAt(self.surface_index(comment))
+            srf.Thickness = srf.Thickness + delta
+        for row in rows:
+            if row.Param1 in idx and row.Type in (_mce().GLSS, _mce().CRVT):
+                for c in range(1, ncfg + 1):
+                    cell = row.GetOperandCell(c)
+                    if row.Type == _mce().GLSS:
+                        cell.Value = ""
+                    else:
+                        cell.DoubleValue = 0.0
 
     def _has_surface(self, comment: str) -> bool:
         lde = self.oss.LDE

@@ -30,12 +30,15 @@ def setup(bench_file, prefix, turn_fraction=None, alignment="alignment"):
     d = np.load(prefix + ".npz")
     J, names, dofs = d["J"], list(d["names"]), list(d["dofs"])
     nominal = json.load(open(prefix + ".nominal.json"))
+    NOMINAL.clear()
+    NOMINAL.update(nominal)
     al = bench[alignment]
     comp, targ = al["compensators"], al["targets"]
     res = np.array([resolution(c.split(".")[1], bench["elements"][c.split(".")[0]],
                                bench["mounts"]) for c in comp])
     nz = al["noise"]
-    noise = np.array([nz["Z"] if ".Z" in t else nz["um"] if t.endswith("_um") else nz["mm"]
+    noise = np.array([nz.get("overrides", {}).get(t) or
+                      (nz["Z"] if ".Z" in t else nz["um"] if t.endswith("_um") else nz["mm"])
                       for t in targ])
     tz = al["tolerance"]
     tol = np.array([tz.get("overrides", {}).get(t) or
@@ -56,8 +59,13 @@ def sigma_fn(bench, profile="placement_sigma"):
     return sigma
 
 
+NOMINAL = {}
+
+
 def wfe(y, ch, plane):
-    return float(np.sqrt(sum(y[f"{ch}.{plane}.Z{j}"] ** 2 for j in ZS)))
+    """RMS of Z4-Z11; Z4 relative to nominal (the SHS lens sets the focus reference)."""
+    z4 = y[f"{ch}.{plane}.Z4"] - NOMINAL.get(f"{ch}.{plane}.Z4", 0.0)
+    return float(np.sqrt(z4 ** 2 + sum(y[f"{ch}.{plane}.Z{j}"] ** 2 for j in ZS if j != 4)))
 
 
 def summarize(trials, label):

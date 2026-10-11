@@ -144,11 +144,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <h2><span class="n">06</span>Sequenza proposta</h2>
   <ol class="steps col">
     <li><span class="what">Fissare i riferimenti</span><span class="how">Specchio forato e OAP1 non si toccano; decentri delle OAP solo per la posa iniziale.</span></li>
-    <li><span class="what">Spot sul foro</span><span class="how">Camera al fuoco intermedio (pellicle). Tilt di OAP2: circa 100 µm per 1/16 di giro.</span></li>
-    <li><span class="what">Ombra del foro centrata nella pupilla</span><span class="how">Immagine fuori fuoco al piano finale. Tilt di DM e OAP2 nello stesso verso, a passi uguali: lo spot resta fermo (−103 e +99 µm per passo) e cambia solo la direzione del fascio. Aggiunge circa 15 nm di astigmatismo per passo, che si toglie al passo successivo.</span></li>
-    <li><span class="what">Annullare l'astigmatismo</span><span class="how">Shear plate o SHS in collimato, oppure fit della PSF. Fibra LO X/Y: 5.9 nm per 10 µm, spot 10 µm per 10 µm.</span></li>
-    <li><span class="what">Fuoco</span><span class="how">Fibra LO Z: 7.8 nm di Z4 per 10 µm.</span></li>
-    <li><span class="what">Co-allineare REF</span><span class="how">Fibra REF XYZ sullo stesso spot e fuoco di LO al fuoco intermedio (sistema 3 × 3 ben condizionato).</span></li>
+    <li><span class="what">Spot sul foro</span><span class="how">Camera 1 al fuoco intermedio (pellicle tra OAP2 e specchio forato). Tilt di OAP2: circa 100 µm per 1/16 di giro.</span></li>
+    <li><span class="what">Ombra del foro centrata nella pupilla</span><span class="how">Mappa di intensità delle lenti dello SHS (il foro è un'ostruzione di circa 3.5 lenti su 37). Tilt di DM e OAP2 nello stesso verso, a passi uguali: lo spot resta fermo (−103 e +99 µm per passo) e cambia solo la direzione del fascio. Aggiunge circa 15 nm di astigmatismo per passo, che si toglie al passo successivo.</span></li>
+    <li><span class="what">Annullare l'astigmatismo</span><span class="how">SHS con lente da 50 mm dopo il fuoco F/17. Fibra LO X/Y: 5.9 nm per 10 µm, spot 10 µm per 10 µm.</span></li>
+    <li><span class="what">Fuoco</span><span class="how">Fibra LO Z: 7.8 nm di Z4 per 10 µm, misurato con la camera 1 (scansione di fuoco). Lo SHS finale non distingue fibra Z da sfera Z.</span></li>
+    <li><span class="what">Co-allineare REF</span><span class="how">Camera 1: fibra REF XYZ sullo stesso spot e fuoco di LO (sistema 3 × 3 ben condizionato).</span></li>
     <li><span class="what">Relay: fuoco e coma finali</span><span class="how">Sfera Z per il fuoco (9 nm per 10 µm); tilt della sfera per annullare la coma al fuoco finale (0.7 nm per 1/16 di giro). Il tilt sposta anche lo spot finale (500 µm per 1/16 di giro, la camera lo segue) e l'ombra del foro, che si ricentra con DM + OAP2: il loop gestisce i due passi insieme.</span></li>
   </ol>
 </section>
@@ -205,7 +205,39 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
 </section>
 
 <section>
-  <h2><span class="n">09</span>Limiti e prossimi passi</h2>
+  <h2><span class="n">09</span>Configurazione di laboratorio e verifica finale</h2>
+  <p class="col">In laboratorio l'allineamento si fa con HeNe a 632.8 nm in entrambe le fibre, senza lente di campo e con una lamina 50/50 (stesso spessore e materiale) al posto del DMSP1180. Il sistema è tutto a specchi: la matrice cambia solo al fuoco finale, che si sposta di 65.8 mm verso lo specchio forato. Il canale REF conserva circa 460 nm di astigmatismo dalla lamina da 3 mm; astigmatismo e coma si misurano quindi con la fibra LO.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Sensore</th><th>Dove</th><th>Grandezze nel loop</th></tr></thead>
+    <tbody>
+      <tr><td>Camera 1 + pellicle</td><td>fuoco intermedio, tra OAP2 e specchio forato</td><td>spot LO sul foro, fuoco fibra LO (scansione, ~15 nm), spot e fuoco REF − LO</td></tr>
+      <tr><td>SHS Optocraft SHR4-075 + lente f = 50 mm</td><td>dopo il fuoco F/17, sullo stage da 100 mm</td><td>astigmatismo e coma finali, fuoco della sfera, ombra del foro dalla mappa delle ~37 × 37 lenti</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="col">Monte Carlo su Zemax con questi sensori, posa a metro, tilt a 1/32 di giro (30 casi): WFE LO finale 25 nm in mediana e 30 nm al 95%, di cui circa 21 nm sono la sferica di progetto senza lente di campo; 7 iterazioni in mediana (massimo 19); ombra del foro entro 0.49 mm al 95% (meno dell'1% del fascio da 53 mm sullo specchio forato); nessun caso perso.</p>
+  <h3>Verifica di relay e lente di campo a 632.8 nm</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>SHS + lente 50 mm sullo stage</th><th>Senza lente di campo</th><th>Con lente di campo</th></tr></thead>
+    <tbody>
+      <tr><td>Fuoco marginale (posizione stage)</td><td class="num">0 (riferimento)</td><td class="num">+66.03 mm</td></tr>
+      <tr><td>Best focus (stima da Z4)</td><td class="num">≈ +0.69 mm</td><td class="num">≈ +66.22 mm</td></tr>
+      <tr><td>Lettura SHS sul fuoco marginale</td><td class="num">Z4 −87 nm, Z11 +21 nm</td><td class="num">Z4 −22 nm, Z11 +5 nm</td></tr>
+      <tr><td>F# · pupilla sullo SHS</td><td class="num">16.93 · ≈ 39 lenti</td><td class="num">17.74 · ≈ 37.6 lenti</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="col">
+    <li>Spostamento atteso dello stage tra i due best focus: <b>65.5 mm</b>. Lo SHS legge circa 115 nm di Z4 per mm: la posizione si verifica a circa ±0.05 mm.</li>
+    <li>La lente di campo compensa la sferica della sfera (Z11 da 21 a 5 nm) e porta l'F# da 16.9 a 17.7: entrambe le variazioni sono visibili sullo SHS e confermano posizione e orientamento della lente.</li>
+    <li>A 1500 nm il fuoco con lente cade circa 0.2 mm prima che a 632.8 nm, dentro la profondità di fuoco a 1.5 µm (circa ±0.9 mm): la verifica a 632.8 nm è rappresentativa del canale LO.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Limiti e prossimi passi</h2>
   <ul class="col">
     <li>Gli errori di posa sono assunti (profilo fine e profilo a metro); con errori dell'ordine dei gradi serve prima un allineamento grossolano come nella procedura 2019.</li>
     <li>Bracci di leva delle montature (40 e 100 mm) e rumore di misura (5 nm sugli Zernike) sono assunti: da confermare in laboratorio.</li>
