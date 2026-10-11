@@ -76,3 +76,47 @@ Practical notes collected while building sensitivity matrices on OpticStudio
   `dz = -REAY * REAC / REAB` (Py = 1); Py ~ 0 gives the paraxial focus.
 - Worker queue: a STOP file created by a waiter can race the next queued job;
   touch STOP only after the last job's .out exists.
+
+## Layout images (3D viewer export)
+- `t = oss.Tools.Layouts.Open3DViewerExport()`; set `OutputFileName`,
+  `SaveImageAsFile = True`, `OutputPixelWidth/Height`, `StartSurface`,
+  `EndSurface`, `NumberOfRays`, `CameraViewpointAngleX/Y/Z`, then
+  `RunAndWaitForCompletion()` and `Close()`.
+- **Start from surface 0** when the object is at finite distance (fibers):
+  `StartSurface = 1` silently drops the source and the first beam segment.
+- Camera angles depend on the model's global frame: here (0, 90, 0) is the
+  top view of the board; the default (0, 0, 0) looked at it edge-on. Export a
+  few angles once and pick by eye.
+- Overlay configurations with `ConfigurationAll = True` and
+  `SetConfigurationEnabled(c, bool)` (e.g. REF and LO fibers together).
+- If the configurations differ by an odd number of reflections (one fiber in
+  transmission, one in reflection), every mirror substrate is drawn on opposite
+  sides and the optics look doubled and "facing". Fix on the working copy:
+  `surface.DrawData.MirrorSubstrate = SubstrateType.None` for all surfaces;
+  the surfaces then coincide.
+- `OpenCrossSectionExport` reported success but wrote no file here: use the 3D
+  viewer export.
+- Annotate the PNG with matplotlib (crop rows, `annotate` with leader lines);
+  pixel coordinates change with every export, so re-read the image first.
+
+## Tooling pitfalls (scripts written from a bash heredoc)
+- A `"\n"` inside Python source written through a bash heredoc + python
+  replace became a real newline (SyntaxError). Edit such lines with the editor
+  tool, or write the file with the file-write tool, not via shell-embedded code.
+
+## Bench metrology rules of thumb (used in the reports)
+- Single-mode fiber power inside a cone of half-angle NA:
+  `1 - exp(-2 (NA/theta)^2)`, `theta = lambda / (pi * MFD/2)`.
+  633 nm SM600 (MFD ~4.3 um) into NA 0.034: ~24 %; SMF-28 at 1.5 um: ~23 %.
+- LED (or lamp) into a single-mode fiber: power x etendue ratio,
+  `G_sm = 2 lambda^2`, `G_mm = pi (d/2)^2 * pi NA^2`. M1450F1 -> SMF-28 gives
+  0.1-0.4 uW; a focused point source on a camera needs only ~nW.
+- Peak-pixel fraction of an Airy PSF: `pi/4 * (pixel / (lambda N))^2`.
+- Defocus: `Z4_rms = dz / (16 sqrt(3) N^2)`; at F/17.7, 632.8 nm, ~115 nm per mm
+  of image shift, so an SHS locates a focus to ~0.05 mm.
+- SHS behind a relay lens of focal f at F/N: beam diameter f/N; lenslets across
+  = f / (N * pitch) (f = 50 mm, F/17.7, 75 um pitch -> ~37).
+- A central obscuration (hole) of ratio eps covers ~eps x lenslets-across on the
+  SHS map; its centre from partial intensities to ~0.15 lenslet.
+- Two defocus compensators seen by one final sensor (fiber Z and sphere Z) are
+  degenerate: measure the upstream one at the intermediate focus.

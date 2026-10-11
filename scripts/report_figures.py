@@ -197,14 +197,14 @@ def fig_layout(src, path):
     fig, ax = plt.subplots(figsize=(10, 10 * (bottom - top) / 1600))
     ax.imshow(img[top:bottom, :, :3])
     ax.axis("off")
-    labels = [((1275, 412), "fibra REF\n(in trasmissione)", (1050, 345)),
-              ((1395, 382), "fibra LO\n(in riflessione)", (1430, 345)),
-              ((1356, 458), "lamina 50/50\n(dicroico)", (1180, 470)),
-              ((1497, 530), "OAP1", (1540, 470)),
-              ((1010, 505), "DM / piano in pupilla", (700, 380)),
-              ((1430, 720), "OAP2", (1480, 820)),
-              ((1192, 724), "fuoco nel foro\n(specchio forato 45°)", (1020, 840)),
-              ((115, 724), "sfera", (170, 600))]
+    labels = [((1292, 406), "fibra REF\n(in trasmissione)", (1060, 345)),
+              ((1420, 370), "fibra LO\n(in riflessione)", (1450, 345)),
+              ((1378, 450), "lamina 50/50\n(dicroico)", (1200, 480)),
+              ((1508, 528), "OAP1", (1545, 465)),
+              ((1015, 505), "DM / piano in pupilla", (700, 380)),
+              ((1455, 728), "OAP2", (1500, 830)),
+              ((1207, 730), "fuoco nel foro\n(specchio forato 45°)", (1020, 845)),
+              ((82, 730), "sfera", (140, 600))]
     for (x, y), text, (tx, ty) in labels:
         ax.annotate(text, (x, y - top), xytext=(tx, ty - top), fontsize=9, color=INK,
                     arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
