@@ -107,7 +107,11 @@ Practical notes collected while building sensitivity matrices on OpticStudio
 ## Bench metrology rules of thumb (used in the reports)
 - Single-mode fiber power inside a cone of half-angle NA:
   `1 - exp(-2 (NA/theta)^2)`, `theta = lambda / (pi * MFD/2)`.
-  633 nm SM600 (MFD ~4.3 um) into NA 0.034: ~24 %; SMF-28 at 1.5 um: ~23 %.
+  633 nm SM600 (MFD ~4.3 um) into NA 0.069: ~66 %; SMF-28 at 1.5 um: ~64 %.
+- **Zemax `DIAM` (and `CLAP`) values are SEMI-diameters.** The DSM_LAS stop is
+  9.22 mm semi-diameter = 18.4 mm beam; reading it as a diameter halved the NA
+  (F/14.5 instead of F/7.3 at the trapped focus). Cross-check with a Jacobian
+  entry: fiber z 10 um -> Z4 = dz NA^2 / (4 sqrt 3) = 7 nm only with NA 0.069.
 - LED (or lamp) into a single-mode fiber: power x etendue ratio,
   `G_sm = 2 lambda^2`, `G_mm = pi (d/2)^2 * pi NA^2`. M1450F1 -> SMF-28 gives
   0.1-0.4 uW; a focused point source on a camera needs only ~nW.

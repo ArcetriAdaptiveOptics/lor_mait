@@ -12,3 +12,6 @@ __pycache__/
 
 # local scratch
 out/*.tmp
+
+# session logs of the guided alignment
+logs/

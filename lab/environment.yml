@@ -1,0 +1,18 @@
+# Conda environment for the guided alignment on the lab PC (setup_lab_env.bat).
+name: relay_align_lab
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - matplotlib
+  - pyyaml
+  - pytest
+  - pyqt=5
+  - pip
+  - pip:
+      - guietta          # GUI (PyQt5)
+      - vmbpy            # Allied Vision camera; needs Vimba X installed
+      - pylablib         # Thorlabs Kinesis stages
+      - pyft232          # FTDI access used by pylablib for Kinesis
+      - pyserial

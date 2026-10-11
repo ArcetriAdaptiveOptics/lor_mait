@@ -3,10 +3,18 @@ name = "relay_align"
 version = "0.1.0"
 description = "Model-based alignment toolkit for custom optical relays (Zemax + lab metrology)"
 requires-python = ">=3.9"
-dependencies = ["numpy", "pyyaml", "zospy>=2.1"]
+dependencies = ["numpy", "pyyaml"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+zemax = ["zospy>=2.1"]
+lab = ["guietta", "PyQt5", "matplotlib", "vmbpy", "pylablib", "pyft232", "pyserial"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["relay_align*"]
+
+[tool.setuptools.package-data]
+"relay_align.lab.vendor" = ["*.md"]

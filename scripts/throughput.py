@@ -12,7 +12,8 @@ import math
 H, C = 6.626e-34, 2.998e8
 
 ASSUMPTIONS = {
-    "NA accepted by the 9.22 mm stop": 4.61 / 133.98,   # fiber -> OAP1 segment centre
+    # Zemax DIAM is a SEMI-diameter: the stop is 18.44 mm across, NA = 9.22 / 133.98
+    "NA accepted by the 18.4 mm stop": 9.22 / 133.98,   # fiber -> OAP1 segment centre
     "mirror reflectance": 0.95,
     "50/50 plate, per channel": 0.50,
     "HeNe -> SM600 launch efficiency": 0.40,
@@ -48,7 +49,7 @@ def photons(p_w, wavelength_um):
 
 def main():
     a = ASSUMPTIONS
-    na, r = a["NA accepted by the 9.22 mm stop"], a["mirror reflectance"]
+    na, r = a["NA accepted by the 18.4 mm stop"], a["mirror reflectance"]
     print("Assumptions:")
     for k, v in a.items():
         print(f"  {k:36s} {v}")
@@ -66,7 +67,7 @@ def main():
     print(f"  in the fiber                     {p_fib * 1e3:8.2f} mW")
     print(f"  inside the stop NA ({f_he:.0%})       {p_fib * f_he * 1e3:8.2f} mW")
     print(f"  at the trapped focus             {p_trap * 1e6:8.1f} uW")
-    pk1 = photons(p_cam1, 0.6328) * peak_pixel_fraction(5.5, 0.6328, 14.5)
+    pk1 = photons(p_cam1, 0.6328) * peak_pixel_fraction(5.5, 0.6328, 7.27)
     print(f"  camera 1 (Manta G-419, 8% pellicle) {p_cam1 * 1e6:5.1f} uW, "
           f"peak pixel {pk1:.1e} ph/s -> needs OD ~5 to expose in ms")
     print(f"  SHS (5 mirrors, pellicle T)      {p_shs * 1e6:8.1f} uW, "

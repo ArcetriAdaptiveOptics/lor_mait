@@ -84,7 +84,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <h2><span class="n">01</span>Il banco</h2>
   <figure>
     <img src="{{layout}}" alt="Vista dall'alto del banco Zemax con fibre e dicroico, OAP1, DM in pupilla, OAP2, fuoco nel foro dello specchio a 45 gradi e specchio sferico.">
-    <figcaption>Vista dall'alto della board, configurazioni REF e LO sovrapposte (substrati degli specchi non disegnati, per far coincidere le superfici delle due configurazioni). La fibra REF arriva in trasmissione attraverso il dicroico (lamina 50/50 in allineamento), la fibra LO in riflessione; entrambe illuminano OAP1, il fascio collimato (Ø 9.2 mm) va al DM in pupilla, OAP2 lo focalizza nel foro dello specchio a 45°, la sfera lo rimanda sullo specchio forato che lo piega verso il basso al fuoco finale (F/17.7).</figcaption>
+    <figcaption>Vista dall'alto della board, configurazioni REF e LO sovrapposte (substrati degli specchi non disegnati, per far coincidere le superfici delle due configurazioni). La fibra REF arriva in trasmissione attraverso il dicroico (lamina 50/50 in allineamento), la fibra LO in riflessione; entrambe illuminano OAP1, il fascio collimato (Ø 18.4 mm) va al DM in pupilla, OAP2 lo focalizza nel foro dello specchio a 45°, la sfera lo rimanda sullo specchio forato che lo piega verso il basso al fuoco finale (F/17.7).</figcaption>
   </figure>
   <div class="tablewrap">
   <table>
@@ -243,10 +243,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
     <thead><tr><th>Posizione</th><th>Hardware</th><th>Note</th></tr></thead>
     <tbody>
       <tr><td>Sorgente di allineamento</td><td>HeNe 10 mW, 632.8 nm, lanciato in P1-S630-FC (single-mode, classe SM600/630HP: MFD ≈ 4–4.6 µm, NA ≈ 0.13)</td><td>Troppa luce per entrambi i sensori: attenuatore variabile al lancio (per es. ND continuo OD 0–4) più ND fissi davanti alla camera 1.</td></tr>
-      <tr><td>Fibre REF e LO</td><td>Montature XYZ micrometriche, 10 µm</td><td>Il cono accettato dallo stop è NA 0.034: passa circa il 24% dell'uscita della fibra.</td></tr>
+      <tr><td>Fibre REF e LO</td><td>Montature XYZ micrometriche, 10 µm</td><td>Il cono accettato dallo stop (Ø 18.4 mm) è NA 0.069: passa circa il 66% dell'uscita della fibra.</td></tr>
       <tr><td>Combinatore</td><td>Lamina 50/50, 3 mm, stesso materiale del DMSP1180</td><td>REF in trasmissione conserva circa 460 nm di astigmatismo: astigmatismo e coma si misurano con la fibra LO.</td></tr>
       <tr><td>OAP1, DM/piano, OAP2</td><td>Montature tip/tilt 100 TPI (bracci ≈ 40 mm)</td><td>Manopole graduate o indice per regolare a 1/32 di giro. Decentramenti OAP solo in posa iniziale.</td></tr>
-      <tr><td>Camera 1</td><td>Pellicle BP108 (8 : 92) a 45° tra OAP2 e specchio forato; Allied Vision Manta G-419 (CMV4000, 2048 × 2048, pixel 5.5 µm) su slitta Z</td><td>Al fuoco intermedio F/14.5 il disco di Airy misura 22 µm, cioè 4 pixel: per le scansioni di fuoco aggiungere un ingranditore ×3–5 (come la lente −25 mm del 2019). Il pellicle (≈ 2 µm) aggiunge meno di 1 nm di astigmatismo e può restare in posizione.</td></tr>
+      <tr><td>Camera 1</td><td>Pellicle BP108 (8 : 92) a 45° tra OAP2 e specchio forato; Allied Vision Manta G-419 (CMV4000, 2048 × 2048, pixel 5.5 µm) su slitta Z</td><td>Al fuoco intermedio (F/7.3) il disco di Airy misura 11 µm, cioè 2 pixel. Niente ingranditore: la camera deve vedere tutto il foro (Ø 5 mm) per trovarne il centro. Il centroide resta sub-pixel e il miglior fuoco si ricava dalle ali della scansione, dove lo spot defocalizzato è largo molti pixel. Il pellicle (≈ 2 µm) aggiunge meno di 1 nm di astigmatismo e può restare in posizione.</td></tr>
       <tr><td>Specchio forato 45°</td><td>Riferimento meccanico, foro r = 2.5 mm</td><td>Non si regola.</td></tr>
       <tr><td>Sfera</td><td>Tip/tilt 100 TPI (braccio ≈ 100 mm) + Z 10 µm</td><td>Tilt: coma finale; Z: fuoco finale.</td></tr>
       <tr><td>SHS</td><td>Optocraft SHSCam SHR4-075-GE (10.3 × 10.3 mm, 137 × 137 lenti da circa 75 µm, 355–800 nm) + lente f = 50 mm tarata al Fizeau, su stage motorizzato da 100 mm</td><td>Pupilla di circa 37–39 lenti; il range spettrale esclude misure a 1.5 µm. Lo stage copre lo spostamento di 65.5 mm della verifica con lente di campo.</td></tr>
@@ -255,26 +255,26 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   </table>
   </div>
   <h3>Budget di luce</h3>
-  <p class="col">Ipotesi: specchi 95%, lamina 50% per canale, lancio HeNe in fibra 40%, modo gaussiano della fibra tagliato dallo stop (NA 0.034), pellicle 8/92, ostruzione del foro 0.9%, lenti AR 99%, lente di campo 98%. Calcolo in <code>scripts/throughput.py</code>.</p>
+  <p class="col">Ipotesi: specchi 95%, lamina 50% per canale, lancio HeNe in fibra 40%, modo gaussiano della fibra tagliato dallo stop (Ø 18.4 mm, NA 0.069), pellicle 8/92, ostruzione del foro 0.9%, lenti AR 99%, lente di campo 98%. Calcolo in <code>scripts/throughput.py</code>.</p>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Caso</th><th>Potenza</th><th>Commento</th></tr></thead>
     <tbody>
-      <tr><td>HeNe: in fibra / dentro lo stop</td><td class="num">4 mW / 0.95 mW</td><td></td></tr>
-      <tr><td>HeNe al fuoco intermedio</td><td class="num">≈ 400 µW</td><td>dopo lamina e 3 specchi</td></tr>
-      <tr><td>Camera 1 (riflessione 8%)</td><td class="num">≈ 32 µW</td><td>pixel di picco ≈ 3·10¹³ fotoni/s: serve circa OD 5 per esporre a millisecondi</td></tr>
-      <tr><td>SHS (5 specchi, pellicle in trasmissione)</td><td class="num">≈ 330 µW</td><td>circa 300 nW per lente su circa 1100 lenti illuminate: attenuare</td></tr>
-      <tr><td>IR, trasmissione fibra → camera Goldeye</td><td class="num">9.2%</td><td>modo SMF-28 nello stop 23%, lamina, 5 specchi, lente di campo</td></tr>
-      <tr><td>S1FC1550, 1.5 mW in single-mode</td><td class="num">≈ 140 µW al fuoco</td><td>serve OD ≈ 4; soluzione più semplice se ancora a catalogo</td></tr>
-      <tr><td>M1450F1 → SMF-28 (stima dalla brillanza a Ø200 µm, 0.44 mW)</td><td class="num">≈ 390 nW in fibra, ≈ 36 nW al fuoco</td><td>pixel di picco ≈ 5·10⁹ e⁻/s: ampiamente sufficiente</td></tr>
-      <tr><td>M1450F1 → SMF-28 (stima dalla brillanza a Ø400 µm, 1.34 mW)</td><td class="num">≈ 94 nW in fibra, ≈ 9 nW al fuoco</td><td>forbice bassa della stima</td></tr>
-      <tr><td>Alogena + filtro 1500/20 nm, condensatore ideale</td><td class="num">≈ 24 nW in fibra, ≈ 2 nW al fuoco</td><td>caso migliore; in pratica 10 volte meno, ancora misurabile con esposizioni di pochi ms</td></tr>
+      <tr><td>HeNe: in fibra / dentro lo stop</td><td class="num">4 mW / 2.6 mW</td><td></td></tr>
+      <tr><td>HeNe al fuoco intermedio</td><td class="num">≈ 1.1 mW</td><td>dopo lamina e 3 specchi</td></tr>
+      <tr><td>Camera 1 (riflessione 8%)</td><td class="num">≈ 90 µW</td><td>pixel di picco ≈ 3·10¹⁴ fotoni/s: serve circa OD 5–6 per esporre a millisecondi</td></tr>
+      <tr><td>SHS (5 specchi, pellicle in trasmissione)</td><td class="num">≈ 0.9 mW</td><td>circa 0.8 µW per lente su circa 1100 lenti illuminate: attenuare</td></tr>
+      <tr><td>IR, trasmissione fibra → camera Goldeye</td><td class="num">25%</td><td>modo SMF-28 nello stop 64%, lamina, 5 specchi, lente di campo</td></tr>
+      <tr><td>S1FC1550, 1.5 mW in single-mode</td><td class="num">≈ 380 µW al fuoco</td><td>serve OD ≈ 4–5; soluzione più semplice se ancora a catalogo</td></tr>
+      <tr><td>M1450F1 → SMF-28 (stima dalla brillanza a Ø200 µm, 0.44 mW)</td><td class="num">≈ 390 nW in fibra, ≈ 98 nW al fuoco</td><td>pixel di picco ≈ 1.5·10¹⁰ e⁻/s: ampiamente sufficiente</td></tr>
+      <tr><td>M1450F1 → SMF-28 (stima dalla brillanza a Ø400 µm, 1.34 mW)</td><td class="num">≈ 94 nW in fibra, ≈ 24 nW al fuoco</td><td>forbice bassa della stima</td></tr>
+      <tr><td>Alogena + filtro 1500/20 nm, condensatore ideale</td><td class="num">≈ 24 nW in fibra, ≈ 6 nW al fuoco</td><td>caso migliore; in pratica 10 volte meno, ancora misurabile con esposizioni di pochi ms</td></tr>
     </tbody>
   </table>
   </div>
   <ul class="col">
     <li>Per la verifica IR basta una sorgente single-mode a 1550 nm: centro della banda LO, QE della Goldeye intorno al 70%. A 1650 nm la QE è ancora circa 65%, ma le sorgenti Thorlabs pigtailed in single-mode arrivano tipicamente a 1625 nm.</li>
-    <li>Configurazione scelta: LED Thorlabs M1450F1 (con driver LEDD1B) e patch P2-SMF28-PCSMA-1 (SMF-28, 1260–1625 nm, SMA905 sul LED, FC/PC nel portafibra LO). La fibra single-mode raccoglie dalla porta del LED circa 0.1–0.4 µW: al fuoco arrivano 9–36 nW, cioè pixel di picco intorno a 10⁹ e⁻/s. Codice e disponibilità della patch da confermare sul sito Thorlabs.</li>
+    <li>Configurazione scelta: LED Thorlabs M1450F1 (con driver LEDD1B) e patch P2-SMF28-PCSMA-1 (SMF-28, 1260–1625 nm, SMA905 sul LED, FC/PC nel portafibra LO). La fibra single-mode raccoglie dalla porta del LED circa 0.1–0.4 µW: al fuoco arrivano 24–98 nW, cioè pixel di picco intorno a 10¹⁰ e⁻/s. Codice e disponibilità della patch da confermare sul sito Thorlabs.</li>
     <li>Con la banda larga del LED la PSF non si allarga in modo visibile: tra 1490 e 1510 nm il fuoco con lente di campo si sposta di circa 9 µm, contro una profondità di fuoco di circa ±0.9 mm.</li>
     <li>Alternativa a potenza molto più alta: una sorgente laser single-mode a 1550 nm (S1FC1550 o equivalente, ≥ 1.5 mW): serve OD ≈ 4; la pagina di catalogo trovata è archiviata, va verificata la disponibilità.</li>
     <li>La lampada alogena filtrata funziona solo se il filamento è ben immagine sul core della fibra: è la soluzione meno robusta.</li>
@@ -284,6 +284,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
 <section>
   <h2><span class="n">11</span>Limiti e prossimi passi</h2>
   <ul class="col">
+    <li><b>Errata (11 ottobre):</b> nelle versioni precedenti il diametro dello stop era letto come 9.2 mm; in Zemax è il semi-diametro, quindi il fascio collimato è di 18.4 mm e il fuoco intermedio lavora a F/7.3. Corretti budget di luce e note sulla camera 1. Matrici, Monte Carlo e verifiche a F/17.7 vengono da Zemax e non cambiano.</li>
     <li>Gli errori di posa sono assunti (profilo fine e profilo a metro); con errori dell'ordine dei gradi serve prima un allineamento grossolano come nella procedura 2019.</li>
     <li>Bracci di leva delle montature (40 e 100 mm) e rumore di misura (5 nm sugli Zernike) sono assunti: da confermare in laboratorio.</li>
     <li>Le sensibilità vanno validate sul banco con piccoli movimenti noti (poke) prima di usare la matrice per correggere.</li>

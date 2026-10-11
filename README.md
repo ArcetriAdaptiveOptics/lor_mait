@@ -39,3 +39,44 @@ connections. Each script opens exactly one session; never loop or retry.
 - `relay_align/montecarlo.py` – closed alignment loop (noise, mount quantization,
   deadband, tolerance stop, relative "a - b" targets) on a linear or Zemax bench.
 - `bench/*.yaml` – bench description: elements, DoF, mounts, measurement planes.
+
+## Guided alignment at the bench (students)
+
+A desktop program walks a student through the alignment of the DSM_LAS relay in
+the lab configuration (HeNe 632.8 nm, no field lens, 50/50 plate): each step
+explains why, how to set up the hardware and what to do; it measures with
+camera 1 and the SHS, says which knob to turn and by how much, and unlocks
+**Next** only when the goal is reached. Printable guide (separate from the
+report): `docs/guide/dsm_las_student_guide.html` (`scripts/render_guide.py`).
+
+### Lab PC, one time
+1. Install Miniforge, **Vimba X** (Allied Vision, GigE transport layer) and the
+   Thorlabs Kinesis/FTDI drivers; SHSWorks with TCP/IP enabled (port 29800).
+2. `git clone` this repository, double-click `setup_lab_env.bat`.
+3. Double-click `run_alignment_guide_SIMULATION.bat` and run a full session to
+   check the installation (no hardware needed).
+
+### Before the first real session (teacher)
+Edit `lab/lab_config.yaml`:
+- `devices.stages.serials`: serial numbers of the two KMTS50E/M (cascade, 100 mm).
+- `devices.cam1.camera_id` (or leave `null` for the first camera found);
+  camera 1 is used **without magnifier** (it must see the whole 5 mm hole).
+- `devices.cam1_slide.hole_plane_reading_mm`: slide reading that puts camera 1
+  at the hole plane (measure once, ±0.1 mm is enough).
+- `devices.shs.zernike_names` / `zernike_units_to_nm`: order and units of the
+  SHSWorks Zernike items (the Connect step logs the names SHSWorks reports).
+- `knobs.*.label`: the labels written on the mounts; stick a 32-mark dial
+  (printable guide) on every tilt knob.
+
+Then double-click `run_alignment_guide.bat`. Every session writes
+`logs/<date_time>/session.jsonl` and `summary.html`.
+
+### How the program decides
+- Knob directions, camera orientation and the hole position on camera 1 are
+  **not assumed**: each loop step starts with a short *poke* calibration
+  (turn a knob a few steps and back) and the hole centre is found by feeling
+  its edges with the SHS light. The Zemax matrix (`out/dsm_las_v1_align.npz`)
+  only sizes the pokes and flags implausible responses.
+- Corrections: truncated SVD weighted by each goal, whole-move scaling,
+  Broyden update after every move and adaptive gain.
+- `tests/test_lab_guide.py` runs the whole guide on the simulated bench.

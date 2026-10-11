@@ -1,0 +1,91 @@
+# Lab configuration of the guided alignment (DSM_LAS, alignment configuration).
+# Edit this file on the lab PC; the guide text is in guide/dsm_las_student_guide.yaml.
+
+model:
+  matrix: out/dsm_las_v1_align.npz          # Zemax sensitivity matrix (lab configuration)
+  nominal: out/dsm_las_v1_align.nominal.json
+
+session:
+  log_dir: logs                             # one sub-folder per session
+
+# ---------------------------------------------------------------- instruments
+devices:
+  cam1:                                     # Allied Vision Manta G-419 behind the pellicle
+    backend: vimba                          # vimba (vmbpy / VimbaPython, auto) | simulated
+    camera_id: null                         # null = first camera found; or its ID / IP
+    pixel_um: 5.5
+    magnification: 1.0                      # set to the magnifier power if one is used
+    exposure_us: 200                        # starting exposure
+    exposure_min_us: 20
+    exposure_max_us: 200000
+    full_scale: 4095                        # Mono12
+  cam1_slide:                               # manual focus slide under camera 1
+    division_um: 10
+    hole_plane_reading_mm: 12.50            # slide reading that puts the sensor at the hole plane (measure once!)
+  shs:                                      # Optocraft SHR4-075-GE through SHSWorks TCP/IP
+    backend: shsworks                       # shsworks | simulated
+    host: localhost
+    port: 29800
+    zernike_names: [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11]   # order of SHSWorks Zernike items
+    zernike_units_to_nm: 1000               # SHSWorks coefficients in um -> nm (CHECK in SHSWorks)
+    intensity_field: 40                     # SHSWorks field id of the power-density map
+    lenslet_pitch_mm: 0.075
+    relay_lens_f_mm: 50.0
+    temp_dir: C:/Users/Public/relay_align_tmp
+  stages:                                   # two Thorlabs KMTS50E/M in cascade (Kinesis)
+    backend: kinesis                        # kinesis (pylablib) | simulated
+    serials: ["00000000", "00000001"]       # WRITE the real serial numbers
+    travel_mm: 50.0
+    scale: stage                            # pylablib scale ("stage" = auto from the stage type)
+
+# --------------------------------------------------------------------- knobs
+# dof: element.dof of the Zemax matrix; step: one STEP of the knob.
+# Tilt knobs: 100 TPI screw, 1 step = 1/32 turn; step_rad = pitch / lever / 32.
+knobs:
+  fiber_LO_x:    {dof: fiber_LO.x,  label: "LO fiber - X micrometer",   unit: division, step: 0.010}
+  fiber_LO_y:    {dof: fiber_LO.y,  label: "LO fiber - Y micrometer",   unit: division, step: 0.010}
+  fiber_LO_z:    {dof: fiber_LO.z,  label: "LO fiber - Z micrometer",   unit: division, step: 0.010}
+  fiber_REF_x:   {dof: fiber_REF.x, label: "REF fiber - X micrometer",  unit: division, step: 0.010}
+  fiber_REF_y:   {dof: fiber_REF.y, label: "REF fiber - Y micrometer",  unit: division, step: 0.010}
+  fiber_REF_z:   {dof: fiber_REF.z, label: "REF fiber - Z micrometer",  unit: division, step: 0.010}
+  DM_tilt_1:     {dof: DM.rx,       label: "DM mount - knob 1",         unit: step, step: 1.984e-4}
+  DM_tilt_2:     {dof: DM.ry,       label: "DM mount - knob 2",         unit: step, step: 1.984e-4}
+  OAP2_tilt_1:   {dof: OAP2.rx,     label: "OAP2 mount - knob 1",       unit: step, step: 1.984e-4}
+  OAP2_tilt_2:   {dof: OAP2.ry,     label: "OAP2 mount - knob 2",       unit: step, step: 1.984e-4}
+  SPHERE_z:      {dof: SPHERE.z,    label: "Sphere - Z micrometer",     unit: division, step: 0.010}
+  SPHERE_tilt_1: {dof: SPHERE.rx,   label: "Sphere mount - knob 1",     unit: step, step: 7.94e-5}
+  SPHERE_tilt_2: {dof: SPHERE.ry,   label: "Sphere mount - knob 2",     unit: step, step: 7.94e-5}
+
+# ---------------------------------------------------------------- observables
+# lab name -> model observable, scale (lab = scale * model), goal (|value - target| < tol), noise.
+observables:
+  cam1.spot_x_um: {label: "Focus vs hole centre, X [um]", model: LO.trapped.x_um, scale: 1.0, tol: 100.0, noise: 1.0}
+  cam1.spot_y_um: {label: "Focus vs hole centre, Y [um]", model: LO.trapped.y_um, scale: 1.0, tol: 100.0, noise: 1.0}
+  shs.Z4:         {label: "Defocus Z4 [nm]", model: LO.final.Z4, scale: 1.0, tol: 15.0, noise: 5.0, relative_to_nominal: true}
+  shs.Z5:         {label: "Astigmatism Z5 [nm]", model: LO.final.Z5, scale: 1.0, tol: 15.0, noise: 5.0}
+  shs.Z6:         {label: "Astigmatism Z6 [nm]", model: LO.final.Z6, scale: 1.0, tol: 15.0, noise: 5.0}
+  shs.Z7:         {label: "Coma Z7 [nm]", model: LO.final.Z7, scale: 1.0, tol: 15.0, noise: 5.0}
+  shs.Z8:         {label: "Coma Z8 [nm]", model: LO.final.Z8, scale: 1.0, tol: 15.0, noise: 5.0}
+  # hole shadow offset in % of the pupil diameter (53.4 mm beam on the holed mirror)
+  shs.hole_dx_pct: {label: "Hole shadow offset X [% pupil]", model: LO.HOLE.fx_mm, scale: 1.873, tol: 1.0, noise: 0.4}
+  shs.hole_dy_pct: {label: "Hole shadow offset Y [% pupil]", model: LO.HOLE.fy_mm, scale: 1.873, tol: 1.0, noise: 0.4}
+# Tolerances for steps that compare two fibers (REF vs LO spot on camera 1)
+relative_tolerance_um: 5.0
+focus_tolerance_um: 100.0
+
+loop:
+  gain: 0.7
+  max_steps_tilt: 96                        # never ask more than 3 turns at once
+  max_steps_micrometer: 50
+  poke_target_snr: 8                        # poke size so that the effect is ~8x the noise
+
+# ---------------------------------------------------------- final-check physics
+final:
+  z4_nm_per_mm: 115.0                       # SHS defocus per mm of stage at F/17.7, 632.8 nm
+  shift_mm: 65.5                            # best-focus shift when the field lens is inserted
+
+# ---------------------------------------------------------------- simulation
+simulation:
+  seed: 3
+  placement: placement_sigma                # errors left after the coarse eye alignment
+  bench: bench/dsm_las_v1_align.yaml

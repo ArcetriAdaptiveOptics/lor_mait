@@ -1,0 +1,266 @@
+<title>DSM_LAS Alignment Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each step is a printable block with two short lists */
+:root {
+  --bg: #fbfaf7; --fg: #1f2328; --muted: #5b6168; --rule: #dedbd2; --accent: #1f6fb2;
+  --why: #edf3fa; --goal: #e9f5ec; --goal-fg: #1d6b3a; --proc: #fff6df;
+  --body: "Atkinson Hyperlegible", Verdana, Arial, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16181b; --fg: #e8e6e1; --muted: #a2a8ae; --rule: #33373c; --accent: #6aa8e0;
+  --why: #1d2733; --goal: #1b2a20; --goal-fg: #8fd3a6; --proc: #2c2718; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #16181b; --fg: #e8e6e1; --muted: #a2a8ae; --rule: #33373c; --accent: #6aa8e0;
+  --why: #1d2733; --goal: #1b2a20; --goal-fg: #8fd3a6; --proc: #2c2718; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.page { max-width: 860px; margin: 0 auto; padding-inline: 18px; padding-block: 32px 64px; display: grid; gap: 28px; }
+h1 { font-size: clamp(26px, 4vw, 34px); margin: 0; text-wrap: balance; }
+h2 { font-size: 21px; margin: 0 0 8px; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+h2 .n { font: 500 14px var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 50%;
+        min-width: 28px; height: 28px; display: inline-grid; place-items: center; }
+h3 { font-size: 15px; margin: 0 0 4px; color: var(--accent); }
+p { margin: 0; } ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.lead { color: var(--muted); max-width: 68ch; }
+.box { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 10px; }
+.step { border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 10px; break-inside: avoid; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.cols > div { min-width: 0; }
+.why { background: var(--why); padding: 10px 12px; border-radius: 4px; }
+.proc { background: var(--proc); padding: 8px 12px; border-radius: 4px; }
+.goal { background: var(--goal); color: var(--goal-fg); padding: 8px 12px; border-radius: 4px; }
+.tablewrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--rule); }
+code { font: 13px var(--mono); } dt { font-weight: 700; margin-top: 8px; } dd { margin: 0 0 0 0; color: var(--muted); }
+.dials { display: flex; flex-wrap: wrap; gap: 12px; color: var(--fg); }
+.start ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+</style>
+<div class="page">
+<header class="box">
+  <h1>DSM_LAS relay &mdash; alignment guide</h1>
+  <p class="lead">For the student at the bench. The program on the lab PC shows the same steps: it measures, tells you which knob to turn and by how much, and opens the next step only when the goal is reached. Read a step here, then do it with the program.</p>
+</header>
+
+<section class="box start">
+  <h2>How to start</h2>
+  <ol>
+    <li>Ask your supervisor: is the bench in the alignment configuration and is SHSWorks running?</li>
+    <li>Double-click <code>run_alignment_guide.bat</code> in the <code>relay_align</code> folder. To practise without hardware, double-click <code>run_alignment_guide_SIMULATION.bat</code>.</li>
+    <li>In every step: read the left panel, set up the hardware, tick <b>Ready</b>, press <b>Measure</b>, do what the yellow box says, press <b>Measure</b> again. When the box turns to a check mark, press <b>Next</b>.</li>
+    <li>Turn knobs <b>one at a time</b>, slowly, without pushing the mount. Count the steps on the paper dial.</li>
+    <li>If a message is red, or something is not as described: stop and call your supervisor. Nothing is lost: <b>Back</b> and <b>Next</b> restart a step.</li>
+  </ol>
+</section>
+
+<section class="box">
+  <h2>Knobs used by the program</h2>
+  <div class="tablewrap"><table><tr><th>Label on the mount</th><th>Name in the program</th><th>Unit</th></tr><tr><td>LO fiber - X micrometer</td><td><code>fiber_LO_x</code></td><td>1 division = 10 um</td></tr><tr><td>LO fiber - Y micrometer</td><td><code>fiber_LO_y</code></td><td>1 division = 10 um</td></tr><tr><td>LO fiber - Z micrometer</td><td><code>fiber_LO_z</code></td><td>1 division = 10 um</td></tr><tr><td>REF fiber - X micrometer</td><td><code>fiber_REF_x</code></td><td>1 division = 10 um</td></tr><tr><td>REF fiber - Y micrometer</td><td><code>fiber_REF_y</code></td><td>1 division = 10 um</td></tr><tr><td>REF fiber - Z micrometer</td><td><code>fiber_REF_z</code></td><td>1 division = 10 um</td></tr><tr><td>DM mount - knob 1</td><td><code>DM_tilt_1</code></td><td>1 step = 1/32 turn</td></tr><tr><td>DM mount - knob 2</td><td><code>DM_tilt_2</code></td><td>1 step = 1/32 turn</td></tr><tr><td>OAP2 mount - knob 1</td><td><code>OAP2_tilt_1</code></td><td>1 step = 1/32 turn</td></tr><tr><td>OAP2 mount - knob 2</td><td><code>OAP2_tilt_2</code></td><td>1 step = 1/32 turn</td></tr><tr><td>Sphere - Z micrometer</td><td><code>SPHERE_z</code></td><td>1 division = 10 um</td></tr><tr><td>Sphere mount - knob 1</td><td><code>SPHERE_tilt_1</code></td><td>1 step = 1/32 turn</td></tr><tr><td>Sphere mount - knob 2</td><td><code>SPHERE_tilt_2</code></td><td>1 step = 1/32 turn</td></tr></table></div>
+  <p>Direction rule, always the same: tilt knobs <b>CLOCKWISE</b> = looking at the knob head. Micrometers <b>UP</b> = the reading increases. The calibration at the start of each step learns what these directions do on this bench, so just follow the words.</p>
+  <h3>Paper dials (print at 100%, cut, stick one on each tilt knob)</h3>
+  <div class="dials"><svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="32-mark knob dial"><circle cx="80" cy="80" r="60" fill="none" stroke="currentColor"/><circle cx="80" cy="80" r="4" fill="currentColor"/><line x1="80.0" y1="34.0" x2="80.0" y2="20.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="13.0" font-size="10" text-anchor="middle" fill="currentColor">0</text><line x1="90.1" y1="29.0" x2="91.7" y2="21.2" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="32.0" x2="103.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="108.9" y1="36.8" x2="113.3" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="47.5" x2="122.4" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="130.2" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">4</text><line x1="123.2" y1="51.1" x2="129.9" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="60.1" x2="135.4" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="131.0" y1="69.9" x2="138.8" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="126.0" y1="80.0" x2="140.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="151.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">8</text><line x1="131.0" y1="90.1" x2="138.8" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="99.9" x2="135.4" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="123.2" y1="108.9" x2="129.9" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="112.5" x2="122.4" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="130.2" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">12</text><line x1="108.9" y1="123.2" x2="113.3" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="128.0" x2="103.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="90.1" y1="131.0" x2="91.7" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="80.0" y1="126.0" x2="80.0" y2="140.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="155.0" font-size="10" text-anchor="middle" fill="currentColor">16</text><line x1="69.9" y1="131.0" x2="68.3" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="128.0" x2="57.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="51.1" y1="123.2" x2="46.7" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="112.5" x2="37.6" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="29.8" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">20</text><line x1="36.8" y1="108.9" x2="30.1" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="99.9" x2="24.6" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="29.0" y1="90.1" x2="21.2" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="34.0" y1="80.0" x2="20.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="9.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">24</text><line x1="29.0" y1="69.9" x2="21.2" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="60.1" x2="24.6" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="36.8" y1="51.1" x2="30.1" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="47.5" x2="37.6" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="29.8" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">28</text><line x1="51.1" y1="36.8" x2="46.7" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="32.0" x2="57.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="69.9" y1="29.0" x2="68.3" y2="21.2" stroke="currentColor" stroke-width="1"/></svg><svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="32-mark knob dial"><circle cx="80" cy="80" r="60" fill="none" stroke="currentColor"/><circle cx="80" cy="80" r="4" fill="currentColor"/><line x1="80.0" y1="34.0" x2="80.0" y2="20.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="13.0" font-size="10" text-anchor="middle" fill="currentColor">0</text><line x1="90.1" y1="29.0" x2="91.7" y2="21.2" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="32.0" x2="103.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="108.9" y1="36.8" x2="113.3" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="47.5" x2="122.4" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="130.2" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">4</text><line x1="123.2" y1="51.1" x2="129.9" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="60.1" x2="135.4" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="131.0" y1="69.9" x2="138.8" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="126.0" y1="80.0" x2="140.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="151.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">8</text><line x1="131.0" y1="90.1" x2="138.8" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="99.9" x2="135.4" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="123.2" y1="108.9" x2="129.9" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="112.5" x2="122.4" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="130.2" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">12</text><line x1="108.9" y1="123.2" x2="113.3" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="128.0" x2="103.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="90.1" y1="131.0" x2="91.7" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="80.0" y1="126.0" x2="80.0" y2="140.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="155.0" font-size="10" text-anchor="middle" fill="currentColor">16</text><line x1="69.9" y1="131.0" x2="68.3" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="128.0" x2="57.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="51.1" y1="123.2" x2="46.7" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="112.5" x2="37.6" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="29.8" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">20</text><line x1="36.8" y1="108.9" x2="30.1" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="99.9" x2="24.6" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="29.0" y1="90.1" x2="21.2" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="34.0" y1="80.0" x2="20.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="9.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">24</text><line x1="29.0" y1="69.9" x2="21.2" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="60.1" x2="24.6" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="36.8" y1="51.1" x2="30.1" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="47.5" x2="37.6" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="29.8" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">28</text><line x1="51.1" y1="36.8" x2="46.7" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="32.0" x2="57.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="69.9" y1="29.0" x2="68.3" y2="21.2" stroke="currentColor" stroke-width="1"/></svg><svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="32-mark knob dial"><circle cx="80" cy="80" r="60" fill="none" stroke="currentColor"/><circle cx="80" cy="80" r="4" fill="currentColor"/><line x1="80.0" y1="34.0" x2="80.0" y2="20.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="13.0" font-size="10" text-anchor="middle" fill="currentColor">0</text><line x1="90.1" y1="29.0" x2="91.7" y2="21.2" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="32.0" x2="103.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="108.9" y1="36.8" x2="113.3" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="47.5" x2="122.4" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="130.2" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">4</text><line x1="123.2" y1="51.1" x2="129.9" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="60.1" x2="135.4" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="131.0" y1="69.9" x2="138.8" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="126.0" y1="80.0" x2="140.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="151.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">8</text><line x1="131.0" y1="90.1" x2="138.8" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="128.0" y1="99.9" x2="135.4" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="123.2" y1="108.9" x2="129.9" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="112.5" y1="112.5" x2="122.4" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="130.2" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">12</text><line x1="108.9" y1="123.2" x2="113.3" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="99.9" y1="128.0" x2="103.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="90.1" y1="131.0" x2="91.7" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="80.0" y1="126.0" x2="80.0" y2="140.0" stroke="currentColor" stroke-width="2"/><text x="80.0" y="155.0" font-size="10" text-anchor="middle" fill="currentColor">16</text><line x1="69.9" y1="131.0" x2="68.3" y2="138.8" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="128.0" x2="57.0" y2="135.4" stroke="currentColor" stroke-width="1"/><line x1="51.1" y1="123.2" x2="46.7" y2="129.9" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="112.5" x2="37.6" y2="122.4" stroke="currentColor" stroke-width="2"/><text x="29.8" y="134.2" font-size="10" text-anchor="middle" fill="currentColor">20</text><line x1="36.8" y1="108.9" x2="30.1" y2="113.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="99.9" x2="24.6" y2="103.0" stroke="currentColor" stroke-width="1"/><line x1="29.0" y1="90.1" x2="21.2" y2="91.7" stroke="currentColor" stroke-width="1"/><line x1="34.0" y1="80.0" x2="20.0" y2="80.0" stroke="currentColor" stroke-width="2"/><text x="9.0" y="84.0" font-size="10" text-anchor="middle" fill="currentColor">24</text><line x1="29.0" y1="69.9" x2="21.2" y2="68.3" stroke="currentColor" stroke-width="1"/><line x1="32.0" y1="60.1" x2="24.6" y2="57.0" stroke="currentColor" stroke-width="1"/><line x1="36.8" y1="51.1" x2="30.1" y2="46.7" stroke="currentColor" stroke-width="1"/><line x1="47.5" y1="47.5" x2="37.6" y2="37.6" stroke="currentColor" stroke-width="2"/><text x="29.8" y="33.8" font-size="10" text-anchor="middle" fill="currentColor">28</text><line x1="51.1" y1="36.8" x2="46.7" y2="30.1" stroke="currentColor" stroke-width="1"/><line x1="60.1" y1="32.0" x2="57.0" y2="24.6" stroke="currentColor" stroke-width="1"/><line x1="69.9" y1="29.0" x2="68.3" y2="21.2" stroke="currentColor" stroke-width="1"/></svg></div>
+</section>
+
+<section class="box"><h2>Steps</h2><ol><li><a href="#welcome">Welcome and laser safety</a></li><li><a href="#bench_config">Put the bench in its alignment configuration</a></li><li><a href="#connect">Connect the instruments</a></li><li><a href="#coarse">Coarse check by eye</a></li><li><a href="#cam1_exposure">Set the brightness of camera 1</a></li><li><a href="#hole_reference">Find the centre of the hole on camera 1</a></li><li><a href="#spot_on_hole">Put the focus in the centre of the hole</a></li><li><a href="#hole_shadow">Centre the shadow of the hole in the pupil</a></li><li><a href="#lo_fiber_focus">Focus the LO fiber</a></li><li><a href="#astigmatism">Remove astigmatism with the LO fiber</a></li><li><a href="#focus_coma">Final focus and coma with the sphere</a></li><li><a href="#global">Final touch: everything together</a></li><li><a href="#ref_fiber">Bring the REF fiber onto the LO fiber</a></li><li><a href="#ref_focus">Focus the REF fiber</a></li><li><a href="#field_lens_check">Final check with the field lens</a></li><li><a href="#ir_check">Optional: check at 1500 nm</a></li><li><a href="#finish">Save the results</a></li></ol></section>
+
+<section class="step" id="welcome">
+  <h2><span class="n">1</span>Welcome and laser safety</h2>
+  <p class="why"><b>Why.</b> The relay is a chain of mirrors that carries the light of a fiber to a tiny, sharp spot. Think of a row of people passing a ball: if one person turns a bit, the ball ends up in the wrong place. Each step of this guide fixes one person of the row, then checks that the ball still arrives where it should. You will never guess: the program measures, tells you which knob to turn and how much, and lets you continue only when the result is good.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>HeNe laser (632.8 nm, 10 mW) is OFF.</li><li>Laser safety goggles for 633 nm are on the bench.</li><li>Black beam blocks and an IR/visible viewing card are on the bench.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Remove watches, rings and bracelets: they reflect the beam.</li><li>Never put your eyes at the height of the beam. Never look into a fiber end.</li><li>Wear the goggles whenever the laser is ON and you are moving optics.</li><li>If something looks strange, stop and call your supervisor.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You tick the boxes; nothing is measured.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> You have read and understood the safety rules.</p>
+</section>
+<section class="step" id="bench_config">
+  <h2><span class="n">2</span>Put the bench in its alignment configuration</h2>
+  <p class="why"><b>Why.</b> For aligning we use red light (HeNe) and a simpler bench: no field lens and a 50/50 glass plate instead of the dichroic. It is like tuning a guitar in a quiet room before the concert: fewer things that can disturb the measurement.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>50/50 plate (3 mm) in the dichroic mount, coated side towards the LO fiber.</li><li>Field lens (EW) REMOVED from the beam, its mount left in place.</li><li>Holed 45 deg mirror: DO NOT TOUCH. It is the reference of the whole bench.</li><li>Pellicle beam splitter (8:92) between OAP2 and the holed mirror, at 45 deg.</li><li>Camera 1 (Manta G-419) behind the pellicle, on the manual focus slide, WITHOUT magnifier lens (it needs to see the whole 5 mm hole).</li><li>SHS + 50 mm lens on the two motorized stages, after the final focus.</li><li>HeNe fiber launcher with the variable neutral density filter set to maximum (darkest).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Check every item above. Tighten loose post holders gently, do not over-tighten.</li><li>Write on each tilt knob the label used by the program (see the printed labels).</li><li>Stick a 32-mark dial on every tilt knob: one mark = one STEP = 1/32 of a turn.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You tick the boxes; nothing is measured.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> The bench is in alignment configuration.</p>
+</section>
+<section class="step" id="connect">
+  <h2><span class="n">3</span>Connect the instruments</h2>
+  <p class="why"><b>Why.</b> The program needs to &#x27;see&#x27; with camera 1 and the SHS, and to move the SHS stages. Like plugging in a microphone before singing: we check that everything answers.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Camera 1 Ethernet cable connected, power LED on.</li><li>SHSWorks running on the lab PC with TCP/IP enabled (port 29800).</li><li>Both Kinesis stage controllers powered and connected by USB.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Switch the HeNe ON (goggles on). Keep the ND filter dark.</li><li>Press Measure: the program contacts each instrument.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> The program contacts camera 1, the SHS and the stages.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Camera 1, SHS and both stages answer.</p>
+</section>
+<section class="step" id="coarse">
+  <h2><span class="n">4</span>Coarse check by eye</h2>
+  <p class="why"><b>Why.</b> Before using precise instruments we check that the light really travels through every mirror, like checking that a garden hose is not kinked before measuring the water.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Viewing card in your hand. Goggles on.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Light only the LO fiber (block or unplug the REF fiber).</li><li>With the card, follow the beam: LO fiber -&gt; plate -&gt; OAP1 -&gt; DM -&gt; OAP2 -&gt; holed mirror -&gt; sphere -&gt; back to the holed mirror -&gt; SHS.</li><li>On each mirror the beam must be roughly centred (within 2-3 mm). If not, tell your supervisor.</li><li>Press Measure: the program looks for a spot on camera 1.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> The program looks for the light spot on camera 1.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Camera 1 sees a spot.</p>
+</section>
+<section class="step" id="cam1_exposure">
+  <h2><span class="n">5</span>Set the brightness of camera 1</h2>
+  <p class="why"><b>Why.</b> A camera that sees too much light is like an eye looking at the sun: everything is white and we cannot see the shape. Too little light and the picture is noisy. We aim for a spot that fills about half of the camera&#x27;s range.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Spot visible on camera 1.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Press Measure. The program changes the exposure time by itself.</li><li>If it asks you, turn the ND filter at the laser launcher a little (darker or brighter) and press Measure again.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> The program sets the exposure; it may ask you to change the ND filter.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Peak between 40% and 80% of full scale, no saturated pixels.</p>
+</section>
+<section class="step" id="hole_reference">
+  <h2><span class="n">6</span>Find the centre of the hole on camera 1</h2>
+  <p class="why"><b>Why.</b> The tiny focus must pass exactly through the centre of the hole in the 45 deg mirror. Camera 1 sees the focus but not the hole, so we &#x27;feel&#x27; the edges of the hole: we move the spot until the light behind the mirror disappears, on the left, right, top and bottom, like finding the middle of a door in the dark by touching both sides.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>SHS on and seeing light (the program shows the total light).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Use only the OAP2 tilt knobs.</li><li>Turn EXACTLY 8 steps each time (a quarter turn), then press Measure: the program counts for you.</li><li>When the light drops below half, the program switches direction, then switches knob.</li><li>After each knob it tells you how many steps bring you back to the middle.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You turn the OAP2 knobs in blocks of 8 steps; the program finds the 4 edges of the hole and computes its centre.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Hole centre stored as the camera 1 reference.</p>
+</section>
+<section class="step" id="spot_on_hole">
+  <h2><span class="n">7</span>Put the focus in the centre of the hole</h2>
+  <p class="why"><b>Why.</b> Now we move the focus onto the centre we just found. Like parking a car in the middle of its parking space: small steering corrections until it is centred.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Only the LO fiber is lit.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>First the program &#x27;pokes&#x27; each knob: you turn it a few steps and back, so it learns how the bench reacts.</li><li>Then turn the knobs exactly as written and press Measure after each move.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Focus within 100 um of the hole centre.</p>
+</section>
+<section class="step" id="hole_shadow">
+  <h2><span class="n">8</span>Centre the shadow of the hole in the pupil</h2>
+  <p class="why"><b>Why.</b> After the sphere the light comes back to the 45 deg mirror, and the hole makes a small dark shadow in the middle of the beam, like the shadow of a telescope&#x27;s secondary mirror. The SHS sees the beam as a disc of light with a dark dot: we put the dot in the centre. Turning DM and OAP2 together changes the direction of the light without moving the focus.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>SHS seeing the full pupil (about 37 x 37 lenslets lit).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>The program pokes DM and OAP2 knobs, then tells you how many steps to turn each.</li><li>Turn DM and OAP2 as written, one knob at a time, and press Measure.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Shadow centred within 1% of the pupil, focus still within 100 um of the hole.</p>
+</section>
+<section class="step" id="lo_fiber_focus">
+  <h2><span class="n">9</span>Focus the LO fiber</h2>
+  <p class="why"><b>Why.</b> The fiber must sit exactly at the focus of OAP1, like the bulb of a torch: if the bulb is too far or too close, the beam spreads. We find where the spot is sharpest by moving camera 1 back and forth, then we move the fiber so that the sharpest point falls on the hole.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Camera 1 slide micrometer readable; note its reading at the hole plane (written on the slide).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Follow the prompts: move the camera slide by the number of divisions asked, press Measure each time.</li><li>Then turn the LO fiber Z micrometer by the amount asked and repeat the scan.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You move the camera slide to the readings asked; the program finds the sharpest point and tells you how to move the fiber.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Sharpest spot within 100 um of the hole plane.</p>
+</section>
+<section class="step" id="astigmatism">
+  <h2><span class="n">10</span>Remove astigmatism with the LO fiber</h2>
+  <p class="why"><b>Why.</b> Astigmatism makes a point look like a short line, like seeing through a slightly bent window. Moving the fiber sideways by a few micrometres cancels it. The SHS measures it directly in nanometres.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>SHS measuring (green status in SHSWorks).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Turn only the LO fiber X and Y micrometers, as written. One division = 10 um.</li><li>Press Measure after each move.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Both astigmatism terms below 15 nm.</p>
+</section>
+<section class="step" id="focus_coma">
+  <h2><span class="n">11</span>Final focus and coma with the sphere</h2>
+  <p class="why"><b>Why.</b> The big spherical mirror makes the final focus. Pushing it closer or farther moves the focus (like zooming a camera); tilting it removes coma, the &#x27;comet tail&#x27; that appears when a mirror looks at the light slightly from the side.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>SHS stages at their reference position (the program checks it).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Turn the sphere Z micrometer and the sphere tilt knobs as written.</li><li>The sphere is heavy and sensitive: turn slowly, do not push on the mount.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Focus and coma below 15 nm.</p>
+</section>
+<section class="step" id="global">
+  <h2><span class="n">12</span>Final touch: everything together</h2>
+  <p class="why"><b>Why.</b> Each correction slightly disturbs the others, like tightening the wheel nuts of a car: you go round more than once. Now the program uses all knobs together and stops when every measurement is inside its goal.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Nothing new.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Turn the knobs as written, in the order shown. Press Measure after each set.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> All measurements inside their goals at the same time.</p>
+</section>
+<section class="step" id="ref_fiber">
+  <h2><span class="n">13</span>Bring the REF fiber onto the LO fiber</h2>
+  <p class="why"><b>Why.</b> The REF fiber must make its spot exactly on top of the LO spot, like two torches pointing at the same dot on a wall. Camera 1 compares the two spots.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>First the program takes a picture of the LO spot.</li><li>Then: light only the REF fiber (block or unplug LO).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Follow the prompts to switch fibers.</li><li>Turn only the REF fiber X and Y micrometers as written.</li><li>REF shows some astigmatism by design (the 3 mm plate): this is normal, ignore it.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> First a short calibration (poke each knob and back), then: measure, the program tells you which knob to turn and by how much, repeat until every value is green.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> REF spot within 5 um of the LO spot.</p>
+</section>
+<section class="step" id="ref_focus">
+  <h2><span class="n">14</span>Focus the REF fiber</h2>
+  <p class="why"><b>Why.</b> Same as the LO fiber: the REF spot must be sharpest at the same place as the LO spot.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Only the REF fiber lit.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Follow the scan prompts as in the LO focus step, then turn the REF fiber Z micrometer.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You move the camera slide to the readings asked; the program finds the sharpest point and tells you how to move the fiber.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> REF sharpest point within 100 um of the LO one.</p>
+</section>
+<section class="step" id="field_lens_check">
+  <h2><span class="n">15</span>Final check with the field lens</h2>
+  <p class="why"><b>Why.</b> The field lens moves the final focus 65.5 mm further away. If we move the SHS by exactly that amount and the light is still perfectly focused, the whole relay and the lens are right. It is like checking a ruler against a known length.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Light only the LO fiber.</li><li>Field lens NOT yet in the beam (the program will tell you when).</li></ul></div>
+    <div><h3>What you do</h3><ul><li>The program moves the SHS to the best focus and stores it.</li><li>When asked, put the field lens back in its mount (reference pins, no force).</li><li>The program moves the SHS by +65.5 mm and checks focus, spherical aberration and F-number.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> The motorized stages move the SHS; you insert the field lens when asked; the program compares focus, spherical aberration and F-number with the model.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Focus, spherical aberration and F-number as predicted by the model.</p>
+</section>
+<section class="step" id="ir_check">
+  <h2><span class="n">16</span>Optional: check at 1500 nm</h2>
+  <p class="why"><b>Why.</b> The real instrument uses infrared light. A quick look with the InGaAs camera confirms that the focus is also right for the infrared, like checking a photo in colour and in black and white.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Goldeye G-130 at the final focus instead of the SHS (supervisor only).</li><li>M1450F1 LED with its driver, P2-SMF28-PCSMA-1 patch in the LO fiber holder.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Your supervisor does this step. Tick the box when done or skipped.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> You tick the boxes; nothing is measured.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Done or skipped by the supervisor.</p>
+</section>
+<section class="step" id="finish">
+  <h2><span class="n">17</span>Save the results</h2>
+  <p class="why"><b>Why.</b> A measurement that is not written down did not happen. The program saves every measurement and every knob you turned, so that anybody can repeat or check the work.
+</p>
+  <div class="cols">
+    <div><h3>Set up the hardware</h3><ul><li>Laser can be switched OFF after saving.</li></ul></div>
+    <div><h3>What you do</h3><ul><li>Press Measure to save the log and the summary page.</li><li>Switch the HeNe OFF and put the caps on the fibers.</li></ul></div>
+  </div>
+  <p class="proc"><b>What the program does.</b> The program saves the log and a summary page.</p>
+  <p class="goal"><b>Goal (unlocks Next).</b> Log and summary saved.</p>
+</section>
+
+<section class="box">
+  <h2>Words you will meet</h2>
+  <dl><dt>Focus</dt><dd>the point where the light is squeezed into the smallest dot, like the bright dot a magnifying glass makes in the sun.</dd><dt>Pupil</dt><dd>the round patch of light the beam makes on a mirror; the SHS sees it as a disc of light.</dd><dt>Hole shadow</dt><dd>the small dark dot in the middle of the pupil, made by the hole of the 45 deg mirror.</dd><dt>SHS (Shack-Hartmann sensor)</dt><dd>a camera behind a grid of tiny lenses (lenslets). Each lenslet makes a dot; if the light is not perfect the dots move. The software turns this into numbers (Zernike terms) in nanometres.</dd><dt>Zernike terms</dt><dd>names for the typical shapes of error: Z4 defocus (out of focus), Z5/Z6 astigmatism (a point looks like a short line), Z7/Z8 coma (a point gets a comet tail).</dd><dt>nm (nanometre)</dt><dd>one millionth of a millimetre. Our goal is 15 nm: about 1/40 of the wavelength of the red laser.</dd><dt>STEP</dt><dd>1/32 of a turn of a tilt knob (one mark of the paper dial). A micrometer DIVISION is 10 um.</dd><dt>Poke</dt><dd>a small known turn of one knob, done on purpose, so the program learns how the bench reacts.</dd></dl>
+</section>
+
+<section class="box">
+  <h2>If something goes wrong</h2>
+  <ul>
+    <li><b>Red row in "Connect":</b> check cable and power of that instrument; close other programs using it (Vimba Viewer, Kinesis); press Measure again.</li>
+    <li><b>"Unexpected response" after a poke:</b> you probably turned another knob or the wrong amount. Say which knob you turned to your supervisor.</li>
+    <li><b>Values jump around without you touching anything:</b> someone is leaning on the table or the air is moving; wait one minute and measure again.</li>
+    <li><b>"Too many iterations":</b> stop. The bench may need a coarse realignment by your supervisor.</li>
+  </ul>
+</section>
+</div>
