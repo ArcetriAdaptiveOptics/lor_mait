@@ -1,0 +1,22 @@
+# Phase summary <dd Mon YYYY>: <the phase in a few words>
+
+<!-- reports/summaries/YYYYMMDD.md, written by the WRITING session at the end of a phase. CLAUDE.md points to the
+     latest one. -->
+
+Period: <dd–dd Mon YYYY>. Logs: <list>. Reports: <topics>. Claims register state: <date>.
+
+## What was done
+
+- <...>
+
+## What is now known
+
+- <Statement (C-xx, status).>
+
+## What changed in the picture
+
+- <Claims that changed status, with the reason (C-xx: HYPOTHESIS -> MEASURED, log ...).>
+
+## What is open
+
+- <A-x, in order of priority.>

@@ -1,0 +1,32 @@
+# Session <dd Mon YYYY> (times CET, UTC+01:00)
+
+<!-- One file per CET day: logs/YYYYMMDD_session.md. Text only: figures by relative link to data/.
+     Written by the BENCH session as the day goes. Facts, not conclusions (those go in reports/claims.md). -->
+
+## 1. <Title> (HH:MM-HH:MM)
+
+<What was done and why; who acted (user / script).>
+- Device owner: DM held by <dm_hold | dm_flat GUI | script> with `<command file>`
+  ([run folder](../data/YYYYMMDD/YYYYMMDD_HHMMSS_dm_hold/run.log)); cameras / stage opened by <...>.
+- Script: [<script>.py](../data/YYYYMMDD/<topic>/<script>.py) -> `<output>.json`
+- Settings that matter: source, NDs, SHSWorks setup / software pupil mask, exposure, stage x.
+- Noise floor: <SHS reading-to-reading std, camera background>.
+
+| <quantity> | <A> | <B> |
+|---|---|---|
+| ... | ... | ... |
+
+![<caption: what to see>](../data/YYYYMMDD/<topic>/<figure>.png)
+
+- <Result, with the script that produced it. Own computations and own readings labelled "(own)".>
+- Validity: VALID | PARTIAL (<reason; what it is still good for>) | INVALID (<reason>)
+
+**Correction (HH:MM, <source>):** <what was wrong, what is right>. The statement above is wrong.
+<!-- Never delete the wrong text; the correction goes under it. -->
+
+## n. Final state of the day (HH:MM)
+
+- DM: <holds ... / at zero, released at HH:MM>.
+- Good commands: `bench/<...>.fits` (<what, metric>).
+- Stage x = <...> mm; cameras <...>; bench <on / off>.
+- Open for tomorrow: <...>.

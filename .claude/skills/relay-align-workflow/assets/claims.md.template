@@ -1,0 +1,41 @@
+# Claims register
+
+<!-- reports/claims.md. Written by the WRITING session. A claim is never deleted; IDs C-xx never reused.
+     Evidence = log section + script + data path (+ report section). History: dated lines, oldest first. -->
+
+Every conclusion about the LAS bench, with its evidence and history. Reports cite claims by ID (C-xx); review
+findings are R-YYYYMMDD-nn; actions A-x.
+
+**Status**
+- **MEASURED**: directly measured, reproducible by the script cited on the stored data, data valid.
+- **PARTIAL**: measured, with a known limitation (single occurrence, unvalidated estimator, own model in the
+  chain, two changes not separated).
+- **HYPOTHESIS**: consistent with the data, not tested; the deciding test is named. "(model)" = OpticStudio only.
+- **OPEN**: contradicting evidence exists.
+- **REFUTED**: shown wrong; the correction is linked.
+- **SUPERSEDED**: true in its conditions, which no longer apply.
+- **UNVERIFIED**: no data or script found to support it.
+
+Conventions: <units, Zernike convention, SHS axes, KL units, F/# definitions>.
+
+## State of knowledge, <dd Mon YYYY>
+
+1. **Goal:** <...>. Where we are: <C-xx>.
+2. **What limits it:** <C-xx>.
+3. **The model:** what agrees, what does not (<C-xx>).
+4. **The instrument:** known artefacts and their checks (<C-xx>).
+5. **Open questions:** <A-x>.
+
+## <Subject>
+
+| ID | Claim | Status | Evidence | History |
+|---|---|---|---|---|
+| C-01 | **<One-sentence statement.>** <Numbers, conditions.> | MEASURED | log YYYYMMDD §n; `data/YYYYMMDD/<topic>/<script>.py` -> `<output>`; <report> §x | dd/mm: new. |
+
+## Actions
+
+**Open, in order of priority**
+- **A-1 <title>** (C-xx): <the test or measurement that decides it; who (BENCH / WRITING / REVIEW)>.
+
+**Done**
+- <A-x: done dd/mm, closed C-yy.>

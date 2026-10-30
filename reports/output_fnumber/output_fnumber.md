@@ -1,0 +1,533 @@
+# Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
+
+*Report — status 30 Oct 2026 · sources: session logs 21–29 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*30 Oct 2026: revised after the independent review `review/commento_report_output_fnumber.md`. Corrected: the standoff
+prediction of 6.2 (1.086 / 1.170, not 1.076 / 1.163); the choice of calibration in 6.3 (the membrane calibration is now
+preferred, F ≈ 17.4 expected); the OTF comparison (3.5, fast axis); the ring vs membrane gap (5); added an uncertainty
+budget (3.4), the depth-of-focus method (7) and the dimension convention (V x H throughout).*
+
+**Conventions.** Mask and beam sizes are given as **V x H**: V vertical (perpendicular to the plane of incidence on the
+DM), H horizontal (in the plane of incidence on the DM, which is also called the plane of reflection in the logs; the
+two names mean the same plane). "tan" = H, "sag" = V. The sphere distance is 603.91 mm in the design and 603.87 mm as
+built (FARO, log 20261023 §11c); models after 26 Oct use the as-built value. F/# = 1/(2 tan θ) of the marginal ray;
+at F/16 it differs from 1/(2 sin θ) by ~0.05 %.
+
+## 1. Summary
+
+The LAS test source must reproduce the MORFEO output beam at the LO WFS: **F/17.7 with the field lens, at 1.5 µm**. On
+the bench, aligned with the HeNe and without the field lens, the same mechanics give **F/16.89** (OpticStudio), which
+is the bench target throughout this report. Between 21 and 28 Oct the output F/# was measured with five methods
+and four different pupil stops; a new DM mask sized from these measurements was mounted on 28 Oct.
+
+Current best value for each configuration (all at the output focus, no field lens):
+
+| pupil stop | date | best method | bench F/# | OpticStudio F/# | bench / model |
+|---|---|---|---:|---:|---:|
+| circular mask 19.3 mm on the flat, sphere at 660 mm (old geometry) | 22 Oct | SHS, 50 % edge | 14.42 | 13.43 | +7.4 % |
+| circular mask 19.3 mm on the flat, final-design geometry | 26 Oct | SHS, 50 % edge (pupil not sharply imaged) | 19.44 | 17.62 | +10.3 % (biased, see 4.2) |
+| retaining ring 23 mm on the flat | 27 Oct | cone scan + Fresnel fit, LED | **15.82** | 14.78 | **+7.0 %** |
+| DM membrane 22.5 mm (no mask) | 28 Oct | cone scan + Fresnel fit, halogen | **15.86** | 15.11 | **+5.0 %** |
+| design mask 19.7 x 20.6 mm (V x H), 2-3 mm off the membrane | 28 Oct | cone scan + Fresnel fit, halogen | **18.09** | 16.89 (mask *on* the membrane) | not comparable (standoff not in the model) |
+| **new mask, 20-20.5 x 22-22.5 mm (user estimate; to be confirmed), same standoff** | 28-29 Oct | SHS, 50 % edge | **17.34-17.58 (SHS scale)**, 17.45 after the final centring; 16.6-17.3 on the cone scale (own scaling of 17.58) | 17.71 for a 19.2 mm / 16.89 for a 20.135 mm circular stop on the DM | not comparable (mask shape and standoff not in the model) |
+
+Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
+
+- The reference method is the **cone scan with a Fresnel/Debye diffraction fit of the beam edge** (camera on a
+  motorised stage in the converging beam): straight-line residuals 0.4-1.6 µm RMS on the round stops, independent of the
+  assumed source spectrum to 0.2 % on round stops (1.2 % on the elliptical design mask). All fixed-level edge
+  estimators give a too-slow F/# by 2-5 % (log 20261027 §11, log 20261028 §11.3). Estimated total uncertainty of a
+  single Fresnel value ±0.5-1 % (section 3.4); the ± quoted in the tables are statistical only.
+- The SHS pupil diameter (F = 50 mm / D) depends by ±2 % on how sharply the stop is imaged on the lenslets, and the
+  focal length of its collimator is not characterised (log 20261026 §10).
+- OTF cut-off and a 2-D PSF fit, tried on 28 Oct, bracket the cone value but are not precise enough to decide
+  (log 20261028 §7, §9).
+- **The bench is 5-7 % slower than OpticStudio for the same stop.** The relay after the intermediate focus (sphere
+  radius and position, extraction 905 mm vs 904.3 mm) matches the model; the OAP focal length and the beam size
+  before OAP2 explain ~2.7 % at most (own estimate); **~4 % is unexplained** (log 20261027 §13).
+- The design mask (19.7 x 20.6 mm, V x H) stops down 5-7 % more than designed and gives a 6-9 % elliptical beam, because it
+  sits 2-3 mm in front of the membrane and is crossed twice at 15° incidence (log 20261028 §10-11).
+- A new mask, **20.2 x 22.8 mm (V x H)**, was sized from the bench measurements and
+  mounted on 28 Oct. The SHS shows a round pupil (axis ratio 1.007) and F/17.58 on its own scale (log 20261028 §12).
+  Size of the mask as cut: **20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic)**; the 28 Oct log has 20.2 x 22.8 mm (size given for the cut) and 20.4 x 23.1 mm
+  was recalled earlier on 29 Oct (log 20261029 §5, §15).
+- 29 Oct, new DM mount and centring: SHS F/17.55 -> 17.34 -> 17.45 between grabs, 17.46 at the end of the day; the
+  pupil size changed by up to 1.2 % with DM + mask moved together, cause not identified (log 20261029 §4, §14).
+- **Pending:** cone scan + Fresnel fit with the new mask in the final configuration, to decide whether it is at F/16.89
+  and whether the mask needs another cut. The two bench calibrations used for the sizing differ by 2.8 %; the more
+  reliable one (membrane, round stop) predicts **F ≈ 17.4** for the mask as specified and 17.4-17.8 for the mask as
+  estimated by the user, i.e. **likely ~3 % too small**: a 20.8 x 23.4 mm (V x H) mask should be prepared (6.3).
+
+## 2. Target and model
+
+### 2.1 Final design (OpticStudio)
+
+The final design was computed in OpticStudio 26.1.4 with ray aiming Real (the DMS_LAS Zemax files have ray aiming
+Off, which gives wrong F/# and exit pupil with the OAPs and tilted folds; all model values in this report use Real)
+(log 20261021 §2.8-2.9):
+
+| quantity | final design |
+|---|---|
+| requirement | F/17.7, exit pupil -14 m, at the LO focus at 1.5 µm with the field lens in; extraction ≥ 967 mm |
+| sphere (intermediate focus -> sphere) | 603.91 mm |
+| DM -> OAP2 | 241.07 mm (+15.69 mm along the OAP2 -> DM leg) |
+| OAP1 + fibers | +7.85 mm in Y |
+| DM mask, V x H (H in the plane of incidence) | **19.71 x 20.61 mm** |
+| F/# at 1.5 µm, field lens in (tan / sag) | 17.70 (17.61 / 17.79) |
+| exit pupil / extraction at 1.5 µm | -14.00 m / 968.0 mm |
+
+Alignment targets at 632.8 nm with the same mechanics (log 20261021 §2.9):
+
+| 632.8 nm | F/# | SHS pupil [mm / lenslets] | extraction [mm] | exit pupil [m] |
+|---|---:|---:|---:|---:|
+| field lens in | 17.70 | 2.825 / 37.7 | 968.5 | -14.11 |
+| **field lens out (bench target)** | **16.89** | **2.960 / 39.5** | 904.3 | -19.11 |
+
+The HeNe with the field lens in is a good proxy for the 1.5 µm focus (F/# equal to 0.01). The bench work of 22-28 Oct was
+done without the field lens, so **F/16.89** is the number to reach.
+
+### 2.2 Model F/# for the stops actually used
+
+All OpticStudio, v0 LO path, 632.8 nm, no field lens, ray aiming Real, circular stop on the flat/DM surface (15°
+incidence), image at best focus. WFNO = working F/#; "tan" = plane of reflection on the flat/DM.
+
+| stop | geometry | F tan / F sag | WFNO | source |
+|---|---|---|---:|---|
+| 19.3 mm | sphere at 660 mm, R = 865.1 mm (fitted to the measured distances) | 13.67 / 13.20 | 13.43 | log 20261022 §5f |
+| 19.3 mm | final-design mechanics, sphere 603.87 mm, R = 862.4 mm | 17.93 / 17.33 | 17.62 | log 20261026 §3 |
+| 23.0 mm | same | 15.05 / 14.54 | 14.78 | log 20261026 §11 |
+| 22.5 mm (DM membrane) | same | 15.38 / 14.86 | 15.11 | log 20261028 §8 |
+| design ellipse 19.71 x 20.61 (V x H) on the DM | final design | 17.70 at 1.5 µm with FL; 16.89 at 633 nm without | - | log 20261021 §2.9 |
+| 19.2 mm on the DM | current bench model (v0 LO, 28 Oct set-up, sphere R -862.4 mm at 603.87 mm) | 18.03 / 17.42 | **17.71** | log 20261029 §6 |
+| 20.135 mm on the DM (iterated for WFNO 16.89) | same | 17.19 / 16.61 | **16.89** | log 20261029 §6 |
+
+The two last rows come from the sensitivity-matrix models of 29 Oct (`data/20261029/zemax/README_sens.md`); the
+intermediate focus is at F/6.99 / 7.23 (19.2 mm) and F/6.66 / 6.90 (20.135 mm). A circular stop of 20.135 mm on
+the DM gives the bench target F/16.89; the circular stop is chosen because Zernike Standard and Float By Stop Size
+sample a circle, so the model does not include the elliptical mask nor its standoff.
+
+In the model the product F x (beam size in that plane) is the same in both planes: 14.86 x 22.50 = 334.4 mm and
+15.38 x 21.73 = 334.2 mm (log 20261028 §11.1). For the 23 mm stop the model gives F/5.84 / 6.04 at the intermediate focus
+and a relay magnification F_out / F_int = 2.491 (log 20261027 §13).
+
+## 3. Methods
+
+### 3.1 SHS pupil diameter
+
+The Optocraft SHR4-075-GE (75 µm lenslets) sits behind a collimator at the output focus (Thorlabs AC254-050-B, f = 50 mm,
+nominal; not characterised). F = 50 mm / D, with D the pupil diameter on the lenslets (log 20261021 §2.3, log 20261026 §4).
+
+- **SHSWorks count (superseded).** The power-density map exported by SHSWorks is cropped to its evaluation area,
+  which clipped the pupil on 21-22 Oct; its apparent independence of the threshold was an artefact of the crop
+  (log 20261023 §14).
+- **Threshold count on the raw frame (superseded).** Counting lenslets above a fixed fraction of the peak counts
+  half-lit edge lenslets as full: at 0.2 x p99.5 the diameter was 0.85 lenslet (1.8 %) too large, and the result
+  runs from 51.3 to 39.4 lenslets for thresholds 0.1-0.6 (log 20261023 §14).
+- **50 % of the local edge step (in use).** 179-360 radial profiles on the raw frame smoothed over one lenslet; the
+  edge is the point half-way between the level just inside the edge and the background, ellipse fit, area-equivalent
+  diameter. Scatter ~0.2-0.3 lenslet on the mean diameter (log 20261023 §14). A background-robust version (level
+  outside taken 6-10 lenslets beyond the edge) handles the broadband sources; it agrees with dark subtraction and
+  differs from the first version by 0.05-0.8 % (log 20261026 §7).
+
+**Bias: imaging of the stop on the lenslets.** The beam after the collimator is collimated, but the stop edge is
+imaged on the lenslets only if the lens is conjugated. With an out-of-focus pupil the edge shows Fresnel ringing and
+the 50 % point falls inside the geometric edge. Moving only the collimator (23 mm ring, broadband, nothing else
+touched) the pupil grew monotonically with edge sharpness: 39.97 -> 40.49 -> 41.51 lenslets, F/16.68 -> 16.47 -> 16.06,
+a 3.9 % spread; Z4 changed by 43 nm only. **The SHS F/# carries a systematic of about ±2 %**; the sharpest pupil gives
+the least biased value (log 20261026 §8-10). Against the cone scan + Fresnel fit (15.82), the sharpest SHS value
+(16.06) is 1.5 % slower, within the unknown collimator focal length (log 20261027 §11.3).
+
+The beam on the SHS is strongly apodized (flux per lenslet at the edge 0.45-0.55 of the centre), but cut by a sharp
+edge (80 % -> 20 % within 1.25 lenslets); including the faint tail up to 95 % of the flux moves the F/# by 0.4 % only
+(log 20261026 §6).
+
+![SHS pupil diameter vs counting threshold, and the 50 % edge outline on the raw frame (22 Oct)](fig/shs_pupil_threshold_bias.png)
+
+![Radial profiles on the SHS: ring with HeNe, broadband, and after re-conjugating the collimator (edge ringing gone)](fig/shs_radial_profiles_conjugation.png)
+
+### 3.2 Camera in the converging beam, manual steps (26 Oct, superseded)
+
+A GC1350 (4.65 µm pixels) moved by hand in the converging beam before the output focus; F = shift / change of
+diameter, or F = L / D with the distance L to focus from a fit of second-moment size ratios. The edge and moment
+estimators disagreed by ~9 % (F/16.7-18.3) and the first move was mostly sideways (log 20261026 §12-13). Replaced by the
+motorised scan.
+
+### 3.3 Cone scan on the MTS50 stage, fixed-level estimators
+
+GC1350 on a Thorlabs MTS50/M-Z8 stage (KDC101, encoder 34304 counts/mm), 10-50 mm in 1 mm steps on one side of the
+focus, exposure set per position for a 0.4-0.8 peak, mean of 3-5 frames saved as FITS with the encoder position
+(`data/20261027/fn_scan.py`, `fn_scan_fit.py`). For each image: beam edge on 180 radial profiles, ellipse fit;
+straight-line fit D = s (x - x_f) over the valid positions (no saturation, not on the border, D > 0.5 mm); F = 1 / |s|
+(log 20261027 §1-3).
+
+Estimators tried on the same images (log 20261027 §3, §5, §8):
+
+| estimator | HeNe, 23 mm ring | LED, 23 mm ring | comment |
+|---|---:|---:|---|
+| edge at 50 % of the local step (5 px smoothing) | 16.51 (fit 16.45) | 16.33 (fit 16.27) | depends on smoothing (16.42-16.69 HeNe) |
+| edge at 30 % of the local step | 16.15-16.23 | 16.07-16.12 | |
+| top-hat threshold 0.05-0.50 x peak | 16.20 -> 41.2 | 15.28 -> 16.75 | **ruled out** for apodized beams |
+| second moments | indicative only | 16.77 | D/σ changes along the scan |
+
+**Bias.** The camera is not at a pupil image: the stop edge arrives as a Fresnel diffraction pattern. The distance
+between the geometric edge and any fixed-level point grows as ~sqrt(λ z), slower than the radius (~z), so the fitted
+slope is too small and the F/# too slow: with the LED +3.2 % at the 50 % level and +1.7 % at 30 % relative to the
+Fresnel fit (log 20261027 §11.2). The bias depends on the stop and source: c = F_Fresnel / F_50 % = 0.972 (LED, ring),
+0.979 (halogen, membrane), 0.950 (halogen, design mask) (log 20261028 §11.3). It does **not** cancel between scans
+(see 6.3).
+
+### 3.4 Cone scan with a Fresnel/Debye fit of the edge (reference method)
+
+Introduced on 27 Oct after a remark from colleagues; `data/20261027/fresnel/fresnel_fit.py` (log 20261027 §11.1):
+
+1. Radial profile of each image: background from the four corners, beam ellipse from the image moments, elliptical
+   equivalent radius, azimuthal mean in 0.5 px bins.
+2. Model: paraxial Debye integral of a converging beam with a hard-edged pupil,
+   U(ρ) = integral from 0 to 1 of a(t) exp(-i π N t²) J0(2 π N t ρ) t dt, with ρ = r / R_g, Fresnel number N = R_g / (2 F λ) (7-60 here),
+   intensity summed over the source spectrum, convolved with a Gaussian blur s. The pupil amplitude a(t) is a
+   quadratic fitted once per scan, times a free linear tilt near the edge.
+3. Free parameters per image: geometric radius R_g, scale, background, edge tilt, blur; window 0.7-1.35 x the 50 %
+   radius; started from a grid to avoid locking on a wrong fringe.
+4. Straight line R_g = k (x - x_focus); F = 1 / (2 |k|); two iterations to update N.
+
+Spectra: HeNe 632.8 nm; MWWHF2 LED approximated by a 450 nm line plus a 600 nm phosphor band; SLS201L halogen as a
+2800 K Planck curve times a rough CCD QE. None of the broadband spectra was measured; each fit was repeated with a
+monochromatic and a flat test spectrum.
+
+Performance:
+- LED (23 mm ring): profiles reproduced fringe by fringe; R_g straight to 0.4 µm RMS; sliding 10 mm F/# flat within
+  ±0.07; spectrum dependence 0.05 %; blur 13-19 µm (near-point source) (log 20261027 §11.2).
+- HeNe: coherent fringes from dust and surfaces are not reproduced; blur 65 µm, a 35 µm step in the residuals,
+  sliding F/# 14.1-17.6. The HeNe value carries a systematic of several tenths and is not used.
+- Halogen, membrane: 1.6 µm RMS, spectrum spread 0.15 %. Halogen, elliptical design mask: 4.0 µm RMS, spectrum
+  spread 1.2 %; the model averages over an equivalent radius and is less exact for a 6-9 % elliptical, lens-shaped
+  pupil (log 20261028 §11.3).
+- Not yet tested: dependence on the fit window and on the pupil-shape model.
+- **Uncertainty budget** (estimate, not yet measured term by term): fit window and pupil-shape model (~0.5 %, from the
+  spread between round and elliptical stops), source spectrum (0.2 % round, 1.2 % elliptical), pixel pitch (4.65 µm,
+  manufacturer value, < 0.1 %), stage scale (encoder, < 0.1 %), angle between the stage axis and the beam (a 43 px
+  drift of the centroid over 40 mm on 28 Oct is ~0.3 deg, i.e. cos error < 0.01 %). Total **±0.5-1 %** for a single
+  Fresnel value; the statistical errors in the tables (±0.003-0.04) are much smaller and do not describe it.
+- The method has not been validated on a system of known F/#. The SHS is an independent check (collimator focal
+  length and lenslet pitch instead of camera pixels and stage), and it gives an even slower beam (section 5).
+
+![Fresnel fit of the LED cone scan with the 23 mm ring: profiles, R_g residuals, sliding F/#, R_g / R50](fig/fresnel_fit_led_ring23.png)
+
+![All estimators on the same 23 mm ring images (LED blue, HeNe orange); dashed: model 14.78, dotted: target 16.89](fig/cone_estimators_compared.png)
+
+### 3.5 OTF cut-off
+
+The OTF of any system with a pupil of F/# F vanishes at f_c = 1/(λ F) in every direction, aberrated or not. 500-1000
+frames of the HeNe spot at best focus on the GC1350, offset and CCD column smear removed, frames registered by a phase
+ramp, |OTF| divided by the pixel MTF (`data/20261028/otf/otf_analyse.py`) (log 20261028 §3, §7).
+
+- Noise and aberrations can only make the cut-off look lower, so the measurement gives a lower limit of f_c, i.e. an
+  upper limit of F; the upper envelope over azimuths is the estimate.
+- The GC1350 samples only up to 107.5 cyc/mm on the axes (Nyquist) and 152 on the diagonals; f_c is ~100 cyc/mm.
+- First attempt (ring, astigmatic spot): only F ≲ 17-18. After optimising the DM shape on the spot sharpness (DM
+  membrane as stop): f_c 99-104 cyc/mm on the best azimuths (fits 100.7-103.1) -> **F ~ 15.3-16.0**. Medians over all
+  azimuths (F/17.6, F/16.9) are biased by the weak directions.
+- The cut-off is 1/(λF) in every direction only for a circular pupil. With the stop at 15° incidence the pupil is
+  elliptical and f_c depends on the azimuth (model, membrane: 14.86 V / 15.38 H, ~3.5 %). The upper envelope therefore
+  measures the **fast axis** and must be compared with F_V: 14.86 x 1.05 (bench/model gap) ≈ 15.6, inside 15.3-16.0
+  (own scaling).
+
+![OTF on the corrected spot, DM membrane as stop (28 Oct)](fig/otf_dm_membrane.png)
+
+### 3.6 2-D PSF fit
+
+The PSF (inverse FFT of the mean registered OTF) fitted with a monochromatic PSF of an elliptical, apodized pupil with
+central obscuration, Z4-Z11 free, pixel-binned, blurred (`data/20261028/otf/psf_fit.py`): **F 16.19 (long pupil axis) /
+16.89 (short axis), geometric mean 16.54**, axis ratio 0.958. **Reduced χ² 433**: a structured halo is not reproduced, and
+F correlates with blur and aberrations; the formal ±0.11 is not the uncertainty (log 20261028 §9).
+
+![2-D PSF fit, DM membrane as stop (poor fit, reduced χ² 433)](fig/psf_fit_dm_membrane.png)
+
+### 3.7 Beam diameter on graph paper
+
+Phone photos of the collimated beam on 1 mm paper, grid period from the FFT of the paper per image axis (corrects
+foreshortening), edge at 50 % of the step. Used as a check of the beam size, not as an F/# method; uncertainty not
+quantified (log 20261022 §5g, log 20261027 §12).
+
+## 4. Results by configuration
+
+### 4.1 Before the final-design moves (21-22 Oct): sphere at 660 mm
+
+- 21 Oct, DM with a 20.0 x 19.3 mm mask, KL flat held: SHS pupil 46.0-47.1 lenslets -> F/14.15-14.5 (SHSWorks count,
+  later found clipped); OpticStudio with that mask at d = 660 mm: F/13.08, i.e. "8-11 % slower" (log 20261021 §2.6;
+  **superseded** by the values below).
+- 22 Oct, flat mirror with a **circular 19.3 mm mask**: raw SHS frame, 50 % edge: **F/14.42** (tan 14.97 / sag 13.89),
+  model with the sphere radius fitted to the re-measured distances (R = 865.1 mm, inside the 862 ± 4 mm test report):
+  13.43 (13.67 / 13.20) -> **+7.4 %** (tan +9.6 %, sag +5.2 %) (log 20261024 §1). The pupil axis ratio was 1.079 vs 1.035
+  in the model.
+- The sphere was cleared as the cause: no radius reproduces both the SHS F/# and the measured focus distance
+  (log 20261022 §5d-5f).
+
+![SHS F/# (50 % edge) vs OpticStudio per plane, circular 19.3 mm mask, 22 Oct](fig/shs_vs_model_mask19p3_22oct.png)
+
+### 4.2 Final-design geometry, circular 19.3 mm mask on the flat (26 Oct)
+
+After the moves of 22-23 Oct (sphere at 603.87 mm, FARO): SHS 34.30 lenslets -> **F/19.44** (tan 20.06 / sag 18.83;
+background-robust re-analysis 19.60) vs model 17.62 -> +10.3 %; axis ratio 1.065 vs 1.035 (log 20261026 §2-3, §7). These
+were taken with the morning conjugation of the SHS collimator and are probably biased slow by a few % (3.1). A mask
+scaled from this measurement (22.9 x 21.5 mm, log 20261026 §4) is **superseded**.
+
+### 4.3 23 mm retaining ring on the flat (26-27 Oct)
+
+The 19.3 mm mask was removed; the beam was then limited by a Thorlabs retaining ring, 23 mm inner diameter. The SHS
+pupil grew by 16.3 % for a 19.2 % larger aperture, and the extra ellipticity disappeared (1.030): **the 19.3 mm mask had
+been the stop** (log 20261026 §5).
+
+| method | F/# | source |
+|---|---:|---|
+| SHS, morning conjugation (HeNe / broadband) | 16.72 / 16.68 | log 20261026 §5, §7 |
+| SHS, sharpest pupil image | 16.06 | log 20261026 §10 |
+| manual camera steps | 16.7-18.3 | log 20261026 §13 (superseded) |
+| cone scan, 30 % edge (HeNe) | 16.2 ± 0.1 | log 20261027 §3 (**superseded**) |
+| cone scan, 50 % edge (LED) | 16.27 ± 0.03 | log 20261027 §8 |
+| **cone scan + Fresnel fit (LED)** | **15.816 ± 0.003** | log 20261027 §11 |
+| OpticStudio, 23.0 mm stop | 14.78 | log 20261026 §11 |
+
+- Broadband and HeNe agree within 0.3 % on the SHS (all-reflective relay) (log 20261026 §7).
+- Cone-scan edge axis ratio: 1.034 (LED), 1.043 (HeNe) (log 20261027 §5, §8).
+- Beam just before OAP2 (HeNe, photo): **22.72 (vertical) x 21.73 mm (horizontal = plane of incidence)**, against
+  23.00 x 22.22 mm in OpticStudio: -1.2 % / -2.2 % (log 20261027 §12-13). The beam fills the ring; a beam smaller than the
+  stop does not explain the gap.
+- Masks scaled from intermediate values (22.4 x 21.7 or 22.0 mm from F/16.2; 21.9 x 21.2 or 21.5 mm from F/15.82,
+  log 20261027 §5, §11.3) are **superseded** by section 6: they assumed a mask on the mirror surface.
+
+![Raw SHS frame with the 23 mm ring and the 50 % edge outline (26 Oct, 15:04)](fig/shs_raw_ring23_50pct_edge.png)
+
+![Beam just before OAP2 on mm paper, 23 mm ring, HeNe (27 Oct)](fig/beam_photo_before_oap2.png)
+
+### 4.4 DM installed, membrane as stop (28 Oct)
+
+The DM (ALPAO DM97-25, BAX699) replaced the flat on 28 Oct; the 23 mm ring stayed on the flat, so the beam was limited
+by the DM reflecting area, **22.5 mm** (log 20261028 §7-8). DM shape: last KL flat refined on the GC1350 spot sharpness
+(sharpness x 98, mostly focus +0.11 µm and astigmatism) (log 20261028 §6-7).
+
+| method | F/# | source |
+|---|---:|---|
+| OTF cut-off, upper envelope | 15.3-16.0 | log 20261028 §7 |
+| 2-D PSF fit (poor fit) | 16.54 (16.19 / 16.89) | log 20261028 §9 |
+| cone scan, 50 % edge (halogen) | 16.19 ± 0.03 (axes 16.15 / 16.24, ratio 1.024) | log 20261028 §10 |
+| **cone scan + Fresnel fit (halogen)** | **15.859 ± 0.013** | log 20261028 §11.3 |
+| OpticStudio, 22.5 mm stop | 15.11 (14.86 / 15.38) | log 20261028 §8 |
+
+Bench vs model: **+5.0 %** (with the ring: +7.0 %). The OTF envelope is consistent with the Fresnel value; the PSF fit is
+4 % slower.
+
+![Fresnel fit of the halogen cone scan, DM membrane as stop (28 Oct)](fig/fresnel_fit_halogen_membrane.png)
+
+### 4.5 Design mask 19.7 x 20.6 mm (V x H) in front of the membrane (28 Oct)
+
+Mask as designed (minor axis 19.7 mm vertical, major 20.6 mm in the plane of reflection), but mounted 2-3 mm in front
+of the membrane on a 0.3-0.4 mm plate with straight edges (user) (log 20261028 §10).
+
+| method | F/# | axes |
+|---|---:|---|
+| cone scan, 50 % edge (fine) | 19.03 ± 0.03 | 18.21 / 19.89 (slope ratio 1.092; median image ratio 1.061) |
+| **cone scan + Fresnel fit (halogen)** | **18.086 ± 0.040** (spectrum tests 18.07-18.30) | - |
+| OpticStudio, design mask on the membrane surface | 16.89 | - |
+
+Mask / membrane ratio (Fresnel): 18.09 / 15.86 = **1.140**, against 1.118 for the mask on the membrane in the model:
+the mask stops down more than designed, and the beam is 6-9 % elliptical instead of ~1 %. Explained in section 6.
+
+![Fresnel fit of the halogen cone scan, design mask 19.7 x 20.6 mm (V x H) with standoff (28 Oct)](fig/fresnel_fit_halogen_design_mask.png)
+
+### 4.6 New mask (28-29 Oct)
+
+Size: 20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic); 20.2 x 22.8 mm in log 20261028 §11.3, 20.4 x 23.1 mm recalled earlier on 29 Oct (log 20261029 §5, §15). SHS only so
+far (log 20261028 §12-13, log 20261029 §4, §14):
+
+| | 26 Oct, flat + 23 mm ring | 28 Oct, DM + new mask | 29 Oct 14:39, new DM mount | 15:13 | **15:30, centred** | 18:44 |
+|---|---|---|---|---|---|---|
+| pupil, 50 % edge [lenslets] | 39.88 | 37.93 | 37.99 | 38.44 | **38.20** | 38.19 |
+| axes, axis ratio | 40.49 x 39.29, 1.030 | 38.06 x 37.80, **1.007** | 38.07 x 37.93 | 38.57 x 38.32 | 38.33 x 38.09 | - |
+| SHS F/# | 16.72 | 17.58 (17.52 / 17.64) | 17.55 | 17.34 | **17.45** | 17.46 |
+
+- The pupil is round, as intended (axis ratio ≤ 1.007).
+- On 29 Oct the pupil changed by up to 1.2 % between grabs although DM and mask moved together (DM centring moves,
+  section 6.4); a different clipping edge or a move of the SHS / mask is suspected, not identified (log 20261029 §4).
+  The 18:44 value was taken after the SHS was re-centred by the user (log 20261029 §14).
+- Converting the SHS value to the cone scale depends on the SHS conjugation, which was not re-checked (own scaling):
+  with the 26 Oct 15:04 pair (SHS 16.72 <-> Fresnel 15.82) **F ~16.6**; if the SHS is at its sharpest-pupil position
+  (SHS 16.06) **F ~17.3**. Target 16.89 lies inside this range. The same scaling applied to the 29 Oct values
+  (17.45) gives ~0.7 % faster numbers (own scaling). **The cone scan + Fresnel fit is needed.**
+
+![Raw SHS frame with the new mask and the 50 % edge outline (28 Oct, 16:35)](fig/shs_raw_new_mask.png)
+
+![Raw SHS frame after the new DM mount and the final centring, 50 % edge and hole shadow (29 Oct, 15:30)](fig/shs_fnumber_raw_153008.png)
+
+## 5. Bench vs model
+
+For the same stop the bench is consistently slower than OpticStudio:
+
+| stop | bench (best) | model | gap | source |
+|---|---:|---:|---:|---|
+| 19.3 mm, sphere 660 mm | 14.42 (SHS) | 13.43 | +7.4 % | log 20261024 §1 |
+| 23 mm ring | 15.82 (Fresnel) | 14.78 | **+7.0 %** | log 20261027 §11.3 |
+| 22.5 mm membrane | 15.86 (Fresnel) | 15.11 | **+5.0 %** | log 20261028 §11.3 |
+
+Earlier figures of 8-11 % (21 Oct) and ~9 % (26-27 Oct) came from biased estimators or from the SHS at a poor
+conjugation and are **superseded**.
+
+What was checked:
+- **Sphere radius and position.** With the re-measured distances (22 Oct) the radius that fits is 865.1 mm, inside the
+  test report (862 ± 4 mm) (log 20261022 §5f). After the move, holed mirror -> output focus is **905 mm** by tape vs
+  **904.3 mm** in the model (log 20261027 §10; an earlier 913 mm is superseded). The relay after the intermediate focus
+  matches the model.
+- **OAP focal length.** Model: parent R = 250 mm, off-axis 66.99 mm, reflected focal length ~134.2 mm; user: OAP surface
+  to focus 135-136 mm, i.e. ~+1 % (log 20261027 §13).
+- **Beam size before OAP2.** Photo 1.2-2.2 % smaller than the model beam (4.3, log 20261027 §12-13).
+- **Relay magnification** F_out / F_int = 2.491 in the model; the bench geometry after the intermediate focus agrees
+  with the model, but F_int was not measured on the bench.
+- Combining the differences found (own estimate, not a model run): ~2.7 % slower, F ~15.2 with the ring; measured
+  15.82 -> **~4 % unexplained** (log 20261027 §13). The least certain inputs are the OAP reference point and the photo scale.
+- The OTF envelope with the membrane (15.3-16.0) lies between the model (15.11) and the cone value (15.86): it neither
+  confirms nor excludes the gap (log 20261028 §8).
+- The gap is 7.0 % with the ring on the flat and 5.0 % with the DM membrane. A likely explanation (review, own
+  check): the beam just before OAP2 was 1.2-2.2 % smaller than the model, compatible with an **effective ring diameter
+  ~22.7 mm** instead of 23.0. Rescaling the model, 14.78 x 1.017 ≈ 15.03, the ring gap becomes **+5.2 %**, the same as
+  with the membrane. If so, ~4 % is unexplained in both configurations, and the "beam size" term already counted in the
+  2.7 % above must not be counted twice. To be closed by measuring the ring with the caliper.
+- The SHS is independent of the camera scale and of the stage (collimator focal length and lenslet pitch), and it
+  measures an even slower beam: the gap is unlikely to come from the cone-scan method alone. The AC254-050-B focal
+  length tolerance (~±1 %, and the -B coating is optimised for the NIR, not 633 nm) covers most of the 1.5 % between
+  the sharpest SHS value and the cone.
+
+For the DM mask the gap does not matter: the mask is sized from the bench measurement, not from the model (section 6).
+
+## 6. DM mask: standoff geometry and sizing
+
+### 6.1 Geometry (own geometric computation)
+
+The mask sits at a standoff t in front of the membrane on a plate of thickness d; the DM is at 15° incidence
+(log 20261028 §11.1):
+
+1. **Foreshortening.** A width H along the plane of incidence on the DM gives a beam H cos 15°. The design 19.7 x 20.6 mm (V x H)
+   on the membrane gives a 19.90 x 19.70 mm beam (ratio 1.01). Orientation as designed and as mounted.
+2. **Double pass with standoff.** The beam crosses the mask twice; in the plane of incidence the return footprint is
+   shifted by 2 t tan 15° = 0.536 t, and only the overlap passes. Perpendicular to it there is no shift.
+3. **Plate thickness.** Straight walls add to the standoff: transmitted width **H - L, with L = 2 (t + d) tan 15°**.
+4. Second-order (non-elliptical overlap, ≤ 2° clocking): < 0.3 % and ~0.001 mm. A tilt of the mask relative to the
+   membrane is not known.
+5. The footprint on the membrane, (H - L) x V, must stay inside the 22.5 mm circle with margin for centring.
+
+### 6.2 Calibration on the design-mask scan
+
+The bench scale K = F x (beam size) is taken on the vertical axis, which the standoff does not affect (log 20261028 §11.2,
+50 % edge):
+- mask: 18.21 x 19.7 = 358.7 mm; membrane: 16.15 x 22.5 = 363.3 mm; agreement 1.3 %.
+- Horizontal beam with the mask: 358.7 / 19.89 = 18.04 mm, i.e. 18.67 mm on the mask plane: **L = 1.93 mm, t + d = 3.6 mm**,
+  0.2 mm **above** the user's 2.3-3.4 mm (within the 1-2 % per-axis uncertainty).
+- With t + d = 3.4 mm: L = 1.82 mm, horizontal beam (20.6 - 1.82) cos 15° = 18.14 mm, predicted mask/membrane ratio
+  **1.170** and axis ratio **1.086**; measured 1.175 (50 % edge) and 1.061-1.073. *(Corrected 30 Oct: the 28 Oct log gave
+  1.163 / 1.076 from a horizontal beam of 18.3 mm, an arithmetic slip in an inline computation, not in `mask_size.py`;
+  found by the review.)* The standoff explains both the extra stop-down and the ellipticity; the design dimensions are
+  right for a mask on the membrane.
+- Per-axis uncertainty 1-2 %: the membrane scan gives 22.09 mm for the horizontal axis against 21.73 mm expected, and an
+  axis ratio of 1.006-1.024 against 1.035.
+
+### 6.3 Two calibrations and the chosen size
+
+Required round beam D = c K / F_t, with c the Fresnel / 50 % ratio; mask V = D, H = D / cos 15° + L, with L = 1.93 mm for
+this standoff and plate (H changes by 0.536 mm per mm of standoff). Own computation, `data/20261028/mask/mask_size.py`
+(log 20261028 §11.3):
+
+| calibration of K | K [mm] | V [mm] | H [mm] | footprint on the membrane, margin per side |
+|---|---:|---:|---:|---|
+| **design-mask scan, c = 0.950 (vertical axis)** | 340.9 | **20.2** | **22.8** | 20.9 mm, 0.8 mm |
+| membrane scan, Fresnel 15.86 x 22.11 mm mean beam | 350.7 | 20.8 | 23.4 | 21.5 mm, 0.5 mm |
+| 50 % edge, c = 1 (first size given to the mechanic) | 358.7 | 21.2 | 23.9 | 22.0 mm, 0.25 mm |
+
+- The statement of log 20261028 §10 that the 50 % estimator bias cancels in the mask/membrane ratio is **superseded**:
+  c = 0.950 on the mask scan vs 0.979 on the membrane scan (§11.3).
+- The two Fresnel calibrations differ by **2.8 %** (unresolved). With 21.2 x 23.9 mm the expected F/# would be 16.1-16.5:
+  too fast.
+- Chosen for the cut on 28 Oct: **20.2 x 22.8 mm (V x H)**, from the design-mask calibration, same standoff and plate
+  (size as cut: 20-20.5 x 22-22.5 mm, user estimate of 29 Oct, to be confirmed by the mechanic, log 20261029 §15).
+- **Revised 30 Oct (review):** that choice rests on the weakest Fresnel fit: c = 0.950 comes from the elliptical,
+  lens-shaped design mask (4.0 µm RMS, 1.2 % spectrum spread), while round stops give c = 0.972-0.979. The new mask gives
+  a round pupil, so the **membrane calibration (round stop, 1.6 µm RMS) is the more reliable a priori**. It predicts
+  F ≈ 17.4 for 20.2 x 22.8 mm; the SHS converted at the sharpest conjugation also gives ~17.3. Two indicators out of
+  three point to a mask **~3 % too small**.
+
+Expected F/# of the mask as cut (own computation, L = 1.93 mm; F_V = K / V, F_H = K / ((H - L) cos 15°), mean = K /
+sqrt(V (H - L) cos 15°)):
+
+| mask V x H [mm] | design-mask calibration (K 340.9): F_V / F_H / mean | membrane calibration (K 350.7): F_V / F_H / mean |
+|---|---|---|
+| 20.2 x 22.8 (as specified) | 16.88 / 16.91 / **16.89** | 17.36 / 17.40 / **17.38** |
+| 20.0 x 22.0 | 17.04 / 17.58 / 17.31 | 17.54 / 18.09 / 17.81 |
+| 20.25 x 22.25 | 16.83 / 17.37 / 17.10 | 17.32 / 17.87 / 17.59 |
+| 20.5 x 22.5 | 16.63 / 17.16 / 16.89 | 17.11 / 17.65 / 17.38 |
+
+- With H = 22-22.5 the pupil would be ~3 % elliptical (F_H > F_V); the SHS sees it round (axis ratio 1.006 at 15:30 on
+  29 Oct, log 20261029 §4). This suggests that the cut keeps close to the specified proportions; the mechanic's
+  measurement decides.
+- **Recommendation:** prepare **20.8 x 23.4 mm (V x H)** (membrane calibration: V = 350.7 / 16.89 = 20.76, H = 21.50 +
+  1.93 = 23.43; footprint on the membrane 21.5 mm, margin 0.5 mm per side), and cut it if the cone scan confirms F ≈ 17.4.
+
+### 6.4 Mounting and SHS check
+
+The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §12-14):
+- SHS pupil round (1.007), SHS F/17.58 (4.6).
+- Centring with the shadow of the hole of the 45° holed mirror (assumed to mark the beam axis; not verified): after a
+  DM move by the user, hole - pupil = +3.1 % / -0.7 % of the pupil (SHS x / y), ~0.63 / -0.14 mm in the beam (own
+  scaling). The plane-of-reflection axis is within the 1 % tolerance; the vertical axis is ~0.6 mm off.
+- 29 Oct: the DM went on a new mount, 0.63 mm lower; after two horizontal moves of DM + mask the hole - pupil offset
+  was **+0.6 % / +0.3 %** (15:30), within the 1 % tolerance, and +1.1 % / +0.5 % at 18:44 after the mount-stress tests
+  and re-pointing (log 20261029 §4, §14; details in report `bench_alignment`). The 28 Oct values above are superseded.
+- Hole shadow 2.4x larger than on 26 Oct (3.45 vs 1.46 lenslets), probably the different source: not investigated.
+
+## 7. Open points
+
+- **Cone scan + Fresnel fit with the new mask in the final configuration** (new DM mount done; after the holed flat is
+  re-mounted stress-free and the DM flat is final): is it F/16.89? SHS says 16.6-17.3 (cone scale, own scaling). This
+  decides whether the mask needs another cut. Still open on 29 Oct (log 20261029 §4-5).
+- **Mask dimensions**: 20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic); earlier values 20.2 x 22.8 mm (log 20261028 §11.3, size given for the cut) and
+  20.4 x 23.1 mm (recalled on 29 Oct); the mechanic gives the exact size on 30 Oct (log 20261029 §15). Needed before the
+  sizing (6.3) and the cone-scan result can be compared.
+- SHS pupil size changing between grabs on 29 Oct (37.99-38.44 lenslets, 1.2 %): cause not identified.
+- **2.8 % between the two mask calibrations** (6.3); the membrane calibration is preferred (review, 30 Oct); the cone
+  scan above decides whether to enlarge to ~20.8 x 23.4 mm (V x H).
+- **Depth of focus scan (proposed by the review):** a HeNe scan of ±3 mm around the output focus in 25-50 µm steps, peak
+  normalised to the total flux, fitted with the Debye integral of `fresnel_fit.py` at N ≲ 1 with the measured
+  apodisation and free Z5-Z11. The on-axis intensity of a uniform pupil goes as sinc²(Δz / 8λF²): first zeros at
+  Δz = ±8λF² ≈ ±1.44 mm at F/16.89, and F ∝ sqrt(Δz), so 15 µm on 2.9 mm gives 0.5 % on F. It does **not depend on
+  the camera pixel scale**, only on the stage and λ: an independent check of the unexplained ~4 %. Risks: apodisation
+  and aberrations fill the zeros; HeNe only. Can be done without moving any part (motorised stage).
+- **Exit pupil** (requirement -14 m with the field lens) not verified on the bench.
+- The target 16.89 assumes that the model ratio FL-in / FL-out (17.70 / 16.89 = 1.048) holds on the bench; with ~4 %
+  bench/model gap unexplained this is not guaranteed: verify with the field lens in.
+- **Unexplained 5-7 % bench vs model** (~4 % after the known differences): OAP focal length with a defined
+  reference point, F/# at the intermediate focus on camera 1, scale of the beam photo; why the gap is 5.0 % with
+  the membrane and 7.0 % with the ring.
+- Fresnel fit: dependence on the fit window and on the pupil-shape model; elliptical pupils (design mask: 1.2 %
+  spread between spectra); LED and halogen spectra not measured.
+- SHS collimator (AC254-050-B) focal length and conjugation: the SHS scale (±2 %) and its calibration against the
+  cone scan for the new mask.
+- Ring diameter and mask standoff/plate measured with the caliper (the per-axis calibration depends on t + d).
+- Apodization of the pupil (edge at 45-55 % of the centre with the HeNe fiber) vs the uniform ELT pupil.
+- Field lens: the final requirement (F/17.7 at 1.5 µm) has to be verified with the field lens in (HeNe: 37.7 lenslets).
+
+## 8. Sources
+
+- `logs/20261021_session.md` §2 (F/# history, OpticStudio set-up, final design §2.8-2.9)
+- `logs/20261022_session.md` §5 (SHS F/#, raw frame, sphere RoC fits, beam photos)
+- `logs/20261023_session.md` §14 (SHS threshold bias, 50 % edge)
+- `logs/20261024_session.md` §1 (SHS 50 % edge vs model)
+- `logs/20261026_session.md` §1-15 (new focus, 19.3 mm mask, 23 mm ring, SHS conjugation, manual camera steps, stage)
+- `logs/20261027_session.md` §1-15 (cone scans, estimators, Fresnel fit, focus distance, beam photo, model breakdown)
+- `logs/20261028_session.md` §1-14 (OTF, DM installed, PSF fit, halogen cone scans, standoff analysis, new mask, SHS check)
+- `logs/20261029_session.md` §4-6, §14 (SHS F/# after the new DM mount, mask size to confirm, OpticStudio WFNO of the
+  current bench); `data/20261029/zemax/README_sens.md`
+- `reports/archive/20261027_LAS_Fnumber_summary_IT.pdf` (Italian summary of 26-27 Oct; its F/16.2, ~9 % gap and
+  22.0 / 22.4 x 21.7 mm stop are superseded by this report)
+- Scripts: `data/20261026/shs_fnumber_raw.py`, `data/20261027/fn_scan.py`, `fn_scan_fit.py`, `data/20261027/fresnel/fresnel_fit.py`,
+  `data/20261028/otf/otf_analyse.py`, `psf_fit.py`, `data/20261028/mask/mask_size.py`, `data/20261029/shs_mask/`;
+  OpticStudio scripts in `data/20261021/zemax/`, `data/20261022/`, `data/20261026/zemax/`, `data/20261027/zemax/`,
+  `data/20261028/zemax/`, `data/20261029/zemax/`
+- Figures in `fig/`, copied from `data/20261022`-`data/20261029` (the 28 Oct cone-scan products are stored under
+  `data/20261027/` next to the scan scripts)

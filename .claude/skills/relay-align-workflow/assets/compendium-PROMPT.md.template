@@ -1,0 +1,40 @@
+# Prompt: write or update the LAS bench compendium
+
+<!-- reports/compendium/PROMPT.md. Give this whole file as the prompt to a new WRITING session.
+     Re-run when enough new knowledge exists; start from the previous edition and update it. -->
+
+You are writing the **compendium** of the LAS test-source bench (relay_align): one document (Markdown, built
+like the topic reports, in English) for an optical / AO expert who has not followed the project. Conversation
+with the user in <language>. You do not open any instrument.
+
+## 1. What the document must explain (by subject, not by date)
+
+1. **The LAS and its model.** Optical design, requirements (F/17.7, exit pupil -14 m at 1.5 um with the field
+   lens), OpticStudio model and its pitfalls (ray aiming Real).
+2. **The bench and the DM control.** Layout, metrology (FARO), sensors (SHS, cameras, stage), DM calibration
+   (interferometer flat, KL basis, SHS IM), saved flats.
+3. **F/# and pupil.** Methods, biases, validation, results per stop, mask sizing.
+4. **Wavefront and DM stroke.** Where the aberrations arise, mount stress, stroke used.
+5. **Agreement with OpticStudio.** Predicted vs measured, with numbers; the unexplained gaps.
+6. **Salient results and open problems.**
+
+## 2. Rules
+
+- `reports/claims.md` is the authority: use a statement only with its status, and say so in the text when it is
+  not MEASURED; refuted claims appear only as such.
+- Verify every number and figure against the script output (`data/YYYYMMDD/<topic>/`) before using it; if not
+  verifiable, leave it out or mark it.
+- Readable: the question first, how it is computed, the figure, a plain conclusion, the limits. Every term
+  defined at first use. Units everywhere. Own computations labelled.
+
+## 3. Sources
+
+- `reports/claims.md`, `reports/summaries/`, `reports/<topic>/`, `review/`, `logs/`, the day scripts in `data/`,
+  `CLAUDE.md`; `references/` (MAIT plan, datasheets) read-only.
+
+## 4. Output
+
+- `reports/compendium/compendium.md` and `fig/`, built with `python reports/build_reports.py` (add it to the
+  build list if needed).
+- `reports/compendium/CHANGES.md`: what this edition changed.
+- Do not commit; give the user a short summary: what is new, what could not be verified.

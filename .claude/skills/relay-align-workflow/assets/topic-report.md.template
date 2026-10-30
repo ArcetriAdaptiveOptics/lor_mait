@@ -1,0 +1,51 @@
+# <Topic title>
+
+*Report — status <dd Mon YYYY> · sources: session logs <dd–dd Mon YYYY> · prepared with Claude (Anthropic) from the bench logs*
+
+*<Dated correction notes, if any, e.g. "30 Oct 2026: section 6.2 rewritten, the earlier prediction did not
+reproduce (review/...)".>*
+
+<!-- reports/<topic>/<topic>.md, written by the WRITING session from the logs; figures in fig/; built with
+     python reports/build_reports.py. Every number traceable (log YYYYMMDD §n); own computations labelled. -->
+
+## 1. Summary
+
+<The question first. Then the current best values, in a table, and the pending decision. Claims: C-xx.>
+
+## 2. Target and model
+
+<Requirement; OpticStudio values (file, configuration, wavelength, stop, ray aiming Real), with log §.>
+
+## 3. Methods
+
+<How each quantity is computed: script, region, estimator, terms removed. Every term defined at first use.
+Derivations written out. Validation on a known case, or its absence stated. Known biases.>
+
+## 4. Results
+
+### 4.1 <Configuration or question, as a statement>
+
+![<what to see>](fig/<figure>.png)
+
+| quantity | value | source |
+|---|---|---|
+| ... | ... | log YYYYMMDD §n |
+
+<The conclusion of this section, plainly. Superseded values marked **superseded** with the reason.>
+
+## 5. Bench vs model
+
+| stop / case | bench | model | gap | source |
+|---|---:|---:|---:|---|
+
+<What was checked, what is unexplained.>
+
+## 6. Open points
+
+- <Each one is an action A-x in reports/claims.md.>
+
+## 7. Sources
+
+- `logs/YYYYMMDD_session.md` §n (<what>)
+- Scripts: `data/YYYYMMDD/<topic>/<script>.py`
+- Figures in `fig/`, copied from `data/YYYYMMDD/<topic>/`

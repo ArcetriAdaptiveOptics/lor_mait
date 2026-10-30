@@ -1,0 +1,47 @@
+# Plan <dd Mon YYYY>: <the question in a few words>
+
+<!-- reports/plans/YYYYMMDD_<what>.md, written before the bench session (WRITING or BENCH session). -->
+
+Session: BENCH, <who>, about <n> h. Tests claims: <C-xx, C-yy>. Actions: <A-x>.
+
+## Why
+
+<What the last session showed (log YYYYMMDD §n, C-xx), and the question this session answers. The hypotheses
+being tested and what each predicts.>
+
+## Device ownership
+
+| device | held by | note |
+|---|---|---|
+| DM BAX699 (192.168.34.112) | <dm_hold / dm_flat GUI / script> | only one holder; scripts reset it to zero on exit |
+| SHS / SHSWorks | read-only over TCP | settings and software pupil mask set by the user |
+| GC1350 (192.168.34.111) + MTS50 | <viewer / script> | Kinesis closed; Home after a power cycle |
+| Alvium (192.168.35.114) | <viewer / script> | |
+
+## Steps
+
+| step | what | DM command | settings | start state | duration |
+|---|---|---|---|---|---|
+| 0 | noise floor: ~10 SHS readings, camera background | membrane flat | ... | ... | 5 min |
+| A | <test condition> | ... | ... | ... | ... |
+| REF | <reference, same session> | ... | ... | ... | ... |
+| A | <repeat: A/B/A interleaved> | ... | ... | ... | ... |
+
+## How to judge (written before the data)
+
+- <Quantity, how it is computed (script), the threshold that decides.>
+- <What would surprise us, and the independent check then.>
+
+## Questions for the user at the start
+
+- <SHSWorks setup / software pupil mask, NDs, source, which mask is mounted.>
+
+## Risks
+
+- <What can fail (SHSWorks TCP refused, incomplete GC frames, stage not homed) and what to do.>
+
+## Commands
+
+```
+<exact commands: tools\*.bat, python data\YYYYMMDD\<topic>\<script>.py ...>
+```

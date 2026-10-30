@@ -1,0 +1,38 @@
+# Task: <the question, as a title>
+
+<!-- reports/tasks/YYYYMMDD_<topic>.md: a brief for a separate session. It must stand alone. -->
+
+Brief for a separate session (user, <dd Mon YYYY>). Role: <WRITING / analysis only; no instruments>.
+- Read `CLAUDE.md` first, then `reports/claims.md` (claims <C-xx, ...>), then this file.
+- Conversation in <language>; code and documents in English.
+
+## The goal
+
+<What the user wants, with a number if possible.>
+
+## Where things are
+
+- Code: <modules, scripts, what they do>.
+- Data: <data/YYYYMMDD/<topic>/..., run folders>; logs <logs/YYYYMMDD_session.md §n>.
+- Already measured: <claims with their numbers>.
+- Model: <OpticStudio file, configuration; work on a copy in data/<today>/zemax/>.
+
+## Questions
+
+1. <...>
+2. <...>
+
+## Method and rules
+
+- Every number from a script that re-runs on the stored data; scripts in `data/<today>/<topic>/` next to their
+  outputs, or `scripts/` if general; a test for new analysis functions.
+- Verified numbers only; own computations labelled; OpticStudio with ray aiming Real.
+- Do not open any instrument. Do not modify `data/` of earlier days, `references/`, `logs/`, `bench/`.
+- Do not touch: <files of other sessions>.
+- Validate the method on a known case before trusting it.
+- Deliverables: <script, figures, a section for reports/<topic>/..., proposed claims and history lines>.
+- Do not commit; the user (or the WRITING session) does it.
+
+## Report back
+
+In <language>, short: the answers with numbers, the proposal, what stays open.
