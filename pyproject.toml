@@ -8,7 +8,7 @@ dependencies = ["numpy", "pyyaml"]
 [project.optional-dependencies]
 test = ["pytest"]
 zemax = ["zospy>=2.1"]
-lab = ["guietta", "PyQt5", "matplotlib", "vmbpy", "pylablib", "pyft232", "pyserial"]
+lab = ["guietta", "PyQt5", "matplotlib","pylablib", "pyft232", "pyserial"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

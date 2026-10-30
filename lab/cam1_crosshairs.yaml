@@ -1,0 +1,20 @@
+# Camera 1 crosshairs, sensor pixels (origin at the sensor corner, full frame, no binning).
+# Written by relay_align.lab.cam_viewer; editable by hand.
+active: pre-DM swap 2026-10-27
+crosshairs:
+- name: KL flat 2026-10-21
+  x_px: 2224.2
+  y_px: 2405.7
+  tol_um: 100.0
+  note: Alvium G1-2040m, spot with KL flat 20261020_101158 held, data/20261021/20261021_142950_alvium_spot_flat
+    (target for the re-alignment)
+  created: '2026-10-21T14:29:57+02:00'
+  updated: '2026-10-21T14:29:57+02:00'
+- name: pre-DM swap 2026-10-27
+  x_px: 2214.8
+  y_px: 2410.3
+  tol_um: 20.0
+  note: first focus with the flat + 23 mm ring before the DM swap, 5 frames, exposure
+    183 us, data/20261027/dm_swap
+  created: '2026-10-27T17:40:27+01:00'
+  updated: '2026-10-27T17:40:27+01:00'

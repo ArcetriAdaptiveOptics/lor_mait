@@ -49,7 +49,7 @@ class Lab:
         self.calib: dict = {}                  # knob -> {target: change per step}
         self.events: list = []
         stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
-        self.log_dir = root / cfg["session"]["log_dir"] / stamp
+        self.log_dir = root / cfg["session"]["log_dir"] / stamp[:8] / stamp
         self.log_dir.mkdir(parents=True, exist_ok=True)
 
     # ---------------------------------------------------------------- log

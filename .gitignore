@@ -15,3 +15,23 @@ out/*.tmp
 
 # session logs of the guided alignment
 logs/
+
+# measurement data (images, FITS, npy, CAM2 files, photos): data/YYYYMMDD/...
+data/
+
+# Git backup policy (user, 30 Oct 2026): see CLAUDE.md "Git backup".
+# third-party inputs (manuals, datasheets, MAIT plan, Zemax models): read-only, never committed
+/references/
+
+# out/: old simulator scratch of 12 Oct. Its 23 files are already tracked, so out/ is NOT ignored here
+# (only *.tmp above); do not add new files to it.
+
+# topic reports: the HTML / PDF / *_artifact.html are rebuilt by reports/build_reports.py; keep the Markdown + fig/
+reports/*/*.html
+reports/*/*.pdf
+# frozen reports sent earlier are kept
+!reports/archive/*.pdf
+
+# reviewer scratch
+review/checks/**/*.tmp
+review/checks/**/*.part

@@ -12,7 +12,8 @@ dependencies:
   - pip
   - pip:
       - guietta          # GUI (PyQt5)
-      - vmbpy            # Allied Vision camera; needs Vimba X installed
+      # Allied Vision camera: VimbaPython from the Vimba 6 install (copy
+      # C:\Program Files\Allied Vision\Vimba_6.0\VimbaPython\Source elsewhere, then pip install it)
       - pylablib         # Thorlabs Kinesis stages
       - pyft232          # FTDI access used by pylablib for Kinesis
       - pyserial

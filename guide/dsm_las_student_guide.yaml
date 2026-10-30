@@ -43,8 +43,8 @@ steps:
       - "Field lens (EW) REMOVED from the beam, its mount left in place."
       - "Holed 45 deg mirror: DO NOT TOUCH. It is the reference of the whole bench."
       - "Pellicle beam splitter (8:92) between OAP2 and the holed mirror, at 45 deg."
-      - "Camera 1 (Manta G-419) behind the pellicle, on the manual focus slide, WITHOUT magnifier lens (it needs to see the whole 5 mm hole)."
-      - "SHS + 50 mm lens on the two motorized stages, after the final focus."
+      - "Camera 1 (Prosilica GC1350) behind the pellicle, on the manual focus slide, WITHOUT magnifier lens (it needs to see the whole 5 mm hole)."
+      - "SHS + 50 mm lens on its mount, after the final focus."
       - "HeNe fiber launcher with the variable neutral density filter set to maximum (darkest)."
     actions:
       - "Check every item above. Tighten loose post holders gently, do not over-tighten."
@@ -56,17 +56,17 @@ steps:
   - id: connect
     title: "Connect the instruments"
     why: >
-      The program needs to 'see' with camera 1 and the SHS, and to move the SHS stages.
+      The program needs to 'see' with camera 1 and the SHS (and to move the SHS stages, if installed).
       Like plugging in a microphone before singing: we check that everything answers.
     hardware:
       - "Camera 1 Ethernet cable connected, power LED on."
       - "SHSWorks running on the lab PC with TCP/IP enabled (port 29800)."
-      - "Both Kinesis stage controllers powered and connected by USB."
+      - "Only if the SHS is on the motorized stages: both Kinesis controllers powered and connected by USB."
     actions:
       - "Switch the HeNe ON (goggles on). Keep the ND filter dark."
       - "Press Measure: the program contacts each instrument."
     procedure: {type: connect}
-    goal: "Camera 1, SHS and both stages answer."
+    goal: "Camera 1 and the SHS (and the stages, if installed) answer."
 
   - id: coarse
     title: "Coarse check by eye"

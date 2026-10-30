@@ -31,6 +31,8 @@ def placement_sigma(cfg: dict) -> dict[str, float]:
 
 def build(config: Path, guide: Path, simulate: bool, seed: int | None = None):
     cfg, steps = load_yaml(config), load_yaml(guide)["steps"]
+    skip = set(cfg.get("skip_steps") or [])           # hardware not on this bench
+    steps = [s for s in steps if s["id"] not in skip]
     lm = LabModel(cfg, ROOT)
     bench = None
     if simulate:

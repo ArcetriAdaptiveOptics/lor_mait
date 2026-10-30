@@ -1,0 +1,10 @@
+﻿{
+ "file": "bench/flat_shs_20261029.fits",
+ "copied_from": "data/20261029/20261029_155552_kl_flatten/20261029_155552_flat_cmd.fits",
+ "what": "BAX699 command (97, normalised) that flattens the wavefront on the SHS: KL loop on the SHS (scripts/kl_flatten_shs.py), 26 KL modes, IM data/20261029/aberr/kl_im_shs_20261029",
+ "result": "96.6 -> 23.4 nm RMS PTT removed on the SHS, noise 18 nm (full HeNe flux, before the 16:10 attenuation)",
+ "bench_layout": "29 Oct 2026: DM BAX699 on the new (lowered) mount, mask 20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; mechanic to confirm), hole centred on the SHS at 15:30 (+0.6 / +0.3 % of the pupil), BS feeding SHS + GC, GC at stage x = 3.3 mm, attenuated HeNe",
+ "stats": "min -0.0686 ... see run.log; delta from the 28 Oct GC flat rms 0.005",
+ "how_to_use": "tools/dm_flat.bat -> Browse -> bench/flat_shs_20261029.fits, or python scripts/dm_hold.py bench/flat_shs_20261029.fits",
+ "log": "logs/20261029_session.md section 5"
+}

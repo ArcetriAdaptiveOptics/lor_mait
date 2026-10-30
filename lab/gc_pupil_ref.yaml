@@ -1,0 +1,19 @@
+# GC1350 pupil-centring reference, camera pixels (written by relay_align.lab.gc_pupil_viewer)
+time: '2026-10-28T12:09:42+01:00'
+stage_x_mm: 45.0
+stop_mm: 23.0
+edge_centre_px:
+- 802.18
+- 476.5
+illum_minus_edge_px:
+- -3.57
+- 9.3
+hole_minus_edge_px:
+- -0.58
+- -12.3
+edge_d_px: 512.68
+edge_axes_px:
+- 533.15
+- 493.0
+camera: GC1350M (02-2130A) DEV_000F3101C686 at 192.168.34.111
+note: reference written by gc_pupil_viewer (mean of the last 5 frames)

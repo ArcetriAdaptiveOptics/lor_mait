@@ -6,17 +6,22 @@ model:
   nominal: out/dsm_las_v1_align.nominal.json
 
 session:
-  log_dir: logs                             # one sub-folder per session
+  log_dir: data                             # run folders: data/YYYYMMDD/YYYYMMDD_HHMMSS_<tag> (session notes: logs/)
+
+# guide steps left out on this bench (no SHS stages, no field lens)
+skip_steps: [field_lens_check]
 
 # ---------------------------------------------------------------- instruments
 devices:
-  cam1:                                     # Allied Vision Manta G-419 behind the pellicle
+  cam1:                                     # Allied Vision Alvium G1-2040m behind the pellicle (GC1350 .34.111 until 2026-10-21)
     backend: vimba                          # vimba (vmbpy / VimbaPython, auto) | simulated
-    camera_id: null                         # null = first camera found; or its ID / IP
-    pixel_um: 5.5
+    camera_id: 192.168.35.114               # REQUIRED (ID or IP): own NIC "Ethernet 4" (192.168.35.55), direct link
+    pixel_um: 2.74                          # Sony IMX541, 4512 x 4512
     magnification: 1.0                      # set to the magnifier power if one is used
-    exposure_us: 200                        # starting exposure
-    exposure_min_us: 20
+    exposure_us: 2475                       # starting exposure (spot with the KL flat, 2026-10-21)
+    viewer_fps: 2                           # cam_viewer frame rate (full frame Mono12 = 40 MB: <= ~2.4 fps on 1 Gbit/s)
+    link_limit_MBps: 100                    # camera throughput limit (link ~118 MB/s; above it frames arrive incomplete)
+    exposure_min_us: 150
     exposure_max_us: 200000
     full_scale: 4095                        # Mono12
   cam1_slide:                               # manual focus slide under camera 1
@@ -26,14 +31,27 @@ devices:
     backend: shsworks                       # shsworks | simulated
     host: localhost
     port: 29800
-    zernike_names: [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11]   # order of SHSWorks Zernike items
-    zernike_units_to_nm: 1000               # SHSWorks coefficients in um -> nm (CHECK in SHSWorks)
+    zernike_nomenclature: iso               # SHSWorks "ISO 10110-5" (C0..C8); converted to Noll RMS (Zemax Standard)
+    zernike_sign: -1                        # SHSWorks default "Shack-Hartmann (+1)" is opposite to Zemax (Technical Manual 3.1.1.2)
+    zernike_units_to_nm: 1000               # SHSWorks coefficients in um -> nm
     intensity_field: 40                     # SHSWorks field id of the power-density map
     lenslet_pitch_mm: 0.075
     relay_lens_f_mm: 50.0
     temp_dir: C:/Users/Public/relay_align_tmp
+    timeout_s: 30                           # a hung SHSWorks becomes an error, not a frozen GUI
+  dm:                                       # ALPAO DM97-25, not yet in the guided procedure
+    serial: BAX699
+    ip: 192.168.34.112                      # must match <config_dir>/BAX699.acfg
+    forbidden_ips: [192.168.34.100]         # BAX751 of the other bench: never open it
+    sdk_dir: C:/Users/labot/alpao_sdk/Lib64 # ASDK 4.01.12 + Python 3.11 wrapper
+    config_dir: C:/Users/labot/alpao_sdk/config_hw   # config_sim = SDK simulator
+    max_cmd: 0.3                            # FIRST HW TRIAL ONLY: remove once BAX699 is verified (electronics clip at +-1)
+  fn_stage:                                 # Thorlabs MTS50/M-Z8 on a KDC101 K-Cube (USB), carries the GC1350 for the F/# scan
+    serial: "27005591"                      # KDC101 (Windows: "Brushed Motor Controller", FTDI VID 0403 PID FAF0)
+    scale: MTS50-Z8                         # pylablib stage scale: 34304 counts/mm, positions in m
+    travel_mm: 50.0
   stages:                                   # two Thorlabs KMTS50E/M in cascade (Kinesis)
-    backend: kinesis                        # kinesis (pylablib) | simulated
+    backend: none                           # kinesis (pylablib) | none (SHS on a fixed mount, as now)
     serials: ["00000000", "00000001"]       # WRITE the real serial numbers
     travel_mm: 50.0
     scale: stage                            # pylablib scale ("stage" = auto from the stage type)

@@ -36,17 +36,19 @@ class VimbaCamera:
             from vimba import Vimba as System          # Vimba 6 / VimbaPython
         self._sys = System.get_instance()
         self._sys.__enter__()
-        cams = self._sys.get_all_cameras()
-        if not cams:
-            raise RuntimeError("no Allied Vision camera found (cable? power? Vimba Viewer closed?)")
         cid = self.cfg.get("camera_id")
-        self._cam = self._sys.get_camera_by_id(cid) if cid else cams[0]
+        if not cid:                       # other benches' cameras are on the same network
+            raise RuntimeError("devices.cam1.camera_id is not set in lab_config.yaml")
+        try:
+            self._cam = self._sys.get_camera_by_id(cid)
+        except Exception as e:
+            raise RuntimeError(f"camera {cid} not found (cable? power? Vimba Viewer closed?)") from e
         self._cam.__enter__()
-        for name in ("PixelFormat",):
-            try:
-                getattr(self._cam, name).set("Mono12")
-            except Exception:
-                pass
+        # full_scale in the config assumes Mono12: never fall back silently to Mono8
+        fmt = next((f for f in self._cam.get_pixel_formats() if str(f) == "Mono12"), None)
+        if fmt is None:
+            raise RuntimeError("camera does not offer Mono12")
+        self._cam.set_pixel_format(fmt)
         self.set_exposure_us(self.cfg["exposure_us"])
         return f"camera {self._cam.get_id()} ({self._cam.get_model()})"
 
@@ -95,31 +97,65 @@ class SimCamera:
 
 # =============================================================== SHS
 class ShsWorksSensor:
-    """Optocraft SHS through SHSWorks (must be running, TCP/IP enabled)."""
+    """Optocraft SHS through SHSWorks (must be running, TCP/IP enabled).
+
+    SHSWorks "ISO 10110-5" Zernikes (Fringe, C0..C8, equal amplitude at the rim) are
+    converted to Noll/Zemax Standard RMS terms: each low-order Fringe term is one
+    Noll term divided by its normalisation, so the conversion is exact.
+    """
+
+    MEASUREMENT_FIELD = 33                        # SHS camera frame field
+
+    # Fringe index -> (SHSWorks name fragment, Noll index, Noll normalisation)
+    ISO_TO_NOLL = {0: ("Piston", 1, 1.0), 1: ("Tilt x", 2, 2.0), 2: ("Tilt y", 3, 2.0),
+                   3: ("Defocus", 4, 3 ** 0.5), 4: ("Ast. 0", 6, 6 ** 0.5),
+                   5: ("Ast. 45", 5, 6 ** 0.5), 6: ("Coma x", 8, 8 ** 0.5),
+                   7: ("Coma y", 7, 8 ** 0.5), 8: ("Sph", 11, 5 ** 0.5)}
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
         self._c = None
         self._z0 = self._nz = 0
+        self._map = {}                                # pf index -> (Noll name, factor)
 
     def open(self) -> str:
         from relay_align.lab.vendor.shsworks_tcpip import ShsClient
         self._c = ShsClient(server_port=self.cfg["port"], server_host=self.cfg["host"], quiet=True)
         self._c.connect()
+        # the vendor client waits forever: a hung SHSWorks must become an error
+        self._c._sockobj.settimeout(self.cfg.get("timeout_s", 30))
         self._z0 = self._c.get_first_zernike_index()
         self._nz = self._c.get_number_of_zernikes()
         self._c.select_pf_items(list(range(self._z0, self._z0 + self._nz)))
         names = self._c.get_pf_names()
         zn = names[self._z0:self._z0 + self._nz] if len(names) > self._z0 else names
+        if self.cfg["zernike_nomenclature"] != "iso":
+            raise ValueError("only SHSWorks 'ISO 10110-5' Zernikes are supported")
+        scale = self.cfg["zernike_units_to_nm"] * self.cfg["zernike_sign"]
+        self._map = {}
+        for k, name in enumerate(zn):
+            if k not in self.ISO_TO_NOLL:
+                continue
+            frag, noll, norm = self.ISO_TO_NOLL[k]
+            if frag not in str(name):                 # nomenclature changed in SHSWorks?
+                raise RuntimeError(f"SHSWorks Zernike #{k} is '{name}', expected '{frag}...': "
+                                   "set Zernike type ISO 10110-5 in SHSWorks")
+            self._map[self._z0 + k] = (f"Z{noll}", scale / norm)
+        if self._nz < 9:
+            raise RuntimeError(f"SHSWorks gives {self._nz} Zernikes: set degree >= 2 (9 terms)")
         return (f"SHSWorks {self._c.get_shsworks_version()}, {self._nz} Zernike items: "
                 + ", ".join(str(n) for n in zn[:12]))
 
     def zernikes_nm(self) -> dict[str, float]:
+        """Noll RMS coefficients in nm, Zemax sign convention."""
+        self._c.select_field(self.MEASUREMENT_FIELD)   # grab goes to the ACTIVE field
         self._c.grab_org()
         vals = self._c.evaluation()
-        scale = self.cfg["zernike_units_to_nm"]
-        return {name: float(vals[self._z0 + k]) * scale
-                for k, name in enumerate(self.cfg["zernike_names"][:self._nz])}
+        return {name: float(vals[i]) * f for i, (name, f) in self._map.items()}
+
+    def freerun(self) -> bool:
+        """State of 'Keep SHS in freerun' (grabs work with it on, as in plico)."""
+        return bool(self._c.get_shs_freerun_state())
 
     def intensity_map(self) -> np.ndarray:
         from relay_align.lab.vendor.read_write_big_bix import read_bix
@@ -203,11 +239,85 @@ class SimStages:
         pass
 
 
+# =============================================================== deformable mirror
+class AlpaoDM:
+    """ALPAO DM through the ASDK SWIG wrapper (Gbit interface, or the SDK simulator).
+
+    The SDK looks for <serial>.acfg in ./, ../, then $ACECFG: we point ACECFG to a
+    private folder holding only our mirror, and refuse to open it if the .acfg
+    does not name the expected IP (other DMs share the lab network).
+    """
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self._dm = None
+        self.n_act = 0
+
+    def _check_acfg(self, cfg_dir: Path) -> str:
+        serial = self.cfg["serial"]
+        for d in (Path.cwd(), Path.cwd().parent):
+            if (d / f"{serial}.acfg").exists():
+                raise RuntimeError(f"{d / serial}.acfg would shadow {cfg_dir}: remove it")
+        acfg = (cfg_dir / f"{serial}.acfg").read_text().split()
+        kv = dict(zip(acfg[::2], acfg[1::2]))
+        if kv.get("interface") == "sim":
+            return "simulated interface"
+        ip = kv.get("ip")
+        if ip in self.cfg.get("forbidden_ips", []) or ip != self.cfg["ip"]:
+            raise RuntimeError(f"{serial}.acfg points to {ip}, expected {self.cfg['ip']}: refusing")
+        return f"{kv.get('interface')} {ip}"
+
+    def open(self) -> str:
+        import importlib
+        import os
+        import sys
+        sdk = Path(self.cfg["sdk_dir"])
+        cfg_dir = Path(self.cfg["config_dir"])
+        where = self._check_acfg(cfg_dir)
+        os.environ["ACECFG"] = str(cfg_dir)
+        os.add_dll_directory(str(sdk))
+        # ASDK loads ait_<interface>.dll with a plain LoadLibrary: it needs PATH
+        os.environ["PATH"] = str(sdk) + os.pathsep + os.environ.get("PATH", "")
+        if str(sdk) not in sys.path:
+            sys.path.insert(0, str(sdk))
+        asdk = importlib.import_module(f"asdk{sys.version_info.major}{sys.version_info.minor}")
+        self._dm = asdk.DM(self.cfg["serial"])
+        self.n_act = int(self._dm.Get("NbOfActuator"))
+        if self.n_act == 0:
+            raise RuntimeError(f"{self.cfg['serial']} did not initialise (check power and network)")
+        return f"DM {self.cfg['serial']} ({where}), {self.n_act} actuators"
+
+    def get(self, name: str) -> float:
+        return float(self._dm.Get(name))
+
+    def send(self, cmd) -> None:
+        """Normalised commands, one per actuator, clipped to +-max_cmd."""
+        cmd = np.clip(np.asarray(cmd, float), -self.cfg["max_cmd"], self.cfg["max_cmd"])
+        if cmd.shape != (self.n_act,):
+            raise ValueError(f"expected {self.n_act} commands, got {cmd.shape}")
+        self._dm.Send(cmd.tolist())
+
+    def reset(self) -> None:
+        self._dm.Reset()
+
+    def close(self) -> None:
+        if self._dm is not None:
+            self._dm.Reset()
+            self._dm = None                           # the wrapper releases on deletion
+
+
+def make_dm(cfg: dict) -> AlpaoDM:
+    """The DM is kept out of make_devices until it is inserted in the bench."""
+    return AlpaoDM(cfg["devices"]["dm"])
+
+
 def make_devices(cfg: dict, bench=None) -> dict:
     """Instrument objects from the config; `bench` (SimBench) forces simulation."""
     d = cfg["devices"]
     if bench is not None:
         return {"cam1": SimCamera(d["cam1"], bench), "shs": SimShs(d["shs"], bench),
                 "stages": SimStages(d["stages"], bench)}
-    return {"cam1": VimbaCamera(d["cam1"]), "shs": ShsWorksSensor(d["shs"]),
-            "stages": KinesisStack(d["stages"])}
+    devs = {"cam1": VimbaCamera(d["cam1"]), "shs": ShsWorksSensor(d["shs"])}
+    if d["stages"]["backend"] != "none":              # SHS on a fixed mount: no stages
+        devs["stages"] = KinesisStack(d["stages"])
+    return devs

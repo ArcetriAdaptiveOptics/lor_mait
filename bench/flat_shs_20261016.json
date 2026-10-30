@@ -1,0 +1,21 @@
+{
+  "name": "flat_shs_20261016",
+  "n_act": 97,
+  "source_cmd": "logs/20261016_173102_zernike_shs_xcheck/cmd_z4z8.txt",
+  "bias": "bench/flatPosition.fits",
+  "zernike_basis": "bench/ZernikeCmd.fits",
+  "method": "IFF flat + least-squares cancel of SHS Noll Z4-Z8 using interferometer ZernikeCmd modes; tip/tilt not driven",
+  "log": "logs/20261016_173102_zernike_shs_xcheck/",
+  "session_note": "logs/20261016_iff_flat_session.md section 9",
+  "stroke": {
+    "min": -0.060478139088860836,
+    "max": 0.052088937476318445,
+    "ptv": 0.11256707656517928,
+    "rms": 0.026040963406836905,
+    "absmax": 0.060478139088860836
+  },
+  "shs_field43_rms_um": {
+    "iff_flat": 0.0685,
+    "this_flat": 0.0429
+  }
+}

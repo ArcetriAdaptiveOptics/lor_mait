@@ -44,6 +44,33 @@ def spot_stats(img: np.ndarray, pixel_um: float, magnification: float = 1.0,
     return SpotStats(True, cx * scale, cy * scale, fwhm, img.max() / full_scale, saturated)
 
 
+def spot_stats_robust(img: np.ndarray, pixel_um: float, magnification: float = 1.0,
+                      full_scale: float = 4095.0, half: int = 60, block: int = 4) -> tuple[SpotStats, dict]:
+    """spot_stats for large sensors with hot pixels: the spot is located on a block-averaged image (a single
+    hot pixel counts 1/block^2), then measured in a +-half window cleaned by a 3x3 median filter.
+
+    Returns the stats in full-frame coordinates and a dict with the window origin and the fraction of the
+    background-subtracted light of the whole frame that falls outside the window (ghosts, stray light).
+    """
+    from scipy import ndimage
+    img = np.asarray(img, dtype=float)
+    h, w = img.shape
+    hb, wb = h // block, w // block
+    small = img[:hb * block, :wb * block].reshape(hb, block, wb, block).mean(axis=(1, 3))
+    by, bx = np.unravel_index(np.argmax(ndimage.median_filter(small, 3)), small.shape)
+    cy, cx = by * block + block // 2, bx * block + block // 2
+    y0, x0 = max(cy - half, 0), max(cx - half, 0)
+    win = ndimage.median_filter(img[y0:cy + half, x0:cx + half], 3)
+    s = spot_stats(win, pixel_um, magnification, full_scale)
+    scale = pixel_um / magnification
+    sat = int(np.sum(win >= full_scale))
+    s = SpotStats(s.found, s.x_um + x0 * scale, s.y_um + y0 * scale, s.fwhm_um, win.max() / full_scale, sat)
+    bkg = np.median(small)
+    tot = np.clip(small - bkg, 0, None).sum() * block * block
+    inside = np.clip(win - bkg, 0, None).sum()
+    return s, {"window_origin_px": (x0, y0), "light_outside_window": float(1 - inside / tot) if tot > 0 else np.nan}
+
+
 @dataclass
 class PupilStats:
     found: bool
@@ -82,6 +109,12 @@ def pupil_stats(intensity: np.ndarray, threshold: float = 0.3) -> PupilStats:
     dark = dark & near
     if dark.sum() == 0:
         return PupilStats(True, diameter, np.nan, np.nan, total)
+    # the hole is the largest dark blob: isolated blanked lenslets must not bias it
+    from scipy import ndimage
+    labels, n = ndimage.label(dark)
+    if n > 1:
+        sizes = ndimage.sum(dark, labels, range(1, n + 1))
+        dark = labels == 1 + int(np.argmax(sizes))
     w = level - np.where(dark, m, level)          # darker pixels weigh more
     hx, hy = (w * xx).sum() / w.sum(), (w * yy).sum() / w.sum()
     return PupilStats(True, diameter, 100 * (hx - pcx) / diameter,
