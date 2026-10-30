@@ -1,6 +1,12 @@
 # LAS bench: layout, metrology (FARO) and alignment
 
-*Report — status 29 Oct 2026 · sources: session logs 21–29 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 30 Oct 2026 · sources: session logs 21–30 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*30 Oct 2026: the split of the astigmatism between before and after the first focus, left open in the morning, is
+answered by an interleaved A/B/A (8.1): part of the DM correction (~55 nm WF, own estimate) arises in the first relay,
+so "the first relay needs no DM correction" is refuted (register C-16 REFUTED, C-31). New 8.5: how much could be gained
+by aligning the first relay instead of using the DM (OpticStudio sensitivities, pointing-neutral pairs, sign not known;
+hypothesis C-32). "Traced to mount stress" reworded as a hypothesis (C-25) in 1 and 8.3 (log 20261030 §4, §6).*
 
 ## 1. Summary
 
@@ -9,9 +15,11 @@ The LAS (light source / test source of the MORFEO LOR WFS module, PN0) has been 
 (F/17.7 and exit pupil -14 m at 1.5 um with the field lens). The moves were set and checked with the FARO arm
 (23 Oct), the beam was re-aligned on camera 1 and the SHS, and on 28 Oct the flat mirror used during the alignment was
 replaced by the DM (ALPAO DM97-25, BAX699). On 29 Oct the DM went on a new, lower mount and was centred on the beam
-within 1 %, and the astigmatism the DM had to correct at the output was traced to **mount stress** on the 45 deg holed
-flat (and possibly the sphere's radial grub screw), not to misalignment. The field lens is not installed yet: all bench
-measurements below are without it.
+within 1 %. The astigmatism the DM has to correct at the output has two parts (30 Oct, own estimate from an
+interleaved A/B/A): ~70 nm WF arises after the first focus and is attributed to **mount stress** on the 45 deg holed flat
+(and possibly the sphere's radial grub screw), a hypothesis (register C-25); ~55 nm arises in the first relay (fiber,
+OAP1, DM, OAP2) and could in principle be removed by a fiber decentre plus a DM tilt that keeps the pointing (8.5,
+hypothesis C-32). The field lens is not installed yet: all bench measurements below are without it.
 
 | item | target / model | as built (measured) | source |
 |---|---|---|---|
@@ -22,7 +30,8 @@ measurements below are without it.
 | camera 1 (Alvium) | own NIC | 192.168.35.114 on "Ethernet 4", full-rate frames | log 20261022 §4b, log 20261023 §5 |
 | DM centring on the beam (hole shadow vs pupil on the SHS) | < 1 % of the pupil | **+0.6 % (x) / +0.3 % (y)** at 15:30 CET, 29 Oct; +1.1 % / +0.5 % at 18:44 after re-pointing (28 Oct: +3.1 % / -0.7 %, superseded) | log 20261029 §4, §14 |
 | DM mount height | - | new mount, 0.63 mm lower, installed 29 Oct (28 Oct: 0.63 mm too high) | log 20261028 §14, log 20261029 §4 |
-| astigmatism at the output, DM on the membrane flat | none from misalignments after the first focus (OpticStudio) | ~70-90 nm WF (Z6) from **mount stress** of the holed flat; ~0 when the flat was only resting | log 20261029 §6, §8, §14 |
+| astigmatism at the output, DM on the membrane flat | none from misalignments after the first focus (OpticStudio) | ~70-90 nm WF (Z6), attributed to **mount stress** of the holed flat (hypothesis); ~0 when the flat was only resting | log 20261029 §6, §8, §14 |
+| astigmatism from the first relay (DM on the membrane flat) | 0 when aligned (OpticStudio) | ~55 nm WF common to both foci (own Maréchal estimate from the A/B/A) | log 20261030 §4, §6 |
 
 Main open issues: a stress-free mount for the 45 deg holed flat (section 8), the bench output F/# being 5-7 % slower
 than OpticStudio for the same stop (see report `output_fnumber`), the field lens still to be installed, and a FARO
@@ -372,7 +381,7 @@ frame, `data/20261029/shs_mask/`); mm are own scaling to the ~20.2 mm beam (log 
 
 ![Raw SHS frame after the final DM centring: 50 % edge and hole shadow (29 Oct 2026, 15:30 CET)](fig/shs_fnumber_raw_153008.png)
 
-## 8. Astigmatism at the output: mount stress (29 Oct)
+## 8. Astigmatism at the output: mount stress and first-relay share (29-30 Oct)
 
 ### 8.1 Observation
 
@@ -380,9 +389,12 @@ With the DM on its membrane flat (Fizeau, `bench/flatPosition.fits`) the camera 
 its best PSF (SR 0.50-0.55, own pixel-integrated Airy model), while the output focus (GC1350, SR 0.32-0.50) and the SHS
 (~88-111 nm WF RMS without PTT and focus, mostly Z6 -61 to -78 nm, Z5 +19 to +63 nm) need a DM correction. **The
 aberration seemed to arise after the first focus**, common to the GC and the SHS arms (log 20261029 §5-7). *(Corrected
-30 Oct: at 18:48 the GC-optimised DM command also improved the Alvium, SR 0.69 against 0.54 with the membrane flat (log
-20261029 §14), so the split between before and after the first focus is **open**; register C-16.)* DM
-details in report `dm_calibration`.
+30 Oct: refuted.)* At 18:48 the GC-optimised DM command already improved the Alvium (SR 0.69 against 0.54, log 20261029
+§14), and an interleaved A/B/A on 30 Oct (three pairs, each camera at its best DM focus) confirmed it: with the GC flat
+instead of the membrane flat the Alvium SR goes from **0.50 ± 0.02 to 0.66 ± 0.02** and the GC SR from 0.32 ± 0.02 to
+0.72 ± 0.02 (own SR model; log 20261030 §4). Own Maréchal estimate: ~55 nm WF of the correction arises in the first
+relay, ~70 nm after the first focus (register C-16 REFUTED, C-31). Table, figure and method in report `dm_calibration`,
+section 6.5; consequences for the alignment in 8.5.
 
 ### 8.2 OpticStudio sensitivity of the current bench
 
@@ -399,8 +411,9 @@ R -862.4 mm at 603.87 mm, ray aiming Real, circular stop on the DM; `data/202610
   the DM).
 
 Hence a misalignment that produced the output astigmatism would show it on camera 1 too. In the 16:xx data it did not,
-which pointed to something not in the model (own reasoning); the 18:48 set (C_gc improves the Alvium too) weakens this
-argument, see the correction in 8.1. The mount-stress tests below remain the main evidence. A tilted plate was excluded: the beam splitters are pellicles and the
+which pointed to something not in the model (own reasoning). *(Corrected 30 Oct: the A/B/A of 8.1 shows that part of it,
+~55 nm, does show on camera 1, as the model predicts for a first-relay misalignment; the rest, ~70 nm, does not, and for
+that part the argument and the mount-stress tests below remain the evidence.)* A tilted plate was excluded: the beam splitters are pellicles and the
 attenuators sit on the detector flanges in < 2 mm beams (log 20261029 §6-7).
 
 ### 8.3 Mechanical tests with the SHS live monitor
@@ -419,8 +432,10 @@ SHS read every ~4 s (own Noll fit), DM on the membrane flat, user acting on the 
   split). The grub screw does not rotate with the glass, so its stress is not excluded by this test.
 - **Z6 went from -56 to ~0 when the holed flat was loosened** (the teflon screw was fitted between the same two monitor
   sessions, so the two changes are not separated). The fold mirror had no effect beyond the ±8-10 nm scatter.
-- Conclusion: the astigmatism the DM corrected at the output was **mount stress** (holed flat at 45 deg, and/or the
-  sphere grub screw), not alignment and not figure.
+- Conclusion of 29 Oct: the astigmatism the DM corrected at the output was **mount stress** (holed flat at 45 deg, and/or
+  the sphere grub screw), not alignment and not figure. *(Reworded 30 Oct: this is a hypothesis, register C-25: the two
+  changes were not separated and a later loosening at 17:47 left Z6 unchanged; and ~55 nm of the correction comes from
+  the first relay, 8.1, 8.5.)*
 - Loosening the holed flat moved the pointing (GC spot lost, SHS pupil shifted, Z4 -110 -> -220 nm); the user re-fixed
   the flat "with minimal stress" and re-pointed the beam on the GC target (log 20261029 §9).
 
@@ -457,10 +472,68 @@ SHS, GC1350 on the MTS50) (log 20261029 §15).
 
 ![Bench photos, 29 Oct 2026 18:49-18:53 CET](fig/photos_sheet_1849-1853.jpg)
 
+### 8.5 First-relay astigmatism: alignment instead of the DM? (30 Oct, own computation)
+
+**Question.** About 55 nm WF of the DM correction arises in the first relay (8.1). Can it be removed by aligning the
+first relay, so that the membrane flat suffices at the first focus and the DM keeps its stroke for the rest? Scripts
+`data/20261030/aberr/first_relay_gain.py` (-> `first_relay_gain.json`) and `first_relay_pairs.py`; inputs: the SHS
+interaction matrix of 29 Oct, the A/B/A of 8.1 and the OpticStudio sensitivity matrix of the current bench (8.2,
+`data/20261029/zemax/sens_now.npz`) (log 20261030 §6).
+
+**What the DM corrects today** (GC flat - membrane flat, as SHS wavefront through the interaction matrix, tip/tilt
+excluded, own Noll fit): Z4 +33, **Z5 -39, Z6 +41**, Z7 +15, Z8 -8, Z11 +20, Z15 +9 nm, residual 18 nm; astigmatism
+sqrt(Z5² + Z6²) = **57 nm WF**, coma 17 nm, spherical 20 nm. On the DM: 62 nm RMS of surface in KL modes, 49 nm without
+PTT + focus (log 20261029 §14). Since the correction is mostly astigmatism, the first-relay part (~55 nm, 8.1) is mainly
+astigmatism.
+
+**What produces first-relay astigmatism** (OpticStudio, 19.2 mm stop on the DM; per unit move; at the first focus, the
+same at the output within 0.2 %):
+
+| degree of freedom | astigmatism | camera-1 spot shift | move alone for 55 nm |
+|---|---|---|---|
+| LO fiber x / y | 542 nm per mm (Z5 / Z6) | 1000 µm per mm | 0.10 mm |
+| OAP1 x / y | 542 / 452 nm per mm | 1000 / 866 µm per mm | 0.10 / 0.12 mm |
+| OAP1 tilt ry / rx | 99 / 109 nm per mrad | ~250-268 µm per mrad | 0.55 / 0.50 mrad |
+| DM tilt ry / rx | 70 / 73 nm per mrad | ~259-268 µm per mrad | 0.78 / 0.76 mrad |
+| OAP2 tilt ry / rx | 36 nm per mrad | ~250-268 µm per mrad | 1.5 mrad |
+
+Every single move that makes astigmatism also moves the spot by 0.1-0.4 mm on camera 1, so it cannot be done alone.
+Solving for two moves per axis that give 55 nm with the camera-1 spot fixed (2 x 2 linear system on the matrix columns),
+OpticStudio also keeps the output spot and the hole shadow in place (0 µm / 0.000 mm):
+
+| astigmatism term | pair (model signs) | bench units (`lab/lab_config.yaml` knobs) |
+|---|---|---|
+| **Z5** | **LO fiber x +0.203 mm, DM tilt ry -0.785 mrad** | 20 divisions of the fiber micrometer; ~4 steps of 1/32 turn of the DM tilt screw (1.984e-4 rad per step, lever to be confirmed) |
+| **Z6** | **LO fiber y -0.203 mm, DM tilt rx -0.758 mrad** | as above |
+| Z5 / Z6, alternatives | LO fiber 0.38-0.41 mm + OAP1 tilt 1.5 mrad; OAP1 tilt 1.5-1.75 mrad + DM tilt 1.5-1.7 mrad | larger moves |
+
+In words: a decentring of the fiber against OAP1 (a field angle, which produces astigmatism in the off-axis
+parabolas), with the pointing restored by the DM tilt. In the model the fiber x and OAP1 x columns are exactly
+opposite: only their relative decentre matters.
+
+**Expected gain** (own estimates): with the first relay aligned, the membrane flat should give at the first focus what
+the GC flat gives today (Alvium SR ~0.50 -> ~0.66), and the DM would save the astigmatism part of its correction, ~57 nm
+WF on the SHS (KL2 / KL3 0.033 / 0.020 µm of surface). Together with the holed-flat stress (~44 nm of surface, 8.4,
+hypothesis C-25), the low-order correction left to the DM would be of the order of the SHS noise.
+
+**Caveats.**
+- **The sign of each move is not known.** The orientation of the SHS axes in the OpticStudio frame is not calibrated:
+  the measured Z5 / Z6 may map to the model's Z5 / Z6 with a sign change or a 45 deg swap. The pairs give the size of
+  the move, not its direction (register A-16).
+- The pairs are computed for 55 nm on **one** term. The measured correction is split between Z5 (-39 nm) and Z6
+  (+41 nm); if the first-relay part has the same proportions, each axis needs ~39-41 nm, i.e. ~0.14-0.15 mm of fiber and
+  ~0.56-0.57 mrad of DM tilt per axis (own linear scaling of the pairs). The bench test decides.
+- The 55 / 70 nm split rests on the absolute SR of the own model (F/# assumed at each focus, Alvium undersampled).
+- Deciding test (register A-17): a small A/B on the bench, fiber 0.05 mm with the DM tilt re-pointing camera 1 on its
+  crosshair, DM on the membrane flat, reading the SHS Z5 / Z6 and the Alvium SR, interleaved; then step towards the
+  sign that reduces the astigmatism.
+
 ## 9. Open points
 
 - **Stress-free mount for the 45 deg holed flat** (three-point / flexure or soft pads, screws just in contact), tightened
   while watching Z6 on the SHS; separate the sphere grub-screw contribution (log 20261029 §14).
+- **First-relay astigmatism (~55 nm WF)**: calibrate the orientation of the SHS axes in the OpticStudio frame, then the
+  A/B test of a fiber decentre + DM tilt pair (8.5; register A-16, A-17).
 - Re-check the hole centring (+1.1 % on the bench-vertical axis at 18:44) after the holed flat is re-mounted; explain the
   pupil-size changes between grabs (37.99-38.44 lenslets).
 - Target placement: SHS ~1.1 mm and camera 1 a few tenths of mm from the DM-flat focus; map the directions.
@@ -493,7 +566,10 @@ SHS, GC1350 on the MTS50) (log 20261029 §15).
 - `logs/20261028_session.md` §2-§6, §12-§14 (re-alignment, OAP-DM distances, DM installed, hole centring, DM mount)
 - `logs/20261029_session.md` §2 (operator tools), §4 (new DM mount, hole centring), §5-§8 (output astigmatism,
   OpticStudio sensitivity, mount-stress tests), §9-§13 (re-pointing, withdrawn hypotheses), §14-§15 (final state, photos)
-- `data/20261029/zemax/README_sens.md` (OpticStudio sensitivity matrix of the current bench)
+- `logs/20261030_session.md` §3 (bench state), §4 (interleaved A/B/A membrane flat vs GC flat), §6 (first-relay gain,
+  sensitivities, pointing-neutral pairs)
+- `data/20261029/zemax/README_sens.md` (OpticStudio sensitivity matrix of the current bench);
+  `data/20261030/aberr/first_relay_gain.py`, `first_relay_pairs.py`
 - `references/faro_measurement_conventions.md`
 - Earlier summary: `reports/archive/20261023_LAS_summary_20-23Oct_EN.pdf` (20-23 Oct, superseded where this report
   differs)

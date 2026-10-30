@@ -1,8 +1,14 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 30 Oct 2026 · sources: session logs 21–29 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 30 Oct 2026 (evening) · sources: session logs 21–30 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
 
-*30 Oct 2026: revised after the independent review `review/commento_report_output_fnumber.md`. Corrected: the standoff
+*30 Oct 2026, afternoon: added the depth-of-focus (phase-diversity) F/# method (3.8), validated on synthetic data and
+on the 28 Oct scan of the 23 mm ring, and its result for the current mask (4.6): **F/16.7-17.2** from the defocus rate
+(~16.9 after the bias found on the known case), 16.85 from the PSF scale, own analysis (log 20261030 §2, §5). This does
+not support the morning's "mask likely ~3 % too small": the recommendation of 1 and 6.3 is **revised** to "do not cut
+the 20.8 x 23.4 mm mask yet; the broadband cone scan with the current mask decides". Open points (7) updated.*
+
+*30 Oct 2026, morning: revised after the independent review `review/commento_report_output_fnumber.md`. Corrected: the standoff
 prediction of 6.2 (1.086 / 1.170, not 1.076 / 1.163); the choice of calibration in 6.3 (the membrane calibration is now
 preferred, F ≈ 17.4 expected); the OTF comparison (3.5, fast axis); the ring vs membrane gap (5); added an uncertainty
 budget (3.4), the depth-of-focus method (7) and the dimension convention (V x H throughout).*
@@ -30,6 +36,7 @@ Current best value for each configuration (all at the output focus, no field len
 | DM membrane 22.5 mm (no mask) | 28 Oct | cone scan + Fresnel fit, halogen | **15.86** | 15.11 | **+5.0 %** |
 | design mask 19.7 x 20.6 mm (V x H), 2-3 mm off the membrane | 28 Oct | cone scan + Fresnel fit, halogen | **18.09** | 16.89 (mask *on* the membrane) | not comparable (standoff not in the model) |
 | **new mask, 20-20.5 x 22-22.5 mm (user estimate; to be confirmed), same standoff** | 28-29 Oct | SHS, 50 % edge | **17.34-17.58 (SHS scale)**, 17.45 after the final centring; 16.6-17.3 on the cone scale (own scaling of 17.58) | 17.71 for a 19.2 mm / 16.89 for a 20.135 mm circular stop on the DM | not comparable (mask shape and standoff not in the model) |
+| same, DM on the GC flat | 30 Oct | depth of focus, HeNe (own analysis, 3.8) | **16.72-17.17** from the defocus rate (~16.9 after the known-case bias); 16.85 from the PSF scale | as above | as above |
 
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
@@ -53,10 +60,17 @@ Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical
   was recalled earlier on 29 Oct (log 20261029 §5, §15).
 - 29 Oct, new DM mount and centring: SHS F/17.55 -> 17.34 -> 17.45 between grabs, 17.46 at the end of the day; the
   pupil size changed by up to 1.2 % with DM + mask moved together, cause not identified (log 20261029 §4, §14).
-- **Pending:** cone scan + Fresnel fit with the new mask in the final configuration, to decide whether it is at F/16.89
-  and whether the mask needs another cut. The two bench calibrations used for the sizing differ by 2.8 %; the more
-  reliable one (membrane, round stop) predicts **F ≈ 17.4** for the mask as specified and 17.4-17.8 for the mask as
-  estimated by the user, i.e. **likely ~3 % too small**: a 20.8 x 23.4 mm (V x H) mask should be prepared (6.3).
+- 30 Oct, a new and independent method: the **depth of focus** of the HeNe spot along the stage (a phase-diversity
+  fit of 121 through-focus images, section 3.8) gives, for the current mask, **F/16.72** with a free Gaussian pupil
+  apodisation and **F/17.17** with the apodisation measured on the SHS; the PSF size gives 16.85. On the 28 Oct
+  scan of the 23 mm ring, a case where the cone scan gives 15.82, the same fit came out 1.1 % fast; correcting for it
+  gives **~16.9** (own analysis, log 20261030 §2, §5). Its main systematic, the apodisation model, is ~3-6 %.
+- **Pending:** the cone scan + Fresnel fit with the new mask, to decide whether it is at F/16.89 and whether the mask
+  needs another cut. The indicators disagree: the membrane calibration of the sizing predicts **F ≈ 17.4** for the
+  mask as specified (17.4-17.8 as estimated by the user), i.e. ~3 % too slow, while the depth of focus points to
+  **~16.7-17.2**, near the target. *(Revised 30 Oct afternoon: the morning recommendation "likely ~3 % too small,
+  prepare a 20.8 x 23.4 mm mask" is withdrawn.)* **Do not cut the 20.8 x 23.4 mm (V x H) mask yet**; the broadband cone
+  scan with the current mask decides (it needs the ODs removed and the cameras refocused) (6.3).
 
 ## 2. Target and model
 
@@ -249,6 +263,83 @@ Phone photos of the collimated beam on 1 mm paper, grid period from the FFT of t
 foreshortening), edge at 50 % of the step. Used as a check of the beam size, not as an F/# method; uncertainty not
 quantified (log 20261022 §5g, log 20261027 §12).
 
+### 3.8 Depth of focus / phase diversity (30 Oct, own analysis)
+
+*New on 30 Oct (proposal of the external review, action A-7; register C-34).* Script
+`data/20261030/dof/dof_fit.py` (log 20261030 §2, §5).
+
+**Question.** Can the F/# be measured in a way that does not use the camera pixel size nor the beam edge? The
+cone scan (3.3-3.4) measures the growth of the beam *size* along the stage, so it relies on the pixel pitch and on an
+edge model. The depth of focus measures how fast the PSF *defocuses* along the stage, which depends only on the stage
+scale and on the wavelength λ.
+
+**Principle.** Consider a converging beam of F-number F (marginal-ray half-angle θ, tan θ = 1/(2F)) and a detector a
+distance Δz = z - z0 from the best focus z0 along the axis. To lowest (paraxial) order the detector sees the wave
+converging to a point Δz away, i.e. a wavefront error that grows with the square of the normalised pupil radius ρ
+(0 ≤ ρ ≤ 1): W(ρ) = Δz (1 - cos θ_ρ) ≈ Δz θ_ρ² / 2, with θ_ρ = ρ θ ≈ ρ / (2F). Hence
+
+W(ρ) = Δz ρ² / (8 F²).
+
+The Noll defocus term is Z4 = sqrt(3) (2ρ² - 1), so ρ² = 1/2 + Z4 / (2 sqrt(3)); the constant 1/2 is piston, and the
+RMS defocus coefficient (Noll, units of length) is
+
+a4 = (z - z0) / (16 sqrt(3) F²).
+
+A stack of images at known stage positions z therefore fixes F through the *rate* da4/dz = 1 / (16 sqrt(3) F²). The
+PSF model also needs the image scale on the sensor, λF / (pixel pitch); the fit keeps the two F apart:
+- **F_def**: the F/# in the defocus law above; depends on the stage scale and λ only, not on the 4.65 µm pixel;
+- **F_scale**: the F/# that sets the size of the PSF on the pixels; depends on the pixel pitch, like the cone scan.
+
+Their agreement checks the pixel scale; a disagreement points to the model (apodisation, aberrations).
+
+**Model** (own, as the PSF fit of 3.6): monochromatic PSF (632.8 nm) of an elliptical pupil (axis ratio q, angle θ) with
+central obscuration ε and an amplitude apodisation, static Noll Z5-Z11 plus the defocus a4(z) of each position,
+computed by a matrix Fourier transform on a 3x oversampled grid, binned to the pixels and blurred by a Gaussian. Per
+image: centre, scale and background free; global: F_def, F_scale, z0, q, θ, ε, the apodisation, Z5-Z11, blur. Weighted
+least squares on a ±HW px window around the spot; the sign of the defocus relative to the stage direction is tried both
+ways. Apodisation: either a Gaussian amplitude exp(-ρ²/w²) (edge intensity exp(-2/w²)) with w free or fixed, or
+(option `--pupil`, 30 Oct) the amplitude measured on the SHS power-density map (field 40), an even polynomial in ρ
+fitted over 0.2-0.95 of the pupil radius.
+
+**Validation** (log 20261030 §2):
+1. Synthetic stack from the model, F = 15.82, with noise: F_def 15.806 ± 0.009, F_scale 15.812 ± 0.011, all pupil and
+   aberration parameters recovered. The fit is unbiased when the model is right.
+2. Known case: the HeNe through-focus scan of 28 Oct (`data/20261028/otf/focus_flux_115218`, flat mirror + 23 mm
+   ring, the configuration in which the LED cone scan + Fresnel fit gave 15.82, 4.3). F = geometric mean of the two
+   pupil axes:
+
+| variant | F_def | F_scale | reduced χ² |
+|---|---:|---:|---:|
+| reference: Gaussian apodisation free (w → 0.87), window ±28 px, positions 2.2-5.4 mm | 15.65 | 16.20 | 3.4 |
+| window ±24 px / ±34 px | 15.65 / 15.59 | 16.20 / 16.12 | 4.4 / 3.0 |
+| positions 2.6-5.0 mm | 15.78 | 16.07 | 2.3 |
+| apodisation fixed at the SHS value (w = 1.7, edge intensity 0.5) | **16.66** | 16.36 | 3.9 |
+
+- With the apodisation free, window and range move F_def by < 1 % (15.59-15.78, i.e. -1.4 to -0.3 % from 15.82);
+  the reference variant is **-1.1 %** from the cone value.
+- **The apodisation model moves F_def by ~6 %** (15.65 -> 16.66). An apodised pupil behaves partly like a Gaussian
+  beam, whose depth of focus is longer than that of a uniform pupil, so a stronger apodisation in the model is
+  compensated by a faster F_def.
+- The free fit wants a much stronger apodisation (w 0.87: edge intensity ~0.07 of the centre, own arithmetic) than
+  the SHS shows (edge 0.45-0.55, 3.1). Which one is right is not known until the measured pupil profile of that
+  configuration is used (A-18).
+- F_scale is 1.6-3.4 % slower than the cone value on this case.
+
+![Depth-of-focus fit of the 28 Oct HeNe scan (23 mm ring, known case): peak / flux vs stage position, data and model, and data | model images at six positions](fig/dof_fit_focus_flux_115218.png)
+
+The figure shows the peak fraction (peak / flux in the window) against the stage position, with the model, and the
+images at six positions next to the model: the model follows the through-focus change of the astigmatic spot; the
+reduced χ² of 3.4 says that it does not reproduce every detail (fringes from dust, halo).
+
+**Limits.**
+- Main systematic: the **pupil apodisation model, ~3-6 %** (6 % between free and SHS-like apodisation on the known case;
+  ~3 % between the free and the measured SHS apodisation on 30 Oct, 4.6). Statistical errors ~0.1 %.
+- The known-case bias (-1.1 %) was found with a different stop (23 mm ring on the flat) and only for the
+  free-apodisation variant; with the apodisation fixed at the SHS value the known case came out +5.3 % slow (16.66 vs
+  15.82, own arithmetic).
+- HeNe only (coherent fringes from dust are not in the model); a validation on a lens with a calibrated iris is still
+  missing (A-7).
+
 ## 4. Results by configuration
 
 ### 4.1 Before the final-design moves (21-22 Oct): sphere at 660 mm
@@ -359,6 +450,36 @@ far (log 20261028 §12-13, log 20261029 §4, §14):
 
 ![Raw SHS frame after the new DM mount and the final centring, 50 % edge and hole shadow (29 Oct, 15:30)](fig/shs_fnumber_raw_153008.png)
 
+**Depth of focus with the current mask (30 Oct, own analysis; method 3.8).** Acquisition (log 20261030 §5;
+`data/20261030/dof/dof_acquire.py` -> `dof_130706/`): DM held on the GC flat `bench/flat_gc_20261029.fits`; attenuated
+HeNe (OD3 on the GC flange), no part moved; GC1350 on the MTS50 from x = 0.30 to 6.30 mm in 50 µm steps (121 positions),
+exposure set for a 0.4-0.8 peak, mean of 5 frames, background- and smear-free ±64 px crops, no saturation. The SHS
+power-density map was saved at the start for the pupil apodisation; SHS Zernikes then Z4 +42, Z5 -47, Z6 +33, Z8 -32 nm.
+Peak / flux maximum 0.109 at x = 3.3 mm (28 Oct, uncorrected DM: 0.078). Fit on x = 1.4-5.3 mm, every second position
+(40 images), window ±28 px:
+
+| pupil apodisation | F_def (geometric mean; long / short axis) | F_scale (geometric mean) | q | reduced χ² |
+|---|---|---:|---:|---:|
+| Gaussian, free (w 1.04: edge intensity 0.16) | **16.72** (16.72 / 16.72) | 16.85 | 1.00 | 3.7 |
+| measured on the SHS (edge intensity 0.30) | **17.17** (16.78 / 17.55) | 16.85 | 0.956 | 3.9 |
+
+- **F/# of the current mask from the depth of focus: 16.7-17.2; from the PSF scale: 16.85** (log 20261030 §5).
+  Correcting the free-apodisation value by the -1.1 % of the known case gives **~16.9** (own arithmetic).
+- Residual aberration fitted at the output with the GC flat: Z5 -0.058 waves (~37 nm), Z10 +0.018, others ≤ 0.02 waves.
+- Comparison: target 16.89; SHS 17.45, i.e. 16.6-17.3 on the cone scale (own scaling, above); membrane calibration of
+  6.3: 17.4-17.8 for the mask as estimated by the user. **The depth of focus does not support "the mask is ~3 % too
+  small"**; it is consistent with the target and with the lower half of the SHS range.
+- Limits: the apodisation systematic (3.8) is as large as the difference being judged; with the measured SHS
+  apodisation the fit makes the pupil 4.4 % elliptical (q 0.956) while the SHS sees it round (≤ 1.007), a sign that the
+  pupil model is not yet right; with the apodisation fixed at the SHS value the known case was +5.3 % slow, which,
+  applied here, would give ~16.3 (own arithmetic). Every variant gives ≤ 17.2, below the 17.4 of the membrane
+  calibration.
+
+![Depth-of-focus fit with the current mask, DM on the GC flat, measured SHS apodisation (30 Oct): peak / flux vs stage position and data | model images](fig/dof_fit_dof_130706_pupilSHS.png)
+
+The model follows the peak-fraction curve across the 3.9 mm fitted range and reproduces the shape of the spot from
+x = 1.4 to 5.3 mm (residual astigmatism Z5 visible as the tilted elongation on both sides of focus).
+
 ## 5. Bench vs model
 
 For the same stop the bench is consistently slower than OpticStudio:
@@ -452,8 +573,15 @@ this standoff and plate (H changes by 0.536 mm per mm of standoff). Own computat
   a round pupil, so the **membrane calibration (round stop, 1.6 µm RMS) is the more reliable a priori**. It predicts
   F ≈ 17.4 for 20.2 x 22.8 mm; the SHS converted at the sharpest conjugation also gives ~17.3. Two indicators out of
   three point to a mask **~3 % too small**.
+- **Revised 30 Oct afternoon (depth of focus):** a fourth, independent indicator, the depth of focus measured with the
+  current mask (4.6, method 3.8), gives 16.7-17.2 (~16.9 after the known-case bias) and the PSF scale 16.85, own
+  analysis (log 20261030 §5). It **disagrees** with the membrane calibration (17.4) and agrees with the design-mask
+  calibration and with the target. The "~3 % too small" of the morning is therefore not established; the indicators
+  disagree by ~3 %, which is the size of the systematics of each (calibration 2.8 %, depth-of-focus apodisation 3-6 %,
+  SHS scale ±2 %).
 
-Expected F/# of the mask as cut (own computation, L = 1.93 mm; F_V = K / V, F_H = K / ((H - L) cos 15°), mean = K /
+Expected F/# of the mask as cut (still useful to read the cone-scan result once the mask size is measured; the
+membrane-calibration column is the one the depth of focus of 30 Oct disagrees with; own computation, L = 1.93 mm; F_V = K / V, F_H = K / ((H - L) cos 15°), mean = K /
 sqrt(V (H - L) cos 15°)):
 
 | mask V x H [mm] | design-mask calibration (K 340.9): F_V / F_H / mean | membrane calibration (K 350.7): F_V / F_H / mean |
@@ -466,8 +594,11 @@ sqrt(V (H - L) cos 15°)):
 - With H = 22-22.5 the pupil would be ~3 % elliptical (F_H > F_V); the SHS sees it round (axis ratio 1.006 at 15:30 on
   29 Oct, log 20261029 §4). This suggests that the cut keeps close to the specified proportions; the mechanic's
   measurement decides.
-- **Recommendation:** prepare **20.8 x 23.4 mm (V x H)** (membrane calibration: V = 350.7 / 16.89 = 20.76, H = 21.50 +
-  1.93 = 23.43; footprint on the membrane 21.5 mm, margin 0.5 mm per side), and cut it if the cone scan confirms F ≈ 17.4.
+- **Recommendation (revised 30 Oct afternoon):** **do not cut the 20.8 x 23.4 mm (V x H) mask yet.** The broadband cone
+  scan + Fresnel fit with the current mask decides (it needs the ODs removed and the cameras refocused; A-19 in the
+  register). If it gives F ≈ 17.4, the 20.8 x 23.4 mm size (membrane calibration: V = 350.7 / 16.89 = 20.76, H = 21.50 +
+  1.93 = 23.43; footprint on the membrane 21.5 mm, margin 0.5 mm per side) is the one to cut; if it gives ~16.9, the
+  current mask stays. *(The morning version said "prepare 20.8 x 23.4 mm"; withdrawn after the depth-of-focus result.)*
 
 ### 6.4 Mounting and SHS check
 
@@ -484,20 +615,22 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 ## 7. Open points
 
 - **Cone scan + Fresnel fit with the new mask in the final configuration** (new DM mount done; after the holed flat is
-  re-mounted stress-free and the DM flat is final): is it F/16.89? SHS says 16.6-17.3 (cone scale, own scaling). This
-  decides whether the mask needs another cut. Still open on 29 Oct (log 20261029 §4-5).
+  re-mounted stress-free and the DM flat is final): is it F/16.89? SHS says 16.6-17.3 (cone scale, own scaling), the
+  depth of focus 16.7-17.2 (30 Oct). This decides whether the mask needs another cut. A broadband cone scan with the
+  current mask can be done before the re-mount (ODs removed, cameras refocused). Still open on 30 Oct (log 20261030 §5).
 - **Mask dimensions**: 20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic); earlier values 20.2 x 22.8 mm (log 20261028 §11.3, size given for the cut) and
   20.4 x 23.1 mm (recalled on 29 Oct); the mechanic gives the exact size on 30 Oct (log 20261029 §15). Needed before the
   sizing (6.3) and the cone-scan result can be compared.
 - SHS pupil size changing between grabs on 29 Oct (37.99-38.44 lenslets, 1.2 %): cause not identified.
-- **2.8 % between the two mask calibrations** (6.3); the membrane calibration is preferred (review, 30 Oct); the cone
-  scan above decides whether to enlarge to ~20.8 x 23.4 mm (V x H).
-- **Depth of focus scan (proposed by the review):** a HeNe scan of ±3 mm around the output focus in 25-50 µm steps, peak
-  normalised to the total flux, fitted with the Debye integral of `fresnel_fit.py` at N ≲ 1 with the measured
-  apodisation and free Z5-Z11. The on-axis intensity of a uniform pupil goes as sinc²(Δz / 8λF²): first zeros at
-  Δz = ±8λF² ≈ ±1.44 mm at F/16.89, and F ∝ sqrt(Δz), so 15 µm on 2.9 mm gives 0.5 % on F. It does **not depend on
-  the camera pixel scale**, only on the stage and λ: an independent check of the unexplained ~4 %. Risks: apodisation
-  and aberrations fill the zeros; HeNe only. Can be done without moving any part (motorised stage).
+- **2.8 % between the two mask calibrations** (6.3); the membrane calibration was preferred in the morning of 30 Oct
+  (review), but the depth of focus of the afternoon disagrees with it (4.6); the cone scan above decides whether to
+  enlarge to ~20.8 x 23.4 mm (V x H). Do not cut before it.
+- **Depth of focus (proposed by the review; done 30 Oct, 3.8, 4.6):** method built and tested, stack taken with the
+  current mask. Open: the pupil apodisation (~3-6 % on F): measure the pupil intensity profile properly and redo the
+  28 Oct known case with the measured apodisation of the 26-27 Oct ring configuration; a test on a lens with a
+  calibrated iris. As the review noted, F_def does not depend on the camera pixel, so once the apodisation is settled it
+  is an independent check of the unexplained ~4 % (on the known case it agrees with the cone within ~1 % with free
+  apodisation).
 - **Exit pupil** (requirement -14 m with the field lens) not verified on the bench.
 - The target 16.89 assumes that the model ratio FL-in / FL-out (17.70 / 16.89 = 1.048) holds on the bench; with ~4 %
   bench/model gap unexplained this is not guaranteed: verify with the field lens in.
@@ -523,11 +656,14 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 - `logs/20261028_session.md` §1-14 (OTF, DM installed, PSF fit, halogen cone scans, standoff analysis, new mask, SHS check)
 - `logs/20261029_session.md` §4-6, §14 (SHS F/# after the new DM mount, mask size to confirm, OpticStudio WFNO of the
   current bench); `data/20261029/zemax/README_sens.md`
+- `logs/20261030_session.md` §1 (review answers), §2 (depth-of-focus method, synthetic test, 28 Oct known case), §5
+  (through-focus stack with the current mask and its fit)
 - `reports/archive/20261027_LAS_Fnumber_summary_IT.pdf` (Italian summary of 26-27 Oct; its F/16.2, ~9 % gap and
   22.0 / 22.4 x 21.7 mm stop are superseded by this report)
 - Scripts: `data/20261026/shs_fnumber_raw.py`, `data/20261027/fn_scan.py`, `fn_scan_fit.py`, `data/20261027/fresnel/fresnel_fit.py`,
-  `data/20261028/otf/otf_analyse.py`, `psf_fit.py`, `data/20261028/mask/mask_size.py`, `data/20261029/shs_mask/`;
+  `data/20261028/otf/otf_analyse.py`, `psf_fit.py`, `data/20261028/mask/mask_size.py`, `data/20261029/shs_mask/`,
+  `data/20261030/dof/dof_acquire.py`, `dof_fit.py` (outputs `dof_fit_*.json` / `.png` next to it);
   OpticStudio scripts in `data/20261021/zemax/`, `data/20261022/`, `data/20261026/zemax/`, `data/20261027/zemax/`,
   `data/20261028/zemax/`, `data/20261029/zemax/`
-- Figures in `fig/`, copied from `data/20261022`-`data/20261029` (the 28 Oct cone-scan products are stored under
+- Figures in `fig/`, copied from `data/20261022`-`data/20261030` (the 28 Oct cone-scan products are stored under
   `data/20261027/` next to the scan scripts)

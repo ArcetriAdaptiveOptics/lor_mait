@@ -45,7 +45,7 @@ The repository is split by what a file *is*. Decide by this table before writing
    Index and topic list: `reports/README.md`.
 8. **End of each working day** (standing request of the user, 28 Oct 2026): fold the day's log into the topic reports
    (new results, superseded values marked) and into `reports/claims.md` (new claims, history lines, actions), rebuild
-   the HTML and PDF of every report that changed (`python reports/build_reports.py`), publish them as artifacts, send
+   the HTML and PDF of every report that changed (`python reports/build_reports.py`, run from PowerShell: from Git Bash Edge silently writes no PDF), publish them as artifacts, send
    the user the links, then the git backup commit (below).
 9. **Moving or renaming** files: update every reference (logs, reports, scripts). Run folders in use by a running
    process (e.g. a `dm_hold` watching its STOP file) are not moved until the process ends.

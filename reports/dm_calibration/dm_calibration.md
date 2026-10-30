@@ -1,5 +1,10 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 29 Oct 2026 · sources: session logs 14–29 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 30 Oct 2026 · sources: session logs 14–30 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*30 Oct 2026: the question left open in the morning (does the first focus need a DM correction?) is answered by an
+interleaved A/B/A of the membrane flat and the GC flat (6.5): the GC flat is better at both foci, so the 29 Oct statement
+"the first relay needs no DM correction" is refuted (register C-16 REFUTED, C-31). "Traced to mount stress" reworded as
+a hypothesis (C-25). Pointer to the first-relay alignment analysis added in 6.6 (log 20261030 §4, §6).*
 
 ## 1. Summary
 
@@ -13,8 +18,8 @@ The ALPAO DM97-25 BAX699 was inserted in the pupil of the DSM_LAS relay on 14 Oc
 - **DM re-installed in the modified relay on 28 Oct**: the 20 Oct KL flat was a poor starting point (sharpness S = 0.00026); a focal-plane sharpness optimisation on the GC1350 over 7 KL modes gave S = 0.025 and an Airy core with the first ring, mostly by adding focus (+0.11 µm RMS) and astigmatism (log 20261028 §6, §7).
 - **KL basis units** (29 Oct): `KLCmd_1um.fits` = 1 µm RMS of DM **surface** (the SHS sees 1.6–1.8 µm RMS WF per µm of KL; own inference, log 20261029 §5).
 - **SHS flatten in the new relay** (29 Oct, new SHS KL IM, 26 modes): **96.6 → 23.4 nm RMS** (PTT removed), saved as `bench/flat_shs_20261029.fits` (log 20261029 §5, §6).
-- **Where the DM correction is needed is not settled** *(corrected 30 Oct: the 29 Oct wording "the first focus is best with the membrane flat" is contradicted by the final 18:48 set, where C_gc gave the Alvium SR 0.69 against 0.54 with the membrane flat; register C-16, OPEN)*. Most of the non-focus correction is needed at the output focus, and ~2/3 of it was traced to mount stress on the 45° holed flat (~51 → ~17 nm RMS of surface if removed, own computation; log 20261029 §5–8, §14).
-- **Best compromise at the end of 29 Oct**: GC-sharpness flat `bench/flat_gc_20261029.fits`, Alvium SR 0.69 / GC SR 0.73, only 62 nm RMS surface of KL stroke relative to the membrane flat (49 nm without PTT + focus), max Δcmd 0.032 (log 20261029 §14). The 28 Oct sharpness command (section 6.3) is superseded.
+- **Where the DM correction is needed** *(corrected 30 Oct: the 29 Oct wording "the first focus is best with the membrane flat" is refuted)*. In an interleaved A/B/A on 30 Oct the GC flat beat the membrane flat at **both** foci in all three pairs: Alvium (first focus) SR **0.50 ± 0.02 → 0.66 ± 0.02**, GC (output) **0.32 ± 0.02 → 0.72 ± 0.02** (own SR model; log 20261030 §4). Own Maréchal split: of the ~90 nm WF the GC flat removes at the output, ~55 nm (mostly astigmatism) arises in the first relay and ~70 nm after the first focus (register C-31). Most of the after-focus part is attributed to mount stress on the 45° holed flat, a hypothesis not yet separated from a sphere screw change (C-25); removing it would cut the non-focus correction from ~51 to ~17 nm RMS of surface (own computation; log 20261029 §5–8, §14).
+- **Best compromise at the end of 29 Oct, confirmed on 30 Oct (A/B/A)**: GC-sharpness flat `bench/flat_gc_20261029.fits`, Alvium SR 0.69 / GC SR 0.73, only 62 nm RMS surface of KL stroke relative to the membrane flat (49 nm without PTT + focus), max Δcmd 0.032 (log 20261029 §14). The 28 Oct sharpness command (section 6.3) is superseded.
 
 | DM state | Date | SHS field 43 RMS | PTT-removed fixed-mask RMS | max abs command | Source |
 |---|---|---|---|---|---|
@@ -185,6 +190,15 @@ Reading:
 
 ![Z4 vs mean room temperature, night (+29 nm/K, r = 0.64) and day (no correlation)](fig/stability_z4_vs_temperature.png)
 
+**New relay, 30 Oct (one hour, GC flat held)** (log 20261030 §7): `scripts/flat_stability_shs.py` with no SHSWorks setup loaded and no automatic re-flatten, 120 samples every 30 s.
+- Field 43 = **101 ± 9 nm**, no drift (-1.4 nm/h). The level includes the uncorrected part (holed-flat stress, GC-vs-SHS non-common astigmatism, section 6.5).
+- Z4 and Z5 drift by about **-12 / +12 nm/h**, significant over the hour (slope error ~3 nm/h, own fit). Consistent with the settling after the power-on seen in the A/B/A of the same day.
+- **The noise per sample is ~10 nm, against 2.6 nm on 20 Oct.** Probable cause: the attenuated HeNe leaves little light on the SHS.
+- The Thor (192.168.34.134) answered only in the last 8 minutes (24.53-24.55 °C): no temperature correlation in this run.
+- A day / night run with full flux on the SHS is still to be done.
+
+![Stability of the GC flat, 30 Oct](fig/stability_20261030.png)
+
 ## 6. DM in the modified relay (28–29 Oct)
 
 Between 21 and 27 Oct the relay was re-aligned towards the F/17.7 design with a flat mirror (and a 23 mm ring) in the DM position (log 20261028 header). On 28 Oct the DM was put back.
@@ -237,8 +251,8 @@ Method (own design, `data/20261029/aberr/`; log 20261029 §5): the DM shape is c
 | **C_gc** | 73 | +34 / −32 / +8 / +28 | **0.69** | **0.73** | 18:48, §14 |
 
 Readings (log 20261029 §5–7, §13–14):
-- *(Corrected 30 Oct.)* At 16:05-16:30 the Alvium was best with the membrane flat, which suggested that the first relay (fiber, OAP1, DM, OAP2) needs no DM correction. The final set at 18:48 contradicts it: C_gc gives the Alvium SR 0.69 against 0.54 with the membrane flat (same bench state, best DM focus for each). **Open** (register C-16): part of the correction may also help the first focus. The non-focus correction (~90 nm WF, mostly astigmatism Z6) arises after the first focus and is common to GC and SHS; a further ~45 nm (mostly Z6) differs between GC and SHS (C_gc vs C_shs on the SHS), probably in the SHS arm.
-- The OpticStudio sensitivity matrix gives no astigmatism from misalignments after the first focus; the mechanical tests traced it to **mount stress on the 45° holed flat** (report `bench_alignment`, section 8).
+- *(Corrected 30 Oct.)* At 16:05-16:30 the Alvium was best with the membrane flat, which suggested that the first relay (fiber, OAP1, DM, OAP2) needs no DM correction. The final set at 18:48 contradicted it (C_gc: Alvium SR 0.69 against 0.54), and the interleaved A/B/A of 30 Oct below **refutes** it (register C-16 REFUTED). The non-focus correction (~90 nm WF at the output, mostly astigmatism) is common to GC and SHS; a further ~45 nm (mostly Z6) differs between GC and SHS (C_gc vs C_shs on the SHS), probably in the SHS arm (C-20).
+- The OpticStudio sensitivity matrix gives no astigmatism from misalignments after the first focus; the mechanical tests point to **mount stress on the 45° holed flat** for the after-focus part, a hypothesis (C-25; report `bench_alignment`, section 8).
 - At 18:48 C_shs no longer flattens the SHS (Z5 +51): the bench changed after 15:55 (teflon screw on the sphere, holed flat re-fixed, re-pointing). **C_gc is the best compromise** now. A new SHS flat is needed after the holed flat is re-mounted.
 - Values taken with the flux reduced (16:11, SHS noise 74–84 nm) and with the modified SHSWorks software pupil mask (17:44–18:37, ~370 nm on any command) are not used for absolute SHS numbers (log 20261029 §6, §12–13).
 
@@ -249,6 +263,39 @@ Readings (log 20261029 §5–7, §13–14):
 ![GC1350 sharpness scans from the SHS flat, S vs KL amplitude, 2 iterations](fig/fig_gc_sharpness.png)
 
 ![Bench state at 18:50: the three commands on all sensors](fig/fig_bench_state_1850.png)
+
+**Interleaved A/B/A, membrane flat vs GC flat (30 Oct, 13:03-13:06)** (log 20261030 §4; action A-4). Question: does the
+GC flat also improve the first focus, i.e. does part of the correction arise before it? Script
+`data/20261030/aberr/aberr_bench.py` (the 29 Oct script plus a GVSP packet-size renegotiation of the Alvium at open) ->
+`data/20261030/aberr/measure_130328/result.json`; figure by `aba_summary.py`. Bench as left on 29 Oct, switched on again
+by a colleague, attenuated HeNe, nothing moved by hand (log 20261030 §3). Commands `bench/flatPosition.fits` (fz) and
+`bench/flat_gc_20261029.fits` (gc) in the order fz1 gc1 fz2 gc2 fz3 gc3; each camera at its best DM focus (KL4 scan);
+20 frames per point; SR = own pixel-integrated Airy model, as above.
+
+| | fz1 | gc1 | fz2 | gc2 | fz3 | gc3 | **fz mean** | **gc mean** |
+|---|---|---|---|---|---|---|---|---|
+| Alvium SR (first focus) | 0.494 | 0.689 | 0.492 | 0.648 | 0.524 | 0.652 | **0.50 ± 0.02** | **0.66 ± 0.02** |
+| GC SR (output focus) | 0.301 | 0.699 | 0.318 | 0.717 | 0.342 | 0.734 | **0.32 ± 0.02** | **0.72 ± 0.02** |
+| SHS, PTT + focus removed [nm] | 154 | 107 | 144 | 101 | 137 | 104 | 145 | 104 |
+
+(± = standard deviation of the 3 repeats.)
+
+- **The GC flat improves the first focus too, in all three pairs** (Alvium 0.50 → 0.66). The 29 Oct conclusion came from
+  single, non-interleaved readings; it is refuted (C-16). This agrees with OpticStudio, where astigmatism arises only in
+  the first relay (fiber, OAP1, DM, OAP2) (log 20261029 §6).
+- Own estimate (Maréchal, σ = sqrt(-ln SR) λ / 2π with the absolute SR of the own model; order of magnitude only): the
+  GC flat removes ~90 nm WF at the output (σ 107 → 58 nm, difference in quadrature); ~55 nm of it also at the first
+  focus (σ 83 → 65 nm, ~53 nm in quadrature), so that part arises before the first focus; the remaining ~70 nm arises
+  after it (C-31; log 20261030 §4, §6).
+- With the membrane flat the SHS value fell by ~8 nm per repeat (154 → 144 → 137 nm): the DM or the bench was still
+  settling after the power-on; the interleaving cancels this drift in the comparison.
+- SHS with the membrane flat at 13:04: Z5 +99, Z6 -54, Z8 +51 nm, against +63 / -72 / +33 nm at 18:48 on 29 Oct: the
+  bench changed overnight.
+
+![Interleaved A/B/A, 30 Oct 13:04-13:06: SR on the Alvium (first focus) and on the GC1350 (output focus), and SHS WFE (PTT + focus removed), membrane flat (grey) vs GC flat (orange)](fig/aba_summary_20261030.png)
+
+The figure shows the three pairs side by side: on both cameras every GC-flat point lies above its neighbouring
+membrane-flat points, and on the SHS every GC-flat point lies below.
 
 ### 6.6 Stroke used relative to the membrane flat (29 Oct)
 
@@ -265,6 +312,10 @@ Own computation (`data/20261029/aberr/stroke_kl.py` → `stroke_kl.json`): Δcmd
 - The stroke used is small: < 7 % of the normalised range, ≤ 23 % of the 0.3 software clip.
 - About half of it is **focus**, i.e. target placement, not optics: the SHS and the Alvium want opposite KL4 relative to the membrane flat (SHS ~1.1 mm from the GC conjugate; Alvium KL4 −0.05 to −0.13 µm), so the targets must be moved, not the fiber.
 - The rest is mainly KL2 (astigmatism) and KL12.
+- *(Added 30 Oct.)* The astigmatism part of the GC-flat correction (Z5 -39, Z6 +41 nm, 57 nm WF on the SHS via the IM;
+  KL2 / KL3 0.033 / 0.020 µm of surface) could partly be taken over by aligning the first relay instead of the DM
+  (~55 nm WF, own estimate, hypothesis C-32; log 20261030 §6): sensitivities, pointing-neutral pairs (fiber decentre +
+  DM tilt) and the caveat on their sign are in report `bench_alignment`, section 8.5.
 
 ![DM stroke in KL modes relative to the membrane flat](fig/fig_stroke_kl.png)
 
@@ -285,15 +336,16 @@ Own computation (`data/20261029/aberr/stroke_kl.py` → `stroke_kl.json`): Δcmd
 
 | file | what | result |
 |---|---|---|
-| `bench/flatPosition.fits` | membrane flat (Fizeau, 15 Oct) | best at the first focus (Alvium SR 0.54–0.55) |
+| `bench/flatPosition.fits` | membrane flat (Fizeau, 15 Oct) | Alvium SR 0.54–0.55 on 29 Oct; 0.50 against 0.66 for the GC flat in the 30 Oct A/B/A (not the best at the first focus) |
 | `bench/flat_shs_20261029.fits` (+ `.json`) | SHS KL loop, 15:55 | 23.4 nm on the SHS at 15:55; 68 nm at 18:48 (bench changed) |
-| **`bench/flat_gc_20261029.fits`** (+ `.json`) | GC sharpness from the SHS flat, 16:35 (copy of `C_gc.fits`) | best compromise at 18:48: Alvium 0.69, GC 0.73, SHS 73 nm |
+| **`bench/flat_gc_20261029.fits`** (+ `.json`) | GC sharpness from the SHS flat, 16:35 (copy of `C_gc.fits`) | best compromise at 18:48: Alvium 0.69, GC 0.73, SHS 73 nm; 30 Oct A/B/A: Alvium 0.66, GC 0.72, SHS 104 nm |
 
 Load with `tools/dm_flat.bat` (Browse) or `python scripts/dm_hold.py <file>`. At 18:57 the DM was reset to zero and released; bench switched off (log 20261029 §14–15).
 
 ## 7. Open points
 - SHS flatten in the new configuration: done on 29 Oct (`flat_shs_20261029`, new IM); **a new SHS flat is needed again** once the 45° holed flat has a stress-free mount and the bench is re-pointed (C_shs gave 68 nm at 18:48) (log 20261029 §14).
 - Expected after the holed-flat re-mount: non-focus DM correction ~17 nm RMS of surface instead of ~51 nm (6.6); verify with the SHS and both cameras.
+- First-relay astigmatism (~55 nm WF): A/B test of a fiber decentre + DM tilt pair, after calibrating the orientation of the SHS axes in the OpticStudio frame (report `bench_alignment` 8.5; register A-16, A-17).
 - Separate the GC vs SHS non-common astigmatism (~45 nm, Z6): rotate the OD3 on the GC flange by 90° and redo the GC sharpness; check the SHS f = 50 mm lens (log 20261029 §7).
 - Move the targets instead of using DM focus: SHS ~1.1 mm along the axis, camera 1 a few tenths of mm; directions not mapped (log 20261029 §7, §14).
 - SHS absolute values on the new SHSWorks software pupil mask are not reliable (~370 nm on any command); the old mask is the reference (log 20261029 §13–14).
@@ -319,5 +371,6 @@ Session logs in `logs/` of the repository:
 - `20261021_session.md` §1, §2.2–§2.5, §3 — per-Zernike stability analysis; flat re-applied, bench moved.
 - `20261028_session.md` §5, §6, §7, §12, §13, §14 — DM back in the relay, sharpness optimisation, command comparison.
 - `20261029_session.md` §1–3, §5–8, §11, §13–15 — KL units, new SHS IM and flat, cross measurements on SHS / GC1350 / Alvium, stroke vs the membrane flat, mount stress and stroke gain, double DM holder, saved flats.
+- `20261030_session.md` §3 (bench state at 13:00), §4 (interleaved A/B/A membrane flat vs GC flat), §6 (first-relay share of the correction).
 
-Data: run folders under `data/20261014/` … `data/20261029/` as named above (29 Oct: `data/20261029/aberr/`, `20261029_155552_kl_flatten`); DM calibration inputs in `bench/` (`flatPosition.fits`, `ZernikeCmd.fits`, `KL_20261015/`, `kl_im_shs/`, `flat_shs_20261029.*`, `flat_gc_20261029.*`).
+Data: run folders under `data/20261014/` … `data/20261029/` as named above (29 Oct: `data/20261029/aberr/`, `20261029_155552_kl_flatten`; 30 Oct: `data/20261030/aberr/`); DM calibration inputs in `bench/` (`flatPosition.fits`, `ZernikeCmd.fits`, `KL_20261015/`, `kl_im_shs/`, `flat_shs_20261029.*`, `flat_gc_20261029.*`).
