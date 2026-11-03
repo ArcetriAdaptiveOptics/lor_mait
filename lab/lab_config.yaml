@@ -45,11 +45,19 @@ devices:
     forbidden_ips: [192.168.34.100]         # BAX751 of the other bench: never open it
     sdk_dir: C:/Users/labot/alpao_sdk/Lib64 # ASDK 4.01.12 + Python 3.11 wrapper
     config_dir: C:/Users/labot/alpao_sdk/config_hw   # config_sim = SDK simulator
-    max_cmd: 0.3                            # FIRST HW TRIAL ONLY: remove once BAX699 is verified (electronics clip at +-1)
-  fn_stage:                                 # Thorlabs MTS50/M-Z8 on a KDC101 K-Cube (USB), carries the GC1350 for the F/# scan
+    max_cmd: 1.0                            # software clip = electronics range +-1 (user, 30 Oct 2026: DM calibrated; was 0.3 for the first HW trial)
+  usb_server:                               # Exsys EX6002 network USB server (EST chip), since 3 Nov 2026
+    model: EX6002
+    ip: 192.168.34.115                      # carries the KSC101 (shutter) and the KDC101 (fn_stage); the vendor "USB Server"
+                                            # utility connects both automatically at Windows start-up (one PC at a time)
+  fn_stage:                                 # Thorlabs MTS50/M-Z8 on a KDC101 K-Cube, via the EX6002 (was direct USB), carries the GC1350 for the F/# scan
     serial: "27005591"                      # KDC101 (Windows: "Brushed Motor Controller", FTDI VID 0403 PID FAF0)
     scale: MTS50-Z8                         # pylablib stage scale: 34304 counts/mm, positions in m
     travel_mm: 50.0
+  shutter:                                  # Thorlabs SH05R/M on a KSC101 K-Cube, via the EX6002: dark frames for GC1350 / Alvium
+    serial: "68800503"                      # KSC101 (Windows: "Kinesis Solenoid Controller"); state ON = open (checked 3 Nov 2026)
+    settle_s: 0.5                           # wait after a close/open before grabbing (then one frame is dropped)
+    n_dark: 10                              # frames averaged for a dark
   stages:                                   # two Thorlabs KMTS50E/M in cascade (Kinesis)
     backend: none                           # kinesis (pylablib) | none (SHS on a fixed mount, as now)
     serials: ["00000000", "00000001"]       # WRITE the real serial numbers

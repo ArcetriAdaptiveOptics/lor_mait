@@ -1,0 +1,26 @@
+<section id="fn_pupilla_cono" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">4 · How the F/# is measured</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">A and B: image the pupil, or follow the cone</h2>
+</div>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:36px;border-radius:12px;border:1px solid #DDD9CF">
+<h3 style="font-size:34px;font-weight:600;color:#16233B">A · SHS pupil image</h3>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Measures</b> the lit disc on the SHS camera, diameter D′ in 75 µm lenslets.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Formula</b> F = 50 mm / D′. The edge is taken where the light is half-way between inside and outside (“50 % edge”), then an ellipse is fitted.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Relies on</b> the collimator focal length (nominal 50 mm, ~±1 %).</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Trap</b> the disc is a sharp image of the mask only if the collimator sits at the right distance: moving it alone changed F by 3.9 %. Hence <b>±2 %</b>.</p>
+<p style="font-size:24px;line-height:1.4;color:#2C5F9E"><b>Current mask: 17.45</b> (SHS scale)</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:36px;border-radius:12px;border:1px solid #DDD9CF">
+<h3 style="font-size:34px;font-weight:600;color:#16233B">B · Cone scan + Fresnel fit</h3>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Measures</b> the beam footprint on a bare camera moved by a motor 10–50 mm before the focus.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Formula</b> radius R = distance to focus / 2F: a straight line, its slope gives F.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Trap</b> the footprint edge is a diffraction pattern with fringes, not a step. A fixed 50 % level drifts away from the true edge as √(λz): F comes out <b>2–5 % too slow</b>.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Fix</b> fit each profile with the exact diffraction of a sharp-edged pupil → true radius. Relies on pixel size and stage: <b>±0.5–1 %</b>, never checked on a known F/#.</p>
+<p style="font-size:24px;line-height:1.4;color:#A9521A"><b>Current mask: not done yet (A-19)</b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: output_fnumber §3.1, §3.3–3.4; claims C-01, C-04 · B is the reference method</p>
+<aside>Why the SHS depends on the collimator position: the SHS sees the light distribution in the plane conjugated by the 50 mm lens; only at the right position is that plane the mask, with a sharp edge. Away from it the edge rings and the 50 % point moves inside, making the disc look smaller and F slower. Why the cone scan needs a diffraction fit: the camera is not at an image of the pupil, so the edge is a Fresnel pattern whose width grows like the square root of the distance, slower than the beam; a fixed-level edge therefore underestimates the slope. The Fresnel fit removes this: on round stops the fitted radius follows a straight line to 0.4-1.6 um RMS.</aside>
+</section>

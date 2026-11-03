@@ -1,0 +1,21 @@
+<section id="flattening" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">2 · Flattening the LAS aberrations</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">The GC flat improves both foci</h2>
+</div>
+<div style="display:flex;gap:56px;flex:1">
+<div style="width:700px;display:flex;flex-direction:column;gap:24px">
+<table style="font-size:26px;color:#16233B;width:700px">
+<tr><th style="width:52%;text-align:left">DM command (A/B/A, 30 Oct)</th><th style="width:24%;text-align:right">membrane</th><th style="width:24%;text-align:right">GC flat</th></tr>
+<tr><td>SR first focus (Alvium)</td><td style="text-align:right">0.50</td><td style="text-align:right"><b>0.66</b></td></tr>
+<tr><td>SR output focus (GC)</td><td style="text-align:right">0.32</td><td style="text-align:right"><b>0.72</b></td></tr>
+<tr><td>SHS w/o PTT + focus</td><td style="text-align:right">145 nm</td><td style="text-align:right"><b>104 nm</b></td></tr>
+</table>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Three interleaved pairs, ± 0.02 on the SR. Of the correction (~90 nm WF at the output) <b>~55 nm arises in the first relay</b> and ~70 nm after the first focus (Maréchal, own estimate, C-31).</p>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Old relay (14–20 Oct): <b>16–28 nm</b> with the KL loop on the SHS. New relay: SHS loop 23 nm on 29 Oct, does not hold after the bench changes (68 nm, C-15).</p>
+</div>
+<img src="/_blob/261f50b57dff506128a15665f426abce" alt="A/B/A of 30 October: Alvium and GC SR and SHS WFE, membrane flat (grey) vs GC flat (orange)" style="flex:1;height:620px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: dm_calibration §4, §6.5; claims C-14, C-15, C-16 (REFUTED), C-19, C-31 · SR from an own Airy model, Alvium undersampled</p>
+<aside>Key correction to 29 October: it was thought that the first relay needed no DM correction. The interleaved A/B/A of 30 October refutes it (C-16 REFUTED): the GC flat also improves the first focus in all three pairs. The SR values are absolute from the own model, so the 55/70 nm split is an order of magnitude only. The reference flat today is bench/flat_gc_20261029.fits.</aside>
+</section>

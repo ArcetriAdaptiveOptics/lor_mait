@@ -51,7 +51,8 @@ report): `docs/guide/dsm_las_student_guide.html` (`scripts/render_guide.py`).
 
 ### Lab PC, one time
 1. Install Miniforge, **Vimba X** (Allied Vision, GigE transport layer) and the
-   Thorlabs Kinesis/FTDI drivers; SHSWorks with TCP/IP enabled (port 29800).
+   Thorlabs Kinesis/FTDI drivers (KDC101 stage and KSC101 shutter behind the Exsys EX6002 USB server, vendor
+   "USB Server" utility set to connect them automatically); SHSWorks with TCP/IP enabled (port 29800).
 2. `git clone` this repository, double-click `setup_lab_env.bat`.
 3. Double-click `run_alignment_guide_SIMULATION.bat` and run a full session to
    check the installation (no hardware needed).

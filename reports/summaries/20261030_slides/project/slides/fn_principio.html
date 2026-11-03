@@ -1,0 +1,39 @@
+<section id="fn_principio" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">4 · How the F/# is measured</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">One cone of light, three places to measure it</h2>
+</div>
+<div style="position:relative;width:1664px;height:520px">
+<svg aria-label="Converging cone from the pupil stop to the focus, with the three measurement places: camera positions along the cone (B), the region around the focus (C), and the SHS collimator after the focus (A)" width="1664" height="520" viewBox="0 0 1664 520">
+<polygon points="120,80 1180,260 120,440" fill="#DCE6F2"/>
+<polygon points="1180,260 1480,209 1480,311" fill="#DCE6F2"/>
+<rect x="1480" y="209" width="140" height="102" fill="#DCE6F2"/>
+<line x1="120" y1="80" x2="1180" y2="260" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="120" y1="440" x2="1180" y2="260" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="1180" y1="260" x2="1480" y2="209" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="1180" y1="260" x2="1480" y2="311" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="1480" y1="209" x2="1620" y2="209" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="1480" y1="311" x2="1620" y2="311" stroke="#2C5F9E" stroke-width="3"/>
+<line x1="100" y1="260" x2="1640" y2="260" stroke="#6B7280" stroke-width="2" stroke-dasharray="8 8"/>
+<rect x="110" y="70" width="20" height="380" fill="#16233B"/>
+<ellipse cx="1480" cy="260" rx="12" ry="70" fill="#F6F5F1" stroke="#16233B" stroke-width="4"/>
+<rect x="1622" y="190" width="12" height="140" fill="#16233B"/>
+<rect x="756" y="186" width="8" height="148" fill="#A9521A"/>
+<rect x="856" y="203" width="8" height="114" fill="#A9521A"/>
+<rect x="956" y="220" width="8" height="80" fill="#A9521A"/>
+<rect x="1110" y="222" width="140" height="76" rx="12" fill="none" stroke="#A9521A" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="1180" cy="260" r="7" fill="#16233B"/>
+<line x1="120" y1="490" x2="1180" y2="490" stroke="#16233B" stroke-width="2"/>
+<line x1="120" y1="478" x2="120" y2="502" stroke="#16233B" stroke-width="2"/>
+<line x1="1180" y1="478" x2="1180" y2="502" stroke="#16233B" stroke-width="2"/>
+</svg>
+<p style="position:absolute;left:150px;top:24px;width:560px;font-size:24px;font-weight:600;color:#16233B">Pupil stop = DM + mask, diameter D</p>
+<p style="position:absolute;left:640px;top:384px;width:440px;font-size:24px;color:#A9521A"><b>B · cone scan</b>: camera at many distances</p>
+<p style="position:absolute;left:1020px;top:120px;width:380px;font-size:24px;color:#A9521A"><b>C · depth of focus</b>: how fast the spot blurs</p>
+<p style="position:absolute;left:1340px;top:350px;width:324px;font-size:24px;color:#A9521A"><b>A · SHS</b>: lens f = 50 mm makes a disc D′ = f / F</p>
+<p style="position:absolute;left:440px;top:446px;width:440px;font-size:24px;text-align:center;color:#16233B">distance to the focus</p>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#16233B">At any distance z from the focus the beam is <b>z / F</b> wide (F/# = 1 / 2 tan θ). At the target F/16.89 the SHS should see a disc of 2.96 mm = 39.5 lenslets (OpticStudio). A and B measure the <b>size</b> of the cone, C its <b>angle</b> through the blur.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: output_fnumber §2.1, §3 · sketch not to scale (the real cone is ~1/17 as wide as it is long)</p>
+<aside>Key idea: the F-number is a ratio of length to width of the light cone. Any cross-section of the cone gives it, if you know its distance from the focus and you can find its edge. Method A (SHS) re-images the pupil onto the lenslet array through a 50 mm lens: the disc diameter is 50 mm / F. Method B measures the cross-section with a bare camera at many distances. Method C does not look at the edge at all: it measures how quickly the focused spot degrades when the camera moves out of focus, which depends on the cone angle.</aside>
+</section>

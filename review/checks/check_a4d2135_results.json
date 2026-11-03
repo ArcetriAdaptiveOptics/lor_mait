@@ -1,0 +1,9 @@
+{
+  "checks": [],
+  "notes": [
+    "Mask size design-mask c=0.950 initial checker applied c twice; K=340.9 already includes c. Correct V,H = K/Ft and K/(Ft cos)+L = 20.19, 22.83. Status should be reproduced.",
+    "OTF first brief() truncated arrays; full otf_spot_141943 has 36 azimuths; upper envelope F 15.3-16.0 reproduced.",
+    "flat_shs_20261029.json has UTF-8 BOM (EF BB BF); load with utf-8-sig.",
+    "Fresnel fits not re-run from FITS; stored band F values checked only."
+  ]
+}

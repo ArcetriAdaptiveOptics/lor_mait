@@ -1,0 +1,17 @@
+<section id="pupil_metodi" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">5 · How the pupil is measured</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Six questions, each with its own trick</h2>
+</div>
+<table style="font-size:24px;color:#16233B;width:1664px">
+<tr><th style="width:17%;text-align:left">question</th><th style="width:47%;text-align:left">how it is measured</th><th style="width:11%;text-align:left">sensor</th><th style="width:25%;text-align:left">main limit</th></tr>
+<tr><td><b>size, shape</b></td><td>50 % edge on the raw SHS frame, ellipse fit</td><td>SHS</td><td>sharpness of the pupil image (±2 %)</td></tr>
+<tr><td><b>centring</b></td><td>shadow of the 5.3 mm hole of the 45° holed mirror vs the centre of the pupil edge</td><td>SHS</td><td>assumes the hole marks the beam axis</td></tr>
+<tr><td><b>brightness profile</b></td><td>SHS light map vs radius, polynomial fit (“apodisation”)</td><td>SHS</td><td>one lenslet ≈ 5 % of the radius</td></tr>
+<tr><td><b>uniformity</b></td><td>camera 30 mm before the focus, where the beam is a shadow of the pupil</td><td>GC1350</td><td>HeNe fringes; beam at the sensor edge</td></tr>
+<tr><td><b>edge sharpness</b></td><td>blur of the edge in the Fresnel fits of the cone scans: if it grows with the beam, the edge itself is soft; if constant, it is the source size</td><td>GC1350 scans</td><td>Gaussian blur model</td></tr>
+<tr><td><b>exit-pupil distance L</b></td><td>tilt the DM (it is the stop): the focus moves by δ, and s mm before the focus the beam moves by δ (1 − s / L)</td><td>GC1350 on stage</td><td>for L = −19 m the effect is 0.24 % over 45 mm</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: output_fnumber §3.1; bench_alignment §7.2; log 20261030 §8–9 (not yet in the reports or the register)</p>
+<aside>Why a camera 30 mm before the focus shows the pupil: there the Fresnel number is 20-50, so the defocused beam is essentially the geometric shadow of the stop, with only thin diffraction fringes at the edge. Why tilting the DM finds the exit pupil: every ray of the output beam appears to come from the exit pupil. Tilting the stop is a change of field angle: the spot at the focus moves by delta, but the beam at a distance s before the focus moves a little less, because all rays pivot about the exit pupil at distance L. With L of order -19 m and s at most 45 mm the difference is tiny, which is why the measurement was not resolved.</aside>
+</section>

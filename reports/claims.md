@@ -132,8 +132,8 @@ added.
   check the SHS f = 50 mm lens (C-20). BENCH.
 - **A-11 Target placement** instead of DM focus: SHS ~1.1 mm along the axis, camera 1 a few tenths of mm; map
   the directions (C-18). BENCH.
-- **A-13 Field lens**: install, confirm its position (model 120 mm after the fold), F/# and exit pupil with it
-  (C-11; ext. review §7). BENCH.
+- **A-13 Field lens**: install, confirm its position (model ~~120~~ **105 mm** after the fold, 2/11), F/# and exit pupil with it
+  (C-11; ext. review §7). BENCH. *2/11: the lens goes at 105 mm after the holed fold (user); OpticStudio with the 21 Oct mechanics: F/17.71, exit pupil -14.01 m, extraction 969.5 mm at 1.5 um (632.8 nm: F/17.71, -14.12 m, 970.0 mm), vs 17.70 / -14.00 m / 968.0 at 120 mm (log 20261102 §1; `data/20261102/zemax/zemax_fl105.py`; model `zemax/20261102_LAS_final_FL105_1500nm.zmx`).*
 - **A-14 Stability of a held flat in the new relay** (day run, then night) (C-14). BENCH. *30/10: one hour done (log 20261030 §7); day / night run with full SHS flux still to do.*
 - **A-16 Calibrate the orientation of the SHS axes in the OpticStudio frame** (sign and possible 45 deg swap of
   Z5 / Z6; e.g. a known DM KL astigmatism or a known mirror tilt read on the SHS and compared with the model) (C-32,

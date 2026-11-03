@@ -1,0 +1,18 @@
+<section id="contesto" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">1 · From the DSM simulator to the LAS</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">From F/13 to F/17.7, exit pupil from +16 m to −14 m</h2>
+</div>
+<table style="font-size:24px;color:#16233B;width:1664px">
+<tr><th style="width:24%;text-align:left">quantity</th><th style="width:20%;text-align:left">before (DSM simulator, v1)</th><th style="width:28%;text-align:left">final design (OpticStudio)</th><th style="width:28%;text-align:left">bench today (measured)</th></tr>
+<tr><td>output F/#, 632.8 nm, no field lens</td><td>13.08 (model)</td><td><b>16.89</b> (bench target)</td><td>16.7–17.2 (DoF) · 17.45 (SHS)</td></tr>
+<tr><td>F/# at 1.5 µm, field lens in</td><td>–</td><td><b>17.70</b> (requirement)</td><td>not measured (lens not mounted)</td></tr>
+<tr><td>exit pupil</td><td>+16.2 m</td><td>−19.1 m (HeNe) · <b>−14.0 m</b> (1.5 µm)</td><td>not resolved: only |L| &gt; ~0.2–2 m (30 Oct)</td></tr>
+<tr><td>extraction (fold → focus)</td><td>584 mm</td><td>904.3 mm (HeNe) · 968 mm (1.5 µm)</td><td>905 mm (tape)</td></tr>
+<tr><td>sphere (intermediate focus → sphere)</td><td>657.9 mm (FARO)</td><td>603.91 mm</td><td><b>603.87 mm</b> (FARO)</td></tr>
+<tr><td>DM mask, V × H</td><td>19.3 × 20.0 mm</td><td>19.71 × 20.61 mm (on the membrane)</td><td>20.2 × 22.8 mm (specified; 2–3 mm off the membrane)</td></tr>
+</table>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Constraints: extraction ≥ 967 mm, radii of curvature fixed, mask ≤ 22.5 mm, move as little as possible. Models always with ray aiming <b>Real</b> (with Off, F/# and exit pupil come out wrong).</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: bench_alignment §2–3; output_fnumber §2, §4.6; log 20261021 §2.8–2.9 · DoF = depth of focus (own analysis, C-33)</p>
+<aside>The bench started as a DSM simulator (v1 geometry): with the 20.0 x 19.3 mm mask the model gave F/13 and an exit pupil at +16 m. The final design for the LOR requires F/17.7 and an exit pupil at -14 m at 1.5 um with the field lens; at HeNe without the field lens the same hardware must give F/16.89, the reference number on the bench. Note: the exit pupil is not verified on the bench: a first attempt on 30 Oct (log §8) gave only a lower bound, and the field lens is not mounted (claims C-11, action A-13).</aside>
+</section>

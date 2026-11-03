@@ -13,6 +13,7 @@ The repository is split by what a file *is*. Decide by this table before writing
 | `review/` | independent reviews `review_YYYYMMDD_<scope>.md` (instructions and prompt in `review/README.md`), reviewer scripts and outputs in `review/checks/`; `commento_report_output_fnumber.md` = external review of 28 Oct | review session only (answers by the writing session) |
 | `references/` | inputs we did not produce: Zemax models (`references/zemax/`, never committed), datasheets, manuals, the MAIT plan, conventions notes, paper templates | user / agent copies them in |
 | `data/YYYYMMDD/` | everything measured or computed that day: camera frames (GC1350, Alvium), SHS frames / maps, FITS / npy / json results, figures, the analysis scripts of that day **next to their outputs**, run folders of the bench tools (`YYYYMMDD_HHMMSS_<tag>/`) | scripts and the agent |
+| `zemax/` | **all OpticStudio models in one place**: copies `YYYYMMDD_<name>.zmx/.ZDA` of the models written in `data/YYYYMMDD/zemax/`, the external originals in `zemax/originals/`, index and current reference in `zemax/README.md` (only the README is committed). Every new model is copied here and gets a row in the README; files here are not edited | agent |
 | `data/cam2/` | FARO CAM2 files (`.fcdx`, `.igs`) as exported, original names | user |
 | `data/photos/` | phone photos of the bench (`PXL_<UTC time>.jpg`, original names) | user |
 | `bench/` | DM calibration inputs used by the code (KL basis, IM, flats `flatPosition.fits`, `ZernikeCmd.fits`) | stays: code reads it |
@@ -50,7 +51,8 @@ The repository is split by what a file *is*. Decide by this table before writing
 9. **Moving or renaming** files: update every reference (logs, reports, scripts). Run folders in use by a running
    process (e.g. a `dm_hold` watching its STOP file) are not moved until the process ends.
 10. Other bench's devices (Manta G-419B, Goldeye G-130, ALPAO BAX751 at 192.168.34.100) are never touched; select our
-    devices by explicit ID / IP (GC1350 192.168.34.111, Alvium 192.168.35.114, DM BAX699 192.168.34.112).
+    devices by explicit ID / IP (GC1350 192.168.34.111, Alvium 192.168.35.114, DM BAX699 192.168.34.112; K-Cubes by
+    serial behind the EX6002 USB server 192.168.34.115: KDC101 stage 27005591, KSC101 shutter 68800503).
 11. **Corrections in the open.** A wrong statement is never deleted silently: a dated "**Correction (HH:MM, ...)**" under
     it in the log, a dated line at the top of the report, a history line on the claim (status REFUTED / SUPERSEDED).
 
@@ -61,7 +63,7 @@ lab/cam2 and photos -> data, docs/reports -> reports/archive; references rewritt
 ## Roles (user decision, 30 Oct 2026)
 
 Three kinds of session, with hard boundaries:
-- **Bench session**: the only one that opens instruments (DM BAX699, Alvium, GC1350, SHS / SHSWorks, MTS50). Writes
+- **Bench session**: the only one that opens instruments (DM BAX699, Alvium, GC1350, SHS / SHSWorks, MTS50, shutter KSC101). Writes
   `logs/` and `data/` (and saved flats in `bench/`, `.fits` + `.json` provenance). **One hardware owner at a time**:
   on 29 Oct two programs held the DM and the first to close reset it to zero. Never change SHSWorks settings or the
   SHS integration time from code; Kinesis closed when scripts use the stage; analysis scripts reset the DM to zero

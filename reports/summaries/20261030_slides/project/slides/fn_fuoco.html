@@ -1,0 +1,29 @@
+<section id="fn_fuoco" data-transition="fade" style="background:#F6F5F1;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">4 · How the F/# is measured</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">C: look at the focus instead of the edge</h2>
+</div>
+<div style="display:flex;gap:40px">
+<div style="flex:3;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:36px;border-radius:12px;border:1px solid #DDD9CF">
+<h3 style="font-size:34px;font-weight:600;color:#16233B">C · Depth of focus (new, 30 Oct)</h3>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Idea</b> a fast beam (small F) blurs quickly when the camera leaves the focus, a slow beam slowly. Moving by Δz adds pure defocus <b>a4 = Δz / (16√3 F²)</b> (RMS).</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Measures</b> 121 images over 6 mm around the focus, fitted together with a model of the spot → <b>F_def</b> from the blur rate. It needs only the stage scale and λ: no pixel size, no edge.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Trap</b> the brightness across the pupil (apodisation). A pupil bright in the centre acts partly like a Gaussian beam, whose focus is longer: <b>3–6 %</b> on F.</p>
+<p style="font-size:24px;line-height:1.4;color:#16233B"><b>Checked</b> on synthetic data (to 0.1 %) and on one known case, the 23 mm ring: −1.1 % from the cone scan.</p>
+<p style="font-size:24px;line-height:1.4;color:#2C5F9E"><b>Current mask: 16.72–17.17</b>; ~16.9 after the −1.1 % bias</p>
+</div>
+<div style="flex:2;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:32px;border-radius:12px;border:1px solid #DDD9CF">
+<h3 style="font-size:30px;font-weight:600">PSF scale</h3>
+<p style="font-size:24px;line-height:1.4;color:#16233B">Same fit: the spot is ~λF wide on the pixels → <b>F_scale 16.85</b>. Needs the pixel size, like B.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:32px;border-radius:12px;border:1px solid #DDD9CF">
+<h3 style="font-size:30px;font-weight:600">Predictions, not measurements</h3>
+<p style="font-size:24px;line-height:1.4;color:#16233B">F × beam size from earlier cone scans, scaled to the new mask: <b>16.89</b> (design-mask scan) or <b>17.38</b> (membrane scan).</p>
+</div>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Tried on 28 Oct and dropped as not precise enough: OTF cut-off and 2-D PSF fit.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: output_fnumber §3.5–3.8, §6.3; claims C-05, C-09, C-33, C-34 · depth-of-focus fit is own analysis</p>
+<aside>The depth-of-focus method was proposed by the external review because it is independent of the two things the cone scan relies on: the pixel size and the edge model. Its weak point is the assumed brightness profile of the pupil: the free fit wants a pupil much dimmer at the edge than the SHS shows, and with the SHS profile the fit makes the pupil 4.4 % elliptical while the SHS sees it round. Measuring the pupil profile properly (A-18) is what turns it into a solid cross-check.</aside>
+</section>

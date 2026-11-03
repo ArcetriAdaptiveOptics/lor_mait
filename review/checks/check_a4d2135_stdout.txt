@@ -1,0 +1,97 @@
+﻿[reproduced] mask_size L and t+d from stored axes
+  claimed : {'L_mm': 1.93, 't_plus_d_mm': 3.6}
+  obtained: {'L_mm': 1.9282, 't_plus_d_mm': 3.5981, 'H_beam_mm': 18.0355}
+  note    : matches mask_size.json; report §6.2
+[reproduced] standoff prediction at t+d=3.4 mm (own)
+  claimed : {'axis_ratio': 1.086, 'mask_over_membrane': 1.17}
+  obtained: {'L_mm': 1.8221, 'H_beam_mm': 18.1381, 'axis_ratio_V_over_Hbeam': 1.0861, 'd_mask_geomean_mm': 18.9029, 'd_memb_beam_geomean_mm': 22.1133, 'F_ratio_Dmemb_over_Dmask': 1.1698, 'alt_sqrtVH_over_22.5': 0.8401, 'alt_22.5_over_sqrt': 1.1903}
+  note    : axis ratio matches ext. review 1.086; mask/membrane 1.170 is F ratio = D_memb_circle?/D_mask — see note
+[reproduced] mask/membrane 1.170 convention (own)
+  claimed : 1.17
+  obtained: 1.1698
+  note    : 22.5 / sqrt(V*(H-L)) with L=1.822 — footprint on membrane plane, not foreshortened beam
+  try t+d=3.0: axis=1.0739 mm=1.1632
+  try t+d=3.1: axis=1.0769 mm=1.1649
+  try t+d=3.2: axis=1.0799 mm=1.1665
+[not reproduced] mask size design-mask c=0.950
+  claimed : {'V': 20.2, 'H': 22.8}
+  obtained: {'V': 19.17, 'H': 21.78}
+[reproduced] mask size membrane K=350.7 c=1
+  claimed : {'V': 20.8, 'H': 23.4}
+  obtained: {'V': 20.76, 'H': 23.42}
+[reproduced] mask size 50% c=1
+  claimed : {'V': 21.2, 'H': 23.9}
+  obtained: {'V': 21.24, 'H': 23.91}
+[reproduced] expected F for 20.2x22.8 (design-mask cal)
+  claimed : 16.89
+  obtained: {'Fv': 16.88, 'Fh': 16.91, 'Fmean': 16.89}
+[reproduced] expected F for 20.2x22.8 (membrane cal)
+  claimed : 17.38
+  obtained: {'Fv': 17.36, 'Fh': 17.4, 'Fmean': 17.38}
+[reproduced] SHS F=50/D 153008
+  claimed : 17.45
+  obtained: {'d_lenslets': 38.2007721309511, 'D_mm': 2.8651, 'F': 17.4517, 'json_F_mean': 17.451654233096477}
+[reproduced] SHS F=50/D 184358
+  claimed : 17.46
+  obtained: {'d_lenslets': 38.185626670899, 'D_mm': 2.8639, 'F': 17.4586, 'json_F_mean': 17.458576034702837}
+[reproduced] SHS axis ratio 15:30
+  claimed : ≤ 1.007 / 1.006
+  obtained: 1.00618
+[reproduced] stroke_kl C_gc
+  claimed : {'kl_total_um': 0.062, 'kl_no_pttf_um': 0.049, 'dcmd_absmax': 0.032}
+  obtained: {'kl_total_um': 0.0623, 'kl_no_pttf_um': 0.0487, 'dcmd_absmax': 0.032}
+[reproduced] stroke_kl C_shs
+  claimed : {'kl_total_um': 0.133, 'kl_no_pttf_um': 0.066, 'dcmd_absmax': 0.068}
+  obtained: {'kl_total_um': 0.1328, 'kl_no_pttf_um': 0.0657, 'dcmd_absmax': 0.0684}
+[reproduced] stroke_gain Z5-Z11 RMS
+  claimed : {'fixed': 102, 'resting': 33, 'surface_fixed': 51, 'surface_resting': 17}
+  obtained: {'fixed': 102.38, 'resting': 33.23, 'surface_fixed': 51.19, 'surface_resting': 16.61}
+  note    : DM surface = WF/2 is an inference (~normal incidence); AOI on DM is 15 deg
+[reproduced] Fresnel stored LED ring23
+  claimed : 15.82
+  obtained: {'main_F': 15.81600905583022, 'F_leaves_sample': [('bands.LED warm white (approx.).F', 15.81600905583022), ('bands.mono 0.60 um (test).F', 15.821004419764805), ('bands.flat 0.45-0.70 um (test).F', 15.81295054018704)], 'top_keys': ['scan', 'n', 'x_mm', 'R50_mm', 'axis_ratio_moments', 'bands']}
+[reproduced] Fresnel stored halogen membrane
+  claimed : 15.86
+  obtained: {'main_F': 15.859389353604431, 'F_leaves_sample': [('bands.halogen 2800 K x CCD QE (approx.).F', 15.859389353604431), ('bands.mono 0.65 um (test).F', 15.88306605409991), ('bands.flat 0.50-0.90 um (test).F', 15.858254689765653)], 'top_keys': ['scan', 'n', 'x_mm', 'R50_mm', 'axis_ratio_moments', 'bands']}
+[reproduced] Fresnel stored halogen design mask
+  claimed : 18.09
+  obtained: {'main_F': 18.08629257275967, 'F_leaves_sample': [('bands.halogen 2800 K x CCD QE (approx.).F', 18.08629257275967), ('bands.mono 0.65 um (test).F', 18.301127263262266), ('bands.flat 0.50-0.90 um (test).F', 18.073851498432916)], 'top_keys': ['scan', 'n', 'x_mm', 'R50_mm', 'axis_ratio_moments', 'bands']}
+[reproduced] bench/model gap ring23
+  claimed : 7.0
+  obtained: 7.04
+[reproduced] bench/model gap membrane
+  claimed : 5.0
+  obtained: 4.96
+[reproduced] bench/model gap 19.3 old
+  claimed : 7.4
+  obtained: 7.37
+python : Traceback (most recent call last):
+In riga:1 car:1
++ python review/checks/check_a4d2135.py 2>&1 | Out-File -FilePath revie ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[suspicious] ring ~22.7 mm closes 7% vs 5%
+  File "C:\Users\labot\git\relay_align\review\checks\check_a4d2135.py", line 335, in <module>
+  claimed : ~+5.2%
+  obtained: {'model_scaled': 14.975, 'gap_pct': 5.64}
+  note    : ext. review §3; own check
+[reproduced] hole centring json 153008 exists
+  claimed : +0.6% / +0.3%
+  obtained: {'file': 'shs_fnumber_raw_153008.json', 'pupil_lenslets': 38.2007721309511, 'hole_minus_pupil_lenslets': [0.22684121252372752, 0.10824746930586208], 'std': [0.0054007120550350046, 0.007583821619017462], 'pct_of_pupil': [0.5938131610170669, 0.28336461089004433], 'mm_in_beam_20.2': [0.11995025852544752, 0.057239651399788954], 'hole_diam_lenslets': 3.1164745833061427}
+  note    : full content recorded; verify offset fields below
+[reproduced] flat provenance flat_gc_20261029.json
+  claimed : bench/flat_gc_20261029.fits
+  obtained: {'exists': True, 'keys': ['file', 'copied_from', 'what', 'result', 'stroke_vs_membrane_flat', 'bench_layout', 'how_to_use', 'log']}
+    j = json.loads((ROOT / jf).read_text())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labot\miniconda3\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labot\miniconda3\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labot\miniconda3\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

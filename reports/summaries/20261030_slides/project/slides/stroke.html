@@ -1,0 +1,20 @@
+<section id="stroke" data-transition="fade" style="background:#ECEAE3;color:#16233B;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A9521A">2 · DM stroke in use today</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">The DM uses little stroke, and half of it is focus</h2>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#F6F5F1;padding:32px;border-radius:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:72px;font-weight:600;color:#16233B">62 nm</p><p style="font-size:26px;color:#4A5568">RMS of surface in KL modes relative to the membrane flat (49 nm without PTT + focus)</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#F6F5F1;padding:32px;border-radius:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:72px;font-weight:600;color:#16233B">0.032</p><p style="font-size:26px;color:#4A5568">maximum Δcommand (normalised ALPAO units)</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#F6F5F1;padding:32px;border-radius:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:72px;font-weight:600;color:#16233B">&lt; 7 %</p><p style="font-size:26px;color:#4A5568">of the normalised range (software clip raised from 0.3 to 1.0 on 30 Oct)</p></div>
+</div>
+<h3 style="font-size:32px;font-weight:600;color:#16233B">Where stroke can be recovered</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 40px">
+<p style="font-size:26px;line-height:1.35;color:#16233B"><b>Focus → move the detectors.</b> SHS ~1.1 mm from the GC conjugate; camera 1 a few tenths of a mm (A-11).</p>
+<p style="font-size:26px;line-height:1.35;color:#16233B"><b>Stress of the 45° holed flat.</b> Non-focus correction from ~51 to ~17 nm of surface (hypothesis, C-25/C-26, A-3).</p>
+<p style="font-size:26px;line-height:1.35;color:#16233B"><b>Align the first relay.</b> ~55 nm WF with fiber ~0.2 mm + DM tilt ~0.8 mrad (OpticStudio; sign unknown, A-16/A-17).</p>
+<p style="font-size:26px;line-height:1.35;color:#16233B"><b>GC/SHS non-common astigmatism</b> ~45 nm (Z6), probably in the SHS arm (C-20, A-10).</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Sources: dm_calibration §6.6; bench_alignment §8.4–8.5; claims C-18, C-25, C-26, C-32 · own stroke computation (stroke_kl.py)</p>
+<aside>The GC flat (bench/flat_gc_20261029.fits) uses 62 nm RMS of surface relative to the membrane flat. The nm depend on the unit of the KL basis (C-13: 1 um of KL = 1 um of surface, inferred from the factor ~2 seen on the SHS). About half of the stroke is focus, i.e. detector placement, not optics. The improvements below are hypotheses or model estimates: none has been tested on the bench yet.</aside>
+</section>

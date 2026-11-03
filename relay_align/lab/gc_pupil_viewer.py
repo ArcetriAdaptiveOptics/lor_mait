@@ -17,6 +17,9 @@ the reference. The stage is moved to --x at start (stage 0 extra-focal; the outp
 released, so Kinesis or the scan scripts can use it. Camera by IP only (lab_config.yaml devices.gc1350 or --ip).
 Stage box: read / home / move to / +- step / presets (focus 5 mm with the spot view, pupil 45 mm with the pupil view);
 the stage is opened for each move and released after it. View pupil / spot can be switched while running.
+Shutter box (SH05R/M on KSC101): open / close, "Dark" = N frames at the current exposure with the shutter closed (auto
+exposure paused meanwhile), saved to data/YYYYMMDD/<stamp>_gc_dark/; "subtract dark" acts on the displayed pupil
+image only (analysis stays raw), see relay_align.lab.darks.
 Launcher: tools/gc_stage.bat (no move at start, --x -1).
 """
 
@@ -35,6 +38,8 @@ import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageTk
 from scipy import ndimage
+
+from relay_align.lab.shutter_panel import ShutterPanel
 
 __author__ = "relay_align contributors"
 __version__ = "0.1.0"
@@ -160,7 +165,7 @@ class GC:
 
 class App:
     def __init__(self, root, gc: GC, ref_path: Path, stop_mm: float, stage_x: float | None, log_dir: Path, spot: bool = False,
-                 flux_target: tuple | None = None, target: tuple | None = None):
+                 flux_target: tuple | None = None, target: tuple | None = None, shutter_cfg: dict | None = None):
         self.spot = spot; self.flux_target = flux_target; self.target = target
         self.root, self.gc, self.ref_path, self.stop_mm, self.stage_x, self.log_dir = root, gc, ref_path, stop_mm, stage_x, log_dir
         self.ref = yaml.safe_load(ref_path.read_text(encoding="utf-8")) if ref_path.exists() else None
@@ -179,6 +184,8 @@ class App:
         for m in ("pupil", "spot"):
             ttk.Radiobutton(mb, text=m, value=m, variable=self.mode, command=self.set_mode).pack(side="left")
         self.stage_panel(right)
+        self.shutter = ShutterPanel(right, root, shutter_cfg, log_dir, "gc", gc.ip, self._frame_n, lambda: self.gc.exposure_us,
+                                    lambda: self.stage_x, before=self._dark_begin, after=self._dark_end)
         tk.Label(right, justify="left", fg="#555", wraplength=330, text=(
             "red ellipse / + : beam edge (stop outline)\nblue o : illumination centroid\ngreen x : hole shadow\n"
             "yellow + / o : reference edge centre / reference illumination\n"
@@ -278,6 +285,17 @@ class App:
         if self.stage_x is not None:
             self.root.after(0, self.st_pos.set, f"{self.stage_x:.3f}")
 
+    def _frame_n(self):
+        with self.gc.lock:
+            return self.gc.latest, self.gc.n
+
+    def _dark_begin(self):
+        self._auto_before_dark = self.gc.want_auto
+        self.gc.want_auto = False                    # no exposure ramp in the dark
+
+    def _dark_end(self):
+        self.gc.want_auto = self._auto_before_dark
+
     def current(self):
         with self.gc.lock:
             return self.gc.latest, self.gc.res, self.gc.n, self.gc.exposure_us
@@ -309,7 +327,7 @@ class App:
         out.mkdir(parents=True, exist_ok=True)
         np.save(out / "frame_mono12.npy", img.astype(np.uint16))
         rec = {"time": now_iso(), "exposure_us": e, "stage_x_mm": self.stage_x, "reference": self.ref,
-               "current": self.summary(r) if r else None, "last5": self.hist[-5:]}
+               "current": self.summary(r) if r else None, "last5": self.hist[-5:], "dark": self.shutter.record()}
         (out / "snapshot.json").write_text(json.dumps(rec, indent=1, default=float))
         if "img" in self.keep:
             self.keep["img"].save(out / "view.png")
@@ -399,7 +417,8 @@ class App:
             return self.tick_spot(img, n, e)
         if img is not None:
             sc = 2
-            small = img[:img.shape[0] // sc * sc, :img.shape[1] // sc * sc].reshape(img.shape[0] // sc, sc, img.shape[1] // sc, sc).mean(axis=(1, 3))
+            dimg = self.shutter.display(img)              # display only; r was computed on the raw frame
+            small = dimg[:img.shape[0] // sc * sc, :img.shape[1] // sc * sc].reshape(img.shape[0] // sc, sc, img.shape[1] // sc, sc).mean(axis=(1, 3))
             im = Image.fromarray(np.clip(np.sqrt(np.clip(small, 0, None) / max(small.max(), 1)) * 255, 0, 255).astype(np.uint8)).convert("RGB")
             d = ImageDraw.Draw(im)
 
@@ -480,7 +499,8 @@ def main() -> None:
     from relay_align.lab.guiutil import place_top_left
     root = tk.Tk(); place_top_left(root)
     App(root, gc, Path(a.ref), a.stop_mm, stage_x, ROOT / cfg.get("session", {}).get("log_dir", "data"), spot=a.spot,
-        flux_target=tuple(a.flux_target) if a.flux_target else None, target=tuple(a.target) if a.target else None)
+        flux_target=tuple(a.flux_target) if a.flux_target else None, target=tuple(a.target) if a.target else None,
+        shutter_cfg=cfg.get("devices", {}).get("shutter"))
     try:
         root.mainloop()
     finally:

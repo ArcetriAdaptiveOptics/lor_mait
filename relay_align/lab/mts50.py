@@ -31,6 +31,8 @@ class MTS50:
 
     def open(self) -> str:
         from pylablib.devices import Thorlabs
+        from relay_align.lab.ksc101 import require_kinesis
+        require_kinesis(self.serial, "KDC101 stage controller")   # behind the EX6002 USB server since 3 Nov 2026
         self.m = Thorlabs.KinesisMotor(self.serial, scale=self.scale)
         units = self.m.get_scale_units()
         if units != "m":

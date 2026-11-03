@@ -5,7 +5,9 @@ usage: python -m relay_align.lab.cam_viewer [--config lab/lab_config.yaml] [--cr
 
 Left: full frame decimated by --scale (default: fit the screen, 6 on 1920 x 1080; max pooling, the spot stays visible)
 with the crosshairs; click on it to place the crosshair being edited. Right: 2x zoom around the active crosshair,
-exposure / frame rate, the list of saved crosshairs (sensor pixels, origin at the sensor corner) and a snapshot button.
+exposure / frame rate, the list of saved crosshairs (sensor pixels, origin at the sensor corner), a snapshot button and
+the shutter box (SH05R/M on KSC101: open / close, "Dark" = N frames at the current exposure with the shutter closed,
+saved to data/YYYYMMDD/<stamp>_cam1_dark/; "subtract dark" acts on the displayed image only, see relay_align.lab.darks).
 Launcher: tools/alvium_crosshair.bat.
 Crosshairs are kept in a YAML file, so a reference measured once is there the next time.
 """
@@ -24,6 +26,7 @@ import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageTk
 
+from relay_align.lab.shutter_panel import ShutterPanel
 from relay_align.lab.analysis import spot_stats_robust
 from relay_align.lab.guiutil import place_top_left, work_area
 
@@ -165,7 +168,7 @@ class Camera:
 
 
 class ViewerApp:
-    def __init__(self, root: tk.Tk, cam: Camera, xh: Crosshairs, cfg: dict, log_dir: Path):
+    def __init__(self, root: tk.Tk, cam: Camera, xh: Crosshairs, cfg: dict, log_dir: Path, shutter_cfg: dict | None = None):
         self.root, self.cam, self.xh, self.cfg, self.log_dir = root, cam, xh, cfg, log_dir
         self.pix = float(cfg["pixel_um"])
         self.click_mode = False
@@ -213,6 +216,8 @@ class ViewerApp:
         ttk.Button(btns, text="Save / update", command=self.save_item).grid(row=1, column=0, sticky="ew")
         ttk.Button(btns, text="Delete", command=self.delete_item).grid(row=1, column=1, sticky="ew")
         ttk.Button(btns, text="Make active", command=self.make_active).grid(row=2, column=0, columnspan=2, sticky="ew")
+        self.shutter = ShutterPanel(right, root, shutter_cfg, log_dir, "cam1", str(cfg["camera_id"]),
+                                    lambda: cam.frame()[:2], cam.exposure)
         ttk.Button(right, text="Snapshot (data)", command=self.snapshot).pack(fill="x", pady=6)
         self.saved = tk.Label(right, fg="#555", wraplength=320, justify="left"); self.saved.pack(anchor="w")
         tk.Label(right, text=f"file: {xh.path}", fg="#555", wraplength=320, justify="left").pack(anchor="w")
@@ -329,6 +334,7 @@ class ViewerApp:
                "spot": None if not (s and s.found) else
                {"x_px": s.x_um / self.pix, "y_px": s.y_um / self.pix, "fwhm_um": s.fwhm_um,
                 "peak_fraction": s.peak_fraction, "saturated": s.saturated}}
+        rec["dark"] = self.shutter.record()
         if act and rec["spot"]:
             rec["offset_px"] = [rec["spot"]["x_px"] - act["x_px"], rec["spot"]["y_px"] - act["y_px"]]
         (out / "snapshot.json").write_text(json.dumps(rec, indent=1))
@@ -344,6 +350,7 @@ class ViewerApp:
             s, _ = spot_stats_robust(img, self.pix, 1.0, FULL_SCALE)
             self.last_stats = s
             h, w = img.shape
+            raw, img = img, self.shutter.display(img)            # spot stats above stay on the raw frame
             small = img[:h // SCALE * SCALE, :w // SCALE * SCALE].reshape(h // SCALE, SCALE, w // SCALE, SCALE).max(axis=(1, 3))
             lo, hi = np.percentile(small, [1, 99.95])
             im = Image.fromarray(np.clip((small - lo) / max(hi - lo, 1e-6) * 255, 0, 255).astype(np.uint8)).convert("RGB")
@@ -367,6 +374,7 @@ class ViewerApp:
             tx, ty = (act["x_px"], act["y_px"]) if act else (w / 2, h / 2)
             x0, y0 = max(int(round(tx)) - ZOOM_HALF, 0), max(int(round(ty)) - ZOOM_HALF, 0)
             crop = img[y0:y0 + 2 * ZOOM_HALF, x0:x0 + 2 * ZOOM_HALF]
+            img = raw
             clo, chi = float(crop.min()), float(max(crop.max(), crop.min() + 1))
             z = Image.fromarray(((crop - clo) / (chi - clo) * 255).astype(np.uint8)).convert("RGB")
             z = z.resize((z.width * ZOOM, z.height * ZOOM), Image.NEAREST)
@@ -413,7 +421,7 @@ def main() -> None:
     ZOOM = a.zoom
     place_top_left(root)
     try:
-        ViewerApp(root, cam, Crosshairs(Path(a.crosshairs)), ccfg, log_dir)
+        ViewerApp(root, cam, Crosshairs(Path(a.crosshairs)), ccfg, log_dir, cfg["devices"].get("shutter"))
         cam.start()
         root.mainloop()
     finally:

@@ -35,6 +35,11 @@ The authority is the folder table and the rules of `CLAUDE.md`. This file explai
   record them, never change them from code.
 - **GC1350 packets**: the viewer steps the packet size down after 3 incomplete frames.
 - **Stage**: opened per move and released; Kinesis closed; Home after a KDC101 power cycle.
+- **Shutter** (SH05R/M on KSC101, `relay_align/lab/ksc101.py`): opened per action and released; a dark restores the
+  shutter state found before it, also on error. Stage and shutter are behind the EX6002 USB server (192.168.34.115),
+  connected by the vendor utility at start-up; the code checks they are enumerated (`require_kinesis`).
+- **Darks**: shutter closed, same exposure, auto exposure paused, `dark_mean.fits` + `dark.json` in a run folder
+  (`relay_align/lab/darks.py`); dark subtraction in the viewers is for the display only.
 
 ## 4. Tests without the lab
 
