@@ -21,6 +21,8 @@ The repository is split by what a file *is*. Decide by this table before writing
 | `scripts/`, `relay_align/`, `tests/`, `guide/`, `docs/` | reusable code, the student guide and its generated docs (`docs/guide`, `docs/report`, `docs/ZOSPY_KNOWHOW.md`, tracked in git) | developers |
 | `tools/` | double-click launchers of the interactive bench tools (`alvium_crosshair.bat`, `gc_stage.bat`, `dm_flat.bat`, shared `_env.bat`); the code lives in `relay_align/lab/`; see `tools/README.md`. New operator tools go here, not in the repo root | developers |
 | `out/` | old scratch of the simulator (12 Oct); do not add to it | - |
+| **LAS** (shared Drive) `G:\Drive condivisi\MORFEO\WORKING AREA\PN0 - LOR WFS MODULE\MAIT\Lor Ao Simulator
+elay_align\` | reviewer-ready copy of the reports and of their evidence: reports (md/html/pdf/fig), claims, logs, Zemax, references, photos, CAM2 and, per claim, the day scripts with the inputs they read and the outputs they write (selection in `reports/las_manifest.yaml`), `README.md`, `MANIFEST.csv`, a zip of the code. Readable from home and phone, **visible to the MORFEO colleagues**. Never edited by hand; the other folders of `Lor Ao Simulator\` are not touched | `scripts/backup_las.py` only |
 
 ## Rules
 1. **Dates.** Check the clock first. The CET/CEST day of the measurement decides the folder: `data/YYYYMMDD/` and
@@ -47,7 +49,7 @@ The repository is split by what a file *is*. Decide by this table before writing
 8. **End of each working day** (standing request of the user, 28 Oct 2026): fold the day's log into the topic reports
    (new results, superseded values marked) and into `reports/claims.md` (new claims, history lines, actions), rebuild
    the HTML and PDF of every report that changed (`python reports/build_reports.py`, run from PowerShell: from Git Bash Edge silently writes no PDF), publish them as artifacts, send
-   the user the links, then the git backup commit (below).
+   the user the links, then **the LAS backup** (below) and the git backup commit (below).
 9. **Moving or renaming** files: update every reference (logs, reports, scripts). Run folders in use by a running
    process (e.g. a `dm_hold` watching its STOP file) are not moved until the process ends.
 10. Other bench's devices (Manta G-419B, Goldeye G-130, ALPAO BAX751 at 192.168.34.100) are never touched; select our
@@ -76,6 +78,21 @@ Three kinds of session, with hard boundaries:
 One session may be bench + writing when the user says so; the review is always a separate session.
 Working method (plans, logs, claims, review, briefs): project skill `.claude/skills/relay-align-workflow/`
 (preferred here over the generic `lab-experiment-workflow`).
+
+## LAS backup on the shared Drive (user policy, 3 Nov 2026)
+
+Code goes to git; the output of the code and the data reduction go to the MORFEO shared Drive (`backup.las_dir` in
+`lab/lab_config.yaml`), so that the user can read them from home and phone and an external reviewer can verify every
+result of the reports. Only what serves that: files a report or a claim relies on (unused or out-of-date data stay in
+the lab `data/`), every file either cited in a report or with a self-explaining name.
+- The selection is `reports/las_manifest.yaml` (writing session, like `claims.md`): when a report or claim cites new
+  data, add the script, the inputs it reads and the outputs it writes. SUPERSEDED/REFUTED evidence stays only while
+  a report still shows the old value.
+- `python scripts/backup_las.py --dry-run`, then `python scripts/backup_las.py` (end of day, after the report rebuild,
+  before the git commit; or when the user asks). The lint fails if a `data/...` / `logs/...` path cited in the reports
+  is missing or not in the manifest; `.npy` > 20 MB needs `allow_large: true`.
+- Files dropping out of the manifest go to `_superseded/YYYYMMDD/` in the destination, never deleted; nothing outside
+  `relay_align\` on the shared Drive is touched.
 
 ## Git backup (user policy, 30 Oct 2026)
 

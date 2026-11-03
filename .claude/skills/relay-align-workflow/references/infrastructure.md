@@ -72,8 +72,22 @@ Remote: private GitHub `origin`, branch `main`.
 - Before committing, `git status --short` and check that nothing large or private is staged.
 - The user runs the commits unless they ask a session to do it.
 
+### 6b. LAS backup on the MORFEO shared Drive (user policy, 3 Nov 2026)
+
+- Destination `backup.las_dir` (`lab/lab_config.yaml`): `G:/Drive condivisi/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/
+  MAIT/Lor Ao Simulator/relay_align`, synced by Google Drive for desktop, read by the user from home / phone and by
+  colleagues. Purpose: everything an external reviewer needs to verify the reports, nothing unused or out of date.
+- Selection: `reports/las_manifest.yaml` (fixed items + one entry per claim / report section: the day scripts, the
+  inputs they read, the outputs they write). Kept by the writing session whenever a report or claim cites new data.
+- `python scripts/backup_las.py [--dry-run | --lint]`: keeps the repo-relative paths (citations resolve, day scripts
+  re-run from the copy), writes `README.md` (claim -> evidence), `MANIFEST.csv` (size, sha256, claim) and
+  `code/relay_align_code_<hash>.zip` (git archive of HEAD). Lint: every cited `data/` / `logs/` path exists and is
+  in the manifest (or under `not_copied` with a reason). Files no longer in the manifest -> `_superseded/YYYYMMDD/`.
+- When: end of day, after the report rebuild and before the git commit, or when the user asks.
+
 ## 7. Not used here (possible later)
 
-- **Archive copy to Google Drive / NAS** with a service account: not set up; `data/` lives on the lab PC only.
+- **Full archive of `data/`** (all frames, intermediate `.npy`) to an institute disk / NAS: not set up; the shared
+  Drive holds only the evidence selected in `reports/las_manifest.yaml` (§6b).
 - **Code-version guard** refusing to measure with mixed code: not implemented; possible later for unattended runs.
 - **Unattended night runs** with a session record and mid-run checks: only the stability loggers so far.

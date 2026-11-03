@@ -92,7 +92,8 @@ Templates in `assets/` (adapt, do not fill mechanically):
 5. **Logs hold text, not data**; figures embedded by relative link to `data/`.
 6. **Reports**: verified numbers, traceable "(log YYYYMMDD §n)", figures copied to `reports/<topic>/fig/`.
 7. **End of each working day**: fold the log into the topic reports and `reports/claims.md`, rebuild
-   (`python reports/build_reports.py`), publish the artifacts, send the links, git backup commit.
+   (`python reports/build_reports.py`), publish the artifacts, send the links, LAS backup to the shared Drive
+   (`scripts/backup_las.py`, manifest `reports/las_manifest.yaml`), git backup commit.
 8. **Code in English**; documents in English; conversation in the user's language.
 
 **Report rules** (the user rejected reports that broke them):
@@ -122,7 +123,8 @@ Templates in `assets/` (adapt, do not fill mechanically):
    the register with the deciding test; actions get a priority.
 7. **Consolidate** periodically: an independent review (`review/`), a phase summary (`reports/summaries/`), later
    the compendium.
-8. **Backup**: git commit of the light material at the end of the day (`references/infrastructure.md` §6).
+8. **Backup**: LAS copy of reports + evidence on the MORFEO shared Drive, then git commit of the light material, at
+   the end of the day (`references/infrastructure.md` §6, §6b).
 
 Large side questions go to a separate session with a brief in `reports/tasks/`.
 
@@ -145,8 +147,8 @@ Large side questions go to a separate session with a brief in `reports/tasks/`.
 
 ## Not used here (possible later)
 
-- Google Drive / service-account archive: data stay on the lab PC in `data/` (not in git); a backup of `data/`
-  to an institute disk can be added later.
+- Full archive of `data/` (all frames and intermediates): only the evidence of the reports goes to the shared Drive
+  (§6b of `references/infrastructure.md`); a full backup to an institute disk can be added later.
 - Code-version guard: the bench tools run from the working tree; record the script path in the log instead.
   Possible later if unattended runs start.
 - Unattended night runs: the only long runs so far were the flat-stability loggers (19-20 Oct); the plan template

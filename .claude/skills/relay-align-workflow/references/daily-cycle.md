@@ -101,8 +101,10 @@ links (index in `reports/README.md`).
 
 1. Log: "Final state" section written (BENCH).
 2. Reports and `reports/claims.md` updated, rebuilt, published (WRITING).
-3. **Git backup** (WRITING, or the user): code and documents in separate commits when practical; never `data/`,
+3. **LAS backup** (WRITING): add the new evidence to `reports/las_manifest.yaml`, `python scripts/backup_las.py
+   --dry-run` (lint must pass), then `python scripts/backup_las.py` (`references/infrastructure.md` §6b).
+4. **Git backup** (WRITING, or the user): code and documents in separate commits when practical; never `data/`,
    `logs/`, `references/`, Zemax files, `out/` scratch, or the regenerated report HTML/PDF
    (`references/infrastructure.md` §6).
-4. Tell the user in a few lines: what was learned; what is ready next, with the exact command; what decision is
+5. Tell the user in a few lines: what was learned; what is ready next, with the exact command; what decision is
    theirs.

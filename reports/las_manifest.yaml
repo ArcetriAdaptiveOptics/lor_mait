@@ -1,0 +1,201 @@
+# What scripts/backup_las.py copies to the MORFEO shared Drive (backup.las_dir in lab/lab_config.yaml).
+# Kept by the writing session, like claims.md: when a report or a claim cites new data, add the script, the inputs it
+# reads and the outputs it writes here (repo-relative paths, folders, globs). The lint of backup_las.py fails if a
+# data/... or logs/... path cited in reports/**/*.md is neither covered here nor listed under not_copied.
+# allow_large: true is needed for entries whose inputs include .npy > 20 MB (SHS raw frames, OTF stacks).
+# First version 3 Nov 2026, from a trace of every cited script (inputs read / outputs written).
+
+log_figures: true          # every image embedded in logs/*.md (../data/...png) is copied too
+
+fixed:
+  - report: all
+    why: topic reports (Markdown, HTML, PDF, figures), claims register, index, archive, tasks, summaries
+    paths: [reports/README.md, reports/claims.md, reports/las_manifest.yaml, "reports/*/*.md", "reports/*/*.pdf",
+            "reports/*/*.html", "reports/*/fig/", reports/archive/, reports/tasks/, reports/summaries/]
+  - report: all
+    why: day logs, cited by the reports as logs/YYYYMMDD_session.md §n
+    paths: ["logs/*.md"]
+  - report: all
+    why: independent reviews and their checks
+    paths: [review/]
+  - report: all
+    why: OpticStudio models (dated copies, originals, README index) and external references
+    paths: [zemax/, references/]
+  - report: all
+    why: FARO CAM2 exports and bench photos (PXL_<UTC time>.jpg)
+    paths: [data/cam2/, "data/photos/*.jpg"]
+  - report: all
+    why: inputs read by the day scripts from outside data/ (DM flats, KL basis, IMs, lab config, 12 Oct model matrix)
+    paths: [bench/, lab/lab_config.yaml, out/dsm_las_v1_align.npz, out/dsm_las_v1_align.nominal.json]
+
+not_copied: []
+
+entries:
+  # ------------------------------------------------------------------ output_fnumber
+  - claim: C-01
+    report: output_fnumber §3.3, §3.4, §4.3-4.5
+    why: Fresnel/Debye fit of the cone scans (fresnel_fit.py reads scan.jsonl + x<pos>.fits); 28 Oct scans stored under 20261027/
+    paths: [data/20261027/fresnel/, data/20261027/fn_scan_diode2_fine_152940/, data/20261027/fn_scan_fine_121858/,
+            data/20261027/fn_scan_dmstop_sls_fine_150654/, data/20261027/fn_scan_mask206_sls_fine_152124/,
+            data/20261027/fn_scan.py, data/20261027/fn_scan_fit.py, data/20261027/fn_scan_edge_check.py,
+            data/20261027/fn_scan_threshold_check.py]
+  - claim: C-02
+    report: output_fnumber §1, §2.2, §4.1, §4.2, §5
+    why: bench vs OpticStudio F/#; SHS value of 22 Oct (shs_pupil_edge_check.py) and Zemax jsons
+    allow_large: true
+    paths: [data/20261022/shs_raw/, data/20261022/zemax_roc_from_distances.py, data/20261022/zemax_roc_from_distances.json,
+            "data/20261023/shs_pupil_edge_check.*", data/20261024/, data/20261026/zemax/, data/20261028/zemax/]
+  - claim: C-03
+    report: output_fnumber §5
+    why: gap breakdown (zemax_ring23_breakdown.py) and the beam photo before OAP2 (beam_on_paper.py)
+    paths: [data/20261027/zemax/, data/20261027/beam_photo/, data/photos/PXL_20261027_152842093.jpg]
+  - claim: C-04
+    report: output_fnumber §3.1, §4.2, §4.3
+    why: SHS raw-frame F/# (shs_fnumber_raw.py re-analysis reads field33_*.npy), dark subtraction, radial profiles
+    allow_large: true
+    paths: [data/20261026/shs_fnumber_raw.py, "data/20261026/shs_fnumber_raw_*.json", "data/20261026/shs_fnumber_raw_*.png",
+            data/20261026/shs_raw_124005/, data/20261026/shs_raw_150409/, data/20261026/shs_raw_152017/,
+            data/20261026/shs_raw_152017_darksub/, data/20261026/shs_raw_154213/, data/20261026/shs_raw_155245/,
+            data/20261026/shs_raw_160417/, data/20261026/shs_dark_152354/, data/20261026/darksub.py,
+            "data/20261026/shs_radial_profile*"]
+  - claim: C-05
+    report: output_fnumber §3.5, §3.6, §4.4
+    why: OTF and PSF fit of the spot stacks (otf_analyse.py, psf_fit.py read stack.npy + otf.json); 115454 = first attempt
+    allow_large: true
+    paths: [data/20261028/otf/otf_analyse.py, data/20261028/otf/psf_fit.py, data/20261028/otf/otf_acquire.py,
+            data/20261028/otf/otf_spot_141943/, data/20261028/otf/otf_spot_115454/]
+  - claim: C-06
+    report: output_fnumber §4.5
+    why: design-mask vs membrane scans; files in C-01; model ratio from 20261021/zemax
+    paths: [data/20261021/zemax/]
+  - claim: C-07
+    report: output_fnumber §6.1-6.2
+    why: mask_size.py reads the two scan.jsonl (C-01) and writes mask_size.json
+    paths: [data/20261028/mask/]
+  - claim: C-08
+    report: output_fnumber §3.3, §6.3 (REFUTED, shown as superseded)
+    why: c = Fresnel F / fit.json F on the same scans; all files in C-01
+    paths: ["data/20261027/fn_scan_*_fine_*/fit.json"]
+  - claim: C-10
+    report: output_fnumber §4.6, §6.4; bench_alignment §7.2-7.3 (also C-22)
+    why: SHS hole centring and F/# with the new mask, 28-29 Oct (hole_centring.py + shs_fnumber_raw.py on shs_raw_<t>/*.npy)
+    allow_large: true
+    paths: [data/20261028/shs_mask/hole_centring.py, "data/20261028/shs_mask/shs_fnumber_raw_*",
+            data/20261028/shs_mask/shs_raw_163534/, data/20261028/shs_mask/shs_raw_164958/,
+            data/20261028/shs_mask/shs_raw_170248/, data/20261029/shs_mask/]
+  - claim: C-11
+    report: output_fnumber §4.6, §7 (HYPOTHESIS)
+    why: own scaling of SHS F/# to the cone; model targets in 20261029/zemax (prep_d192 / prep_fn1689)
+    paths: [data/20261029/zemax/]
+  - claim: C-33
+    report: output_fnumber §1, §4.6, §6.3
+    why: depth of focus with the current mask (dof_acquire.py -> dof_130706/, dof_fit.py, pupilSHS variant)
+    paths: [data/20261030/dof/dof_acquire.py, data/20261030/dof/dof_fit.py, data/20261030/dof/dof_130706/,
+            "data/20261030/dof/dof_fit_dof_130706_*"]
+  - claim: C-34
+    report: output_fnumber §3.8
+    why: dof_fit.py on the 28 Oct focus scan (x<z>.npy frames) and the synthetic test
+    paths: ["data/20261030/dof/dof_fit_focus_flux_115218*", "data/20261030/dof/dof_fit_synthetic_F15.82.*",
+            data/20261028/otf/focus_flux_115218/, data/20261028/otf/focus_flux_check.py]
+  - claim: null
+    report: output_fnumber §3.2 (superseded, still shown)
+    why: GC1350 series and moments of 26 Oct (16.7-18.3)
+    paths: ["data/20261026/gc1350_*"]
+
+  # ------------------------------------------------------------------ bench_alignment
+  - claim: C-21
+    report: bench_alignment §3.3, §3.5, §4.2
+    why: sphere vertex 603.87 mm (sphere_move_check.json), sphere RoC fit, 905 vs 904.3 mm extraction
+    paths: [data/20261023/faro_261023sphere/, data/20261023/faro_261023sphere2/, data/20261022/zemax_roc_fit.py,
+            data/20261022/zemax_roc_fit.json, data/20261022/zemax_roc_d_fit.py, data/20261022/zemax_roc_d_fit.json]
+  - claim: null
+    report: bench_alignment §4.1-4.3
+    why: FARO reader check and every element move (LO fiber, dichroic, OAP1, flat, REF fiber, sphere), residuals table
+    paths: [data/20261023/faro_261022/, data/20261023/faro_261023/, data/20261023/faro_261023oap1/,
+            data/20261023/faro_261023fltmir/, data/20261023/faro_261023fltmir2/, data/20261023/faro_261023fiberref/,
+            data/20261023/report_figures/]
+  - claim: null
+    report: bench_alignment §5.1, §6.1-6.2
+    why: step 0 / 1 spots and SHS maps (make_summary_figures.py, spot_shape.py), Alvium network test
+    paths: [data/20261022/20261022_131352_step0/, data/20261022/20261022_131544_step0/, "data/20261023/2026102*_step1/",
+            data/20261023/spot_shape.py, data/20261023/spot_shape.json, data/20261023/spot_shape.png,
+            data/20261022/alvium_network/]
+  - claim: C-23
+    report: bench_alignment §8.2, §8.5
+    why: OpticStudio sensitivity matrix of the bench now (prep_now_model.py, sens_now.py, summarize_sens.py); files in C-11
+    paths: [data/20261029/zemax/README_sens.md]
+  - claim: null
+    report: bench_alignment §8.4 (photos)
+    why: end-of-day bench photos 18:49-18:53 CET (sheet)
+    paths: [data/20261029/photos_sheet_1849-1853.jpg]
+
+  # ------------------------------------------------------------------ dm_calibration (and shared DM / alignment evidence)
+  - claim: null
+    report: dm_calibration §3.1, §4.1 (zonal 14 Oct, superseded, still shown)
+    why: zonal IM, runs 3/4/5 and averaged IM (scripts/dm_flatten_shs.py)
+    paths: [data/20261014/20261014_171918_dm_flatten/, data/20261014/20261014_173722_dm_flatten/,
+            data/20261014/20261014_173847_dm_flatten/, data/20261014/20261014_185529_dm_flatten/,
+            data/20261014/20261014_191419_dm_flatten/, data/20261014/20261014_im_avg_run3_run4/,
+            data/20261014/20261014_shs_check_after_exposure/]
+  - claim: null
+    report: dm_calibration §3.3, §4.2, §4.3
+    why: interferometer flat and ZernikeCmd cross-check on the SHS, flat checks of 16 and 19 Oct
+    paths: [data/20261016/20261016_173102_zernike_shs_xcheck/, data/20261016/20261016_170529_dm_flat_check/,
+            data/20261016/20261016_iff_flat_session/, "data/20261019/20261019_17*_iff_flat_shs_check/",
+            data/20261019/20261019_172202_kl_flat_16oct_shs_check/, data/20261019/20261019_iff_flat_shs_recheck_figures/]
+  - claim: C-14
+    report: dm_calibration §4.4, §5 (SUPERSEDED, values still shown)
+    why: KL loops of 16, 19, 20 Oct and the night / day stability samples (make_figures.py)
+    paths: [data/20261016/20261016_181312_kl_flatten/, data/20261019/20261019_172715_kl_flatten/,
+            data/20261020/20261020_101158_kl_flatten/, data/20261019/20261019_173552_flat_stability/,
+            data/20261020/20261020_101737_flat_stability/, data/20261021/report_figures/]
+  - claim: C-14 / A-14
+    report: dm_calibration §5 (new relay, 30 Oct)
+    why: one-hour stability with the new relay (stability_analysis.py reads samples.jsonl)
+    paths: [data/20261030/20261030_132725_flat_stability/, data/20261030/stability/, data/20261030/20261030_131149_dm_hold/]
+  - claim: null
+    report: dm_calibration §6.1-6.3 (28 Oct sharpness, superseded, still shown)
+    why: dm_sharpness_opt.py runs and the hold of the best command
+    paths: [data/20261028/dm_sharpness/, data/20261028/20261028_130434_dm_hold/]
+  - claim: C-13, C-15
+    report: dm_calibration §1, §3.2, §3.4, §6.5, §6.7
+    why: KL loop 96.6 -> 23.4 nm (run.log per-mode response), KL IM of 29 Oct, C_shs / C_gc / C_alv commands
+    paths: [data/20261029/20261029_155552_kl_flatten/, data/20261029/aberr/kl_im_shs_20261029/, "data/20261029/aberr/C_*.fits"]
+  - claim: C-16, C-17, C-19, C-20, C-27
+    report: dm_calibration §6.5, §7; bench_alignment §5.2, §8.1, §8.4
+    why: Alvium / GC / SHS readings of the three commands (aberr_bench.py measure, sharpen) and their figures
+    paths: [data/20261029/aberr/aberr_bench.py, data/20261029/aberr/figures.py, data/20261029/aberr/fig_bench_state.py,
+            data/20261029/aberr/measure_160448/, data/20261029/aberr/measure_161146/, data/20261029/aberr/measure_163000/,
+            data/20261029/aberr/measure_163606/, data/20261029/aberr/measure_183537/, data/20261029/aberr/measure_184814/,
+            data/20261029/aberr/sharpen_gc_163211/, data/20261029/aberr/sharpen_gc_160123/,
+            data/20261029/aberr/sharpen_alv_160334/, "data/20261029/aberr/fig_*.png"]
+  - claim: C-18
+    report: dm_calibration §6.6
+    why: KL stroke table (stroke_kl.py)
+    paths: [data/20261029/aberr/stroke_kl.py, data/20261029/aberr/stroke_kl.json]
+  - claim: C-24, C-25, C-26
+    report: bench_alignment §8.3-8.4; dm_calibration §6.5-6.6
+    why: SHS Zernike monitor while loosening the holed flat; stress stroke gain (fig_bench_state.py)
+    paths: [data/20261029/aberr/shs_monitor.py, data/20261029/aberr/shs_read.py, data/20261029/aberr/monitor_164841/,
+            data/20261029/aberr/monitor_165954/, data/20261029/aberr/monitor_170029/, data/20261029/aberr/monitor_174524/,
+            data/20261029/aberr/stroke_gain_45deg.json]
+  - claim: C-29
+    report: bench_alignment §5.2, §8.4 (REFUTED, corrected form shown)
+    why: full Alvium frame with the hot pixel at (2648, 2984)
+    paths: [data/20261029/aberr/alv_full_1812.png]
+  - claim: C-30
+    report: bench_alignment §5.3; dm_calibration §2.2
+    why: dm_hold run logs, DM at zero 18:10:49-18:18:22 when the second holder closed
+    paths: ["data/20261029/*_dm_hold/"]
+  - claim: C-31, C-32
+    report: bench_alignment §1, §8.1, §8.5; dm_calibration §1, §6.5, §6.6
+    why: A/B/A of 30 Oct (aba_summary.py), first-relay gain and pointing-neutral pairs (first_relay_gain.py, first_relay_pairs.py)
+    paths: [data/20261030/aberr/aberr_bench.py, data/20261030/aberr/aba_summary.py, data/20261030/aberr/first_relay_gain.py,
+            data/20261030/aberr/first_relay_gain.json, data/20261030/aberr/first_relay_pairs.py,
+            data/20261030/aberr/measure_130328/]
+
+  # ------------------------------------------------------------------ 2 Nov
+  - claim: null
+    report: claims.md (2 Nov, FL105 model)
+    why: OpticStudio model with the 105 mm field lens
+    paths: [data/20261102/zemax/]
