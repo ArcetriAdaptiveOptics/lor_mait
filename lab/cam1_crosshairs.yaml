@@ -1,6 +1,6 @@
 # Camera 1 crosshairs, sensor pixels (origin at the sensor corner, full frame, no binning).
-# Written by relay_align.lab.cam_viewer; editable by hand.
-active: pre-DM swap 2026-10-27
+# Written by relay_align.lab.cam_viewer; editable by hand. Optional key color: red (default) / green / blue.
+active: before fiber x 2026-11-03
 crosshairs:
 - name: KL flat 2026-10-21
   x_px: 2224.2
@@ -18,3 +18,23 @@ crosshairs:
     183 us, data/20261027/dm_swap
   created: '2026-10-27T17:40:27+01:00'
   updated: '2026-10-27T17:40:27+01:00'
+- name: fiber-y target 2026-11-03
+  x_px: 2159.2
+  y_px: 2449.4
+  tol_um: 20.0
+  color: green
+  note: 'LO fiber y alignment target (HeNe, DM on the Fizeau flat): spot at (2213.7,
+    2422.7) + 3.7 x the 17:46 step (-14.7, +7.2) px, which removed 31 nm of SHS Z5;
+    aims at Z5 ~ 0 (log 20261103 §5-6) | 17:58: wrong extrapolation (first step was
+    backlash), kept as the position after the real y move'
+  created: '2026-11-03T17:49:32+01:00'
+  updated: '2026-11-03T17:56:47+01:00'
+- name: before fiber x 2026-11-03
+  x_px: 2159.4
+  y_px: 2448.9
+  tol_um: 20.0
+  color: green
+  note: spot after the LO fiber y move (HeNe, Fizeau flat), SHS Z5 +163 / Z6 +33 nm,
+    data/20261103/baseline/baseline_175424; reference for the fiber x step
+  created: '2026-11-03T17:56:47+01:00'
+  updated: '2026-11-03T17:56:47+01:00'

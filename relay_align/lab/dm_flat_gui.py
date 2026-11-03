@@ -5,7 +5,8 @@ usage: python -m relay_align.lab.dm_flat_gui [CMD_FILE] [--config lab/lab_config
 Launcher: tools/dm_flat.bat.
 
 The command file (.fits primary HDU or .txt, 97 normalised values) defaults to the last command held on the DM: the
-newest data/*/*_dm_hold run folder (written by this GUI and by scripts/dm_hold.py). The window shows the actuator map
+newest data/*/*_dm_hold run folder (written by this GUI and by scripts/dm_hold.py); the reference flats of bench/
+(Fizeau flat flatPosition.fits first, then the saved flat_*.fits) are at the top of the list. The window shows the actuator map
 and the statistics; "Apply and hold" sends it (clipped to devices.dm.max_cmd) and keeps the DM open while the window
 is open. "Release" and closing the window reset the DM to zero and release it (the ASDK resets on close).
 Only one program may hold the DM: if scripts/dm_hold.py is running, the GUI offers to stop it (STOP file) first.
@@ -90,6 +91,17 @@ def recent_commands(log_dir: Path, n: int = 12) -> list[tuple[str, Path]]:
     return out
 
 
+REFERENCE_FLATS = [("flatPosition.fits", "FIZEAU flat (interferometer, membrane flat)")]
+
+
+def reference_commands(bench_dir: Path) -> list[tuple[str, Path]]:
+    """(label, file) of the reference flats kept in bench/: the Fizeau flat first, then the saved flat_*.fits, newest first."""
+    out = [(f"bench/{name}  {label}", bench_dir / name) for name, label in REFERENCE_FLATS if (bench_dir / name).exists()]
+    for f in sorted(bench_dir.glob("flat_*.fits"), key=lambda p: p.name, reverse=True):
+        out.append((f"bench/{f.name}  saved flat", f))
+    return out
+
+
 def other_holders() -> list[tuple[int, str]]:
     """Other python processes that hold (or may hold) the DM."""
     import psutil
@@ -120,7 +132,8 @@ class App:
         right = tk.Frame(root); right.pack(side="left", anchor="n", padx=6, pady=6, fill="both", expand=True)
 
         fbox = ttk.LabelFrame(right, text="Command file (97 normalised values)"); fbox.pack(fill="x")
-        self.recent = recent_commands(self.log_dir)
+        refs = reference_commands(ROOT / "bench")              # bench/ reference flats on top (Fizeau first)
+        self.recent = refs + recent_commands(self.log_dir)
         self.combo = ttk.Combobox(fbox, width=78, state="readonly", values=[r[0] for r in self.recent])
         self.combo.pack(fill="x", padx=4, pady=2)
         self.combo.bind("<<ComboboxSelected>>", lambda e: self.load(self.recent[self.combo.current()][1]))
@@ -141,8 +154,9 @@ class App:
 
         if start_file:
             self.load(start_file)
-        elif self.recent:
-            self.combo.current(0); self.load(self.recent[0][1])
+        elif self.recent:                                       # default: the last command held, else the Fizeau flat
+            k = len(refs) if len(self.recent) > len(refs) else 0
+            self.combo.current(k); self.load(self.recent[k][1])
         self.set_state()
         self.check_others()
         root.protocol("WM_DELETE_WINDOW", self.on_close)

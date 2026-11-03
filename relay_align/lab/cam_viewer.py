@@ -37,7 +37,8 @@ __date__ = "2026-10-22"
 ROOT = Path(__file__).resolve().parents[2]
 SCALE = 6                       # display decimation of the full frame (--scale)
 ZOOM_HALF, ZOOM = 80, 2         # zoom: +-80 px around the active crosshair, shown ZOOM x (--zoom)
-RED, GREY, BLUE = (231, 76, 60), (150, 150, 150), (42, 120, 214)
+RED, GREY, BLUE, GREEN = (231, 76, 60), (150, 150, 150), (42, 120, 214), (46, 204, 64)
+COLORS = {"red": RED, "green": GREEN, "blue": BLUE, "grey": GREY}   # optional "color" key of a crosshair (default red)
 FULL_SCALE = 4095               # Mono12
 
 
@@ -357,7 +358,7 @@ class ViewerApp:
             d = ImageDraw.Draw(im)
             for c in self.xh.items:
                 cx, cy = c["x_px"] / SCALE, c["y_px"] / SCALE
-                col, wid = (RED, 1) if c["name"] == self.xh.active else (GREY, 1)
+                col, wid = (COLORS.get(c.get("color", "red"), RED), 1) if c["name"] == self.xh.active else (GREY, 1)
                 if c["name"] == self.xh.active:
                     d.line((0, cy, im.width, cy), fill=col); d.line((cx, 0, cx, im.height), fill=col)
                     r = c.get("tol_um", 100) / self.pix / SCALE
@@ -380,7 +381,8 @@ class ViewerApp:
             z = z.resize((z.width * ZOOM, z.height * ZOOM), Image.NEAREST)
             dz = ImageDraw.Draw(z)
             zx, zy = (tx - x0) * ZOOM, (ty - y0) * ZOOM
-            dz.line((0, zy, z.width, zy), fill=RED); dz.line((zx, 0, zx, z.height), fill=RED)
+            zc = COLORS.get(act.get("color", "red"), RED) if act else RED
+            dz.line((0, zy, z.width, zy), fill=zc); dz.line((zx, 0, zx, z.height), fill=zc)
             if s.found:
                 sx, sy = (s.x_um / self.pix - x0) * ZOOM, (s.y_um / self.pix - y0) * ZOOM
                 dz.ellipse((sx - 6, sy - 6, sx + 6, sy + 6), outline=BLUE, width=2)
