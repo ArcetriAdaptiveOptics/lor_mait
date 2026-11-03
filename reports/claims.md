@@ -23,7 +23,7 @@ Reports: `output_fnumber`, `dm_calibration`, `bench_alignment` = `reports/<topic
 Initial register written on 30 Oct 2026 from the three reports of 29 Oct and the external review
 `review/commento_report_output_fnumber.md` (cited below as "ext. review §n"). Updated on 30 Oct 2026 (evening) from
 log 20261030 §1-6: C-16 refuted, C-31..C-34 added, mask recommendation revised, A-4 / A-5 / A-12 / A-15 done, A-16..A-19
-added.
+added. Updated on 3 Nov 2026 from log 20261103 §2-9: C-35..C-37 added, A-16 / A-17 partly done, A-20 / A-21 added.
 
 ## State of knowledge, 30 Oct 2026 (evening)
 
@@ -51,6 +51,11 @@ added.
    axes in the OpticStudio frame is not calibrated (A-16).
 7. 30 Oct: bench available from 13:00 with the attenuated HeNe; no part moved by hand, no source change, no camera
    refocus (log 20261030 §3).
+8. **3 Nov: with the DM on the Fizeau flat the first relay carries ~160-180 nm of astigmatism** (SHS), the Alvium spot is
+   a line (SR 0.10-0.23) and the GC line foci are 2 mm apart (SR 0.09-0.13): the same with the HeNe and the SLS201, so not
+   the source (C-36). The LO fiber y removed ~75 nm of Z6 as in the model, the fiber x left Z5 at ~+165 nm: a fixed
+   45 deg astigmatism remains (C-35). The user wants the DM commands minimal: it is to be removed by alignment / mounts
+   (A-20). Bench stability across power cycles not yet measured (A-21).
 
 ## F/# and DM mask
 
@@ -95,7 +100,9 @@ added.
 | C-24 | **With the DM on the membrane flat, SHS Z6 went from -56 to ~0 nm when the holed-flat screws were loosened and the sphere's metal grub screw was replaced by a teflon screw;** rotating the sphere by 90 deg did not flip the astigmatism (≤ 12 nm rotates with it, own split); loosening the fold had no effect beyond ±8-10 nm. | PARTIAL | log 20261029 §8; `data/20261029/aberr/shs_monitor.py` -> `monitor_164841/zernikes.csv`, `monitor_170029/zernikes.csv`; bench_alignment §8.3 | 30/10: initial register from the reports of 29 Oct. PARTIAL: the two changes fell between the same two monitor sessions, SHSWorks was restarted in between and the pointing moved (950 vs 993 points). |
 | C-25 | **Mount stress of the 45 deg holed flat causes the output astigmatism the DM corrects** (~70-90 nm WF, Z6). | HYPOTHESIS | log 20261029 §8, §10, §14; `monitor_170029`, `monitor_174524/zernikes.csv`; bench_alignment §1, §8.3-8.4; dm_calibration §6.5 | 30/10: initial register from the reports of 29 Oct (the reports say "traced to"). Not separated from the sphere grub screw (C-24); at 17:47 loosening the holed flat again left Z6 unchanged (-107 -> -95 / -123), though on the new SHSWorks software mask (C-27). Deciding: A-3. |
 | C-26 | **Removing the holed-flat stress would cut the non-focus DM correction from ~51 to ~17 nm RMS of surface (about -2/3).** From SHS Z5-Z11 with the membrane flat: 102 nm WF (flat fixed, 18:48) vs 33 nm (flat resting, 17:03-17:05). | HYPOTHESIS | log 20261029 §14; `data/20261029/aberr/fig_bench_state.py` -> `stroke_gain_45deg.json`; dm_calibration §6.6 | 30/10: initial register from the reports of 29 Oct. Own computation from two bench states with different pointing; depends on C-25. Deciding: A-3. |
-| C-32 | **The first-relay astigmatism (~55 nm WF) could be removed by alignment with the pointing kept, with one pair of moves per axis: LO fiber x 0.20 mm + DM tilt ry 0.78 mrad (Z5), LO fiber y 0.20 mm + DM tilt rx 0.76 mrad (Z6)** (model signs +0.203 mm / -0.785 mrad and -0.203 mm / -0.758 mrad; camera-1 spot, output spot and hole shadow unchanged in the model). Bench units: 20 divisions of the fiber micrometer, ~4 steps of 1/32 turn of the DM tilt screw (lever to be confirmed). The membrane flat would then give Alvium SR ~0.66 and the DM would save ~57 nm WF of astigmatism. | HYPOTHESIS | log 20261030 §6; `data/20261030/aberr/first_relay_gain.py`, `first_relay_pairs.py`; OpticStudio matrix log 20261029 §6 (`data/20261029/zemax/sens_now.npz`); bench_alignment §8.5 | 30/10: new. Sensitivities from OpticStudio, gain own estimate from C-31. **The sign of each move is not known**: the SHS-to-OpticStudio axis orientation is not calibrated (Z5 / Z6 may flip or swap) (A-16). Deciding: the A/B test A-17. |
+| C-32 | **The first-relay astigmatism (~55 nm WF) could be removed by alignment with the pointing kept, with one pair of moves per axis: LO fiber x 0.20 mm + DM tilt ry 0.78 mrad (Z5), LO fiber y 0.20 mm + DM tilt rx 0.76 mrad (Z6)** (model signs +0.203 mm / -0.785 mrad and -0.203 mm / -0.758 mrad; camera-1 spot, output spot and hole shadow unchanged in the model). Bench units: 20 divisions of the fiber micrometer, ~4 steps of 1/32 turn of the DM tilt screw (lever to be confirmed). The membrane flat would then give Alvium SR ~0.66 and the DM would save ~57 nm WF of astigmatism. | HYPOTHESIS | log 20261030 §6; `data/20261030/aberr/first_relay_gain.py`, `first_relay_pairs.py`; OpticStudio matrix log 20261029 §6 (`data/20261029/zemax/sens_now.npz`); bench_alignment §8.5 | 30/10: new. Sensitivities from OpticStudio, gain own estimate from C-31. **The sign of each move is not known**: the SHS-to-OpticStudio axis orientation is not calibrated (Z5 / Z6 may flip or swap) (A-16). Deciding: the A/B test A-17. 3/11: fiber y confirmed on SHS Z6 (0.45 vs 0.54 nm/um), fiber x had no effect on Z5 (C-35); the 3 Nov astigmatism (~165 nm Z5) is much larger than the 55 nm considered here. |
+| C-35 | **With the DM on the Fizeau flat the first relay carries a fixed ~165 nm of SHS Z5 that the LO fiber position does not change; SHS Z6 follows the fiber y as in OpticStudio.** Fiber y (spot -165 um on the Alvium): Z6 +107 -> +33 nm (0.45 nm/um; model 0.54); fiber x -100 um (spot 105 um): Z5 +163 -> +160 nm (model ~54 nm change). Repeatability with nothing moved: Z5 +-10, Z6 ~30 nm. | PARTIAL | log 20261103 §5-8; `data/20261103/baseline/baseline.py` -> `baseline_173301/`, `baseline_174539/`, `baseline_175424/`, `baseline_180025/`, `baseline_180428/`; bench_alignment §8.6 | 3/11: new. PARTIAL: SHS saturated (8-14 thousand saturated pixels), its pupil detection changed between readings; one move per axis; the first y step (nominal 0.2 mm) was lost in micrometer backlash (log §6 correction). First evidence for A-16: the fiber y acts on SHS Z6, as in the model. Deciding for the cause of Z5: A-20. |
+| C-36 | **The 3 Nov astigmatism does not come from the source:** HeNe and SLS201 on the same LO port, same bench state: SHS Z5 / Z6 +146 / +105 vs +122 / +103 nm, GC line foci at the same positions. The 45 deg dichroic is not excluded (both sources are reflected by it). | MEASURED | log 20261103 §3-4 (correction 17:57 in §4); `baseline_171839/`, `baseline_172143/`, `baseline_173301/` | 3/11: new. Lower SR with the SLS201 for the same astigmatism (Alvium 0.10 vs 0.23): own reading, broadband / extended source. |
 
 ## Instrument artefacts and bench state
 
@@ -105,6 +112,7 @@ added.
 | C-28 | **The aberration seen at 17:44-18:31 came from mask contact or stress on the DM.** Withdrawn: the physical DM mask was never touched; the "mask work" was the SHSWorks software pupil mask, and at the best DM focus the optics were as in the afternoon. | REFUTED | log 20261029 §10, §12 (correction 18:3x), §13; bench_alignment §8.4 | 30/10: initial register from the reports of 29 Oct (withdrawn on 29 Oct). Correction: C-27. |
 | C-29 | **The Alvium arm was dark at 18:11 (beam off the sensor or blocked).** Withdrawn: the spot finder took the saturated hot pixel at (2648, 2984) for the spot; the operator's viewer showed the spot at (2221.4, 2409.6) px. The DM was also at zero then (C-30). | REFUTED | log 20261029 §11 (correction 18:13); `data/20261029/aberr/alv_full_1812.png`, `aberr_bench.py` (3x3 median filter added); bench_alignment §5.2 | 30/10: initial register from the reports of 29 Oct (withdrawn on 29 Oct). |
 | C-30 | **The DM is at zero after any analysis script exits and when the first of two holders closes;** on 29 Oct it was at zero 18:10:49-18:18:22 without anyone knowing, so the 18:11 Alvium read and the 18:13 screenshot are invalid for the DM shape. | MEASURED | log 20261029 §6, §11; `data/20261029/*_dm_hold/run.log`, `data/20261029/20261029_181822_dm_hold/run.log`; dm_calibration §2.2; `tools/README.md` | 30/10: initial register from the reports of 29 Oct. Led to the one-hardware-owner rule (CLAUDE.md, Roles). |
+| C-37 | **After a power cycle the KSC101 shutter is CLOSED and the MTS50 not homed; the Kinesis application hides both; the EX6002 USB server dropped devices three times in one session; the SHSWorks TCP server stopped twice after GUI changes.** A run on 3 Nov measured in the dark because of the closed shutter. | MEASURED | log 20261103 §2, §6, §9; `data/20261103/baseline/baseline_164254/run.log`, `baseline_164508/run.log` | 3/11: new. Led to: shutter state checked first and darks of every sensor subtracted in every acquisition (user rule). |
 
 ## Actions
 
@@ -137,10 +145,18 @@ added.
 - **A-14 Stability of a held flat in the new relay** (day run, then night) (C-14). BENCH. *30/10: one hour done (log 20261030 §7); day / night run with full SHS flux still to do.*
 - **A-16 Calibrate the orientation of the SHS axes in the OpticStudio frame** (sign and possible 45 deg swap of
   Z5 / Z6; e.g. a known DM KL astigmatism or a known mirror tilt read on the SHS and compared with the model) (C-32,
-  C-23). BENCH + WRITING.
+  C-23). BENCH + WRITING. *3/11: first evidence: the LO fiber y acts on SHS Z6 as in the model (C-35).*
 - **A-17 A/B test of the first-relay alignment**: LO fiber 0.05 mm with the DM tilt re-pointing camera 1 on its
   crosshair, DM on the membrane flat, reading the SHS Z5 / Z6 and the Alvium SR, interleaved; then step towards the
   sign that reduces the astigmatism (C-32, C-31). BENCH (the A/B also gives the sign if A-16 is not done first).
+  *3/11: done without re-pointing (DM commands kept on the Fizeau flat, user): fiber y corrects Z6, fiber x does not
+  touch Z5 (C-35; log 20261103 §5-7). Continued by A-20.*
+- **A-20 Remove the fixed SHS Z5 (~165 nm) with the DM on the Fizeau flat**: SHS flux without saturation and a noise
+  floor first; then SHS live monitor while loosening the mounts of the 45 deg dichroic, OAP1 and the DM; then OAP1 /
+  DM tilt with re-pointing by the fiber (C-35, C-36, C-23). BENCH. Plan `reports/plans/20261104_astigmatism_and_power_cycle.md`.
+- **A-21 Bench stability across power cycles and days**: the same full snapshot (`baseline.py`) at the end of the day
+  and the next morning after power-on (Home, Fizeau flat, nothing touched), plus +30 / +60 min for the settling;
+  thresholds in the plan of 4 Nov (C-14, C-37). BENCH.
 - **A-18 Pupil apodisation for the depth-of-focus fit**: measure the pupil intensity profile properly (SHS raw frame
   at the sharpest conjugation, or a pupil image) and get the apodisation of the 26-27 Oct ring configuration to redo
   the 28 Oct known case with a measured profile (C-34, C-33). WRITING + BENCH.

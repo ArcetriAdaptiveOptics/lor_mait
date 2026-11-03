@@ -1,12 +1,16 @@
 # LAS bench: layout, metrology (FARO) and alignment
 
-*Report — status 30 Oct 2026 · sources: session logs 21–30 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 3 Nov 2026 · sources: session logs 21 Oct – 3 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
 
 *30 Oct 2026: the split of the astigmatism between before and after the first focus, left open in the morning, is
 answered by an interleaved A/B/A (8.1): part of the DM correction (~55 nm WF, own estimate) arises in the first relay,
 so "the first relay needs no DM correction" is refuted (register C-16 REFUTED, C-31). New 8.5: how much could be gained
 by aligning the first relay instead of using the DM (OpticStudio sensitivities, pointing-neutral pairs, sign not known;
 hypothesis C-32). "Traced to mount stress" reworded as a hypothesis (C-25) in 1 and 8.3 (log 20261030 §4, §6).*
+
+*3 Nov 2026: new 8.6. With the DM on the Fizeau flat the first relay shows ~160-180 nm of astigmatism (SHS), the same
+with the HeNe and the SLS201 (not the source); the LO fiber y removes the Z6 part as in OpticStudio, the fiber x does
+not touch the ~165 nm of Z5 (register C-35, C-36; log 20261103 §2-8). The 30 Oct estimate of 8.5 (~55 nm) is exceeded.*
 
 ## 1. Summary
 
@@ -528,8 +532,43 @@ hypothesis C-25), the low-order correction left to the DM would be of the order 
   crosshair, DM on the membrane flat, reading the SHS Z5 / Z6 and the Alvium SR, interleaved; then step towards the
   sign that reduces the astigmatism.
 
+### 8.6 3 Nov: astigmatism on the Fizeau flat, source A/B and LO fiber moves
+
+Bench from scratch with the DM on the Fizeau flat (`bench/flatPosition.fits`), shutter state checked and darks of the
+Alvium, the GC1350 and the SHS raw frame subtracted; GC focused with the stage at the circle of least confusion; SR from
+the own pixel-integrated Airy model at 632.8 nm (script `data/20261103/baseline/baseline.py`; log 20261103 §2-8).
+
+| state (DM Fizeau flat) | SHS Z5 / Z6 [nm] | Alvium SR | GC SR, line foci |
+|---|---|---|---|
+| SLS201 on the LO port (17:18-17:23) | +122 / +103 | 0.10 | 0.09; line foci ~1.2 / ~3.1 mm (2 mm apart) |
+| HeNe, same port, nothing else touched (17:33) | +146 / +105 | 0.23 | 0.13; line foci ~1.2-1.8 / ~3.0 mm |
+| HeNe, LO fiber y moved (spot -165 um on the Alvium) (17:55) | +163 / +33 | 0.23 | - |
+| HeNe, then fiber x -100 um (spot 105 um) (18:01) | +160 / +24 | 0.19 | - |
+| HeNe, nothing moved, repeat (18:05) | +170 / -5 | - | - |
+
+![GC focus scan with the SLS201: per-axis rms widths and sharpness vs stage position](fig/gc_focus_scan_20261103.png)
+
+- The output spot is astigmatic, not out of focus: two line foci 2 mm apart, consistent with ~160 nm of astigmatism at
+  F/17 (own estimate 16 F² √6 a = 1.8 mm). The first-focus spot is a line too (Alvium axis ratio 3.6-4.5), and a DM focus
+  change does not improve it: the astigmatism arises in the first relay (fiber, dichroic, OAP1, DM, OAP2), as in 8.2.
+- **Not the source** (C-36): the same astigmatism with the HeNe and the SLS201, which reach OAP1 by the same reflection
+  on the 45 deg dichroic; the dichroic is therefore not excluded.
+- **LO fiber** (C-35): the y move changed SHS Z6 by about -75 nm for 165 um of spot motion (0.45 nm/um, OpticStudio
+  0.54 nm/um, 8.2), so the fiber y acts on SHS Z6 as in the model (first evidence for the SHS axis orientation, A-16).
+  The x move of 100 um (spot 105 um, as in the model) left Z5 at ~+165 nm, where the model expects ~54 nm of change:
+  the remaining Z5 is a fixed 45 deg astigmatism that the source position does not reach.
+- Repeatability with nothing moved: Z5 ±10 nm, Z6 ~30 nm; the SHS was saturated (8-14 thousand saturated pixels) and its
+  pupil detection changed between readings, so differences below ~30 nm are not significant here.
+- Not explained by today's data: why the astigmatism is ~2x larger than on 29-30 Oct (Z5 +63..+99, Z6 -54..-72 nm with
+  the HeNe and the same flat; Z6 changed sign). Candidates for the fixed Z5: mount stress or bending of the 45 deg
+  dichroic, of OAP1 or of the DM mount, or an OAP1 tilt. The user wants the DM commands minimal (Fizeau flat), so it
+  is to be removed by mounts / alignment (A-20, plan `reports/plans/20261104_astigmatism_and_power_cycle.md`).
+
 ## 9. Open points
 
+- **Fixed ~165 nm SHS Z5 with the DM on the Fizeau flat (3 Nov, 8.6)**: SHS flux without saturation and a noise floor,
+  then the SHS live monitor while loosening the dichroic, OAP1 and DM mounts; then OAP1 / DM tilt with re-pointing by
+  the fiber (register A-20). Bench stability across power cycles and days (A-21).
 - **Stress-free mount for the 45 deg holed flat** (three-point / flexure or soft pads, screws just in contact), tightened
   while watching Z6 on the SHS; separate the sphere grub-screw contribution (log 20261029 §14).
 - **First-relay astigmatism (~55 nm WF)**: calibrate the orientation of the SHS axes in the OpticStudio frame, then the
@@ -568,6 +607,8 @@ hypothesis C-25), the low-order correction left to the DM would be of the order 
   OpticStudio sensitivity, mount-stress tests), §9-§13 (re-pointing, withdrawn hypotheses), §14-§15 (final state, photos)
 - `logs/20261030_session.md` §3 (bench state), §4 (interleaved A/B/A membrane flat vs GC flat), §6 (first-relay gain,
   sensitivities, pointing-neutral pairs)
+- `logs/20261103_session.md` §2-§8 (DM on the Fizeau flat, source A/B HeNe vs SLS201, LO fiber y / x moves, SHS
+  repeatability); `data/20261103/baseline/baseline.py`
 - `data/20261029/zemax/README_sens.md` (OpticStudio sensitivity matrix of the current bench);
   `data/20261030/aberr/first_relay_gain.py`, `first_relay_pairs.py`
 - `references/faro_measurement_conventions.md`

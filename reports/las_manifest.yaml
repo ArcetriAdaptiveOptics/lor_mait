@@ -199,3 +199,19 @@ entries:
     report: claims.md (2 Nov, FL105 model)
     why: OpticStudio model with the 105 mm field lens
     paths: [data/20261102/zemax/]
+
+  # ------------------------------------------------------------------ 3 Nov (bench_alignment §8.6, C-35..C-37)
+  - claim: C-35, C-36
+    report: bench_alignment §8.6
+    why: DM on the Fizeau flat; SHS / Alvium / GC with darks; source A/B HeNe vs SLS201; LO fiber y and x moves (baseline.py)
+    allow_large: true      # SHS raw frame + raw dark (field 33) per run: saturation and hot-pixel evidence
+    paths: [data/20261103/baseline/baseline.py, data/20261103/baseline/aberr_bench.py, data/20261103/baseline/baseline_164819/,
+            data/20261103/baseline/baseline_171839/, data/20261103/baseline/baseline_172143/, data/20261103/baseline/baseline_173301/,
+            data/20261103/baseline/baseline_174539/, data/20261103/baseline/baseline_175424/, data/20261103/baseline/baseline_180025/,
+            data/20261103/baseline/baseline_180428/]
+  - claim: C-37
+    report: claims (instrument)
+    why: runs stopped by the closed shutter / missing Kinesis devices; DM holds of the day
+    allow_large: true
+    paths: [data/20261103/baseline/baseline_164254/, data/20261103/baseline/baseline_164508/, "data/20261103/*_dm_hold/",
+            data/20261103/shutter/, data/20261103/20261103_154545_cam1_dark/]
