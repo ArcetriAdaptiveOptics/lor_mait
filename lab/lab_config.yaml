@@ -8,6 +8,9 @@ model:
 session:
   log_dir: data                             # run folders: data/YYYYMMDD/YYYYMMDD_HHMMSS_<tag> (session notes: logs/)
 
+backup:                                     # scripts/backup_las.py: reports + evidence (reports/las_manifest.yaml) to the MORFEO shared Drive
+  las_dir: "G:/Drive condivisi/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/MAIT/Lor Ao Simulator/relay_align"
+
 # guide steps left out on this bench (no SHS stages, no field lens)
 skip_steps: [field_lens_check]
 
