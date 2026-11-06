@@ -1,0 +1,11 @@
+{
+ "file": "bench/flat_shs_20261106.fits",
+ "copied_from": "data/20261106/20261106_173408_kl_flatten/20261106_173408_flat_cmd.fits",
+ "what": "BAX699 command (97, normalised) that flattens the wavefront on the SHS: KL loop on the SHS (data/20261106/shs_flat/kl_flatten_shs.py, day copy of scripts/kl_flatten_shs.py), 26 KL modes, SVD 24/26, new IM data/20261106/20261106_173408_kl_flatten/im_pack, gain 0.5, converged at iteration 7",
+ "bias": "Fizeau flat data/20261104/20261104_155713_dm_hold/flatPosition.fits",
+ "result": "57.0 -> 25.0 nm RMS PTT removed on the SHS (mask 710 points), noise 10 nm; field 43 69.4 -> 29.3 nm; Z5-Z8 below 6 nm",
+ "conditions": "6 Nov 2026 17:34-17:43, laser diode (wavelength unknown) through the FW102C at position 2 (OD 1.21), SHS frozen configuration (Zernike order 8), exposure 113.9 ms, shutter dark subtracted, no field lens, DM not shimmed (3 deg rotation, compensated by the measured IM)",
+ "stats": "delta from the Fizeau flat: max |dcmd| 0.019, rms 0.0054",
+ "how_to_use": "tools/dm_flat.bat -> Browse -> bench/flat_shs_20261106.fits, or python scripts/dm_hold.py bench/flat_shs_20261106.fits",
+ "log": "logs/20261106_session.md section 15"
+}

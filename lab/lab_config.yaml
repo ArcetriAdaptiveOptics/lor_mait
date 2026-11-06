@@ -42,6 +42,7 @@ devices:
     relay_lens_f_mm: 50.0
     temp_dir: C:/Users/Public/relay_align_tmp
     timeout_s: 30                           # a hung SHSWorks becomes an error, not a frozen GUI
+    require_golden: true                    # ShsWorksSensor.open() refuses an SHSWorks not on lab/shs_golden/golden.yaml (A-26, 6 Nov 2026)
   dm:                                       # ALPAO DM97-25, not yet in the guided procedure
     serial: BAX699
     ip: 192.168.34.112                      # must match <config_dir>/BAX699.acfg
@@ -61,6 +62,16 @@ devices:
     serial: "68800503"                      # KSC101 (Windows: "Kinesis Solenoid Controller"); state ON = open (checked 3 Nov 2026)
     settle_s: 0.5                           # wait after a close/open before grabbing (then one frame is dropped)
     n_dark: 10                              # frames averaged for a dark
+  bench_power:                              # Meross MSS210 smart plug on the bench mains (6 Nov 2026), via the Meross cloud
+    model: MSS210                           # relay_align/lab/meross_plug.py; credentials in MEROSS_EMAIL / MEROSS_PASSWORD
+    region: eu                              # cloud iotx-eu.meross.com
+    name: MSS210                            # device name in the Meross app (the account also has an MSS425E: not the bench)
+                                            # OFF: the DM cannot be switched on again remotely (user): end of the day only
+  filter_wheel:                             # Thorlabs FW102C (6 pos.), EX6002 port 2 since 4 Nov 2026: source flux
+    ftdi_serial: TP03288515                 # FTDI USB-serial (VID 0403 PID 6001); the COM number may change (COM6 on 4 Nov)
+    positions: 6
+    od: {1: 0.0, 2: 1.21, 3: 1.52, 4: 2.27, 5: 2.95, 6: 3.65}   # 1 empty; OD at 632.8 nm, Alvium, interleaved
+                                            # (log 20261104 §3): +-0.1 (HeNe flux noise, exposure linearity not proven)
   stages:                                   # two Thorlabs KMTS50E/M in cascade (Kinesis)
     backend: none                           # kinesis (pylablib) | none (SHS on a fixed mount, as now)
     serials: ["00000000", "00000001"]       # WRITE the real serial numbers

@@ -35,3 +35,6 @@ reports/*/*.pdf
 # reviewer scratch
 review/checks/**/*.tmp
 review/checks/**/*.part
+
+# local secrets (Meross login etc.), never committed
+private/

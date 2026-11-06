@@ -49,8 +49,26 @@ class VimbaCamera:
         if fmt is None:
             raise RuntimeError("camera does not offer Mono12")
         self._cam.set_pixel_format(fmt)
-        self.set_exposure_us(self.cfg["exposure_us"])
+        self._setup_link()
+        lo, hi = self._exposure_feature().get_range()
+        self.set_exposure_us(min(max(float(self.cfg["exposure_us"]), lo * 1.001), hi))
         return f"camera {self._cam.get_id()} ({self._cam.get_model()})"
+
+    def _setup_link(self) -> None:
+        """Jumbo packets and the throughput limit, as in cam_viewer.py: without them full Alvium frames arrive
+        incomplete (garbage rows, 6 Nov 2026, log 20261106 §14). The limit raises the minimum exposure (183 us)."""
+        c = self._cam
+        if hasattr(c, "GVSPAdjustPacketSize"):
+            c.GVSPAdjustPacketSize.run()
+            while not c.GVSPAdjustPacketSize.is_done():
+                time.sleep(0.05)
+        if "link_limit_MBps" in self.cfg and hasattr(c, "DeviceLinkThroughputLimitMode"):
+            c.DeviceLinkThroughputLimitMode.set("On")
+            c.DeviceLinkThroughputLimit.set(int(float(self.cfg["link_limit_MBps"]) * 1e6))
+
+    def exposure_range_us(self) -> tuple[float, float]:
+        lo, hi = self._exposure_feature().get_range()
+        return float(lo), float(hi)
 
     def _exposure_feature(self):
         for name in self.EXPOSURE_FEATURES:
@@ -64,9 +82,18 @@ class VimbaCamera:
     def get_exposure_us(self) -> float:
         return float(self._exposure_feature().get())
 
-    def grab(self) -> np.ndarray:
-        frame = self._cam.get_frame(timeout_ms=5000)
-        return np.squeeze(frame.as_numpy_ndarray()).astype(float)
+    def grab(self, tries: int = 8) -> np.ndarray:
+        """One complete frame (incomplete ones are dropped; the status is compared with the enum: str() of an IntEnum
+        is the number in Python 3.11, log 20261106 §14)."""
+        try:
+            from vmbpy import FrameStatus
+        except ImportError:
+            from vimba import FrameStatus
+        for _ in range(tries):
+            frame = self._cam.get_frame(timeout_ms=10000)
+            if frame.get_status() == FrameStatus.Complete:
+                return np.squeeze(frame.as_numpy_ndarray()).astype(float)
+        raise RuntimeError(f"camera {self.cfg.get('camera_id')}: no complete frame in {tries}")
 
     def close(self) -> None:
         if self._cam is not None:
@@ -118,8 +145,25 @@ class ShsWorksSensor:
         self._z0 = self._nz = 0
         self._map = {}                                # pf index -> (Noll name, factor)
 
+    def golden_check(self) -> list[str]:
+        """Differences between SHSWorks and the frozen configuration lab/shs_golden/golden.yaml (A-26, 6 Nov 2026);
+        a tuned exposure is allowed. Uses its own short TCP/IP connection, before the sensor connects."""
+        from relay_align.lab import shs_golden as sg
+        from relay_align.lab.shs_robust import ShsLink
+        s = ShsLink(host=self.cfg["host"], port=self.cfg["port"], timeout_s=self.cfg.get("timeout_s", 30))
+        s.connect()
+        try:
+            return [b for b in sg.check(s, sg.load()) if not b.startswith("camera SHU")]
+        finally:
+            s.close()
+
     def open(self) -> str:
         from relay_align.lab.vendor.shsworks_tcpip import ShsClient
+        if self.cfg.get("require_golden", False):
+            bad = self.golden_check()
+            if bad:
+                raise RuntimeError("SHSWorks is not on the frozen configuration (run "
+                                   "'python -m relay_align.lab.shs_golden apply', then 'tune'): " + "; ".join(bad))
         self._c = ShsClient(server_port=self.cfg["port"], server_host=self.cfg["host"], quiet=True)
         self._c.connect()
         # the vendor client waits forever: a hung SHSWorks must become an error

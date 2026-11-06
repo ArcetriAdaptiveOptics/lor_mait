@@ -1,5 +1,5 @@
 # Camera 1 crosshairs, sensor pixels (origin at the sensor corner, full frame, no binning).
-# Written by relay_align.lab.cam_viewer; editable by hand. Optional key color: red (default) / green / blue.
+# Written by relay_align.lab.cam_viewer; editable by hand.
 active: before fiber x 2026-11-03
 crosshairs:
 - name: KL flat 2026-10-21
@@ -30,11 +30,11 @@ crosshairs:
   created: '2026-11-03T17:49:32+01:00'
   updated: '2026-11-03T17:56:47+01:00'
 - name: before fiber x 2026-11-03
-  x_px: 2159.4
-  y_px: 2448.9
+  x_px: 2168.4
+  y_px: 2358.9
   tol_um: 20.0
   color: green
   note: spot after the LO fiber y move (HeNe, Fizeau flat), SHS Z5 +163 / Z6 +33 nm,
     data/20261103/baseline/baseline_175424; reference for the fiber x step
-  created: '2026-11-03T17:56:47+01:00'
-  updated: '2026-11-03T17:56:47+01:00'
+  created: '2026-11-04T17:07:05+01:00'
+  updated: '2026-11-04T17:07:05+01:00'
