@@ -5,9 +5,10 @@ Build: `python reports/build_reports.py` (Markdown -> HTML, PDF via Edge, `*_art
 
 | topic | source | PDF | online (claude.ai artifact, private until shared) | status |
 |---|---|---|---|---|
-| Output F-number: methods, results, model comparison, DM-mask sizing | [output_fnumber.md](output_fnumber/output_fnumber.md) | [PDF](output_fnumber/output_fnumber.pdf) | <https://claude.ai/artifact/SCpz3ap7SJKEH9TdmEsi4z> | 30 Oct 2026 |
-| DM BAX699: calibration, flattening, stability, DM in the relay | [dm_calibration.md](dm_calibration/dm_calibration.md) | [PDF](dm_calibration/dm_calibration.pdf) | <https://claude.ai/artifact/8wyTJ6YDdSFrQWiz1hTNwf> | 30 Oct 2026 |
-| LAS bench: layout, FARO metrology, alignment, DM centring | [bench_alignment.md](bench_alignment/bench_alignment.md) | [PDF](bench_alignment/bench_alignment.pdf) | <https://claude.ai/artifact/PPpoQDoZcqGaaExefmVFtC> | 30 Oct 2026 |
+| Output F-number: methods, results, model comparison, DM-mask sizing | [output_fnumber.md](output_fnumber/output_fnumber.md) | [PDF](output_fnumber/output_fnumber.pdf) | <https://claude.ai/artifact/SCpz3ap7SJKEH9TdmEsi4z> | 6 Nov 2026 |
+| DM BAX699: calibration, flattening, stability, DM in the relay | [dm_calibration.md](dm_calibration/dm_calibration.md) | [PDF](dm_calibration/dm_calibration.pdf) | <https://claude.ai/artifact/8wyTJ6YDdSFrQWiz1hTNwf> | 6 Nov 2026 |
+| LAS bench: layout, FARO metrology, alignment, DM centring | [bench_alignment.md](bench_alignment/bench_alignment.md) | [PDF](bench_alignment/bench_alignment.pdf) | <https://claude.ai/artifact/PPpoQDoZcqGaaExefmVFtC> | 6 Nov 2026 |
+| SHS repeatability: frozen SHSWorks configuration, flux / gain / saturation tests, sources compared | [shs_repeatability.md](shs_repeatability/shs_repeatability.md) | [PDF](shs_repeatability/shs_repeatability.pdf) | <https://claude.ai/artifact/B14KP5UCiji89UMUSqsx7r> | 6 Nov 2026 |
 
 Earlier reports (frozen): [archive/](archive/README.md) — summary 20-23 Oct (EN, PDF + Claude Docs), F/# summary 26-27 Oct (IT).
 

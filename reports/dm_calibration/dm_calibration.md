@@ -1,5 +1,7 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 30 Oct 2026 · sources: session logs 14–30 Oct 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 6 Nov 2026 (evening) · sources: session logs 14 Oct – 6 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*6 Nov 2026: new section 7 (log 20261106 §5, §13, §15-16, §19): the SHS sees the DM rotated by 3.0 ± 0.1° and the rotation is now removed in software by rotating the DM command basis (no mechanical shim, user decision); the response of the SHS to a DM Zernike depends on its radial order, reproducibly; a new SHS flat made with the 632 nm laser diode, `bench/flat_shs_20261106.fits`, lowers the SHS wavefront from 59 to 25 nm and raises the Strehl ratio at both foci in an interleaved A/B/A. It replaces the GC flat of 29 Oct as the recommended flat (register C-53, C-54, C-19 superseded). Glossary of the new terms in 2.5. Summary (1) and open points (8) updated; sections 2-6 unchanged.*
 
 *30 Oct 2026: the question left open in the morning (does the first focus need a DM correction?) is answered by an
 interleaved A/B/A of the membrane flat and the GC flat (6.5): the GC flat is better at both foci, so the 29 Oct statement
@@ -19,7 +21,9 @@ The ALPAO DM97-25 BAX699 was inserted in the pupil of the DSM_LAS relay on 14 Oc
 - **KL basis units** (29 Oct): `KLCmd_1um.fits` = 1 µm RMS of DM **surface** (the SHS sees 1.6–1.8 µm RMS WF per µm of KL; own inference, log 20261029 §5).
 - **SHS flatten in the new relay** (29 Oct, new SHS KL IM, 26 modes): **96.6 → 23.4 nm RMS** (PTT removed), saved as `bench/flat_shs_20261029.fits` (log 20261029 §5, §6).
 - **Where the DM correction is needed** *(corrected 30 Oct: the 29 Oct wording "the first focus is best with the membrane flat" is refuted)*. In an interleaved A/B/A on 30 Oct the GC flat beat the membrane flat at **both** foci in all three pairs: Alvium (first focus) SR **0.50 ± 0.02 → 0.66 ± 0.02**, GC (output) **0.32 ± 0.02 → 0.72 ± 0.02** (own SR model; log 20261030 §4). Own Maréchal split: of the ~90 nm WF the GC flat removes at the output, ~55 nm (mostly astigmatism) arises in the first relay and ~70 nm after the first focus (register C-31). Most of the after-focus part is attributed to mount stress on the 45° holed flat, a hypothesis not yet separated from a sphere screw change (C-25); removing it would cut the non-focus correction from ~51 to ~17 nm RMS of surface (own computation; log 20261029 §5–8, §14).
-- **Best compromise at the end of 29 Oct, confirmed on 30 Oct (A/B/A)**: GC-sharpness flat `bench/flat_gc_20261029.fits`, Alvium SR 0.69 / GC SR 0.73, only 62 nm RMS surface of KL stroke relative to the membrane flat (49 nm without PTT + focus), max Δcmd 0.032 (log 20261029 §14). The 28 Oct sharpness command (section 6.3) is superseded.
+- **Best compromise at the end of 29 Oct, confirmed on 30 Oct (A/B/A)** *(superseded on 6 Nov by `bench/flat_shs_20261106.fits`, section 7.4; register C-19 SUPERSEDED)*: GC-sharpness flat `bench/flat_gc_20261029.fits`, Alvium SR 0.69 / GC SR 0.73, only 62 nm RMS surface of KL stroke relative to the membrane flat (49 nm without PTT + focus), max Δcmd 0.032 (log 20261029 §14). The 28 Oct sharpness command (section 6.3) is superseded.
+
+- **6 Nov 2026 (section 7).** *(Added 6 Nov.)* The SHS sees the DM transposed, with sign −1 and rotated by **3.0 ± 0.1°**, the same for coma, astigmatism and trefoil; rotating the DM command basis in software by −3° (`relay_align.lab.dm_modes.rotate_basis(zc, -3)`) leaves 0.03-0.05° (7.2). The SHS reads a DM Zernike with a response ratio that depends on its radial order, the same as on 5 Nov: ~1.34 (defocus, astigmatism), 1.06 / 1.16 (coma), 1.08-1.11 (trefoil) (7.3). **New recommended flat `bench/flat_shs_20261106.fits`**: SHS 59 → 25 nm RMS (piston, tip, tilt removed) with a command change of at most 0.019 from the Fizeau flat; Strehl ratio at 632 nm GC 0.61 → 0.66, Alvium 0.58 → 0.62 (own SR model, interleaved A/B/A) (7.4-7.5).
 
 | DM state | Date | SHS field 43 RMS | PTT-removed fixed-mask RMS | max abs command | Source |
 |---|---|---|---|---|---|
@@ -70,6 +74,28 @@ Field 43 is the SHSWorks "corrected wave-front" (piston/tip/tilt removed by SHSW
 - `data/20261028/dm_sharpness/dm_sharpness_opt.py`: focal-plane modal sharpness optimisation (log 20261028 §6).
 - `data/20261029/aberr/`: `aberr_bench.py` (sharpness on GC1350 / Alvium, cross measurement of DM commands on all sensors), `stroke_kl.py` (stroke vs the membrane flat), `shs_monitor.py` / `shs_read.py` (live / read-only SHS Zernikes), `figures.py`, `fig_bench_state.py` (log 20261029 §5–8, §14).
 - `tools/dm_flat.bat` → `relay_align.lab.dm_flat_gui`: apply / hold / release a command, actuator map (log 20261029 §2).
+
+### 2.5 Terms used in section 7 (glossary, 6 Nov)
+
+| term | meaning | unit / value |
+|---|---|---|
+| **Fizeau flat** | the membrane flat measured with the interferometer, `bench/flatPosition.fits` (also held from `data/20261104/20261104_155713_dm_hold/flatPosition.fits`, the same file) | normalised command |
+| **DM mode** | one row of `bench/ZernikeCmd.fits`: the command that produces one Noll Zernike on the interferometer (rows 1-10 = Z1-Z10: 3 defocus, 4-5 astigmatism, 6-7 coma, 8-9 trefoil) | per m of wavefront |
+| **azimuthal order m** | the number of times a Zernike repeats around the pupil: coma m = 1, astigmatism m = 2, trefoil m = 3; each comes as a cos / sin pair | – |
+| **target term, partner term** | the SHS Zernike that a DM mode should move (e.g. Z5 for astigmatism), and the other member of the same pair (Z6) | – |
+| **+ − + − + test** | five SHS states with the flat plus / minus A of one DM mode; the three inner states give three estimates of the response to a step of 2A, free of the static wavefront and of a linear drift (report `shs_repeatability` 3.8) | 12 frames per state |
+| **response ratio R** | SHS coefficient change / DM amplitude commanded (called "gain" in the register and the scripts) | dimensionless |
+| **full amplitude** | sqrt(target² + partner²) / 2A: the response including the part that leaks into the partner | dimensionless |
+| **cross-talk ratio r** | change of the partner term / change of the target term for one DM mode | dimensionless |
+| **rotation part, symmetric part** | for a cos / sin pair: (r_cos − r_sin) / 2 and (r_cos + r_sin) / 2 (7.1) | dimensionless or deg |
+| **rotate_basis** | `relay_align.lab.dm_modes.rotate_basis(zc, alpha)`: each cos / sin pair of order m mixed by the angle m α, i.e. the command patterns rotated by α about the pupil centre; focus unchanged | deg |
+| **KL loop, IM** | the SHS flattening loop on 26 Karhunen-Loève modes (4.4); IM = interaction matrix, the SHS response to each mode measured by push-pull | – |
+| **map RMS** | RMS of the SHS wavefront map on a fixed set of lenslets, piston / tip / tilt removed in our software | nm of wavefront |
+| **Strehl ratio (SR), own model** | peak fraction of the PSF (peak pixel / total flux in the window) divided by that of a pixel-integrated Airy pattern with the central obscuration, at the same sub-pixel position; assumes the F/# at each focus (F 16.9 at the GC, 6.78 at the Alvium, own scaling) and the wavelength | 0-1 |
+| **A/B/A** | interleaved comparison A B A B A of two DM commands: a drift affects A and B alike and cancels in the difference | – |
+| **best DM focus** | before each SR reading the DM focus mode (KL 4) is scanned and set to the sharpest image, so that each camera is compared at its own focus | µm of KL |
+| **laser diode** | the 632 nm source used since 6 Nov 16:20 (user), through the fibre and the filter wheel; flux noise 5-9 % from frame to frame (report `shs_repeatability` 4.10) | – |
+| **wheel position** | FW102C filter wheel: position 2 = OD 1.21 (GC and SHS), position 4 for the Alvium | – |
 
 ## 3. Calibration
 
@@ -342,11 +368,212 @@ Own computation (`data/20261029/aberr/stroke_kl.py` → `stroke_kl.json`): Δcmd
 
 Load with `tools/dm_flat.bat` (Browse) or `python scripts/dm_hold.py <file>`. At 18:57 the DM was reset to zero and released; bench switched off (log 20261029 §14–15).
 
-## 7. Open points
-- SHS flatten in the new configuration: done on 29 Oct (`flat_shs_20261029`, new IM); **a new SHS flat is needed again** once the 45° holed flat has a stress-free mount and the bench is re-pointed (C_shs gave 68 nm at 18:48) (log 20261029 §14).
+*6 Nov: the recommended flat is now `bench/flat_shs_20261106.fits` (7.4, 7.6).*
+
+## 7. DM -> SHS mapping, software rotation, SHS flat and Strehl with the laser diode (6 Nov)
+
+*New on 6 Nov 2026 (log 20261106 §2, §5, §13, §15-16, §19; register C-47, C-49, C-53, C-54). Terms: glossary 2.5. No
+field lens. The SHS used the frozen SHSWorks configuration of report `shs_repeatability` (Zernike fit up to Fringe
+order 8 from 6 Nov, so trefoil and secondary terms are read).*
+
+### 7.1 Method: reading a rotation from the cross-talk of a DM mode
+
+**Question.** The SHS sees each DM astigmatism leak a little into the other one (5 Nov, C-49). Is that a rotation of the
+DM pupil relative to the SHS lenslet grid, and by how much?
+
+**Principle.** A Zernike pair of azimuthal order m varies around the pupil as cos(mφ) and sin(mφ). If the pattern the
+DM writes is rotated by θ relative to the SHS axes, the SHS sees cos(m(φ − θ)) = cos(mθ) cos(mφ) + sin(mθ) sin(mφ):
+the target term gets cos(mθ) of the signal and the partner term sin(mθ). So for one DM mode the cross-talk ratio
+r = partner / target = tan(mθ), and θ = atan(r) / m. For the other member of the pair the sign of r is opposite.
+Two consequences make the test specific:
+- a rotation gives **the same θ for m = 1, 2 and 3**, with **opposite signs on the two members of a pair**;
+- anything else that couples the two terms (e.g. a calibration error of a mode, a pupil shift) has no reason to do
+  either. So for each pair the **rotation part** (r_cos − r_sin) / 2 and the **symmetric part** (r_cos + r_sin) / 2 are
+  separated: the first is tan(mθ), the second is not a rotation.
+
+Worked example (trefoil, 12:07, A = 120 nm): for DM mode 8 the A-B-A differences give partner / target = Z9 / Z10 =
+r = −0.162; for mode 9, Z10 / Z9 = +0.149. Rotation part (−0.162 − 0.149) / 2 = −0.156, i.e. θ = atan(0.156) / 3 =
+2.95°; symmetric part (−0.162 + 0.149) / 2 = −0.006 (`rot_compare.out`).
+
+**Measurement** (`data/20261106/shs_diff/dm_diff.py`, the + − + − + test of report `shs_repeatability` 3.8): DM modes
+3 (defocus), 4-5 (astigmatism), 6-7 (coma) and 8-9 (trefoil), A = 60 and 120 nm, 12 accepted SHS frames per state,
+2 raw frames saved per state; SLS201 lamp, exposure 144 ms, spot gate 887 ± 1; 70 states, all valid (12:07-13:00).
+The differences D1-D3 of each run give the response of every SHS term, with its standard error.
+
+### 7.2 The rotation is 3.0°, the same for every azimuthal order, and the software removes it
+
+**Conclusion first. The SHS sees the DM rotated by 3.0 ± 0.1°, the same for coma, astigmatism and trefoil; with the
+DM command basis rotated in software by −3° the rotation part drops to 0.03-0.05° in all three orders. A symmetric
+coupling of 0.6-0.9 % remains, which is not a rotation.**
+
+Unrotated basis (12:07-13:00; log 20261106 §5b; `dm_diff_120712.out`). Angle θ = atan(r) / m for each mode, ± from the
+standard errors; A = 120 nm (60 nm in brackets):
+
+| pair (order m) | one mode | other mode | mean of the pair = rotation | half-difference = not a rotation |
+|---|---|---|---|---|
+| trefoil (3) | mode 8: −3.10 ± 0.06° (−3.54) | mode 9: +2.83 ± 0.06° (+2.86) | 2.97° | 0.14° |
+| astigmatism (2) | mode 4: +2.72 ± 0.15° (+2.83) | mode 5: −3.15 ± 0.12° (−3.18) | 2.94° | 0.22° |
+| coma (1) | mode 6: −4.05 ± 0.15° (−3.77) | mode 7: +2.28 ± 0.17° (+1.97) | 3.17° | 0.89° |
+
+- **The three orders give 2.94-3.17°, with opposite signs within each pair as a rotation requires: θ = 3.0 ± 0.1°**
+  (own reading; ± = spread of the three pair means).
+- The DM sits on a tip/tilt stage whose tilt is a roll of the DM about its normal (user). A caliper reading of the
+  stage edges (31.46 and 35.24 mm high, 110 mm apart) gives 1.97° (own arithmetic, asin(3.78 / 110)); the remaining
+  ~1° comes from elsewhere (SHS clocking, fold geometry) or from the caliper reading (log 20261106 header, §5b).
+- The trefoil modes are swapped (mode 8 = Noll Z9 moves SHS Z10, mode 9 moves Z9), as the transposition x ↔ y of the
+  SHS image predicts (C-49).
+
+**Correction in software** (log 20261106 §13). `relay_align.lab.dm_modes.rotate_basis(zc, alpha)` mixes the two rows of
+each cos / sin pair of `bench/ZernikeCmd.fits` by the angle m α, which rotates every command pattern by α about the
+pupil centre (focus and piston unchanged; tested on ideal Zernikes in `tests/test_dm_modes.py`). `dm_diff.py --rot −3`
+uses the rotated basis. The criterion was written before the data: rotation |θ| < 0.3° for m = 1, 2, 3, response
+ratios unchanged within 2 %.
+
+1. Sign check (14:15, mode 8, 120 nm, 8 frames per state, `dm_diff_141541.out`): Z9 / Z10 = −0.006 ± 0.003, i.e.
+   −0.11 ± 0.05°, against −3.10° unrotated: the sign α = −θ is right.
+2. Full run (14:19-14:43, modes 4-9 at 120 nm, 12 frames per state, exposure 139 ms, all states valid;
+   `dm_diff_141946.out`), compared with the unrotated run by `rot_compare.py` (`rot_compare.out`):
+
+| pair (m) | rotation part, unrotated | rotation part, rotated by −3° | symmetric part, unrotated → rotated | full-amplitude ratio cos / sin, unrotated | ratio cos / sin, rotated |
+|---|---|---|---|---|---|
+| trefoil (3) | −0.156 = −2.95° | −0.002 = **−0.04°** | −0.006 → −0.006 | 1.111 / 1.108 | 1.125 / 1.120 |
+| astigmatism (2) | +0.103 = +2.94° | +0.001 = **+0.03°** | −0.008 → −0.006 | 1.333 / 1.350 | 1.356 / 1.370 |
+| coma (1) | −0.055 = −3.17° | −0.001 = **−0.05°** | −0.016 → −0.009 | 1.061 / 1.160 | 1.071 / 1.161 |
+
+The table has one row per pair. The rotation part goes from ~3° to ≤ 0.05° in every order: criterion passed. The
+symmetric part (0.6-0.9 % of the target) was there before and stays; read per mode as an angle it makes the coma show
+−0.57 / −0.44°, which is why a per-mode criterion fails for coma while the rotation part passes. The ratios come out
+0.1-1.8 % (mean +1.1 %) above the unrotated full amplitude, inside the 2 % criterion but all of the same sign; not
+explained (the run was 2.5 h later, exposure 139 vs 144 ms). "Full amplitude" is used for the unrotated run because
+there part of the response goes into the partner and the target alone reads low by cos(mθ), 1.2 % for trefoil.
+
+**User decision (6 Nov, 17:46): no mechanical shim of the DM.** The −3° rotation is applied in software; the angle
+holds for the current mechanics and is re-measured after the field lens with the same method (log 20261106 §17;
+register A-13, A-31 superseded).
+
+### 7.3 The response ratio depends on the radial order, reproducibly
+
+**Conclusion first. The SHS reads a DM Zernike with a response ratio of ~1.34 for defocus and astigmatism, 1.06 / 1.16
+for the two comas and ~1.10 for trefoil, the same as on 5 Nov, and linear between 60 and 120 nm within 1-2.5 %. Why it
+is not 1, and not the same for all orders, is open (A-28).**
+
+R = (weighted mean of the three A-B-A differences of the target term) / 2A, ± standard error (log 20261106 §5b):
+
+| DM mode | SHS term it moves | R at 120 nm | R at 60 nm |
+|---|---|---|---|
+| 3 (defocus) | Z4 | −1.347 ± 0.007 | −1.380 ± 0.013 |
+| 4 (astigmatism) | Z5 | −1.327 ± 0.007 | −1.306 ± 0.012 |
+| 5 (astigmatism) | Z6 | +1.341 ± 0.006 | +1.330 ± 0.011 |
+| 6 (coma) | Z8 | −1.058 ± 0.004 | −1.060 ± 0.006 |
+| 7 (coma) | Z7 | −1.159 ± 0.003 | −1.173 ± 0.005 |
+| 8 (trefoil, Noll Z9) | Z10 | +1.097 ± 0.004 | +1.084 ± 0.007 |
+| 9 (trefoil, Noll Z10) | Z9 | +1.095 ± 0.003 | +1.107 ± 0.006 |
+
+- Radial order 2 (defocus, astigmatism): 1.33-1.35, as on 5 Nov with the lamp (1.34 ± 0.02, C-47): reproducible across
+  days. Radial order 3: coma 1.06 / 1.16 and trefoil 1.08-1.11.
+- 60 nm vs 120 nm agree within 1-2.5 % (≤ 2.4 standard errors).
+- Signs: −1 for Z4, Z5, Z7, Z8; +1 for Z6 and the two trefoils (C-49).
+- The rotation is the same for all orders (7.2), so it does not explain the order dependence; with the rotated basis
+  the coma cos / sin difference (1.07 / 1.16) is unchanged. Still to compare: `ZernikeCmd` against the interferometer on
+  the same modes, and the SHS pupil mapping (A-28).
+
+### 7.4 SHS flat with the laser diode
+
+**Conclusion first. A KL loop on the SHS, started from the Fizeau flat with a new interaction matrix, lowers the SHS
+wavefront from 57 to 25 nm RMS in a few iterations with a command change of at most 0.019; an interleaved A/B/A
+confirms 59 → 24 nm. Saved as `bench/flat_shs_20261106.fits`.**
+
+Bench (log 20261106 §15): laser diode 632 nm through the wheel at position 2 (OD 1.21); SHS frozen configuration,
+exposure tuned at the bias to 0.72 of full scale (113.9 ms), shutter dark taken at that exposure before any evaluation.
+Tool `data/20261106/shs_flat/kl_flatten_shs.py`, a day copy of `scripts/kl_flatten_shs.py` (4.4) that does not touch
+the SHSWorks setup, sets the wheel, tunes the exposure and takes the dark, and saves the IM only in its run folder.
+Run `data/20261106/20261106_173408_kl_flatten/` (17:34-17:43):
+- bias = Fizeau flat; mask 710 SHS points (valid in 5 frames, eroded by one lenslet);
+- new IM, 26 KL modes in 6 min, SVD 24 / 26 kept, condition number 9.7; responses 1.2-2.2 µm of wavefront per µm of KL,
+  as on 29 Oct (KL 0-1 are tip / tilt, ~0.1 µm per µm after their removal);
+- loop gain 0.5, wavefront before each step 66.6 → 34.5 → 26.6 → ... → 24.2 nm, stopped at iteration 7;
+- **57.0 → 25.0 nm RMS** (piston / tip / tilt removed; noise of one map 10 nm); SHSWorks field 43 69.4 → 29.3 nm;
+- command change from the Fizeau flat: max 0.019, RMS 0.0054 (normalised units).
+
+![Figure 7.1. KL loop on the SHS with the laser diode, 6 Nov 17:34-17:43 (log 20261106 §15; run 20261106_173408_kl_flatten). Top left and centre: SHS wavefront in nm (piston, tip and tilt removed; same colour scale, red positive, blue negative) on the lenslet grid (axes in lenslets), at the Fizeau flat (57.0 nm RMS) and after the loop (25.0 nm RMS); the white disc in the centre is the shadow of the central hole. Top right: command change from the Fizeau flat on the 97 actuators (normalised units, colour bar; at most 0.019). Bottom left: singular values of the measured interaction matrix, the red line marks the 24 modes kept. Bottom centre: wavefront RMS measured before each loop step. Bottom right: SHS response of each KL mode in nm RMS per µm of KL (modes 0-1 are tip and tilt, removed). Conclusion: the loop converges in about 3 steps to the noise floor with a small command change; a local bump at lenslet (22, 25) remains.](fig/kl_loop_diode_20261106.png)
+
+**A/B/A check** (`data/20261106/shs_flat/shs_aba.py` -> `shs_aba_174319.out/.png`): A = Fizeau flat, B = the new flat,
+order A B A B A, 6 maps per state on one mask of 725 points, same exposure and dark.
+
+| state | A | B | A | B | A |
+|---|---|---|---|---|---|
+| map RMS [nm], mean of 6 maps | 58.4 | 24.9 | 59.1 | 24.1 | 59.0 |
+
+Noise of one map 8-11 nm. Own Noll fit on the mean maps (Z4-Z11): A has Z5 −29, Z6 −18, Z7 −22, Z8 −23, Z9 +8 nm; B has
+every term within ±6 nm. The own fit has the opposite sign of the SHSWorks Zernikes (`zernike_sign −1` of
+`ShsWorksSensor`), the magnitudes agree.
+
+![Figure 7.2. A/B/A on the SHS with the laser diode, 6 Nov 17:43 (log 20261106 §15). (a) Mean SHS wavefront with the Fizeau flat (3 states × 6 maps), (b) with the new SHS flat (2 × 6 maps); nm, piston / tip / tilt removed, same colour scale, axes in lenslets. (c) Map RMS of the five states in time order A B A B A; error bars = noise of one map / √6. Conclusion: the new flat lowers the SHS wavefront from 59 to 24 nm RMS, reproducibly; what remains is small-scale, with the bump at lenslet (22, 25).](fig/shs_aba_fizeau_vs_shsflat_20261106.png)
+
+### 7.5 Strehl ratio at both foci: Fizeau flat vs SHS flat
+
+**Conclusion first. The SHS flat raises the Strehl ratio at both foci in an interleaved A/B/A with the laser diode:
+GC1350 (output focus) 0.61 → 0.66, Alvium (intermediate focus) 0.58 → 0.62 at 632 nm, own SR model; the difference
+is the same at any assumed wavelength between 632 and 680 nm.**
+
+Method (log 20261106 §16; `data/20261106/strehl/strehl_ab.py`, on a day copy of the 3 Nov `aberr_bench.py` that keeps
+complete camera frames only and sets the Alvium link): A = Fizeau flat, B = `bench/flat_shs_20261106.fits`, order
+A B A B A on each camera. For each state: (1) DM focus scan (KL 4) to the sharpest image, so each command is compared at
+its own best focus; (2) exposure set for a peak of 0.45-0.75 of full scale; (3) 20 frames and a 10-frame shutter dark at
+the same exposure and window, subtracted; (4) SR of each frame with the own model (glossary 2.5). Wheel at position 2
+for the GC, 4 for the Alvium; GC stage focus first scanned with B: best at x = 5.785 mm. No saturated pixel in any
+state. The live run assumed 650 nm; `strehl_lambda.py` recomputed every frame at 632 nm (the diode wavelength, given by
+the user at 17:46) and at 0.65 / 0.68 µm.
+
+| camera | Fizeau flat A (3 states) | SHS flat B (2 states) | B − A |
+|---|---|---|---|
+| GC1350, output focus | 0.600, 0.617, 0.623 → **0.613** | 0.674, 0.653 → **0.663** | +0.05 |
+| Alvium, intermediate focus | 0.568, 0.579, 0.580 → **0.576** | 0.613, 0.619 → **0.616** | +0.04 |
+
+Each entry is the mean SR of the 20 frames of one state at 632 nm. The frame-to-frame standard deviation is 0.03-0.07 on
+the GC (laser noise on 0.5 ms frames) and 0.01 on the Alvium. At 650 / 680 nm the values are 0.64 → 0.70 / 0.69 → 0.75
+(GC) and 0.60 → 0.64 / 0.65 → 0.69 (Alvium): the absolute SR moves by ~+0.04 per +20 nm, the difference B − A does not.
+
+![Figure 7.3. Strehl ratio of every state in time order (A = Fizeau flat, B = SHS flat of 6 Nov), each the mean of 20 dark-subtracted frames at its own best DM focus; error bars = standard deviation of the 20 frames (not of the mean). Colours: SR computed assuming 632 nm (red, the diode), 650 nm (orange), 680 nm (green). (a) GC1350 at the output focus, stage at 5.785 mm, wheel position 2; (b) Alvium at the intermediate focus, wheel position 4. Laser diode, 6 Nov 17:46-17:48 (log 20261106 §16). Conclusion: every B state is above both neighbouring A states on both cameras, at every assumed wavelength: by 0.05 (GC) and 0.04 (Alvium).](fig/strehl_aba_20261106.png)
+
+![Figure 7.4. Mean PSF of 20 dark-subtracted frames, log10 of intensity / peak (colour bar), axes in units of λF at 632 nm, first A and first B state of the run. (a, b) GC1350 output focus with the Fizeau flat (SR 0.60) and the SHS flat (SR 0.67); (c, d) Alvium intermediate focus with the Fizeau flat (SR 0.57) and the SHS flat (SR 0.61). What to see: at the GC the Fizeau flat has a halo extending to the lower right that the SHS flat removes; at the Alvium a triangular, trefoil-like halo is there with both flats. Conclusion: the SHS flat cleans the output PSF; a trefoil-like aberration remains at the intermediate focus.](fig/psf_fizeau_vs_shsflat_20261106.png)
+
+- **Compared with 29-30 Oct (HeNe)**: then the SHS flat of 29 Oct degraded the Alvium (0.32-0.50 against 0.50-0.55 with
+  the membrane flat, 6.5); today it improves it. Today's correction is small (max 0.019 from the Fizeau flat against
+  0.068 on 29 Oct), and the Fizeau flat itself is much better at the GC than on 30 Oct (0.61 against 0.32). The bench
+  changed in between (relay, sources, mounts), so this is an observation, not a comparison of like with like.
+- Limits: own SR model (F/# assumed at each focus, F 16.9 and 6.78, own scaling); one A/B/A; laser noise; the Alvium is
+  undersampled (λF = 1.56 px at 632 nm), so its absolute SR is less accurate, as noted on 29 Oct.
+
+### 7.6 Saved flats and state at the end of 6 Nov
+
+| file | what | result |
+|---|---|---|
+| `bench/flatPosition.fits` | Fizeau (membrane) flat | SHS 59 nm, GC SR 0.61, Alvium 0.58 (6 Nov, diode) |
+| **`bench/flat_shs_20261106.fits`** (+ `.json`) | SHS KL loop, laser diode, bias = Fizeau flat | **recommended**: SHS 24-25 nm, GC 0.66, Alvium 0.62 (6 Nov, diode) |
+| `bench/flat_gc_20261029.fits`, `bench/flat_shs_20261029.fits` | flats of 29 Oct | superseded (not re-measured on 6 Nov) |
+
+At the end of the bench work the SHS flat was held by `data/20261106/20261106_174853_dm_hold/` (DM at zero
+17:48:25-17:48:53 between the Strehl script and the new hold); at 18:09:46 the hold was stopped (DM reset to zero and
+released) and at 18:10:21 the bench was switched off through the remote mains plug (log 20261106 §19-20). **Once the
+bench is off, the DM cannot be switched on again until the user is on site.**
+
+## 8. Open points
+
+*6 Nov: first four items added (section 7); the rest as of 30 Oct.*
+- **After the field lens** (register A-13; plan in log 20261106 §17): re-measure the DM -> SHS rotation with the
+  unrotated basis and confirm the software correction (< 0.3°, method 7.1-7.2); new SHS flat with a new IM, A/B/A against
+  `flat_shs_20261106`; GC focus and Strehl with F in the SR model set to the measured F/#.
+- **Response ratio per radial order** (~1.34 for n = 2, 1.06-1.16 for n = 3; 7.3): compare `ZernikeCmd` with the
+  interferometer on the same modes, and the SHS pupil mapping (register A-28). The +1.1 % of the rotated run and the
+  symmetric coupling of 0.6-0.9 % (7.2) are not explained.
+- **Source stability**: the laser diode drifts by up to ×1.6 in 30 min and jumps 5-9 % from frame to frame (register
+  C-55, A-32); the SR of the GC on short exposures carries that noise.
+- The local bump at SHS lenslet (22, 25) survives the KL loop (7.4): not investigated.
+- SHS flatten in the new configuration: done on 29 Oct (`flat_shs_20261029`, new IM); **a new SHS flat is needed again** once the 45° holed flat has a stress-free mount and the bench is re-pointed (C_shs gave 68 nm at 18:48) (log 20261029 §14). *(6 Nov: a new SHS flat was made without the re-mount, 7.4.)*
 - Expected after the holed-flat re-mount: non-focus DM correction ~17 nm RMS of surface instead of ~51 nm (6.6); verify with the SHS and both cameras.
 - First-relay astigmatism (~55 nm WF): A/B test of a fiber decentre + DM tilt pair, after calibrating the orientation of the SHS axes in the OpticStudio frame (report `bench_alignment` 8.5; register A-16, A-17).
-- Separate the GC vs SHS non-common astigmatism (~45 nm, Z6): rotate the OD3 on the GC flange by 90° and redo the GC sharpness; check the SHS f = 50 mm lens (log 20261029 §7).
+- Separate the GC vs SHS non-common astigmatism (~45 nm, Z6): rotate the OD3 on the GC flange by 90° and redo the GC sharpness; check the SHS f = 50 mm lens (log 20261029 §7). *(6 Nov: the OD3 is no longer on the GC flange, log 20261106 §6; not re-tested.)*
 - Move the targets instead of using DM focus: SHS ~1.1 mm along the axis, camera 1 a few tenths of mm; directions not mapped (log 20261029 §7, §14).
 - SHS absolute values on the new SHSWorks software pupil mask are not reliable (~370 nm on any command); the old mask is the reference (log 20261029 §13–14).
 - Avoid double DM holders (dm_hold + GUI); the first to close resets the DM to zero (log 20261029 §11).
@@ -358,7 +585,7 @@ Load with `tools/dm_flat.bat` (Browse) or `python scripts/dm_hold.py <file>`. At
 - `ZernikeCmd.fits` sign/axis mapping to the SHS (swapped tilt and coma, opposite defocus) must be taken into account by any code that mixes the two (log 20261016 §9.3).
 - End of 29 Oct: no program holds the DM (reset to zero and released at 18:57); good flats `bench/flat_gc_20261029.fits` (best compromise) and `bench/flat_shs_20261029.fits` (log 20261029 §14–15).
 
-## 8. Sources
+## 9. Sources
 Session logs in `logs/` of the repository:
 - `20261014_dm_session.md` — first hardware test, zonal SHS loops (runs 1–5).
 - `20261015_session.md` §1 — interferometric flat and ZernikeCmd received; `dm_hold.py`.
@@ -372,5 +599,8 @@ Session logs in `logs/` of the repository:
 - `20261028_session.md` §5, §6, §7, §12, §13, §14 — DM back in the relay, sharpness optimisation, command comparison.
 - `20261029_session.md` §1–3, §5–8, §11, §13–15 — KL units, new SHS IM and flat, cross measurements on SHS / GC1350 / Alvium, stroke vs the membrane flat, mount stress and stroke gain, double DM holder, saved flats.
 - `20261030_session.md` §3 (bench state at 13:00), §4 (interleaved A/B/A membrane flat vs GC flat), §6 (first-relay share of the correction).
+- `20261106_session.md` §2 (Zernike order 8), §5 (differential test with trefoil, rotation), §13 (software rotation), §15 (SHS flat with the laser diode, user decisions), §16 (Strehl A/B/A), §17 (plan after the field lens), §19-20 (end state, shutdown).
+
+Data (6 Nov): `data/20261106/shs_diff/` (`dm_diff.py` -> `dm_diff_120712`, `dm_diff_141541`, `dm_diff_141946` `.json/.out`, console `dm_diff_run1.txt`, `dm_diff_rot_*.txt`; `rot_compare.py` -> `rot_compare.out`), `data/20261106/shs_flat/` (`kl_flatten_shs.py`, `shs_aba.py` -> `shs_aba_174319.*`), `data/20261106/20261106_173408_kl_flatten/`, `data/20261106/strehl/` (`strehl_ab.py`, `aberr_bench.py`, `strehl_lambda.py`, `psf_figure.py`, run `strehl_174601/`), DM holds `data/20261106/*_dm_hold/`; code `relay_align/lab/dm_modes.py`, `tests/test_dm_modes.py`; flat `bench/flat_shs_20261106.fits` (+ `.json`).
 
 Data: run folders under `data/20261014/` … `data/20261029/` as named above (29 Oct: `data/20261029/aberr/`, `20261029_155552_kl_flatten`; 30 Oct: `data/20261030/aberr/`); DM calibration inputs in `bench/` (`flatPosition.fits`, `ZernikeCmd.fits`, `KL_20261015/`, `kl_im_shs/`, `flat_shs_20261029.*`, `flat_gc_20261029.*`).

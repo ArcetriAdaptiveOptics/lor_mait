@@ -1,6 +1,6 @@
 # LAS bench: layout, metrology (FARO) and alignment
 
-*Report — status 3 Nov 2026 · sources: session logs 21 Oct – 3 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 6 Nov 2026 · sources: session logs 21 Oct – 6 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
 
 *30 Oct 2026: the split of the astigmatism between before and after the first focus, left open in the morning, is
 answered by an interleaved A/B/A (8.1): part of the DM correction (~55 nm WF, own estimate) arises in the first relay,
@@ -11,6 +11,10 @@ hypothesis C-32). "Traced to mount stress" reworded as a hypothesis (C-25) in 1 
 *3 Nov 2026: new 8.6. With the DM on the Fizeau flat the first relay shows ~160-180 nm of astigmatism (SHS), the same
 with the HeNe and the SLS201 (not the source); the LO fiber y removes the Z6 part as in OpticStudio, the fiber x does
 not touch the ~165 nm of Z5 (register C-35, C-36; log 20261103 §2-8). The 30 Oct estimate of 8.5 (~55 nm) is exceeded.*
+
+*6 Nov 2026: new 7.4: the DM is rolled by ~3° about its normal as seen by the SHS (corrected in software, no shim,
+user decision), the output focus on the GC stage, the hole shadow, the sources through the filter wheel and the
+remote bench power (log 20261106 §5b, §7-8, §14-16, §20; register C-49, C-51, C-54). No other section changed.*
 
 ## 1. Summary
 
@@ -385,6 +389,49 @@ frame, `data/20261029/shs_mask/`); mm are own scaling to the ~20.2 mm beam (log 
 
 ![Raw SHS frame after the final DM centring: 50 % edge and hole shadow (29 Oct 2026, 15:30 CET)](fig/shs_fnumber_raw_153008.png)
 
+### 7.4 State of 6 Nov: DM roll, output focus, hole shadow, sources
+
+*New on 6 Nov 2026.*
+
+**The DM is rolled by ~3° about its normal relative to the SHS; it is handled in software, not by a shim.** The DM sits
+on a tip/tilt stage whose tilt acts as a rotation of the DM about its normal ("roll", user). The SHS reads a rotation
+of 3.0 ± 0.1° between the DM command patterns and its lenslet grid, the same for coma, astigmatism and trefoil (method
+and data: report `dm_calibration` 7.1-7.2; C-49). A caliper reading of the stage edges, 31.46 and 35.24 mm above the
+board and 110 mm apart, gives 1.97° (own arithmetic, asin(3.78 / 110)); the remaining ~1° comes from elsewhere (SHS
+clocking, fold geometry) or from the caliper reading (log 20261106 header, §5b). A shim of ~3.4 mm at the actuator was
+planned in the morning; **user decision at 17:46: no shim**, the DM command basis is rotated in software by −3°
+(residual ≤ 0.05°, C-54), and the angle is re-measured after the field lens (A-13; A-31 superseded).
+
+**Output focus on the MTS50 stage.** After the power cycle the stage was not homed (as on 3 Nov, C-37) and was homed at
+12:5x. Spot size on the GC1350 (FWHM from the area above half maximum; second-moment σ) against stage position, lamp,
+one exposure-adjusted frame each (`data/20261106/fnum/gc_check.py`, log 20261106 §7):
+
+| stage x [mm] | 2 | 4 | 5.5 | 6.0 | 6.5 | 8 | 10 |
+|---|---|---|---|---|---|---|---|
+| FWHM [µm] | 42 | 45 | 24 | 22 | 22 | 33 | 50 |
+| second-moment σ [µm] | 76 | 38 | 22 | 19 | 23 | 39 | 74 |
+
+Best focus at x ≈ 6.0 mm (27-28 Oct: 3-5 mm). The DM was cycling the modes of another test during these frames, so the
+spot size is not a quality number. The spot moves by ~30 px in y over 8 mm of stage (stage axis ~2.6° off the beam,
+log 20261030 §8). Later estimates of the focus on the same day: 6.37 mm (Fresnel fit, lamp), 6.06 mm (Fresnel, diode),
+5.785 mm (best sharpness, diode, DM on the SHS flat) (report `output_fnumber` 4.7, `dm_calibration` 7.5).
+
+**Pupil and hole shadow on the SHS** (report `output_fnumber` 4.7; C-51): round (axis ratio 1.004-1.007); the shadow of the
+hole of the 45° holed mirror is 10 % of the pupil diameter and 1.24 lenslets (3 % of D) off the pupil centre along the
+camera y axis, 0.05 lenslet along x. On 5 Nov it was 1.4 lenslets off along the same axis (C-44, other coordinates; the
+direction was not re-compared). With the DM centring of 29 Oct (7.3) the hole - pupil offsets were within 1 %; the 6 Nov
+value, 3 %, is measured with another estimator on the same quantity and is not yet reconciled with 7.3.
+
+**Sources and attenuation.** From 6 Nov the SLS201 lamp, the HeNe and a 632 nm laser diode all reach the LO fibre through
+the FW102C filter wheel and are swapped by hand by the user; the OD3 of 29 Oct is no longer on the GC flange (log
+20261106 §6, §14). With the diode: wheel position 2 (OD 1.21) for the GC and the SHS, position 4 for the Alvium. The
+diode power drifts (×1.6 in 30 min) and jumps 5-9 % from frame to frame (C-55).
+
+**Bench power.** The bench is fed through a remote mains plug (Meross MSS210, `tools/bench_power.bat`,
+`relay_align/lab/meross_plug.py`, which refuses to switch off without a typed confirmation or while a program may hold
+the DM). **Once the bench is switched off, the DM cannot be switched on again until the user is on site.** On 6 Nov:
+DM hold stopped at 18:09:46 (DM reset to zero), bench off at 18:10:21 (log 20261106 §20).
+
 ## 8. Astigmatism at the output: mount stress and first-relay share (29-30 Oct)
 
 ### 8.1 Observation
@@ -609,6 +656,8 @@ the own pixel-integrated Airy model at 632.8 nm (script `data/20261103/baseline/
   sensitivities, pointing-neutral pairs)
 - `logs/20261103_session.md` §2-§8 (DM on the Fizeau flat, source A/B HeNe vs SLS201, LO fiber y / x moves, SHS
   repeatability); `data/20261103/baseline/baseline.py`
+- `logs/20261106_session.md` header (DM stage roll, caliper), §5b (rotation), §7 (GC focus), §8 (pupil, hole shadow),
+  §14 (sources, wheel), §20 (bench power); `data/20261106/fnum/gc_check.py`
 - `data/20261029/zemax/README_sens.md` (OpticStudio sensitivity matrix of the current bench);
   `data/20261030/aberr/first_relay_gain.py`, `first_relay_pairs.py`
 - `references/faro_measurement_conventions.md`

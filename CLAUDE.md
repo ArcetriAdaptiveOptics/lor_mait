@@ -45,14 +45,18 @@ elay_align\` | reviewer-ready copy of the reports and of their evidence: reports
 7. **Reports** (`reports/<topic>/`): rewritten from the logs, organised by topic, not by day. Only verified numbers
    (measured, or OpticStudio); own computations labelled as such; figures copied into `reports/<topic>/fig/` (reports
    must not depend on `data/` paths); every number traceable to its log section (`logs/YYYYMMDD_session.md §n`).
-   Index and topic list: `reports/README.md`.
+   Index and topic list: `reports/README.md`. **Written for a mid-level researcher who has not followed the work**
+   (user, 5 Nov 2026): glossary of every parameter and quantity in §2, every method explained step by step before
+   its results, every figure with a full numbered caption, no unexplained shorthand or code names; full rules in
+   `.claude/skills/relay-align-workflow/SKILL.md` ("Readability rules").
 8. **End of each working day** (standing request of the user, 28 Oct 2026): fold the day's log into the topic reports
    (new results, superseded values marked) and into `reports/claims.md` (new claims, history lines, actions), rebuild
    the HTML and PDF of every report that changed (`python reports/build_reports.py`, run from PowerShell: from Git Bash Edge silently writes no PDF), publish them as artifacts, send
    the user the links, then **the LAS backup** (below) and the git backup commit (below).
 9. **Moving or renaming** files: update every reference (logs, reports, scripts). Run folders in use by a running
    process (e.g. a `dm_hold` watching its STOP file) are not moved until the process ends.
-10. Other bench's devices (Manta G-419B, Goldeye G-130, ALPAO BAX751 at 192.168.34.100) are never touched; select our
+10. Other bench's devices (Manta G-419B, Goldeye G-130, ALPAO BAX751 at 192.168.34.100) and the **Meross MSS425E** plug
+    (same Meross account as the bench plug MSS210) are never touched (never switched, never even sent a command); select our
     devices by explicit ID / IP (GC1350 192.168.34.111, Alvium 192.168.35.114, DM BAX699 192.168.34.112; K-Cubes by
     serial behind the EX6002 USB server 192.168.34.115: KDC101 stage 27005591, KSC101 shutter 68800503).
 11. **Corrections in the open.** A wrong statement is never deleted silently: a dated "**Correction (HH:MM, ...)**" under
@@ -61,6 +65,29 @@ elay_align\` | reviewer-ready copy of the reports and of their evidence: reports
 Reorganisation of 28 Oct 2026: `scripts/reorganise_20261028.py` (logs/<day> -> data/<day>, docs -> references,
 lab/cam2 and photos -> data, docs/reports -> reports/archive; references rewritten). Backup of the old layout:
 `C:\Users\labot\git\relay_align_backup_20261028`.
+
+## Bench recap: what the bench has and how it is used (user request, 6 Nov 2026; keep it current)
+
+Read this before any bench action; it is here so that it survives a loss of context. Details: the day logs cited.
+
+| device | what / where | how we drive it | settings known to work |
+|---|---|---|---|
+| **Sources** | **SLS201 broadband lamp** (Thorlabs, halogen), **HeNe 632.8 nm**, **laser diode 632 nm** (since 6 Nov); **swapped by hand by the user only**; **all go through the wheel** since 6 Nov (on 5 Nov the SLS201 bypassed it). Ask which one is in before measuring; never assume | - | SHS: HeNe 32 ms (wheel 1), SLS201 140-185 ms (wheel 1), laser diode 13 ms (wheel 1) / 106 ms (wheel 2) (`lab/shs_golden/golden.yaml` `sources:`) |
+| **Filter wheel FW102C** | in the common source path; pos 1 **empty**, pos 2-6 **ND OD 1.21 / 1.52 / 2.27 / 2.95 / 3.65** (+-0.1, 632.8 nm, log 20261104 §3; `lab_config.yaml` `devices.filter_wheel.od`) | `relay_align/lab/fw102c.py` (`info / pos / set N`), FTDI serial TP03288515 (COM number changes; port busy if another program holds it) | Alvium with HeNe: pos 1 saturates at 183 us; **pos 2 -> 1.8 ms, pos 3 -> 4.3 ms, pos 4 -> 18 ms for peak ~0.5** (4 Nov). Flux noise HeNe 4.6 % rms frame to frame plus slow drifts. Laser diode (6 Nov): Alvium needs **pos 4** (724 us, peak 0.46), GC and SHS **pos 2** (1 ms, 106 ms); flux noise 5-9 % rms frame to frame and slow changes up to x1.6 in 30 min (log 20261106 §14) |
+| **Shutter** SH05R/M on KSC101 | in the source path: darks for **all** cameras (Alvium, GC, SHS) | `relay_align/lab/ksc101.py` (serial 68800503, via EX6002), `tools/shutter.bat`; open per action; **one program at a time** (a script and the shutter GUI together hung a script for 25 min, 6 Nov) | darks at the same exposure: `shs_golden.take_dark`, `laser_status.py` |
+| **DM ALPAO BAX699** | 97 actuators, 192.168.34.112, pupil mask on it | `scripts/dm_hold.py <flat.fits>` holds a command (STOP file releases); analysis scripts take it over and re-hold; `AlpaoDM.close()` resets to zero | Fizeau flat `data/20261104/20261104_155713_dm_hold/flatPosition.fits`; Zernike commands `bench/ZernikeCmd.fits` (rows Noll 1-10, per m of wavefront); SHS sees the DM transposed, sign -1, rotated **3.0 deg**: `relay_align/lab/dm_modes.rotate_basis(zc, -3)` removes it (log 20261106 §13); **no mechanical shim** (user, 6 Nov: superseded by the software rotation); re-measure the angle after any DM / SHS move |
+| **Alvium G1-2040m** (camera 1) | intermediate focus behind the pellicle, 192.168.35.114 (own NIC), 4512 x 4512, 2.74 um, Mono12 | `relay_align/lab/cam_viewer.py`, `tools/alvium_crosshair.bat`; in scripts: jumbo packets (`GVSPAdjustPacketSize`) + `DeviceLinkThroughputLimit` 100 MB/s, then **min exposure 183 us**; keep only frames with `get_status() == FrameStatus.Complete` (never `str(status)`: Python 3.11 prints the number); hot pixel at (2648, 2984) | see the wheel row |
+| **GC1350** | output focus, on the **MTS50 50 mm stage** (KDC101 27005591 via EX6002), 192.168.34.111, 4.65 um, Mono12 | `relay_align/lab/mts50.py` (home first), `tools/gc_stage.bat`, `gc_pupil_viewer.py`; Kinesis app closed | best focus without field lens x = 6.0-6.4 mm (6 Nov, after homing); cone scans 12-50 mm (`data/20261106/fnum/fn_scan.py`) |
+| **SHS** Optocraft SHR4-075-GE + SHSWorks 12.003.3 | output beam, 889 lenslet spots (HeNe) | `relay_align/lab/shs_robust.py` (`ShsLink`, timeout 30 s), settings **only** via `python -m relay_align.lab.shs_golden apply / tune / measure --source HeNe|SLS201`; `take_dark` before evaluating (dark subtraction on) | frozen configuration `lab/shs_golden/golden.yaml` (Zernike order 8, gates: spots, max grey 0.62-0.90) |
+
+**Bench mains power**: Meross smart plug **MSS210** (the account also has an **MSS425E: never touch it**, rule 10), via the Meross
+cloud: `python -m relay_align.lab.meross_plug list | status | on | off --confirm "SPEGNI BANCO"` (credentials in
+`private/meross_login.md`, git-ignored; `truststore` for the institute certificates). **Off only at the end of the
+work and only when the user asks: once off, the DM cannot be switched on again until the user is on site** (user,
+6 Nov). `off` refuses while a program holds the DM: release `dm_hold` first (STOP file).
+
+Other bench's devices (Manta, Goldeye, ALPAO BAX751 192.168.34.100) are never touched. Bench scripts: short timeouts,
+log written line by line, run in the background under a stall watchdog; never piped through `tail`.
 
 ## Roles (user decision, 30 Oct 2026)
 

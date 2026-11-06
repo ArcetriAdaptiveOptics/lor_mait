@@ -109,6 +109,36 @@ Templates in `assets/` (adapt, do not fill mechanically):
 - plain conclusions, then the limits;
 - no addenda: rewrite the section, with a dated line at the top saying what changed; superseded values marked.
 
+**Readability rules** (user, 5 Nov 2026: "I am a mid-level researcher, not a Nobel laureate"; the SHS report of that
+day was rejected as unreadable for someone who had not followed the work):
+- **Reader**: a mid-level researcher who knows optics (Shack-Hartmann principle, Zernikes, noise, statistics) but has
+  not followed the work and does not know our software, scripts or jargon. Test: could they explain each figure and
+  table to a colleague after one reading?
+- **Section 2 is a glossary** of every instrument / software parameter and every quantity the report uses: name as
+  the software shows it, what it does physically, unit, value used, why it matters (e.g. SHSWorks threshold, offset,
+  spot size, mask, averaging, "max grey", full scale, camera gain, error codes, gates; DM mode, amplitude, flat).
+  The text uses the plain name, never the internal token (`nSFSpotThreshold`, `SHU`, `AVE`), and never a code name of
+  a run or block (`W2g10e36`, `E24s`).
+- **One word, one meaning**: when two things share a name (camera gain vs DM-to-SHS response), give them different
+  names in the report and say once how the claims register / scripts call them.
+- **No unexplained shorthand**: "FS", "A/B/A", "+ − + − +", "x0.75", "sat.", "χ²/dof" are written out or defined at
+  first use, with a pointer to the glossary.
+- **Every method before its results**, step by step: what question it answers, the sequence of operations (a small
+  diagram or worked example with real numbers), why it works (the short derivation: what cancels and why), what the
+  numbers it outputs mean. A non-standard procedure gets an explanatory figure on real data.
+- **Every number says what it is**: a mean of how many frames, a standard deviation or a standard error (of what), nm
+  of what (Noll RMS of wavefront). Tables: a sentence before or after each table saying what a row and a column are,
+  the units, what ± means and how the value was computed (script, log §).
+- **Every figure has a full caption** (the `![...]` text, rendered under the figure; no `]` inside it): "Figure N.",
+  what was measured and how (data set, number of frames, log §); what each axis, panel, colour and symbol is; what the
+  error bars are; what to look at; the conclusion in one sentence. Figures are numbered and cited in the text as
+  "Figure N". Inside the figure: plain-language axis labels with units, panel letters (a), (b), no code names; colours
+  named in the caption as they look.
+- **Each results section opens with its conclusion in one bold sentence**, then the evidence.
+- **Summary**: ≤ 1 page, readable alone, plain words, no symbols not defined there; details go to the sections.
+- Before publishing, re-read the report as that reader: every term defined? every figure explainable from its
+  caption alone?
+
 ## Rhythm of a working day
 
 1. **Plan** (WRITING, or the BENCH session before it starts): `reports/plans/YYYYMMDD_<what>.md`: the question,

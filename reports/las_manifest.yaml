@@ -162,7 +162,7 @@ entries:
     why: KL loop 96.6 -> 23.4 nm (run.log per-mode response), KL IM of 29 Oct, C_shs / C_gc / C_alv commands
     paths: [data/20261029/20261029_155552_kl_flatten/, data/20261029/aberr/kl_im_shs_20261029/, "data/20261029/aberr/C_*.fits"]
   - claim: C-16, C-17, C-19, C-20, C-27
-    report: dm_calibration §6.5, §7; bench_alignment §5.2, §8.1, §8.4
+    report: dm_calibration §6.5, §8; bench_alignment §5.2, §8.1, §8.4
     why: Alvium / GC / SHS readings of the three commands (aberr_bench.py measure, sharpen) and their figures
     paths: [data/20261029/aberr/aberr_bench.py, data/20261029/aberr/figures.py, data/20261029/aberr/fig_bench_state.py,
             data/20261029/aberr/measure_160448/, data/20261029/aberr/measure_161146/, data/20261029/aberr/measure_163000/,
@@ -215,3 +215,93 @@ entries:
     allow_large: true
     paths: [data/20261103/baseline/baseline_164254/, data/20261103/baseline/baseline_164508/, "data/20261103/*_dm_hold/",
             data/20261103/shutter/, data/20261103/20261103_154545_cam1_dark/]
+  # ------------------------------------------------------------------ shs_repeatability (5 Nov 2026)
+  - claim: C-38
+    report: shs_repeatability §4.1
+    why: SHSWorks state as found, saturated frames with the Auto setup, Auto setup on unsaturated frames
+    allow_large: true      # dark_mean.npy of the stored raw-frame sets (34 MB)
+    paths: [data/20261105/shs_robust/probe_state.py, "data/20261105/shs_robust/probe_state_*.json", data/20261105/shs_robust/probe_state.out,
+            data/20261105/shs_robust/setup_backup/, data/20261105/shs_robust/raw_frames.py, "data/20261105/shs_robust/raw_frames_*.out",
+            data/20261105/shs_robust/frames/113001_dmflat/, data/20261105/shs_robust/gain_scan.py, "data/20261105/shs_robust/gain_scan_*",
+            "data/20261105/*_dm_hold/"]
+  - claim: C-39
+    report: shs_repeatability §4.2
+    why: camera gain token vs GenICam gain (dark pair + light frame per setting)
+    paths: [data/20261105/shs_robust/gain_check.py, "data/20261105/shs_robust/gain_check_*"]
+  - claim: C-40, C-41, C-44
+    report: shs_repeatability §4.3-4.4
+    why: offline re-evaluation of the stored gain-1 / gain-10 frames (offline_eval.py reads cases_*.json and frames/114548_*; make_scaled.py writes frames/scaled_k*/ from frames/114548_gain1)
+    allow_large: true      # dark_mean.npy of the stored raw-frame sets (34 MB)
+    paths: [data/20261105/shs_robust/offline_eval.py, "data/20261105/shs_robust/cases_*.json", "data/20261105/shs_robust/offline_cases_*",
+            data/20261105/shs_robust/paired.py, "data/20261105/shs_robust/paired_*.out", data/20261105/shs_robust/frames/114548_gain1/,
+            data/20261105/shs_robust/frames/114548_gain10/, data/20261105/shs_robust/look_frame.py, data/20261105/shs_robust/look_frame.png,
+            data/20261105/shs_robust/make_scaled.py, data/20261105/shs_robust/scaled_analysis.py, data/20261105/shs_robust/scaled_analysis.out,
+            data/20261105/shs_robust/flux_corr.py, data/20261105/shs_robust/flux_corr.out, data/20261105/shs_robust/report_figs.py,
+            "data/20261105/shs_robust/fig_*.png"]
+  - claim: C-42, C-43
+    report: shs_repeatability §4.5-4.6, §5
+    why: online A/B/A and stability with the frozen configuration (lab/shs_golden/golden.yaml, relay_align/lab/shs_golden.py)
+    paths: [data/20261105/shs_robust/validate_golden.py, "data/20261105/shs_robust/validate_1*", "data/20261105/shs_robust/validate_run*.txt",
+            data/20261105/shs_robust/sat_check.out, data/20261105/20261105_123222_shs_first/, data/20261105/shs_robust/stability.py,
+            "data/20261105/shs_robust/stability_*", lab/shs_golden/]
+  - claim: C-45, C-46
+    report: shs_repeatability §4.6-4.7
+    why: 40-min stability and known DM aberration with the frozen configuration
+    paths: [data/20261105/shs_robust/dm_known.py, "data/20261105/shs_robust/dm_known_*", "data/20261105/shs_robust/dm_hold_after_*.txt",
+            data/20261105/20261105_134139_dm_hold/, data/20261105/20261105_135147_dm_hold/, bench/ZernikeCmd.fits]
+  - claim: C-46, C-47, C-48, C-49
+    report: shs_repeatability §4.7-4.9
+    why: differential DM test (+ - + - +) with the HeNe and the SLS201, amplitude scans, spot-level test, offline threshold re-evaluation; raw frames (frames_*/, 4 GB per scan) stay in the lab data/
+    paths: [data/20261105/shs_diff/dm_diff.py, "data/20261105/shs_diff/dm_diff_*.json", "data/20261105/shs_diff/dm_diff_*.out",
+            "data/20261105/shs_diff/dm_*run*.txt", "data/20261105/shs_diff/dm_hold_after_*.txt", data/20261105/shs_diff/offline_eval.py,
+            data/20261105/shs_diff/offline_gain.py, data/20261105/shs_diff/cases_thr.json, "data/20261105/shs_diff/offline_thr_*", data/20261105/shs_diff/diff_figs.py,
+            data/20261105/shs_diff/fig_diff_gain.png, data/20261105/shs_diff/method_fig.py, data/20261105/shs_diff/fig_method_pmpmp.png,
+            data/20261105/shs_bb/bb_check.py, "data/20261105/shs_bb/bb_check_*", data/20261105/20261105_144843_dm_hold/,
+            data/20261105/20261105_151925_dm_hold/, data/20261105/20261105_155557_dm_hold/, data/20261105/20261105_170955_dm_hold/,
+            data/20261105/20261105_172653_dm_hold/, data/20261105/20261105_174314_dm_hold/, bench/ZernikeCmd.fits]
+
+  # ------------------------------------------------------------------ 6 Nov 2026 (all four reports, C-47..C-57)
+  - claim: C-50, C-56, C-04, C-09, C-11
+    report: output_fnumber §1, §3.4, §4.7, §6.3; bench_alignment §7.4
+    why: cone scans of the current mask with the SLS201 lamp and the 632 nm laser diode (fn_scan.py writes x<pos>.fits, dark/, scan.jsonl; fresnel_fit.py, fn_scan_fit.py and cone_images.py read them); GC focus check
+    paths: [data/20261106/fnum/fn_scan.py, data/20261106/fnum/fn_scan_fit.py, data/20261106/fnum/fresnel_fit.py,
+            data/20261106/fnum/cone_images.py, data/20261106/fnum/gc_check.py, "data/20261106/fnum/gc_check_*.png",
+            data/20261106/fnum/fn_scan_mask_sls201_130202/, data/20261106/fnum/fn_scan_diode_shsflat_174921/,
+            "data/20261106/fnum/fresnel_fit_fn_scan_*", "data/20261106/fnum/cone_images_*.png",
+            data/20261106/fnum/fn_scan_run.txt, data/20261106/fnum/run_scan_diode.txt]
+  - claim: C-51, C-10, C-04
+    report: output_fnumber §3.1, §4.7; shs_repeatability §4.10; bench_alignment §7.4
+    why: SHS pupil quality with the lamp and the diode (pupil_grab.py writes raw_<t>/ with dark + raw frames, pupil_quality.py reads them)
+    paths: [data/20261106/pupil/pupil_grab.py, data/20261106/pupil/pupil_quality.py, data/20261106/pupil/raw_130109/,
+            data/20261106/pupil/raw_165418/, "data/20261106/pupil/pupil_quality_*", data/20261106/pupil/pupil_grab_run.txt,
+            data/20261106/pupil/grab_laser.txt]
+  - claim: C-47, C-49, C-54
+    report: dm_calibration §7.1-7.3; shs_repeatability §4.9
+    why: differential DM test with trefoil (unrotated) and with the basis rotated by -3 deg; rot_compare.py reads the two json; raw frames (frames_*/, 2-5 GB) stay in the lab data/
+    paths: [data/20261106/shs_diff/dm_diff.py, "data/20261106/shs_diff/dm_diff_*.json", "data/20261106/shs_diff/dm_diff_*.out",
+            "data/20261106/shs_diff/dm_diff_*.txt", "data/20261106/shs_diff/dm_hold_after_*.txt", data/20261106/shs_diff/rot_compare.py,
+            data/20261106/shs_diff/rot_compare.out, bench/ZernikeCmd.fits, relay_align/lab/dm_modes.py, tests/test_dm_modes.py]
+  - claim: C-53, C-15, C-19
+    report: dm_calibration §7.4-7.6
+    why: SHS flat with the laser diode (KL loop run folder, A/B/A), Strehl A/B/A on GC and Alvium (frames + darks per state, result.json), recomputation at 632 nm and PSF figure; DM holds of the day
+    paths: [data/20261106/shs_flat/, data/20261106/20261106_173408_kl_flatten/, data/20261106/strehl/strehl_ab.py,
+            data/20261106/strehl/aberr_bench.py, data/20261106/strehl/strehl_lambda.py, data/20261106/strehl/psf_figure.py,
+            data/20261106/strehl/run_strehl.txt, data/20261106/strehl/strehl_174601/, "data/20261106/*_dm_hold/",
+            bench/flat_shs_20261106.fits, bench/flat_shs_20261106.json,
+            data/20261104/20261104_155713_dm_hold/]
+  - claim: C-55, C-57
+    report: shs_repeatability §4.10; dm_calibration §2.5
+    why: laser-diode status runs (GC / Alvium flux series, SHS evaluations), wheel OD scan, Alvium incomplete-frame inspection; lamp reference before the field lens
+    paths: ["data/20261106/laser/*.py", "data/20261106/laser/*.out", "data/20261106/laser/*.json", "data/20261106/laser/*.png",
+            "data/20261106/laser/*.txt", "data/20261106/laser/*_165120.fits", "data/20261106/laser/*_170321.fits",
+            "data/20261106/laser/*_170955.fits", data/20261106/20261106_134400_shs_noFL_ref/]
+  - claim: C-52
+    report: shs_repeatability §4.11
+    why: single images vs the average of 4 (AVE 1 / AVE 4) with the lamp
+    paths: [data/20261106/ave1/]
+  - claim: null
+    report: shs_repeatability §2.4, §4.12, §5
+    why: Zernike order 8 vs 4 offline on stored 5 Nov frames (offline_eval.py reads cases_order.json and data/20261105/shs_diff/frames_163739/A120_m4_*, A120_m5_*); starting state of SHSWorks and the raw frame of 12:05
+    paths: [data/20261106/zorder/, data/20261106/status/, data/20261105/shs_diff/frames_163739/A120_m4_s0/,
+            data/20261105/shs_diff/frames_163739/A120_m4_s1/, data/20261105/shs_diff/frames_163739/A120_m5_s0/,
+            data/20261105/shs_diff/frames_163739/A120_m5_s1/]
