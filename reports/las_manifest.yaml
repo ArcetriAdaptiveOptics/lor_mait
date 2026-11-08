@@ -28,7 +28,11 @@ fixed:
     why: inputs read by the day scripts from outside data/ (DM flats, KL basis, IMs, lab config, 12 Oct model matrix)
     paths: [bench/, lab/lab_config.yaml, out/dsm_las_v1_align.npz, out/dsm_las_v1_align.nominal.json]
 
-not_copied: []
+not_copied:
+  - path: data/20261106/shs_diff/frames_120712
+    why: raw SHS frames of the 6 Nov differential run (4.8 GB of .big), read by data/20261107/a28_subpupil/raw_slopes.py; kept in the lab data/, the reduced centroids/ are copied (C-58)
+  - path: data/20261106/shs_diff/frames_141946
+    why: raw SHS frames of the 6 Nov rotated-basis run (2.1 GB of .big), read by raw_slopes.py; kept in the lab data/, the reduced centroids/ are copied (C-58)
 
 entries:
   # ------------------------------------------------------------------ output_fnumber
@@ -305,3 +309,40 @@ entries:
     paths: [data/20261106/zorder/, data/20261106/status/, data/20261105/shs_diff/frames_163739/A120_m4_s0/,
             data/20261105/shs_diff/frames_163739/A120_m4_s1/, data/20261105/shs_diff/frames_163739/A120_m5_s0/,
             data/20261105/shs_diff/frames_163739/A120_m5_s1/]
+
+  # ------------------------------------------------------------------ 7 Nov 2026 (dm_calibration §7.3, C-58..C-60; stored data only)
+  - claim: C-58, C-59, C-60, C-47, C-13
+    report: dm_calibration §3.2, §7.3; shs_repeatability (correction lines)
+    why: >-
+      A-28 sub-pupil re-analysis of the 6 Nov differential runs (raw_slopes.py re-centroids the raw frames -> centroids/,
+      raw_slopes.json; subpupil_fit.py reads dm_diff_120712/141946.json, raw_slopes.json, fizeau_pupil.json; fizeau_pupil.py
+      reads bench/ZernikeCmd.fits and the 15 Oct IMCube + cmd_matrix.fits, copied on 8 Nov from the user's Downloads into
+      bench/IM_20261015_134515/, log 20261108 §3), KL interaction-matrix check (kl_check.py reads the two im_pack/ + summary.json and
+      bench/KL_20261015/KLCmd_1um.fits) and lenslet averaging (lenslet_kl_check.py also reads kl_check.json).
+      The raw SHS frames read by raw_slopes.py (data/20261106/shs_diff/frames_120712/, frames_141946/, 6.8 GB of .big)
+      stay in the lab data/ like the other differential-run frames; centroids/ (3 MB) lets subpupil_fit.py re-run.
+    paths: [data/20261107/a28_subpupil/, data/20261107/a28_kl_check/, data/20261107/a28_lenslet/,
+            data/20261106/shs_diff/dm_diff_120712.json, data/20261106/shs_diff/dm_diff_141946.json,
+            data/20261029/20261029_155552_kl_flatten/, data/20261106/20261106_173408_kl_flatten/,
+            bench/KL_20261015/, bench/ZernikeCmd.fits, bench/IM_20261015_134515/, tests/test_conventions.py]
+
+  # ------------------------------------------------------------------ 7-8 Nov 2026 (output_fnumber §3.9, §4.8; C-56, C-61..C-63; stored data only)
+  - claim: C-61, C-62, C-63, C-56, C-01, C-50
+    report: output_fnumber §1, §3.9, §4.8; claims C-61..C-63
+    why: >-
+      Why the F/# methods disagree and the best value of the current mask. fnum_triage/: inventory.py re-reads the Fresnel
+      and fit.json results of the 27-28 Oct scans (data/20261027/fresnel/, data/20261027/fn_scan_*/fit.json) and of
+      6 Nov (data/20261106/fnum/); cone_sim.py simulates scans of known F/# from the SHS pupil profiles
+      (data/20261106/pupil/pupil_quality_*.json) with copies of the bench analysis; pupil_methods.py the methods without
+      the cone; fresnel_fit_blurtest.py / run_blurtest.py refit the 6 Nov FITS frames with other blur laws;
+      web_research.md the literature; edge_bias_sim.py its idealised simulation. fnum_checks/: exposure_check.py and
+      fresnel_fit_dark.py read the 6 Nov light frames x*.fits, the shutter darks dark/x*.fits and scan.jsonl;
+      shs_rim.py reads the raw SHS frames data/20261106/pupil/raw_130109/ and raw_165418/ (.big); cone_sim_rim.py and
+      rim_sensitivity.py (rim sensitivity, best value). 20261108/fnum_report/: the illustration of output_fnumber §3.9
+      (imports cone_sim.py). The 6 Nov scan folders (208 MB each) and SHS raw frames (379 + 241 MB) are already copied
+      by the 6 Nov entries above; repeated here as inputs.
+    paths: [data/20261107/fnum_triage/, data/20261107/fnum_checks/, data/20261108/fnum_report/,
+            data/20261106/fnum/fn_scan_mask_sls201_130202/, data/20261106/fnum/fn_scan_diode_shsflat_174921/,
+            "data/20261106/fnum/fresnel_fit_fn_scan_*", data/20261106/fnum/fresnel_fit.py, data/20261106/fnum/fn_scan.py,
+            data/20261106/fnum/fn_scan_fit.py, data/20261106/pupil/raw_130109/, data/20261106/pupil/raw_165418/,
+            "data/20261106/pupil/pupil_quality_*", data/20261027/fresnel/]

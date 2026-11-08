@@ -1,6 +1,16 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 6 Nov 2026 (evening) · sources: session logs 21 Oct – 6 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 8 Nov 2026 · sources: session logs 21 Oct – 8 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*8 Nov 2026 (from log 20261107 §6 and log 20261108 §2, stored data only, no new bench measurement): new section 3.9
+(what each F/# method calls the "edge" of the beam; the F/# of this report is the geometric marginal-ray F/#, as the
+OpticStudio working F/#) and new section 4.8 (why the estimates disagree: inventory, simulation of a beam of known F/#
+with the measured pupil profiles, the window dependence, the pupil rim, the literature, next steps). **New best value
+for the current mask: F/17.2 ± 0.35 (±2 %)**, against the target 16.89; it replaces the "F/17.17 / 17.16 with a ±3-5 %
+systematic" of 6 Nov and the F/17.1 ± 0.3 written in log 20261107 §6. The 6 Nov reading of the window dependence
+(hypothesis "the profile changes shape along the cone", 4.7) is superseded: the exposure changes are ruled out, the
+most likely cause is the Fresnel fit trading blur against radius on images with rings. Summary (1), glossary (2.3: a
+correction; 2.4 new), 3.3, 3.4, 4.7, 6.3, 7, 8 carry dated notes; older values are kept and marked.*
 
 *6 Nov 2026: the cone scan with the current mask, awaited since 30 Oct, was done twice, with the SLS201 lamp and with a
 new 632 nm laser diode (new 4.7; log 20261106 §10, §18): the global Fresnel fit gives **F/17.17 and F/17.16**, 1.6-1.7 %
@@ -28,6 +38,12 @@ two names mean the same plane). "tan" = H, "sag" = V. The sphere distance is 603
 built (FARO, log 20261023 §11c); models after 26 Oct use the as-built value. F/# = 1/(2 tan θ) of the marginal ray;
 at F/16 it differs from 1/(2 sin θ) by ~0.05 %.
 
+**Which F/# (8 Nov).** Throughout this report "F/#" means the **geometric marginal-ray F/#**: the cone traced by the
+rays through the rim of the pupil stop, which is what OpticStudio reports as the working F/# (WFNO) and what the target
+16.89 refers to. Several bench methods define the edge of the beam differently and read a different number on the
+same beam (section 3.9); in 4.8 they are converted to the marginal-ray F/# by simulation. The MORFEO calibration unit
+is reported to need the F/# within ±1 % (secondary source, 4.8.6), so the definition must be stated with every value.
+
 ## 1. Summary
 
 The LAS test source must reproduce the MORFEO output beam at the LO WFS: **F/17.7 with the field lens, at 1.5 µm**. On
@@ -48,8 +64,16 @@ Current best value for each configuration (all at the output focus, no field len
 | same, DM on the GC flat | 30 Oct | depth of focus, HeNe (own analysis, 3.8) | **16.72-17.17** from the defocus rate (~16.9 after the known-case bias); 16.85 from the PSF scale | as above | as above |
 | same, DM on the Fizeau flat | 6 Nov | cone scan + Fresnel fit, SLS201 lamp (4.7) | **17.17** (10 mm windows: 16.8-17.7) | as above | as above |
 | same, DM on the SHS flat of 6 Nov | 6 Nov | cone scan + Fresnel fit, 632 nm laser diode (4.7) | **17.16** (10 mm windows: 15.9-17.8) | as above | as above |
+| **same, both 6 Nov scans, all estimators** | 7-8 Nov (stored data) | 5 estimators x 2 sources, each corrected to the marginal-ray F/# by simulation (4.8) | **17.2 ± 0.35** (band 16.8-17.6) | 16.89 (target) | +1.8 %, inside the band |
 
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
+
+*Note (8 Nov): the rows of this table are not all the same quantity.* Only the Fresnel-fit rows estimate the
+marginal-ray F/# directly. The "SHS, 50 % edge" rows (14.42, 19.44, 17.34-17.58) measure the half-height diameter of
+the pupil image: on our apodised pupil this reads 0.4 % (lamp) to 1.3 % (laser diode, HeNe) slower than the marginal ray
+from the profile alone (own simulation, log 20261107 §6), on top of the ±2 % scale of the SHS collimator (3.1). The
+cone-scan 50 % edge and second-moment values elsewhere in the report read 2-8 % slower (3.9, 4.8). The values are kept
+as measured; 4.8 gives the conversion.
 
 - The reference method is the **cone scan with a Fresnel/Debye diffraction fit of the beam edge** (camera on a
   motorised stage in the converging beam): straight-line residuals 0.4-1.6 µm RMS on the round stops, independent of the
@@ -84,11 +108,25 @@ Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical
   window dependence is therefore not caused by the lamp spectrum; own reading: the beam profile changes shape along
   the cone (apodised pupil, coherent fringes), which the Fresnel model does not follow (hypothesis C-56). The SHS
   gives F/17.45 (lamp) and 17.53 (diode) on its own scale, 1.6 % slower than the Fresnel value as on 26 Oct.
+  *(8 Nov: the "own reading" is superseded by 4.8.3; the "±3-5 % systematic" is replaced by the ±2 % below.)*
+- **7-8 Nov, why the estimates disagree (4.8, stored data only).** The 45 F/# estimates made since October differ
+  mostly because each method puts the "edge" of the beam in a different place (3.9). Our pupil is brighter in the
+  centre than at the rim and has a central shadow; on such a beam the half-height edge reads 3-5 % slower and the
+  second-moment width 5-8 % slower than the marginal ray, while the Fresnel fit finds the marginal ray. A simulation of
+  a beam of known F/# with the measured pupil profiles, analysed with the bench programs, reproduces these offsets
+  (within 0.5 % for the laser diode, about 1.5 % for the lamp). The window dependence of 6 Nov is **not** caused by the
+  exposure changes during the scans (nor by darks, flux drift, saturation or smear); most likely the Fresnel fit trades
+  the fitted blur against the radius on images with rings. Each estimator corrected by its simulated offset, with a pupil
+  rim as sharp as the SHS shows (≤ 0.01 of the radius), gives **F/17.2 ± 0.35 (±2 %)**: 1.8 % slower than the target
+  16.89, which lies inside the band; so does the 17.4 of the membrane calibration. With today's methods the bench cannot
+  tell 16.9 from 17.2; a forward-model fit of the whole image stack and cleaner images (dust) are the next steps.
 - **Decision: still no new mask cut.** *(Pending until 6 Nov: "the broadband cone scan with the current mask
   decides".)* The scan was made, but its systematic (±3-5 %) does not allow to tell 16.9 from 17.4. The indicators
   now read: Fresnel 17.16-17.17, depth of focus ~16.9 (HeNe, 30 Oct), membrane calibration 17.4 (6.3), SHS 17.45. The
   next decision point is the field lens (requirement F/17.7; model F/17.71 at 632.8 nm, ~F/18.0 if the bench stays
-  1.7 % slow, own scaling), and a Fresnel fit with the measured pupil profile of the source (7).
+  1.7 % slow, own scaling), and a Fresnel fit with the measured pupil profile of the source (7). *8 Nov: the decision
+  stands with the corrected value F/17.2 ± 0.35 (±2 %), which still does not separate 16.89 from 17.4; the offline
+  forward-model fit (4.8.7) comes before any new cut.*
 
 ## 2. Target and model
 
@@ -158,12 +196,36 @@ and a relay magnification F_out / F_int = 2.491 (log 20261027 §13).
 | **residuals of R_g** | R_g minus the straight line, per image; their RMS says how well a single line fits | µm RMS |
 | **blur** | width of a Gaussian convolved with the model profile (source size, vibration, defocus within the exposure) | µm |
 | **second moments × 3.04** | beam diameter from the intensity-weighted second moment of the image, scaled by a fixed factor; its scale depends on the shape of the profile | – |
+| | **Correction (8 Nov):** the factor is not the same for both scans: it is the median over the scan of (50 % edge diameter / σ), with σ = sqrt(⟨r²⟩), and it is **2.80 for the lamp scan and 3.04 for the diode scan** (`fit.json` of each scan; log 20261107 §6, `inventory.csv`). The values in 4.7 were computed with the right factor of each scan; only the label "× 3.04" was wrong for the lamp. | |
 | **SHS scale** | F/# from the SHS: F = 50 mm / D, D the 50 % edge diameter of the pupil on the lenslets (3.1) | lenslets of 75 µm |
 | **apodisation**, **edge / centre** | the beam is brighter in the centre than at the edge; measured on the SHS as the irradiance at 0.85-0.95 of the edge radius divided by the median at 0.3-0.6 R (1 = uniform) | 0.30-0.59 |
 | **uniformity** | standard deviation / mean of the SHS irradiance between 0.30 and 0.85 R (includes the lenslet-scale pattern) | 0.20-0.35 |
 | **first azimuthal harmonic** | amplitude of the cos φ term of the irradiance around the pupil, as a fraction of the mean: "one side brighter" | % |
 | **sources** | SLS201: Thorlabs tungsten-halogen lamp, broadband (fit spectrum: 2800 K blackbody × camera quantum efficiency, QE); HeNe: 632.8 nm laser; **laser diode**: 632 nm (user, 6 Nov 17:46), narrowband and coherent; all through the fibre and the filter wheel | – |
 | **filter wheel, OD** | FW102C with neutral-density filters; position 2 = OD 1.21 (measured on 4 Nov with the HeNe) | – |
+
+### 2.4 Terms used in the 8 Nov sections (glossary)
+
+*Added 8 Nov 2026 for 3.9 and 4.8.*
+
+| term | meaning | unit / value |
+|---|---|---|
+| **marginal ray, marginal-ray F/#** | the ray through the rim of the pupil stop; the cone it traces gives F = 1 / (2 tan θ). This is the F/# of the report and of OpticStudio (working F/#, WFNO) | – |
+| **edge definition** | the rule a method uses to say where the beam ends in an image (marginal ray, half height, second moments, threshold...); 3.9 | – |
+| **t** (pupil coordinate) | radius in the pupil divided by the radius of the stop: t = 1 is the rim | 0-1 |
+| **pupil profile** | irradiance across the pupil against t, measured on the SHS (azimuthal median, 3.1); "edge / centre" in 2.3 | – |
+| **hole shadow** | dark disc in the centre of the pupil: shadow of the hole of the 45° holed mirror, 0.104 of the pupil diameter (C-51) | – |
+| **pupil rim, rim width s** | how sharply the irradiance drops at t = 1; modelled as a hard edge blurred by a Gaussian of standard deviation s, in units of the pupil radius R | s in R |
+| **Fresnel number N** | N = R_g / (2 F λ): how many Fresnel zones the beam radius spans at the camera; large N = geometric shadow, small N = strong edge diffraction | 7-60 on our scans |
+| **estimator** | one way of computing the F/# from the same images (Fresnel fit, 50 % edge, second moments, threshold, SHS, depth of focus, OTF) | – |
+| **bias b** | an estimator's F/# divided by the true F/# on simulated images of known F/# (b > 1: the estimator reads a slower beam) | – |
+| **ratio to Fresnel** | an estimator's F/# divided by the Fresnel-fit F/# of the same scan: the bench counterpart of b | – |
+| **corrected F/#** | the bench value of an estimator divided by its simulated bias b | – |
+| **k (moment factor)** | factor that turns the second-moment width σ = sqrt(⟨r²⟩) into a diameter, D = k σ. "median k": median of (50 % diameter / σ) over the scan (bench); "pupil k": 2 R_g / σ computed from the pupil profile; "simulated k": the value found on the simulated images | 2.8-3.4 |
+| **blur law** | how the Fresnel fit treats the blur: "free" (one value per image), "fixed" (one value for the scan), "proportional" (blur = constant × distance from focus) | – |
+| **exposure block** | consecutive stage positions taken with the same camera exposure; the scan script changes the exposure 6-7 times per scan to keep the peak at 0.4-0.8 of full scale | – |
+| **BIC** | Bayesian information criterion: goodness of fit penalised by the number of parameters; the lower value is the better model | – |
+| **forward-model fit** | computing the expected image of every stage position from a model (pupil profile, F/#, focus, spectrum) and fitting the model to all images at once, so that no edge has to be defined | – |
 
 ## 3. Methods
 
@@ -240,7 +302,8 @@ between the geometric edge and any fixed-level point grows as ~sqrt(λ z), slowe
 slope is too small and the F/# too slow: with the LED +3.2 % at the 50 % level and +1.7 % at 30 % relative to the
 Fresnel fit (log 20261027 §11.2). The bias depends on the stop and source: c = F_Fresnel / F_50 % = 0.972 (LED, ring),
 0.979 (halogen, membrane), 0.950 (halogen, design mask) (log 20261028 §11.3). It does **not** cancel between scans
-(see 6.3).
+(see 6.3). *8 Nov: the apodisation of the pupil adds to this diffraction bias; both are reproduced by the simulation
+of 4.8.2, and the definitions are compared in 3.9.*
 
 ### 3.4 Cone scan with a Fresnel/Debye fit of the edge (reference method)
 
@@ -282,6 +345,10 @@ Performance:
   Fresnel value; the statistical errors in the tables (±0.003-0.04) are much smaller and do not describe it.
 - The method has not been validated on a system of known F/#. The SHS is an independent check (collimator focal
   length and lenslet pitch instead of camera pixels and stage), and it gives an even slower beam (section 5).
+  *8 Nov: tested on simulated scans of known F/# with the measured pupil profiles (4.8.2): with a hard pupil rim the
+  Fresnel fit recovers the true F/# within 0.1-0.6 %; a soft rim of 0.0075-0.04 of the radius biases it by 0.8-2 %
+  (4.8.4). The window dependence of the bench scans is not reproduced by the simulation and is traced to the fit
+  itself (4.8.3). The budget for the current mask is now the ±2 % of 4.8.5.*
 
 ![Fresnel fit of the LED cone scan with the 23 mm ring: profiles, R_g residuals, sliding F/#, R_g / R50](fig/fresnel_fit_led_ring23.png)
 
@@ -397,6 +464,46 @@ reduced χ² of 3.4 says that it does not reproduce every detail (fringes from d
   15.82, own arithmetic).
 - HeNe only (coherent fringes from dust are not in the model); a validation on a lens with a calibrated iris is still
   missing (A-7).
+
+### 3.9 What each method calls the "edge" of the beam (8 Nov)
+
+*New on 8 Nov 2026 (log 20261107 §6; terms in 2.4).*
+
+**Question.** Every F/# method of 3.1-3.8 turns images into a beam size that grows with the distance from focus, or
+into a cut-off frequency. Do they measure the same thing? Only if they agree on where the beam ends. They do not.
+
+**The quantity we want.** The F/# of the design is set by the **marginal ray**, the ray through the rim of the pupil
+stop (the DM mask). Far from focus, without diffraction, the image of the beam is a scaled copy of the pupil whose
+radius is the marginal-ray radius R_g = z / (2F), z the distance from focus; F = 1 / (2 × slope of R_g against z). If
+an estimator places its edge at a fixed fraction c of R_g, it reads a slope c times smaller, i.e. an F/# 1/c times too
+slow; if c changes along the scan, the slope (and the F/#) depends on which part of the scan is used.
+
+**Why the definitions differ on our beam.** Two facts of our bench move every edge except the marginal ray:
+1. *Diffraction at the rim.* Near the edge the image is not a sharp shadow but a Fresnel edge pattern of width
+   ~sqrt(λ z). For a straight hard edge with coherent light the marginal ray falls where the intensity is 1/4 of the
+   level just inside, and the half-height point lies 0.35 Fresnel units inside it (textbook straight-edge result, quoted
+   in `web_research.md`). The edge width grows as sqrt(z), slower than the radius (∝ z): the offset is a larger
+   fraction of the radius near focus than far from it, so it bends the slope, not just the intercept.
+2. *A non-uniform pupil* (2.3, 4.7): the irradiance falls from the centre to the rim (edge / centre 0.59 lamp,
+   0.37 laser diode, 0.30 HeNe) and there is a central shadow. Any edge that refers to a level of the whole image (a
+   fraction of the maximum, a fraction of the energy, the second moment) moves inward when less light sits near the rim.
+
+**The definitions in use** (each one is shown on a simulated profile in Figure 3.9a):
+
+| method (section) | where it puts the edge | what it measures on our beam |
+|---|---|---|
+| Fresnel/Debye fit of the edge profile (3.4) | fits a diffraction model of a hard-edged pupil to the profile; its radius parameter R_g **is** the marginal-ray radius | the marginal-ray F/#, if the model of the pupil and of the blur is right (4.8) |
+| 50 % of the local edge step (3.3; also the SHS pupil, 3.1) | half-way between the level just inside the edge (0.85-0.94 of the beam radius) and the background | a radius ~6-7 % inside R_g at 30 mm, changing along the scan: F 3-5 % slow (cone); 0.4-1.3 % slow on the SHS pupil image, where the stop is re-imaged and diffraction is small |
+| second moments × factor k (3.3) | σ = sqrt(⟨r²⟩) of the whole image, times k (bench: median of 50 % diameter / σ) | σ grows exactly linearly with z, so the cone is straight, but its scale depends on the pupil profile and on k: F 5-8 % slow with the median k; within 0.6 % with k computed from the pupil profile (4.8.2) |
+| threshold at a fraction of the image maximum (3.3, "top hat") | where the intensity falls to 5 %, 13.5 % or 50 % of the brightest pixel | depends on the apodisation, on fringes inside the disc and on the threshold; ruled out since 27 Oct |
+| depth of focus (3.8) | no edge: the rate at which the PSF defocuses along the stage, F_def | the marginal-ray F/# if the pupil apodisation in the model is right (4 % bias with a uniform-pupil model on the diode profile; own simulation, 4.8.2) |
+| OTF cut-off (3.5) | no edge: the highest spatial frequency 1/(λF) transmitted | the marginal ray (outer rim only), but noise near the cut-off makes it read 1-8 % slow, more with apodisation (own simulation, 4.8.2) |
+
+![Figure 3.9a. Where each method puts the edge of the beam, on simulated image profiles of a beam of known F/17.17 at 30 mm from focus (own computation for this report, `data/20261108/fnum_report/edge_definitions.py`, using the forward model of log 20261107 §6; illustration only, no result of the report is taken from it). (a) Pupil intensity profiles used, against the pupil radius divided by the marginal-ray radius: orange the SLS201 lamp and red the 632 nm laser diode, both measured on the SHS on 6 Nov with a hard rim at 1 and the hole shadow in the centre; grey a uniform pupil for comparison. (b) Radial profile of the simulated image (black) for the lamp profile and halogen spectrum, intensity divided by the level just inside the edge, against the radius on the camera divided by the geometric radius R_g = 874 µm; vertical lines: blue the geometric (marginal-ray) edge, which the Fresnel fit recovers; green dashed the 50 % edge of the local step; violet dash-dot the second-moment radius sqrt(2⟨r²⟩), equal to R_g only for a uniform pupil; brown dotted the radius where the intensity falls to 13.5 % of the image maximum. The legend gives each radius divided by R_g. (c) The same for the laser-diode profile at 632 nm (coherent: fringes inside the disc). What to see: on the same image the edges lie between 0.85 and 1.0 of the marginal-ray radius, and their positions differ between the two sources. Conclusion: methods that do not model the edge read a smaller beam, i.e. a slower F/#, by an amount set by the pupil profile and by diffraction.](fig/fnum_edge_definitions.png)
+
+**Consequence.** The F/# of this report is the marginal-ray F/#. The Fresnel fit estimates it directly; the other
+estimators need a correction that depends on the pupil profile of the source in use and on the distance from focus.
+Section 4.8 computes these corrections by simulation and applies them.
 
 ## 4. Results by configuration
 
@@ -547,6 +654,10 @@ F/17.16 (632 nm laser diode), 1.6-1.7 % slower than the target 16.89; but in 10 
 16.8-17.7 and 15.9-17.8, so the method carries a systematic of at least ±3-5 % on these beams, larger than the offset
 from the target. The data do not justify a new mask cut.**
 
+*8 Nov: the global values and the window ranges below stand as measured. Their reading changed (4.8): the window
+dependence comes from the Fresnel fit, not from the beam (4.8.3), and all estimators of these two scans, corrected by
+simulation, give F/17.2 ± 0.35 (±2 %) (4.8.5), which replaces "±3-5 %" as the uncertainty of the current mask.*
+
 **Question.** Is the current mask at the target F/16.89 (A-19 / A-1 in the register)? This is the measurement that
 6.3 (30 Oct) left as the decision.
 
@@ -592,7 +703,10 @@ the second moments depend on the profile shape for their scale, so only the Fres
 
 ![Figure 4.7b. The same analysis for the 632 nm laser diode, current mask, DM on the SHS flat of 6 Nov, wheel position 2, 39 positions of 8 frames each (6 Nov 17:49, log 20261106 §18). Panels as in Figure 4.7a; the four curves are the assumed wavelengths 0.632 µm (blue, the diode), 0.63, 0.65 and 0.68 µm (tests), almost on top of each other. What to see: at 33 mm the model follows the profile; at 49 mm the measured profile carries rings near 0.9-1.1 mm that the smooth model does not reproduce; the residuals reach ±15 µm, and the window F/# is 17.5-17.8 up to x ≈ 34 mm, then drops to 15.9-16.5. Conclusion: the global F/17.16 agrees with the lamp, but the window dependence is larger with the narrowband source.](fig/fresnel_fit_diode_mask_20261106.png)
 
-**Why the windows disagree (own reading, hypothesis C-56).** Figure 4.7c compares the beam images of the two scans
+**Why the windows disagree (own reading, hypothesis C-56).** *(Superseded on 8 Nov by 4.8.3: the exposure changes,
+darks, flux drift, saturation and smear are ruled out; the methods that fit no model give a straight cone over the
+whole diode scan, so the beam profile is not what bends the Fresnel windows; the most likely cause is the fit trading
+the fitted blur against the radius on images with rings. The paragraph is kept as written on 6 Nov.)* Figure 4.7c compares the beam images of the two scans
 at the same stage positions. The diode beam is apodised, with a soft edge, concentric fringes, dust rings and a bright
 ring around the shadow of the central hole (Fresnel diffraction of the hole, strong with coherent light). The lamp beam
 has a sharper edge and a smoother interior, although it also shows dust shadows and a ring around the hole. The
@@ -639,7 +753,8 @@ shown).
 
 | indicator | F/# | date, source | systematic | reference |
 |---|---|---|---|---|
-| cone scan + Fresnel fit, global | 17.17 / 17.16 | 6 Nov, lamp / diode | ±3-5 % (windows) | this section |
+| **all estimators of the two 6 Nov scans, corrected to the marginal ray (added 8 Nov)** | **17.2 ± 0.35** | 7-8 Nov, stored data | ±2 % (spread of estimators and sources) | 4.8.5 |
+| cone scan + Fresnel fit, global | 17.17 / 17.16 | 6 Nov, lamp / diode | ±3-5 % (windows) *(8 Nov: superseded by the row above)* | this section |
 | depth of focus (own analysis) | 16.7-17.2, ~16.9 after the known-case bias | 30 Oct, HeNe | 3-6 % (apodisation) | 3.8, 4.6 |
 | membrane calibration of the sizing (own computation) | 17.4 for the mask as specified | 28 Oct | 2.8 % between calibrations | 6.3 |
 | SHS scale | 17.45 (lamp), 17.53 (diode) | 6 Nov | ±2 %, 1.5-1.6 % slow of Fresnel | 3.1 |
@@ -649,6 +764,277 @@ shown).
 wavefront by a few tens of nm of low order and not the cone geometry, but it may change the pupil illumination; the
 Fresnel fit uses a smooth model pupil, not the measured profile; the stage focus differs between estimators (6.06-7.24
 mm), as expected from their biases.
+
+### 4.8 Current mask: why the F/# estimates disagree, and the best value (7-8 Nov)
+
+*New on 8 Nov 2026 (log 20261107 §6 with its correction of 8 Nov; log 20261108 §2; register C-56, C-61, C-62, C-63).
+Stored data only: no instrument was opened. Terms: glossary 2.3, 2.4; definitions: 3.9.*
+
+**Conclusion first. The F/# estimates of the current mask disagree mainly because each method defines the beam edge
+differently on a non-uniform pupil; a simulation of a beam of known F/# with the measured pupil profiles reproduces
+the offsets. Correcting every estimator by its simulated offset gives F/17.2 ± 0.35 (±2 %), 1.8 % slower than the
+target 16.89, which lies inside that band. The method cannot yet tell 16.9 from 17.2.**
+
+**Question** (user, 7 Nov). Why do our many F/# values disagree with each other, even leaving the target aside, and
+what is the best value we can give today?
+
+#### 4.8.1 Inventory of the estimates
+
+**Method.** Every F/# estimate made since October was listed with its source, instrument, definition of the edge,
+range of distances and log section (`data/20261107/fnum_triage/inventory.py` -> `inventory.csv` / `.json` / `.out`,
+45 estimates; values re-read from the stored JSON files, nothing re-fitted). For every cone scan the 50 % edge and
+second-moment values were divided by the Fresnel value of the same images, so that the stop and the source drop out.
+
+**The current mask** (no field lens; values as measured, log 20261107 §6):
+
+| method | edge definition (3.9) | date, source | F/# | range | ratio to Fresnel of the same scan / day |
+|---|---|---|---:|---|---:|
+| cone scan + Fresnel fit, global | marginal ray (model) | 6 Nov, SLS201 lamp | 17.17 | windows 16.83-17.74 | 1 |
+| same | same | 6 Nov, laser diode | 17.16 | windows 15.88-17.78 | 1 |
+| cone scan, 50 % edge | half of the local step | 6 Nov, lamp / diode | 17.83 / 17.62 | windows 17.37-18.63 / 17.27-18.46 | 1.038 / 1.027 |
+| cone scan, second moments × median k | σ × 2.80 (lamp) / × 3.04 (diode) | 6 Nov, lamp / diode | 18.58 / 18.37 | windows 18.38-18.75 / 18.30-18.43 | 1.082 / 1.071 |
+| SHS pupil, 50 % edge | half of the local step on the pupil image | 6 Nov, lamp / diode | 17.45 / 17.53 | ±2 % scale (3.1) | 1.016 / 1.021 |
+| SHS pupil, 50 % edge | same | 28 Oct / 29 Oct | 17.58 / 17.45 | 17.34-17.55 on 29 Oct | – |
+| depth of focus F_def (own fit, 3.8) | defocus rate, Gaussian apodisation free / SHS-measured | 30 Oct, HeNe | 16.72 / 17.17 | – | 0.974 / 1.000 (to the lamp Fresnel value) |
+| depth of focus F_scale | PSF size on the pixels | 30 Oct, HeNe | 16.85 | – | 0.981 |
+| sizing predictions (own, 6.3) | Fresnel-scaled | 28 Oct | 16.89 / 17.38 | design-mask / membrane calibration | – |
+| target (OpticStudio WFNO) | marginal ray | – | 16.89 | – | – |
+
+A row is one method; "ratio to Fresnel" is that method's F/# divided by the Fresnel F/# of the same scan (for the SHS
+and the depth of focus: of the lamp scan), so values above 1 mean the method reads a slower beam.
+
+**Result.** On every stop used since October, and with every source, the 50 % edge reads 1.02-1.05 times the Fresnel
+value and the second moments 1.05-1.08 times (inventory: 23 mm ring 1.029 / 1.061 with the LED, membrane 1.021 /
+1.052, design mask 1.052 / 1.058, current mask above). A systematic offset that repeats on every stop is the signature
+of a definition, not of a random error (Figure 4.8a).
+
+![Figure 4.8a. Every output F/# estimate (log 20261107 §6, `data/20261107/fnum_triage/inventory.png`). (a) Current DM mask, no field lens: one row per estimate (method, date, source in the label); circles are measurements, squares the predictions of the mask sizing (6.3), the diamond the OpticStudio target 16.89 (also the dotted vertical line); colour by source: orange SLS201 lamp, red 632 nm laser diode, blue HeNe, grey not stated; the bar is the range of the 10 mm windows for the cone scans, the stated range for the depth of focus and the 29 Oct SHS, ±2 % for the other SHS values. (b) Each estimator divided by the Fresnel F/# of the same stop, for every stop used since October (rows): circles the 50 % edge (left of each pair, 1.02-1.05) and the second moments × median k (right, 1.05-1.08); triangles the SHS, the depth of focus (DoF, free and SHS-measured apodisation), the OTF cut-off and the PSF fit; the thick horizontal bar under each row is the range of the Fresnel F/# in 10 mm windows divided by its global value. What to see: (a) the values of the current mask spread from 16.7 to 18.6; (b) the 50 % edge and the second moments are slower than the Fresnel fit by the same amount on every stop and source. Conclusion: most of the spread is a systematic offset per method.](fig/fnum_inventory_20261107.png)
+
+#### 4.8.2 Simulation of a beam of known F/# analysed with the bench programs
+
+**Question.** Are the offsets of 4.8.1 what a perfect beam with our pupil would give, or a defect of the bench?
+
+**Method** (`data/20261107/fnum_triage/cone_sim.py`, own computation; log 20261107 §6), step by step:
+1. *Pupil.* The pupil profile is taken from the SHS frames of 6 Nov (azimuthal median, 4.7): lamp and diode, between
+   0.17 and 0.90 of the radius; constant inside 0.17; linear extrapolation of 0.6-0.9 to a **hard** rim at t = 1
+   (assumed: the SHS averages over one lenslet, 0.053 in t, so it does not resolve the rim; 4.8.4 measures it); hole
+   shadow of radius 0.052. Variants: uniform pupil, HeNe-like Gaussian (edge / centre 0.30), no hole, soft rim.
+2. *Images.* For each of the stage positions of the 6 Nov scans, the image of a converging beam of **known F/17.17** is
+   computed with the paraxial Debye integral (the same physics as the Fresnel model of 3.4), summed over the spectrum
+   (halogen band for the lamp, 632 nm for the diode, plus a 10 µm source blur for the lamp), rendered on the 4.65 µm
+   GC1350 pixels with background, shot and read noise, and averaged over 3 or 8 frames as on the bench.
+3. *Analysis.* The simulated images go through **copies of the bench programs**: `analyse()` of
+   `data/20261106/fnum/fn_scan.py` (50 % edge, second moments), `fn_scan_fit.py` (straight lines, windows) and
+   `fresnel_fit.py` (Fresnel fit). The estimator divided by 17.17 is its bias b.
+4. *Comparison.* b of each estimator is compared with the bench ratio to Fresnel of 4.8.1.
+
+**Why it works.** The true F/# is known in the simulation, so b isolates what the definition and the pupil do; the
+analysis code is the same as on the bench, so b includes every step of the pipeline.
+
+**Result** (log 20261107 §6; `cone_sim.out`, `cone_sim_compare.out`):
+
+| method | lamp, bench | lamp, simulation | diode, bench | diode, simulation |
+|---|---|---|---|---|
+| edge at 50 % of the local step | 1.038 | 1.054 | 1.027 | 1.032 |
+| second moments × median k | 1.082 | 1.066 | 1.071 | 1.074 |
+| Fresnel fit (simulation: / true F) | 1 | 0.997 | 1 | 0.997 |
+
+A row is one method; bench columns: F/# divided by the Fresnel F/# of the same scan; simulation columns: F/# divided
+by the Fresnel F/# of the simulated scan (last row: Fresnel divided by the true 17.17).
+
+- The offsets are reproduced: within 0.5 % for the diode, within about 1.5 % for the lamp.
+- On the simulated scans the Fresnel fit recovers the true F/# within 0.1-0.6 % (hard rim), its 10 mm windows stay
+  within about ±1.5 %, and its fitted blur stays near zero; on the bench the windows move by 5-11 % and the fitted blur
+  of the diode scan grows to 70 µm (Figure 4.8b, panels b and d). The window dependence is therefore **not** a property
+  of a perfect beam with our pupil (4.8.3).
+- Second moments with k computed from the pupil profile ("pupil k") read within 0.6 % of the truth; thresholds at a
+  fraction of the image maximum are off by −4 % to +100 % depending on threshold and source (`cone_sim.out`).
+- Methods without the cone (`pupil_methods.py` -> `pupil_methods.out` / `.png`, own computation): the SHS 50 % edge
+  reads 0.4 % (lamp) to 1.3 % (diode) slow from the profile alone; the depth-of-focus F_def is unbiased within 0.2 %
+  when the apodisation is free or matched, but 1.7 % (lamp) to 4-5 % (diode, HeNe) slow if a uniform pupil is assumed;
+  the OTF cut-off with a noise floor of 10⁻³-10⁻² reads 1-8 % slow.
+- **Corrected values (7 Nov).** Each bench estimator divided by its simulated b: lamp 50 % edge 16.98, Fresnel 17.23,
+  moments with pupil k 17.22; diode 17.14, 17.21, 16.89 (`cone_sim_compare.out`). Log 20261107 §6 summarised this as
+  "about F/17.1 ± 0.3 (±1.5-2 %)". *(Superseded on 8 Nov by 4.8.5, after the rim was measured.)*
+
+**Limits** (independent reviewer, log 20261107 §6).
+- The true F/# of the simulation was set to the bench Fresnel value (17.17). So "simulation 17.66 vs bench 17.62"
+  restates the ratio test; it is **not** an independent agreement on the absolute value. Whether b changes with the
+  true F/# (the diffraction offsets scale with the Fresnel number, ∝ F⁻²) was not tested (A-36).
+- Aberrations, the near field of the pupil (the real pupil is re-imaged, not at infinity) and a source of finite
+  angular size other than the 10 µm lamp blur are not simulated, so the simulation cannot rule them out.
+- The rim was assumed hard; 4.8.4 measures it and shows that the biases depend on it.
+
+![Figure 4.8b. Simulated cone scans of known F/17.17 with the measured pupil profiles, analysed with copies of the bench programs, compared with the bench scans of 6 Nov (log 20261107 §6, `data/20261107/fnum_triage/cone_sim_compare.png`). (a) Each estimator (columns: Fresnel fit, 50 % edge, second moments × median k, second moments × pupil k, thresholds at 5 %, 13.5 % and 50 % of the image maximum) divided by the true F/#, for seven pupil models (dots: grey uniform, black uniform with hole, orange lamp profile with hole and halogen band, light orange without hole, red diode profile with hole at 632 nm, pink without hole, blue Gaussian edge 0.30 with hole, violet diode with hole and soft rim 0.04); thin bars on the Fresnel column: range of the 10 mm windows; stars and thick bars at the right of a column: the bench, estimator divided by the bench Fresnel value (orange lamp, red diode). (b) Fresnel F/# in sliding 10 mm windows against the window centre (distance from focus): simulations solid, divided by the true F/#; bench dashed, divided by its global Fresnel value. (c) Ratio of the marginal-ray radius to the 50 % edge radius along the scan (simulations solid, true radius; bench dashed, fitted R_g). (d) Blur fitted by the Fresnel fit along the scan, in µm. What to see: (a) the bench stars sit among the simulated dots of the 50 % edge and second-moment columns; (b) the simulated windows stay within about 1.5 %, the bench diode windows drop by 6-7 % beyond 30 mm; (d) the fitted blur stays below 10 µm in the simulations and grows to 70 µm on the bench diode scan. Conclusion: the offsets between methods are reproduced; the window dependence is not.](fig/fnum_cone_sim_compare_20261107.png)
+
+#### 4.8.3 The window dependence of the Fresnel fit: not the exposure; the fit itself
+
+**Question.** The diode Fresnel F/# is 17.5-17.8 in windows centred at 21-34 mm and 15.9-16.5 at 36-44 mm (4.7). The
+reviewer of 7 Nov suspected the camera exposure changes made during the scan, together with the diode flux drift.
+
+**Method** (`data/20261107/fnum_checks/exposure_check.py` -> `.out` / `.json`, `exposure_check_resid.png`,
+`exposure_check_frames.png`; log 20261108 §2). The prediction and the criterion were written before running it: an
+exposure effect would show steps in the radius residuals **at** the exposure changes, at least twice the scatter
+elsewhere, and a model "straight line + one offset per exposure block" would beat a smooth curve. Steps:
+1. the exposure blocks were read from `scan.jsonl`: each scan has 7 blocks, the exposure changing every 3-9 mm (diode
+   0.13-1.88 s, lamp 0.05-0.67 s), also between 16 and 35 mm where the windows agree (the 7 Nov log said "at 36 and
+   44 mm"; corrected on 8 Nov);
+2. the jump of the radius residual across each exposure change was compared with the same jump at the 25 positions
+   where the exposure does not change;
+3. the residuals were fitted with a line, a quadratic, a cubic and "line + offset per block", compared by BIC (2.4);
+4. the Fresnel fit was repeated with pixel-by-pixel shutter darks instead of one mean dark value
+   (`fresnel_fit_dark.py`); flux per unit exposure, peak level, halo and camera smear were read from the frames;
+5. the same for the model-free estimators (50 % edge, second moments).
+
+**Result.**
+- Diode, Fresnel radius: jumps at the 5 exposure changes inside the fitted range +1.9, +5.3, −0.2, −3.0, −17 ± 10 µm;
+  the same test at the 25 other positions: rms 9.3 µm, max 24 µm. No step at the exposure changes. A smooth curve fits
+  better than line + offsets per block (BIC −354 against −335).
+- Lamp, Fresnel radius: jumps ≤ 2.3 µm (control rms 1.4 µm); its offsets per block follow a smooth curve.
+- Darks per pixel: F 17.162 -> 17.177 (diode), 17.174 -> 17.173 (lamp); windows unchanged. Flux per unit exposure drifts
+  smoothly (diode 0.91 -> 1.10 over 13 min) and does not correlate with the radius residuals (r = +0.03 diode, −0.10
+  lamp). Peak 0.41-0.79 of full scale (no saturation); smear 0.07-0.12 % of the level.
+- **Model-free estimators give a straight cone on the diode scan:** second moments F/18.39 in 16-35 mm and 18.39 in
+  36-50 mm, while the Fresnel fit gives 17.63 and 16.30 on the same two segments (lamp Fresnel: 17.37 and 17.04).
+- The blur fitted per image grows from 4 to 70 µm on the diode scan and changes together with R_g (Figure 4.8c, a2);
+  the diode images far from focus carry rings, most likely dust seen in coherent light (4.7, Figure 4.7c).
+- **Stage still during the frames** (user question, 8 Nov): `fn_scan.py` waits until the KDC101 reports the move
+  finished, then 0.5 s, then reads the encoder, then tunes the exposure, then takes the 8 analysed frames. Encoder
+  read-back minus commanded position: max 0.17 µm, rms 0.08 µm (diode) and 0.15 / 0.07 µm (lamp), 39 points each,
+  much smaller than the 10-15 µm wandering of the Fresnel radius. Not checked: a read-back after the frames, and
+  vibration after the stop (which would blur the edge, not move it).
+
+**Reading.** The exposure changes, the darks, the flux drift, saturation and smear are **ruled out** as the cause.
+Since the images themselves give a straight cone when no model is fitted, the Fresnel windows bend because of the
+fit: besides the radius it fits a blur, and on images with rings the two trade against each other. This mechanism is
+**the most likely cause, inferred, not proven**: blur and radius move together, but a direct test is missing. A first
+hint from the stored blur test of 7 Nov (`fresnel_fit_blurtest.py`, `run_blurtest.out`; window ranges read by this
+writing session from its JSON outputs): forcing the blur to grow in proportion to the distance from focus lowers the
+diode window range from 15.88-17.78 to 16.11-17.45 and the lamp range from 16.83-17.74 to 16.90-17.50, i.e. it reduces
+but does not remove the dependence; the global F moves to 16.96 (diode) and 17.15 (lamp). The lamp windows also drift
+by about 2 % without strong rings. The forward-model fit (4.8.7) would remove the separate blur parameter.
+
+![Figure 4.8c. Exposure check on the two cone scans of 6 Nov, diode (top row) and lamp (bottom row) (log 20261108 §2, `data/20261107/fnum_checks/exposure_check_resid.png`). (a1, b1) Measured beam radius minus a straight line, in µm, against the stage position; grey vertical lines are the exposure changes; orange the Fresnel fit of 6 Nov (one mean dark value) and violet the refit with pixel-by-pixel darks, on top of each other; blue the 50 % edge; green the second moments × median k. (a2, b2) Blur fitted by the Fresnel fit (Gaussian sigma, µm), both dark treatments; dotted line 0.03 × R_g for scale. (a3, b3) F/# fitted inside each exposure block (dots with horizontal bars spanning the block; colours as in a1) and over 16-35 and 36-50 mm (thick horizontal bars); dotted line the target 16.89. (a4, b4) Against the time from the first image: net flux per unit exposure normalised to its median (orange) and peak level divided by half of full scale (grey); grey vertical lines the exposure changes. (The titles of panels 3 and 4 overlap in the original figure.) What to see: no step at the grey lines in any curve; the diode Fresnel radius wanders by 10-15 µm between them while the 50 % edge and the moments stay within a few µm; the diode blur grows to 70 µm; the flux drifts smoothly. Conclusion: the window dependence is not an exposure effect; it belongs to the Fresnel fit.](fig/fnum_exposure_check_20261108.png)
+
+#### 4.8.4 The pupil rim measured on the SHS, and how much the corrections depend on it
+
+**Question.** The corrections of 4.8.2 assumed a hard pupil rim. How sharp is the rim really, and how much do the
+corrected values move with it?
+
+**Method** (log 20261108 §2; prediction written before the run):
+1. `shs_rim.py` -> `shs_rim.json` / `.png`: on the raw SHS frames of 6 Nov (lamp 10 frames, diode 6 frames, dark
+   subtracted) the power of every lenslet is modelled as the pupil profile (a smooth function of radius) times a hard
+   rim blurred by a Gaussian of width s, **integrated over the lenslet aperture**, so that the one-lenslet sampling is
+   not mistaken for a soft rim; s is fitted. Validation on synthetic lenslet powers with the same geometry and noise and
+   a known rim (same pipeline).
+2. `cone_sim_rim.py`: the simulation of 4.8.2 repeated with five rims (hard; soft s = 0.0075, 0.02, 0.04; a one-sided
+   ramp over the last 4 % of the radius) and with a second Fresnel fit whose blur is proportional to the distance from
+   focus; 10 cases (`cone_sim_rim_*.json`, `cone_sim_rim_run.txt`).
+3. `rim_sensitivity.py` -> `.out` / `.png`: each bench estimator (5: Fresnel free blur, Fresnel proportional blur, 50 %
+   edge, moments × median k, moments × simulated k) divided by its bias for each rim.
+
+**Result.**
+- Rim width: **s = 0.0074 R (lamp, sd 0.0001 over 10 frames) and 0.0058 R (diode, sd 0.0005 over 6 frames)**. The
+  method's floor is ~0.003 R (a hard rim injected comes back as 0.003 ± 0.003) and injected rims of 0.01-0.04 R are
+  recovered within ±0.002 R (Figure 4.8d). **The rim is sharp: s ≤ 0.01 R.** The SHS sees a re-imaged pupil; the rim
+  seen by the GC1350 is **assumed** to be the same.
+- A soft rim biases even the Fresnel fit, which models a hard edge: b goes from 0.997 (hard) to 0.992 (s = 0.0075),
+  0.985 (0.02) and 0.980 (0.04). The 50 % edge and moments × median k move by 1-3 % between rims; only moments ×
+  simulated k are stable (lamp 17.13-17.23, diode 16.80-16.86 for s = 0-0.04).
+- The rims compatible with the SHS do not explain the bench blur: the simulation fits blur / R_g = 0.003 for
+  s = 0.0075, while the bench gives 0.019 (lamp, beyond 30 mm, nearly constant ~20 µm, more like a source size) and
+  0.058 (diode), which would need s ~ 0.06, excluded by the SHS.
+- The prediction (all corrected values within 17.0-17.3, ±1 %) was **not** met (next section).
+
+![Figure 4.8d. Width of the pupil rim measured on the raw SHS frames of 6 Nov (log 20261108 §2, `data/20261107/fnum_checks/shs_rim.png`). (a) SLS201 lamp, frame light_09 of raw_130109: grey dots the power of each lenslet divided by the azimuthal level at the rim, against the elliptical radius of the lenslet centre in units of the pupil radius R; orange the model with a rim of Gaussian width s = 0.008 R (fit of this frame); light blue the same model with a hard rim (s = 0), almost on top. (b) The same for the 632 nm laser diode, frame light_05 of raw_165418 (s = 0.005 R). (c) Validation with the same pipeline on synthetic lenslet powers of known rim width: recovered against injected s (dots with error bars = standard deviation over the synthetic frames; orange lamp geometry and noise, dark red diode); dotted line recovered = injected; dashed horizontal lines the values measured on the bench (0.0074 lamp, 0.0058 diode). What to see: the drop from the plateau to zero is complete within ~0.05 R, as one lenslet of averaging alone gives; the fitted rims sit just above the method floor (~0.003 R). Conclusion: the pupil rim is sharp, s ≤ 0.01 R.](fig/fnum_shs_rim_20261108.png)
+
+#### 4.8.5 Result: the best value of the output F/# of the current mask
+
+**Corrected values** (`rim_sensitivity.out`; log 20261108 §2): 5 estimators × 2 sources, each divided by its simulated
+bias, for the rims compatible with the SHS (hard and s = 0.0075 R), 20 values:
+
+| | lamp | diode | both sources |
+|---|---|---|---|
+| range, hard + measured rim, 5 estimators | 16.98-17.57 | 16.80-17.30 | **16.80-17.57, mean 17.18** |
+| measured rim (s = 0.0075) only | 17.10-17.57 | 16.84-17.30 | 16.84-17.57, mean 17.23 |
+| Fresnel estimators only (free and proportional blur) | 17.22-17.32 | 17.06-17.30 | 17.06-17.32 |
+
+Each cell gives the smallest and largest corrected F/# among the estimators named in the row; the outliers are the lamp
+moments × median k (17.49-17.57) and the diode moments × simulated k (16.80-16.84) (Figure 4.8e).
+
+**Result: F/17.2 ± 0.35 (±2 %)** for the current mask without field lens, as a marginal-ray F/# (log 20261108 §2). It
+replaces the F/17.1 ± 0.3 of log 20261107 §6 and the "F/17.17 / 17.16, systematic ±3-5 %" of 4.7. What the numbers are:
+- 17.2 is the mean of the 20 corrected values (17.18), rounded;
+- **± 0.35 is a systematic band, not a statistical standard deviation**: ±2 % of 17.2, rounded, chosen to describe the
+  spread between estimators and sources. The exact half-range of the 20 values is 0.39 (±2.2 %, band 16.8-17.6); their
+  sample standard deviation is 0.18 (own arithmetic on the 20 values of `rim_sensitivity.out`; 0.21 when the s = 0.02
+rim is included), but the 20 values come from the same two scans and the same
+  simulation, so it is not an independent error either (independent reviewer, 8 Nov);
+- the target 16.89 lies 0.3 below 17.2 (−1.8 %), inside the band; the 17.4 of the membrane calibration (6.3) lies
+  inside it too (+1.2 %). *(Log 20261107 §6 called 17.4 "unlikely" with the narrower ±0.3 around 17.1; with the 8 Nov
+  band this no longer holds.)*
+- not included in the band: the window instability of the Fresnel fit (the corrections were applied to whole-scan
+  values, while the diode Fresnel F/# is 17.64 in 16-35 mm and 16.30 in 36-50 mm, 4.8.3); a possible dependence of the
+  biases on the true F/# (4.8.2); scan-to-scan repeatability (one scan per source).
+
+**With present methods the bench cannot tell F/16.9 from F/17.2.**
+
+![Figure 4.8e. Corrected bench F/# of the current mask for each estimator and each assumed pupil rim (log 20261108 §2, `data/20261107/fnum_checks/rim_sensitivity.png`). (a) SLS201 lamp scan, (b) 632 nm laser-diode scan: columns are the estimators (Fresnel fit with free blur, Fresnel fit with blur proportional to the distance from focus, 50 % edge, second moments × median k, second moments × simulated k); dots the bench value divided by the simulated bias for each rim model (black hard rim, blue soft rim s = 0.0075 as measured on the SHS, green s = 0.02, yellow s = 0.04, red one-sided ramp over the last 4 % of the radius); grey crosses the uncorrected bench values; grey band 17.1 ± 1 % (the expectation written before the run); dotted line the target 16.89. (c) Simulated bias (estimator / true 17.17) of each estimator per rim model, filled circles lamp, open squares diode, same colours. What to see: with the rims allowed by the SHS (black, blue) the corrected values spread from 16.8 to 17.6, wider than the ±1 % band that was predicted; the spread comes from the estimators more than from the rim. Conclusion: F/17.2 with a ±2 % band.](fig/fnum_rim_sensitivity_20261108.png)
+
+#### 4.8.6 What the literature suggests
+
+A web search of how others measure the F/# of a converging beam (`data/20261107/fnum_triage/web_research.md`, log
+20261107 §6; several full texts were paywalled, so some sources were checked only through the abstract or a secondary
+summary, as marked in the file) agrees on the principle: the definition of the edge must be stated, and fixed-level
+edges on non-uniform beams are biased. Better methods, ranked for this bench:
+1. **Second moments with a pupil-profile factor**: the second-moment (ISO 11146 "D4σ") width grows exactly linearly
+   with z, so its cone is straight; its scale differs from the marginal ray by a factor computed from the measured
+   pupil profile (for a parabolic profile sqrt(2⟨t²⟩): 0.955 for edge / centre 0.6, 0.906 for 0.3). Our own
+   simulation agrees ("pupil k", 4.8.2). Needs careful background subtraction and an integration window that scales
+   with the beam.
+2. **Forward-model fit of the whole through-focus stack**: propagate a pupil with the measured profile and hole, fit
+   only F and the focus position to all images at once; no edge is defined. The VLT deformable-secondary-mirror test
+   bench (INAF) checked its F/# this way against a PROPER model, F/13.41 vs 13.36, 0.4 % (arXiv 2207.14099; checked via
+   abstract / secondary summary).
+3. **Scale registration of far-from-focus images**: far from focus the image is a scaled copy of the pupil, and the
+   scale factor between two images gives the cone without any edge (the logic of the fibre "far-field" methods).
+4. **MTF cut-off 1/(λF)** from in-focus HeNe PSFs, fitted with the modelled MTF shape (the cut-off depends only on the
+   outer rim, but the GC1350 samples it with little margin).
+Other options listed there: known defocus -> focus shift, SHS curvature and pupil size, a Hartmann mask in a pupil plane.
+Not recommended as primary numbers: thresholds relative to the image maximum and fixed encircled-energy fractions.
+
+**Requirement.** The MORFEO calibration unit paper is reported to give an F-number tolerance of **±1 %** at the NGS
+focal plane (SPIE 12185, INAF open access; **secondary summary, the full text was not checked**). Our ±2 % band is twice
+that, and a definition-dependent spread of several percent is much larger, so the definition must be fixed: the
+marginal-ray F/# (above, Conventions).
+
+#### 4.8.7 Next steps
+
+- **Offline first (WRITING, stored scans; A-35):** implement the forward-model fit of the whole image stack with the
+  measured pupil profile, hole and rim of each source; test it on the simulated scans of known F/# (at least two true
+  F/#, e.g. 16.89 and 17.6, which also tests whether the biases depend on F: A-36), then apply it to the two 6 Nov scans
+  and repeat the window test. Second-moment and scale-registration estimates as cross-checks.
+- **Bench (A-37):** a scan at fixed exposure is **no longer needed** (4.8.3). Clean the dust that gives the rings on the
+  diode images (user), then repeat the cone scan at least twice per source with the same DM flat, to measure the
+  scan-to-scan repeatability that the band does not contain. A read-back of the stage after the frames can be added.
+- Then the field-lens configuration (A-13) with the same method.
+
+#### 4.8.8 Independent review and its cautions
+
+- **7 Nov (log 20261107 §6): "plausible, to be verified".** The definition argument holds and the simulation really
+  runs the bench code. Cautions, all included above: the uncertainty is ±1.5-2 %, not ±1 %; the match is good for the
+  diode, only ~1.5 % for the lamp; the window explanation was a hypothesis with the exposure steps as an untested
+  alternative (tested on 8 Nov, 4.8.3); aberrations and near-field effects are not in the simulation; the true F/# of
+  the simulation was set to the bench Fresnel value, so the absolute agreement is not independent.
+- **8 Nov:** log 20261108 §2 had no reviewer pass (it widens the uncertainty and runs the reviewer's own checks). A
+  quick independent-reviewer check was run by this writing session on 8 Nov before folding the result (not in the
+  logs): **"plausible, to be verified"** for both the definition explanation and F/17.2. Its cautions, included above:
+  ±0.35 is a rounded ±2 % band, not a standard deviation (half-range 0.39); the band leaves out the Fresnel window
+  instability; the dependence of the biases on the true F/# is untested; the diode moments × simulated k (16.80-16.84)
+  and the lamp ratios (1.5 %) show that the offsets are reproduced in their pattern, not to 0.5 % everywhere; the
+  exposure exclusion is convincing but the blur / radius mechanism is inferred; the rim on the GC1350 is assumed equal to
+  the SHS one. Its cheapest proposed checks are A-36 and the windows of the fixed / proportional-blur fits (partly
+  available, 4.8.3).
 
 ## 5. Bench vs model
 
@@ -773,6 +1159,9 @@ sqrt(V (H - L) cos 15°)):
   window systematic of ±3-5 % that does not allow to tell 16.9 from 17.4. **The recommendation stands: no new cut
   now.** The next decision point is the field-lens configuration (requirement F/17.7) with a Fresnel fit that uses
   the measured pupil profile of the source (7).
+- **Update 8 Nov (4.8):** all estimators of the two scans, corrected to the marginal-ray F/# by simulation, give
+  **F/17.2 ± 0.35 (±2 %)**; both cases above (16.89 and 17.38) lie inside this band. **The recommendation stands: no new
+  cut** before the offline forward-model fit (A-35) and repeated scans after cleaning (A-37).
 
 ### 6.4 Mounting and SHS check
 
@@ -794,7 +1183,13 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   lens with the lamp and the laser diode, F/17.16-17.17 with a ±3-5 % window systematic, 4.7; not decisive.)*
 - **Window systematic of the Fresnel fit** (new, 6 Nov, 4.7; C-56): fit the two scans of 6 Nov with the measured SHS
   pupil profile of each source instead of the smooth quadratic, and repeat the window test; the deciding test of the
-  hypothesis "the profile changes shape along the cone" (register A-6, A-18).
+  hypothesis "the profile changes shape along the cone" (register A-6, A-18). *8 Nov: exposure, darks, flux drift,
+  saturation and smear ruled out; most likely the fit trading blur against radius on images with rings (4.8.3). Next:
+  the forward-model fit of the whole stack offline (A-35), its test at two true F/# (A-36), dust cleaning and repeated
+  scans (A-37).*
+- **Best value of the current mask** (new, 8 Nov, 4.8.5): F/17.2 ± 0.35 (±2 %, a systematic band); the MORFEO
+  tolerance is reported as ±1 % (secondary source). Open: scan-to-scan repeatability, the window instability, the
+  dependence of the simulated biases on the true F/#, the rim on the GC1350 assumed equal to the SHS one.
 - **Field lens** (105 mm after the holed fold; register A-13): output focus ~66 mm farther (904.3 -> 970.0 mm at
   632.8 nm, beyond the 50 mm stage travel, the SHS / GC mount moves); model F/17.71, ~F/18.0 if the bench stays 1.7 %
   slow (own scaling). Plan of what to re-measure: log 20261106 §17 (SHS state, DM -> SHS rotation, pupil quality, SHS
@@ -819,7 +1214,8 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   reference point, F/# at the intermediate focus on camera 1, scale of the beam photo; why the gap is 5.0 % with
   the membrane and 7.0 % with the ring.
 - Fresnel fit: dependence on the fit window and on the pupil-shape model; elliptical pupils (design mask: 1.2 %
-  spread between spectra); LED and halogen spectra not measured.
+  spread between spectra); LED and halogen spectra not measured. *(8 Nov: window and rim dependence tested on the
+  current mask, 4.8.3-4.8.4.)*
 - SHS collimator (AC254-050-B) focal length and conjugation: the SHS scale (±2 %) and its calibration against the
   cone scan for the new mask.
 - Ring diameter and mask standoff/plate measured with the caliper (the per-axis calibration depends on t + d).
@@ -847,6 +1243,16 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   `fresnel_fit.py` -> `fresnel_fit_fn_scan_*.json/.png`; `cone_images.py` -> `cone_images_fn_scan_diode_shsflat_174921.png`;
   `gc_check.py` -> `gc_check_*.png`; `data/20261106/pupil/pupil_grab.py` -> `raw_130109/`, `raw_165418/`;
   `pupil_quality.py` -> `pupil_quality_flat_130109.json/.png`, `pupil_quality_laser_165418.json/.png`
+- `logs/20261107_session.md` §6 (why the F/# methods disagree: inventory, simulation, literature, reviewer; correction
+  of 8 Nov) and `logs/20261108_session.md` §2 (exposure check, SHS rim, rim sensitivity, best value, stage read-back)
+- 7-8 Nov scripts and outputs (stored data only): `data/20261107/fnum_triage/` (`inventory.py` -> `inventory.csv` /
+  `.json` / `.out` / `.png`, `windows.png`; `cone_sim.py` -> `cone_sim_*.json`, `cone_sim.out`; `cone_sim_plot.py` ->
+  `cone_sim_compare.out` / `.png`; `pupil_methods.py` -> `.out` / `.png`; `fresnel_fit_blurtest.py`, `run_blurtest.py`
+  -> `run_blurtest.out`, `fresnel_fit_fn_scan_*_blur*.json/.png`; `edge_bias_sim.py`; `web_research.md`) and
+  `data/20261107/fnum_checks/` (`exposure_check.py` -> `.out` / `.json` / `_resid.png` / `_frames.png`;
+  `fresnel_fit_dark.py` -> `fresnel_fit_*_dark*.json/.png`; `shs_rim.py` -> `.json` / `.png`; `cone_sim_rim.py` ->
+  `cone_sim_rim_*.json`, `cone_sim_rim_run.txt`; `rim_sensitivity.py` -> `.out` / `.json` / `.png`); illustration of
+  3.9: `data/20261108/fnum_report/edge_definitions.py` -> `edge_definitions.png` / `.json` (8 Nov, writing session)
 - `reports/archive/20261027_LAS_Fnumber_summary_IT.pdf` (Italian summary of 26-27 Oct; its F/16.2, ~9 % gap and
   22.0 / 22.4 x 21.7 mm stop are superseded by this report)
 - Scripts: `data/20261026/shs_fnumber_raw.py`, `data/20261027/fn_scan.py`, `fn_scan_fit.py`, `data/20261027/fresnel/fresnel_fit.py`,
@@ -854,5 +1260,5 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   `data/20261030/dof/dof_acquire.py`, `dof_fit.py` (outputs `dof_fit_*.json` / `.png` next to it);
   OpticStudio scripts in `data/20261021/zemax/`, `data/20261022/`, `data/20261026/zemax/`, `data/20261027/zemax/`,
   `data/20261028/zemax/`, `data/20261029/zemax/`
-- Figures in `fig/`, copied from `data/20261022`-`data/20261106` (the 28 Oct cone-scan products are stored under
+- Figures in `fig/`, copied from `data/20261022`-`data/20261108` (the 28 Oct cone-scan products are stored under
   `data/20261027/` next to the scan scripts)

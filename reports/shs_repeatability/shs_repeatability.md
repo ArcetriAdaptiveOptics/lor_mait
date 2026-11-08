@@ -1,6 +1,14 @@
 # SHS measurements that repeat from one session to the next
 
-*Report — status 6 Nov 2026 (evening) · sources: session logs 5-6 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 6 Nov 2026 (evening), correction lines 7 Nov 2026 · sources: session logs 5-6 Nov 2026 (and 7 Nov §2-5 for the corrections) · prepared with Claude (Anthropic) from the bench logs*
+
+*7 Nov 2026, corrections in the open (log 20261107 §2-5; register C-47, C-58, C-59, C-60): (1) the DM commands
+(`bench/ZernikeCmd.fits`) are in metres of mirror **surface**, not of wavefront as §2 said (user, 7 Nov): every
+"nm commanded" here is nm of surface, and the response ratio R is nm of SHS wavefront per nm of surface; (2) the
+statement of §4.9 that "a mismatch of pupil size would give a larger R for coma" considered only a measurement pupil
+larger than the calibration pupil: the SHS fit disk is *smaller* (about 0.82-0.85 of the pupil the commands are defined
+on), which explains why coma and trefoil read ~1.1 and defocus and astigmatism ~1.34; with the reflection factor 2 this
+answers most of A-28 (report `dm_calibration` 7.3). No measured number of this report changes.*
 
 *6 Nov 2026, evening: results of 6 Nov folded in (log 20261106 §1-4, §5b, §9, §11, §14, §21). New: the Zernike fit
 now goes to Fringe order 8, so trefoil and secondary terms are read, with ≤ 2 nm change in the low orders (§2.4,
@@ -55,7 +63,8 @@ software settings. Why, and how do we make a measurement in one session comparab
    This holds within ±3-5 % from 30 to 120 nm of commanded astigmatism, and within ±1.5 % when the spot brightness
    changes from 0.65 to 0.83 of full scale (§4.9, C-47, C-48). With the laser, the same test wandered by up to 30 %
    because the laser's brightness changed, not because of the sensor. The ratio is ~1.34 for defocus and astigmatism
-   but ~1.1 for coma; the cause is open (A-28). The SHS sees the DM transposed (x and y swapped) and rotated by ~3°
+   but ~1.1 for coma; the cause is open (A-28) *(7 Nov: largely explained, the SHS fits on a smaller disk than the
+  commands' pupil and the commands are in mirror surface; see the correction at the top)*. The SHS sees the DM transposed (x and y swapped) and rotated by ~3°
    (C-49). *6 Nov:* repeated with the lamp, the ratios are the same (1.33-1.35 for radial order 2, 1.06-1.16 for coma,
    1.08-1.11 for trefoil) and linear within 1-2.5 % from 60 to 120 nm; the rotation is 3.0 ± 0.1°, the same for coma,
    astigmatism and trefoil, and is now removed in software (§4.9; report `dm_calibration` 7).
@@ -166,7 +175,8 @@ secondary coma Z16 / Z17, secondary spherical Z22 (log 20261106 §2; effect on t
 - **DM**: ALPAO BAX699 deformable mirror. Its **Fizeau flat** is the command that makes it flat, as measured with the
   interferometer; it was held throughout the day.
 - **DM mode**: one column of `bench/ZernikeCmd.fits`, the DM command that produces one Zernike shape, calibrated with
-  the interferometer, per metre of wavefront. Mode 3 = defocus, 4 and 5 = the two astigmatisms, 6 and 7 = the two
+  the interferometer, per metre of wavefront **(correction, 7 Nov 2026: per metre of mirror surface, i.e. 2 m of
+  wavefront; user, log 20261107 §3, C-59)**. Mode 3 = defocus, 4 and 5 = the two astigmatisms, 6 and 7 = the two
   comas, 8 and 9 = the two trefoils (read from 6 Nov).
 - **Amplitude A**: the commanded size of that shape, in nm RMS. Every command used here stays below 0.14 of the
   DM's range, where the DM is linear (it is linear up to ±0.3).
@@ -493,6 +503,13 @@ amplitudes (log §14, 14:12-14:48).
   - a mismatch of pupil size would give a larger R for coma (1.36^1.5 ≈ 1.59), not a smaller one.
 
   The cause is open (A-28).
+
+  **Correction (7 Nov 2026).** The second argument holds only for a measurement pupil *larger* than the pupil on which
+  the commands are defined. The SHS fits its Zernikes on a disk *smaller* than that pupil, k ≈ 0.82-0.85 of it: a
+  Zernike of radial order n then reads c k^n (c ≈ 2, the reflection: commands are mirror surface, the SHS reads
+  wavefront), so coma and trefoil (n = 3) read less than defocus and astigmatism (n = 2), and coma also produces tilt
+  of the measured size (log 20261107 §2-5; register C-58, C-59; report `dm_calibration` 7.3). Small residuals remain
+  (C-60).
 - **The apparent non-linearity was the laser.** The astigmatism seemed non-linear (Z5: R = 1.16 at 60 nm vs 1.35 at
   120 nm). A scan of amplitudes from 30 to 120 nm (14:50-15:19) gave R = 1.03 / 1.35 / 1.27 / 1.32 for Z5. Meanwhile
   the HeNe dimmed and fluctuated: max grey 0.60-0.83 of full scale, many frames rejected. On the same raw frames, the
@@ -717,7 +734,9 @@ above (A-29 done on 6 Nov).
   air or vibration remain.
 - A-23 Messages off in SHSWorks (user, in the program), so that errors come back through TCP/IP without pop-ups.
 - A-24 Known-shape test at two brightness levels: done for astigmatism with the lamp (§4.9); coma and defocus to do.
-- A-28 Why R is ~1.34 for defocus and astigmatism and ~1.1 for coma. Three things to check:
+- A-28 Why R is ~1.34 for defocus and astigmatism and ~1.1 for coma *(7 Nov: largely explained by the smaller SHS fit
+  disk and the surface units, report `dm_calibration` 7.3; open: a ~3 % gain gap, a ~4 % axis anisotropy, a decentre,
+  C-60; bench tests A-33, A-34)*. Three things to check:
   - the DM modes against the interferometer;
   - the mapping of the SHS pupil (transposition, 3° rotation);
   - the small opposite trends of Z5 and Z6 (§4.8-4.9).

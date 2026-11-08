@@ -1,5 +1,7 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 6 Nov 2026 (evening) · sources: session logs 14 Oct – 6 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 7 Nov 2026 · sources: session logs 14 Oct – 7 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*7 Nov 2026 (log 20261107 §1-5, analysis of stored data; the bench was off): **correction of the DM units** — the commands sent to the BAX699 (`bench/ZernikeCmd.fits`, the KL basis, the IMCube) are in metres of mirror **surface**, not of wavefront (user, 7 Nov); the glossary (2.5) said "per m of wavefront" while 3.2 said "surface": both now say surface, and every "nm commanded" in this report is nm of mirror surface on the full Fizeau pupil (register C-59). **Section 7.3 rewritten**: the response ratio per radial order (~1.34 for defocus and astigmatism, ~1.1 for coma and trefoil) is explained by the SHS fitting its Zernikes on a disk about 0.82-0.85 times the size of the pupil the DM commands are defined on, and the common factor ~2 by the reflection (surface -> wavefront) (C-58, C-59; residuals C-60); the 6 Nov statement "why it is not 1, and not the same for all orders, is open" is superseded. New glossary 2.6; figures renumbered (new Figures 7.1-7.7 in 7.3; the former 7.1-7.4 are now 7.8-7.11). Summary (1), 3.2, 3.3 and open points (8) updated. The IMCube is not in `bench/` as 3.2 implied: it is in the user's Downloads folder (3.2).* *8 Nov 2026: IMCube copied into `bench/IM_20261015_134515/` (log 20261108 §3).*
 
 *6 Nov 2026: new section 7 (log 20261106 §5, §13, §15-16, §19): the SHS sees the DM rotated by 3.0 ± 0.1° and the rotation is now removed in software by rotating the DM command basis (no mechanical shim, user decision); the response of the SHS to a DM Zernike depends on its radial order, reproducibly; a new SHS flat made with the 632 nm laser diode, `bench/flat_shs_20261106.fits`, lowers the SHS wavefront from 59 to 25 nm and raises the Strehl ratio at both foci in an interleaved A/B/A. It replaces the GC flat of 29 Oct as the recommended flat (register C-53, C-54, C-19 superseded). Glossary of the new terms in 2.5. Summary (1) and open points (8) updated; sections 2-6 unchanged.*
 
@@ -18,12 +20,14 @@ The ALPAO DM97-25 BAX699 was inserted in the pupil of the DSM_LAS relay on 14 Oc
 - **KL modal SHS loop** on top of the interferometer flat (26 KL modes, SHS-measured interaction matrix) brings field 43 to 16–28 nm RMS with an extra command of max |Δcmd| 0.0034–0.0075 per loop; best value **16.1 nm** field 43 / **13.8 nm** PTT-removed fixed-mask map (19 Oct) (log 20261019 recheck).
 - **Stability with the flat held (open loop, 30 s cadence)**: daytime 7.6 h run **21.7 ± 2.6 nm** field 43, drift +4.9 nm; overnight 8 h run 31.1 ± 7.2 nm with a focus drift correlated with room temperature (Z4 ~29 nm/K) (log 20261020 day; log 20261021 §1).
 - **DM re-installed in the modified relay on 28 Oct**: the 20 Oct KL flat was a poor starting point (sharpness S = 0.00026); a focal-plane sharpness optimisation on the GC1350 over 7 KL modes gave S = 0.025 and an Airy core with the first ring, mostly by adding focus (+0.11 µm RMS) and astigmatism (log 20261028 §6, §7).
-- **KL basis units** (29 Oct): `KLCmd_1um.fits` = 1 µm RMS of DM **surface** (the SHS sees 1.6–1.8 µm RMS WF per µm of KL; own inference, log 20261029 §5).
+- **KL basis units** (29 Oct): `KLCmd_1um.fits` = 1 µm RMS of DM **surface** (the SHS sees 1.6–1.8 µm RMS WF per µm of KL; own inference, log 20261029 §5). *7 Nov: confirmed by the user for every command to the BAX699, `ZernikeCmd.fits` included (log 20261107 §3; register C-59).*
 - **SHS flatten in the new relay** (29 Oct, new SHS KL IM, 26 modes): **96.6 → 23.4 nm RMS** (PTT removed), saved as `bench/flat_shs_20261029.fits` (log 20261029 §5, §6).
 - **Where the DM correction is needed** *(corrected 30 Oct: the 29 Oct wording "the first focus is best with the membrane flat" is refuted)*. In an interleaved A/B/A on 30 Oct the GC flat beat the membrane flat at **both** foci in all three pairs: Alvium (first focus) SR **0.50 ± 0.02 → 0.66 ± 0.02**, GC (output) **0.32 ± 0.02 → 0.72 ± 0.02** (own SR model; log 20261030 §4). Own Maréchal split: of the ~90 nm WF the GC flat removes at the output, ~55 nm (mostly astigmatism) arises in the first relay and ~70 nm after the first focus (register C-31). Most of the after-focus part is attributed to mount stress on the 45° holed flat, a hypothesis not yet separated from a sphere screw change (C-25); removing it would cut the non-focus correction from ~51 to ~17 nm RMS of surface (own computation; log 20261029 §5–8, §14).
 - **Best compromise at the end of 29 Oct, confirmed on 30 Oct (A/B/A)** *(superseded on 6 Nov by `bench/flat_shs_20261106.fits`, section 7.4; register C-19 SUPERSEDED)*: GC-sharpness flat `bench/flat_gc_20261029.fits`, Alvium SR 0.69 / GC SR 0.73, only 62 nm RMS surface of KL stroke relative to the membrane flat (49 nm without PTT + focus), max Δcmd 0.032 (log 20261029 §14). The 28 Oct sharpness command (section 6.3) is superseded.
 
 - **6 Nov 2026 (section 7).** *(Added 6 Nov.)* The SHS sees the DM transposed, with sign −1 and rotated by **3.0 ± 0.1°**, the same for coma, astigmatism and trefoil; rotating the DM command basis in software by −3° (`relay_align.lab.dm_modes.rotate_basis(zc, -3)`) leaves 0.03-0.05° (7.2). The SHS reads a DM Zernike with a response ratio that depends on its radial order, the same as on 5 Nov: ~1.34 (defocus, astigmatism), 1.06 / 1.16 (coma), 1.08-1.11 (trefoil) (7.3). **New recommended flat `bench/flat_shs_20261106.fits`**: SHS 59 → 25 nm RMS (piston, tip, tilt removed) with a command change of at most 0.019 from the Fizeau flat; Strehl ratio at 632 nm GC 0.61 → 0.66, Alvium 0.58 → 0.62 (own SR model, interleaved A/B/A) (7.4-7.5).
+
+- **7 Nov 2026 (section 7.3, stored data only).** *(Added 7 Nov.)* **Why the response ratio depends on the radial order.** The `ZernikeCmd` rows are exact Zernikes of the full pupil seen by the interferometer, while the SHS fits its Zernikes on its 2.6 mm mask, which corresponds to a concentric disk of relative radius **k ≈ 0.82-0.85** of that pupil. A Zernike of radial order n seen on such a disk reads k^n of its amplitude, and a coma also produces tilt. Three estimates on the 6 Nov data agree (k = 0.82-0.84 from the ratio of the orders, from the tilt produced by coma, and consistent with the beam geometry), and the 29 Oct KL interaction matrix, predicted with nothing adjusted, gives the same pupil size on the SHS (radius 1.575 mm against 1.56-1.58 mm). The common factor left, c ≈ 1.96-2.03, is the reflection: commands are in mirror surface, the SHS reads wavefront (user, 7 Nov). A ~3 % gain gap, a ~4 % difference between the two axes and a small decentre remain open; the independent reviewer judged the explanation "plausible, to be verified" and a commanded tilt on the bench (expected −1.59 / −1.65) is the deciding test (register C-58, C-59, C-60; A-28, A-33, A-34).
 
 | DM state | Date | SHS field 43 RMS | PTT-removed fixed-mask RMS | max abs command | Source |
 |---|---|---|---|---|---|
@@ -80,11 +84,11 @@ Field 43 is the SHSWorks "corrected wave-front" (piston/tip/tilt removed by SHSW
 | term | meaning | unit / value |
 |---|---|---|
 | **Fizeau flat** | the membrane flat measured with the interferometer, `bench/flatPosition.fits` (also held from `data/20261104/20261104_155713_dm_hold/flatPosition.fits`, the same file) | normalised command |
-| **DM mode** | one row of `bench/ZernikeCmd.fits`: the command that produces one Noll Zernike on the interferometer (rows 1-10 = Z1-Z10: 3 defocus, 4-5 astigmatism, 6-7 coma, 8-9 trefoil) | per m of wavefront |
+| **DM mode** | one row of `bench/ZernikeCmd.fits`: the command that produces one Noll Zernike on the interferometer (rows 1-10 = Z1-Z10: 3 defocus, 4-5 astigmatism, 6-7 coma, 8-9 trefoil), defined on the full Fizeau pupil (7.3) | per m RMS of mirror **surface**. **Correction (7 Nov 2026):** was "per m of wavefront", which contradicted 3.2; the user confirmed that all BAX699 commands are in surface units (log 20261107 §3, C-59); the reflected wavefront is 2 × the surface |
 | **azimuthal order m** | the number of times a Zernike repeats around the pupil: coma m = 1, astigmatism m = 2, trefoil m = 3; each comes as a cos / sin pair | – |
 | **target term, partner term** | the SHS Zernike that a DM mode should move (e.g. Z5 for astigmatism), and the other member of the same pair (Z6) | – |
 | **+ − + − + test** | five SHS states with the flat plus / minus A of one DM mode; the three inner states give three estimates of the response to a step of 2A, free of the static wavefront and of a linear drift (report `shs_repeatability` 3.8) | 12 frames per state |
-| **response ratio R** | SHS coefficient change / DM amplitude commanded (called "gain" in the register and the scripts) | dimensionless |
+| **response ratio R** | SHS coefficient change (nm of wavefront) / DM amplitude commanded (nm of mirror surface, see DM mode) (called "gain" in the register and the scripts) | nm / nm |
 | **full amplitude** | sqrt(target² + partner²) / 2A: the response including the part that leaks into the partner | dimensionless |
 | **cross-talk ratio r** | change of the partner term / change of the target term for one DM mode | dimensionless |
 | **rotation part, symmetric part** | for a cos / sin pair: (r_cos − r_sin) / 2 and (r_cos + r_sin) / 2 (7.1) | dimensionless or deg |
@@ -96,6 +100,26 @@ Field 43 is the SHSWorks "corrected wave-front" (piston/tip/tilt removed by SHSW
 | **best DM focus** | before each SR reading the DM focus mode (KL 4) is scanned and set to the sharpest image, so that each camera is compared at its own focus | µm of KL |
 | **laser diode** | the 632 nm source used since 6 Nov 16:20 (user), through the fibre and the filter wheel; flux noise 5-9 % from frame to frame (report `shs_repeatability` 4.10) | – |
 | **wheel position** | FW102C filter wheel: position 2 = OD 1.21 (GC and SHS), position 4 for the Alvium | – |
+
+### 2.6 Terms used in section 7.3 (glossary, 7 Nov)
+
+| term | meaning | unit / value |
+|---|---|---|
+| **mirror surface, wavefront** | the DM changes the height of its surface; on reflection the optical path changes by twice that height, so 1 nm of surface = 2 nm of wavefront (at normal incidence; at the 15° incidence on the DM it would be 2 cos 15° = 1.93, own arithmetic, not separated in these data, 7.3.8) | nm |
+| **Fizeau pupil** (calibration pupil) | the disk of valid pixels on which the interferometer measured the DM on 15 Oct (46022 pixels, equivalent radius 121.0 px, about 8.8 actuator pitches across); `ZernikeCmd.fits` and the KL basis are defined on it | – |
+| **IMCube** | the interferometer interaction matrix of 15 Oct: one surface map per Hadamard pattern of the 97 actuators (440 × 440 px each), from which `ZernikeCmd` and the KL basis were computed; file copied on 8 Nov into `bench/IM_20261015_134515/` (3.2) | m of surface per unit command |
+| **SHS mask** (fit disk) | the fixed 2.600 mm circle on the SHS on which SHSWorks fits its Zernikes (frozen configuration, report `shs_repeatability`) | mm |
+| **radial order n** | the power of the radius in the highest term of a Zernike: n = 2 for defocus and astigmatism, n = 3 for coma and trefoil, n = 4 for spherical | – |
+| **sub-pupil ratio k** | radius of the SHS fit disk divided by the radius of the pupil on which the commands are defined, both measured in the same plane; k = 1 means the same pupil, k < 1 that the SHS looks at a central part only | dimensionless |
+| **common gain c** | what is left of the response ratio after the factor k^n is removed: R_n = c k^n; c = 2 would mean "commands in surface, SHS in wavefront" with no other scale error | dimensionless |
+| **R_2, R_3** | mean absolute response ratio of the radial order 2 modes (defocus, astigmatism) and of the radial order 3 modes (coma, trefoil) | nm / nm |
+| **pupil radius on the SHS** | the radius the Fizeau pupil would have if imaged on the SHS: 1.300 mm / k | mm |
+| **own slope fit** | our own spot centroiding of the raw SHS frames and least-squares fit of Zernike gradients (Noll Z2-Z28) on the same 2.6 mm mask; needed because the SHSWorks coefficients stored in the runs have no tilt | – |
+| **anamorphic model** | the sub-pupil model with a different k along the two SHS axes (k_u along SHS x, k_v along SHS y), a decentre of the disk and a tilt offset per run, fitted to all modes at once | – |
+| **χ²/dof** | sum of the squared residuals, each divided by its variance, divided by the number of degrees of freedom; about 1 if the model explains the data within the noise | – |
+| **KL interaction matrix (IM)** | the SHS wavefront map measured for 1 µm of each KL mode by push-pull, one column per mode, in nm of wavefront per µm of KL surface (3.4) | nm / µm |
+| **map residual / signal** | RMS of (measured − predicted) over all points of all IM columns, divided by the RMS of the measured columns; the value expected from the measurement noise alone is given next to it | – |
+| **lenslet averaging** | each SHS lenslet (75 µm square) measures the mean slope over its area, and SHSWorks rebuilds the map from these slopes ("zonal" reconstruction; Southwell and Fried are two standard ways of placing the slopes relative to the rebuilt points); fine structure is therefore smoothed | – |
 
 ## 3. Calibration
 
@@ -109,13 +133,15 @@ A repeat after ~1 h of warm-up (run 4) showed the influence functions are **nois
 ### 3.2 Interferometric calibration (15 Oct, Arcetri / opticalib)
 Files given by the user and stored in `bench/` (log 20261015 §1; log 20261016 §2, §9.2, §10):
 - `flatPosition.fits`: 97 commands, CALDATA 20261015_134515, OPTCAM AccuFizAO. Range −0.0610 … +0.0397, PtV 0.1007, rms 0.0258, mean −0.0130; only 1 actuator above |0.05|.
-- `ZernikeCmd.fits`: 10 × 97, each row is the command that produces 1 m of that Zernike on the interferometer (opticalib convention); for 1 µm divide by 10^6 (commands 0.07–0.23). Assumed Noll order Z1…Z10; spherical (Z11) is not included.
+- `ZernikeCmd.fits`: 10 × 97, each row is the command that produces 1 m of that Zernike on the interferometer (opticalib convention); for 1 µm divide by 10^6 (commands 0.07–0.23). Assumed Noll order Z1…Z10; spherical (Z11) is not included. *7 Nov: rebuilt from the IMCube, every row gives 1.000 µm RMS of its own Noll term (Noll RMS normalisation; overall sign −1 in the IMCube convention) on the full Fizeau pupil, with cross-terms below 0.5 % (`data/20261107/a28_subpupil/fizeau_pupil.py` -> `fizeau_pupil.out`; log 20261107 §2): the Noll order is confirmed, and the unit is mirror surface (C-59).*
 - Hadamard interaction matrix `IMCube.fits` (same CALDATA), from which a **KL modal basis** was built with opticalib 2.2.5 (`make_modal_base`, basis "kl"): pupil 46022 pixels, 95 of 97 singular values kept (relative cutoff 10^-3), 96 modes, saved in `bench/KL_20261015/` (`KLCmd.fits`, and `KLCmd_1um.fits` = command per 1 µm RMS).
 - **Units**: the IMCube comes from the user's Fizeau push-pull and is in metres of **surface**: 1 µm of KL is 1 µm RMS of DM surface. Evidence: the SHS response is 1.6–1.8 µm RMS of WF per µm of KL (~2×, the reflection factor; own inference, log 20261029 §5). All KL amplitudes in this report are surface.
+  **Correction (7 Nov 2026).** The glossary (2.5) said that `ZernikeCmd.fits` is "per m of wavefront", which contradicted this paragraph. The user confirmed on 7 Nov that **every command to the BAX699 is in mirror surface units** (`ZernikeCmd`, KL basis, IMCube); the SHS, which reads wavefront, reads about 2 × the command once its smaller fit disk is accounted for (c = 1.96-2.03; log 20261107 §3; section 7.3; register C-59). Every "nm commanded" in this report is therefore nm of mirror surface on the full Fizeau pupil. That the KL responses are 1.6-1.8 rather than 2 is mostly the effect of that smaller disk (7.3.6).
+- *Where the files are (7 Nov):* `flatPosition.fits`, `ZernikeCmd.fits` and the KL basis are in `bench/`; the **IMCube itself is not**: the 7 Nov scripts read it, with `cmd_matrix.fits`, from `C:/Users/labot/Downloads/BAX699_IM_20261015_134515-20261016T153621Z-1-001/20261015_134515/`, outside the repository. *8 Nov: copied, identical (same SHA-1), into `bench/IM_20261015_134515/`; the scripts now read it there and it goes to the LAS copy (log 20261108 §3).*
 - Low-order KL modes are smooth; from about mode 43 the DM no longer reproduces the theoretical KL (produced RMS down to 0.34 of the target) and the command for 1 µm exceeds the ±0.3 clip.
 
 ### 3.3 Cross-check of the interferometer Zernike basis on the SHS (16 Oct)
-Push-pull ±200 nm of each `ZernikeCmd` row on top of the interferometer flat, SHS Zernikes converted to Noll (log 20261016 §9.3). Gains nm(SHS)/nm(IF) are ~1.2–2.0 on the matched terms, with orientation differences between the two sensors:
+Push-pull ±200 nm of each `ZernikeCmd` row on top of the interferometer flat, SHS Zernikes converted to Noll (log 20261016 §9.3). Gains nm(SHS)/nm(IF) are ~1.2–2.0 on the matched terms, with orientation differences between the two sensors *(7 Nov: nm(IF) is nm of mirror surface and nm(SHS) nm of wavefront, C-59; old relay and automatic SHS pupil, so the sub-pupil factor of 7.3 differs here and was not computed)*:
 - tilt axes swapped (IF-Z2 → SHS Z3, IF-Z3 → SHS Z2);
 - defocus opposite sign (gain −1.54) and leaking into tilt;
 - astigmatism matches (Z5 +1.47, Z6 +1.54);
@@ -372,8 +398,8 @@ Load with `tools/dm_flat.bat` (Browse) or `python scripts/dm_hold.py <file>`. At
 
 ## 7. DM -> SHS mapping, software rotation, SHS flat and Strehl with the laser diode (6 Nov)
 
-*New on 6 Nov 2026 (log 20261106 §2, §5, §13, §15-16, §19; register C-47, C-49, C-53, C-54). Terms: glossary 2.5. No
-field lens. The SHS used the frozen SHSWorks configuration of report `shs_repeatability` (Zernike fit up to Fringe
+*New on 6 Nov 2026 (log 20261106 §2, §5, §13, §15-16, §19; register C-47, C-49, C-53, C-54); section 7.3 rewritten on
+7 Nov 2026 (log 20261107 §1-5; C-58, C-59, C-60). Terms: glossary 2.5 and 2.6. No field lens. The SHS used the frozen SHSWorks configuration of report `shs_repeatability` (Zernike fit up to Fringe
 order 8 from 6 Nov, so trefoil and secondary terms are read).*
 
 ### 7.1 Method: reading a rotation from the cross-talk of a DM mode
@@ -451,13 +477,29 @@ there part of the response goes into the partner and the target alone reads low 
 holds for the current mechanics and is re-measured after the field lens with the same method (log 20261106 §17;
 register A-13, A-31 superseded).
 
-### 7.3 The response ratio depends on the radial order, reproducibly
+### 7.3 Response ratio per radial order: the SHS reads the DM on a smaller disk, and reads wavefront
 
-**Conclusion first. The SHS reads a DM Zernike with a response ratio of ~1.34 for defocus and astigmatism, 1.06 / 1.16
-for the two comas and ~1.10 for trefoil, the same as on 5 Nov, and linear between 60 and 120 nm within 1-2.5 %. Why it
-is not 1, and not the same for all orders, is open (A-28).**
+*Rewritten on 7 Nov 2026 from log 20261107 §2-5 (analysis of stored data, bench off; register C-58, C-59, C-60, A-28,
+A-33, A-34). The 6 Nov version ended with "why it is not 1, and not the same for all orders, is open (A-28)": that
+sentence is superseded by 7.3.3-7.3.8. The measured ratios of 6 Nov (7.3.1) are unchanged. Terms: glossary 2.5 and
+2.6.*
 
-R = (weighted mean of the three A-B-A differences of the target term) / 2A, ± standard error (log 20261106 §5b):
+**Conclusion first. The SHS reads a DM Zernike ~1.34 times its commanded amplitude for defocus and astigmatism and
+~1.1 times for coma and trefoil because of two plain effects: (1) the commands are defined on the full pupil seen by
+the interferometer, while the SHS fits its Zernikes on its 2.6 mm mask, which is a concentric disk of about
+k ≈ 0.82-0.85 of that pupil; a Zernike of radial order n seen on such a disk reads k^n of its amplitude, so order 3
+loses more than order 2; (2) the commands are in mirror surface and the SHS reads wavefront, twice the surface. Three
+estimates on the 6 Nov data agree, and the 29 Oct KL interaction matrix, a different data set, gives the same pupil
+size on the SHS within about 1 %. A ~3 % gain gap, a ~4 % difference between the two axes and a small decentre are
+not explained yet; the independent reviewer judged the whole "plausible, to be verified", and a commanded tilt on the
+bench is the deciding test.**
+
+#### 7.3.1 The measured ratios (6 Nov)
+
+The SHS reads a DM Zernike with a response ratio of ~1.34 for defocus and astigmatism, 1.06 / 1.16 for the two comas
+and ~1.10 for trefoil, the same as on 5 Nov, and linear between 60 and 120 nm within 1-2.5 %. R = (weighted mean of the
+three A-B-A differences of the target term) / 2A, in nm of SHS wavefront per nm of commanded mirror surface (C-59),
+± standard error (log 20261106 §5b):
 
 | DM mode | SHS term it moves | R at 120 nm | R at 60 nm |
 |---|---|---|---|
@@ -474,8 +516,238 @@ R = (weighted mean of the three A-B-A differences of the target term) / 2A, ± s
 - 60 nm vs 120 nm agree within 1-2.5 % (≤ 2.4 standard errors).
 - Signs: −1 for Z4, Z5, Z7, Z8; +1 for Z6 and the two trefoils (C-49).
 - The rotation is the same for all orders (7.2), so it does not explain the order dependence; with the rotated basis
-  the coma cos / sin difference (1.07 / 1.16) is unchanged. Still to compare: `ZernikeCmd` against the interferometer on
-  the same modes, and the SHS pupil mapping (A-28).
+  the coma cos / sin difference (1.07 / 1.16) is unchanged.
+- *7 Nov:* the conversion of the SHSWorks Fringe coefficients to Noll is not the cause: a new test checks both bench
+  converters against an independent numerical projection, to 1e-6 for every term they convert (`tests/test_conventions.py`,
+  30 passed; log 20261107 §1).
+
+#### 7.3.2 The question
+
+Two things in 7.3.1 need a cause: the ratio is not 1, and it is not the same for all radial orders (A-28). On 5 Nov a
+pupil-size mismatch had been discarded because "it would give n = 3 above n = 2" (C-47). That argument considered only
+one direction, a measurement pupil *larger* than the calibration pupil. The question asked on 7 Nov (by the external
+reviewer of the checks kit, at the user's request) is the other direction: is the disk on which the SHS fits its
+Zernikes (the fixed 2.600 mm mask of the frozen configuration) *smaller* than the pupil on which the DM commands are
+defined (log 20261107 §2)?
+
+#### 7.3.3 Method: what a smaller disk does to a Zernike
+
+**Step 1, the formula.** Take a Zernike defined on a pupil of radius 1 and look at it only on a concentric disk of
+radius k < 1. Writing the shape in the coordinate ρ' = ρ / k of the smaller disk (ρ' = 1 at its edge) means replacing
+ρ by k ρ' in the polynomial. The highest power of the radius, ρ^n, becomes k^n ρ'^n; the lower powers become lower-order
+Zernikes of the same azimuthal order m. Concretely (Noll normalisation, own derivation checked numerically with
+`zernike_tools.subpupil_matrix`; log 20261107 §2):
+
+- defocus, Z4 = √3 (2ρ² − 1) → √3 (2k²ρ'² − 1) = **k² Z4** + √3 (k² − 1) (a piston, which the SHS removes);
+- astigmatism, Z6 = √6 ρ² cos 2θ → **k² Z6**, nothing else; trefoil, √8 ρ³ cos 3θ → **k³**, nothing else;
+- coma, Z8 = √8 (3ρ³ − 2ρ) cos θ → √8 (3k³ρ'³ − 2kρ') cos θ = k³ √8 (3ρ'³ − 2ρ') cos θ + √8 (2k³ − 2k) ρ' cos θ, and
+  since tilt is Z2 = 2ρ cos θ:
+
+  **Z8(kρ') = k³ Z8 + 2√2 (k³ − k) Z2.**
+
+In words: on a smaller disk every Zernike looks weaker by k^n, so the higher the radial order the more it loses; and a
+coma, whose shape is steeper at the edge than in the centre, looks partly like a tilt when only its centre is seen.
+
+**Step 2, three ways to estimate k.**
+- *From the two orders.* If the SHS reads R_n = c k^n (c = a common gain), then k = R_3 / R_2 and c = R_2³ / R_3².
+  Worked example, run of 6 Nov 12:07 at 120 nm: R_2 = 1.338 (mean of three n = 2 modes), R_3 = 1.102 (mean of the four
+  n = 3 modes) → k = 1.102 / 1.338 = 0.824, c = 1.338 / 0.824² = 1.97.
+- *From the tilt made by a coma.* Dividing the two terms of the coma formula: **tilt / coma = 2√2 (1 − 1/k²)**. Both
+  terms are measured on the same frames, so the common gain c cancels, and so do the global sign, the y flip and the
+  transposition between DM and SHS. It is −1.38 at k = 0.82 and −0.61 at k = 0.9075. Worked example, 6 Nov 14:19,
+  mode 6 at 120 nm: tilt +347.4 nm and coma −257.1 nm per 2A, ratio −1.351, so 1/k² = 1 + 1.351 / 2.828 = 1.478 and
+  k = 0.823 (`subpupil_fit.out` §2).
+- *From the geometry*, with no response data: k = (beam on the DM / Fizeau pupil) × (SHS mask / beam on the SHS). The
+  beam on the DM is the mask calibration constant K divided by the F/# (K / F, report `output_fnumber`), the Fizeau
+  pupil is 8.78 actuator pitches across (21.94 mm with the catalogue 2.5 mm pitch), and the mask / beam on the SHS is
+  2.600 / 2.865 mm = 0.9075 (`subpupil_fit.out` §6).
+
+**Step 3, the data** (no bench; scripts and outputs in `data/20261107/a28_subpupil/`). The two 6 Nov SLS201 differential
+runs of 7.1-7.2: `data/20261106/shs_diff/dm_diff_120712.json` (unrotated basis, 120 and 60 nm) and `dm_diff_141946.json`
+(basis rotated −3°, 120 nm): the SHSWorks coefficients Z4-Z13 (12 frames per state) and the two raw SHS frames saved per
+state (`frames_120712/`, `frames_141946/`). The SHSWorks coefficients stored in the runs have no tilt, so the raw frames
+were re-centroided (threshold 450, offset 10, 15 px window, as in the frozen configuration) and fitted with Noll
+Z2-Z28 gradients on the same mask (`raw_slopes.py`; "own slope fit"). Our fit equals −1 × SHSWorks with y flipped, and
+the two agree on the target terms within 0-5 % (`subpupil_fit.out` §0). `subpupil_fit.py` computes the three estimates
+and fits the anamorphic model.
+
+**Step 4, the method validated on a known case: what `ZernikeCmd` is.** `fizeau_pupil.py` rebuilds the surface that
+each `ZernikeCmd` row makes from the 15 Oct interferometer IMCube. Every row gives 1.000 µm RMS of its own Noll term
+on the full valid Fizeau pupil, with cross-terms below 0.5 % (`fizeau_pupil.out`). Refitted on smaller disks of the
+Fizeau pupil, the coma rows follow the tilt / coma formula and the amplitudes follow ρ² and ρ³ exactly (Figure 7.1):
+the formula and the fit code are right, and the rows are pure Zernikes of the full Fizeau pupil, which is therefore
+the pupil k is measured against.
+
+![Figure 7.1. What the DM Zernike commands are (log 20261107 §2; data/20261107/a28_subpupil/fizeau_pupil.py, 15 Oct interferometer IMCube). (a) Mirror surface made by 1 um of ZernikeCmd row 7 (Noll Z8, coma), in IMCube units (colour bar, um per um of the row; red positive, blue negative), on the Fizeau pupil (axes in interferometer pixels); black dots are the actuator centres, the black circle the Fizeau pupil (equivalent radius 121 px), the green dashed circle the beam on the DM assuming a 2.5 mm actuator pitch, the green dotted line the same beam stretched by 1/cos 15 deg in the plane of incidence (axis not known). (b) Tilt / coma of the two coma rows refitted on concentric disks of relative radius rho of the Fizeau pupil (blue dots row 7, orange squares row 6), against the prediction 2 sqrt2 (1 - 1/rho^2) (black line). (c) Amplitude of each row on the smaller disks, sign reversed (the rows come out with sign -1 in IMCube units), against rho^2 (solid line, n = 2 rows) and rho^3 (dashed line, n = 3 rows). Conclusion: the rows are exact Zernikes of the full Fizeau pupil, and a smaller disk changes them exactly as the formula of 7.3.3 says.](fig/a28_fizeau_pupil.png)
+
+#### 7.3.4 Result: the 6 Nov ratios fit a disk of k ≈ 0.82-0.84
+
+**The drop from order 2 to order 3 and the tilt produced by the comas give the same k, 0.82-0.84, and the beam
+geometry is consistent with it; the common gain left is c ≈ 2** (`subpupil_fit.out`, `subpupil_fit.json`; log
+20261107 §2):
+
+| estimate | k | c | data and uncertainty |
+|---|---|---|---|
+| radial orders, R_n = c k^n (SHSWorks coefficients) | 0.824 / 0.826 / 0.821 (mean 0.8235) | 1.97 / 1.96 / 2.03 | 3 runs (12:07 120 nm, 12:07 60 nm, 14:19 120 nm); standard error 0.014-0.023 per run, from the spread of the modes inside one order |
+| coma -> tilt (own slope fit), independent of c | 0.823-0.842, **mean 0.833 ± ~0.008** | – | 2 runs × 2 comas plus the 60 nm repeat (N = 6); measured tilt / coma −1.16 to −1.35 |
+| geometry (beam on the DM = K / F against the Fizeau pupil, × mask / beam on the SHS 0.9075) | 0.77-0.88 (realistic range; the four computed variants give 0.80-0.875) | – | inputs: two mask calibrations K (differing by 2.8 %, C-09), catalogue 22.5 mm pupil or an uncertain actuator pitch in interferometer pixels (25.1-27.6 px) |
+| anamorphic model (c, k_u, k_v, decentre, tilt offsets) | k_u 0.811, k_v 0.842 | 1.96 | all modes of both runs at once; χ²/dof = 746 / 87 |
+
+A row is one way of estimating k; c is the common gain left after the k^n factor; ± is a standard error, its origin in
+the last column.
+
+![Figure 7.2. DM-to-SHS response ratio (absolute SHS Noll coefficient per nm of commanded surface) against the radial order n of the commanded ZernikeCmd row, SHSWorks coefficients, SLS201 lamp, 6 Nov (log 20261107 §2; data/20261107/a28_subpupil/subpupil_fit.py). Blue circles: 12:07 run at 120 nm; orange squares: 12:07 at 60 nm; green triangles: 14:19 run with the basis rotated by -3 deg, 120 nm (points shifted slightly sideways for visibility; the two coma values 1.07 and 1.16 are labelled). Black line: c k^n through the two orders (k = 0.823, c = 1.99); red dashed and dotted lines: k from the geometry (0.837) with c set at n = 2 or c = 2; green dash-dot line: what a calibration pupil equal to the illuminated beam would give (k = 0.907); black crosses: per-mode values of the anamorphic model. Conclusion: the ratio falls with n as a smaller fit disk predicts, and the green line, for a calibration pupil equal to the illuminated beam, is too flat.](fig/a28_ratio_vs_order.png)
+
+![Figure 7.3. (a) Tilt produced by a commanded coma divided by the coma, both measured on the SHS by the own slope fit on the 2.6 mm mask, against the sub-pupil ratio k (log 20261107 §2; subpupil_fit.py, 6 Nov runs). Black curve: prediction 2 sqrt2 (1 - 1/k^2); blue lines and band: coma along SHS x (Z2 / Z8), the three runs, band = plus or minus one standard error of the A-B-A differences; orange: coma along SHS y (Z3 / Z7); black dotted line: k from the radial orders (0.823); pink band: geometric range 0.801-0.875; green dash-dot line: k if the calibration pupil were the illuminated beam (0.907). The measured ratios cross the prediction at k = 0.82-0.84, the same k as the orders. (b) Consistency check on the same frames: the slopes refitted on disks of radius R_f (horizontal axis, mm on the SHS); orange dots: k from tilt / coma; blue squares: k from the ratio of the orders; black line: the prediction k = 0.823 R_f / 1.30 mm; grey dotted line: the SHSWorks mask radius; green dash-dot line: the illuminated beam radius 1.433 mm (50 % edge). Both estimators grow in proportion to the fit radius and reach k = 1 at R_f ≈ 1.56-1.57 mm. Conclusion: the tilt from coma and the order ratio give the same disk size.](fig/a28_coma_tilt_vs_k.png)
+
+What the data say (log 20261107 §2, with the reviewer's corrections):
+- **k < 1 is established.** The sign and size of the tilt produced by coma are fixed inside one fit (global sign, y
+  flip and transposition cancel in the ratio). A coma row has no tilt on the full Fizeau pupil (0.0009,
+  `fizeau_pupil.out`), so the tilt can only come from the pupil scale. Drift cannot fake it: the non-coma modes show
+  0.06-0.29 nm of tilt per nm, about 10 times less (δk ≈ ±0.01), and the ratio is similar at 60 and 120 nm. The
+  direction considered on 5 Nov in C-47 (k > 1) would give R_3 > R_2 and a tilt of the opposite sign: **refuted**.
+- The two response estimates (orders, coma -> tilt) are independent *estimators* on the *same frames*, not independent
+  data; they agree (0.8235 against 0.833), and the tilt one does not need the same c for n = 2 and 3.
+- **The commands are not defined on the illuminated beam.** If they were (k = mask / beam on the SHS = 0.9075), the
+  order ratio R_2 / R_3 would be 1.102 against the measured 1.214, and tilt / coma −0.61 against the measured
+  −1.16 to −1.35 (`subpupil_fit.out` §6). The Fizeau pupil, imaged on the SHS, has a radius of 1.300 mm / k = 1.56-1.58
+  mm, about 1.10 times the illuminated beam (1.433 mm): the interferometer saw more of the membrane than the beam that
+  passes the DM mask.
+- The geometry is only *consistent* (0.77-0.88): its inputs include the catalogue membrane aperture and an uncertain
+  actuator pitch in interferometer pixels.
+- The coma split 1.07 / 1.16 is reproduced by an anamorphic scale k_v / k_u = 1.038, close to 1/cos 15° = 1.035 for the
+  15° incidence on the DM; but that the plane of incidence maps to SHS y after the transposition and rotation is **not
+  verified**, and the fit is incomplete (χ²/dof = 746 / 87; higher-order terms Z10-Z13 of 1-2.4 % unexplained). The
+  remaining structure is visible in Figure 7.4.
+- Terms of radial order n ≥ 4 in the response to n ≤ 3 commands are ≤ 2 % of the target: a sub-pupil cannot create
+  them.
+
+![Figure 7.4. DM-to-SHS response matrix: SHS Noll terms Z2-Z13 (rows) per nm of commanded difference 2A, for each DM mode (columns: m4, m5 astigmatism; m6, m7 coma along SHS x and y; m8, m9 trefoil; m3 defocus); 6 Nov 14:19 run with the basis rotated by -3 deg, plus the defocus of the 12:07 run, 120 nm (log 20261107 §2; subpupil_fit.py). Left: measured (own slope fit, SHS frame); middle: anamorphic sub-pupil model (c 1.96, k_u 0.811, k_v 0.842, plus decentre); right: measured minus model. Colour: red positive, blue negative, clipped at plus or minus 0.4; numbers printed on the larger cells. The model reproduces the large tilt from coma (Z2 from m6, Z3 from m7, about 1.4), the defocus leaking into Z6 and the small terms due to the decentre; what is left is mainly trefoil into astigmatism and terms of 1-2 % in Z10-Z13.](fig/a28_response_matrix.png)
+
+#### 7.3.5 The common factor 2: commands are in mirror surface, the SHS reads wavefront
+
+**The factor c ≈ 2 is the reflection on the mirror.** On 7 Nov the user confirmed that the commands sent to the BAX699
+are in units of mirror surface (log 20261107 §3). A mirror whose surface moves by 1 nm changes the reflected wavefront
+by 2 nm, so the SHS, which measures wavefront (SHSWorks set to wavefront, test-equipment factor 1), must read twice the
+command: after the k^n factor it reads 1.96-2.03 by every method (7.3.4). The user's own criterion agrees: a 1 : 1
+reading would mean the SHS reads surface; it reads about 2, so it reads wavefront. This closed the question Q-001 in
+`notes/open_questions.md` and corrected the glossary of this report (2.5) and the bench recap of `CLAUDE.md`, which said
+"per m of wavefront" (3.2; C-59). Every "nm commanded" in this report, in report `shs_repeatability` and in the register
+is nm of mirror surface on the full Fizeau pupil, i.e. twice that in wavefront. c also contains the SHS slope gain: the
+lenslet focal length (1.7018 mm) is used by SHSWorks and by our own fit alike, so their agreement does not test it.
+
+#### 7.3.6 Check on other data: the 29 Oct KL interaction matrix gives the same pupil size
+
+**Predicted from the 6 Nov results with nothing adjusted, the 29 Oct KL interaction matrix gives the same pupil
+radius on the SHS: 1.575 mm, against 1.56-1.58 mm from the 6 Nov Zernike tests, within about 1 %** (log 20261107 §4).
+
+*Why this is a real test.* The 29 Oct matrix differs from the 6 Nov tests in four ways: other commands (26 KL modes,
+not Zernikes), another day and source (HeNe), a different SHS pupil (the automatic SHSWorks pupil, 2.69 mm used area,
+not the fixed 2.6 mm mask), and full SHS wavefront maps instead of Zernike coefficients.
+
+*Method* (`data/20261107/a28_kl_check/kl_check.py` -> `kl_check.out`, `kl_check.json`):
+1. data: `data/20261029/20261029_155552_kl_flatten/im_pack/` (1003 SHS points, 26 KL modes, push-pull, 2 frames per
+   state, HeNe; log 20261029 §5) and, as a second case, the 6 Nov 17:35 matrix
+   `data/20261106/20261106_173408_kl_flatten/im_pack/` (710 points, laser diode, 2.35 mm used area; log 20261106 §15).
+   Each column is an SHSWorks zonal wavefront map (piston, tip and tilt removed) in nm per µm of KL; the KL modes are
+   1 µm RMS of mirror surface on the full Fizeau pupil (`bench/KL_20261015/KLCmd_1um.fits`);
+2. prediction: the surface of each KL mode rebuilt from the 15 Oct IMCube, restricted to a disk of relative radius k,
+   times c = 1.987, piston / tip / tilt removed as in the measured pipeline. For each matrix k = 0.8235 × (radius of its
+   SHS used area / 1.300 mm), so only the pupil radius on the SHS from 6 Nov (1.579 mm) enters: the used-area radius
+   cancels and the test is not circular;
+3. orientation: the eight possible axis flips / swaps and rotations of −12° to +12° were tried with k fixed; the maps
+   alone choose "transposed, rotated by −3°", as known from 7.2 (`kl_check.out` B);
+4. comparison per mode (RMS response), map by map, and a free fit of k and c (weights 1 / column noise).
+
+Results for KL 2-29 (N = 24 modes; KL 0-1 are tip and tilt, removed by the SHS processing):
+
+| matrix | measured / predicted RMS per mode (mean, SD) | same with no smaller disk (k = 1) | map residual / signal at the predicted k (at k = 1) | free fit: pupil radius on the SHS | free fit: c |
+|---|---|---|---|---|---|
+| 29 Oct, HeNe, 2.69 mm | 0.967, 0.025 | 0.922, 0.075 | 0.156 (0.605) | 1.575 mm | 1.91 |
+| 6 Nov 17:35, diode, 2.35 mm | 0.977, 0.029 | 0.910, 0.197 | 0.227 (0.855) | 1.566 mm | 1.89 |
+
+A row is one interaction matrix; "measured / predicted" is the ratio of the RMS responses per mode, its mean and
+standard deviation over the 24 modes; the map residual is defined in 2.6. The mean ratio hardly separates the two
+models; the spread between modes, the map residual and the gain the fit needs (1.52 / 1.08 at k = 1, far from 2) do.
+The residual expected from noise alone is 0.098 / 0.045, so the model leaves 1.6 / 5 times the noise. χ²/dof is 2.5 /
+27 for the concentric model; a 4 % anisotropy (k ratio 1.048 / 1.037) brings 29 Oct to 1.45, a decentre brings 6 Nov
+to 6.6. The errors quoted by the fit (±0.0002 on k) are formal only. Both matrices use the same KL basis and IMCube of
+15 Oct, so a scale error of the IMCube itself would not show.
+
+![Figure 7.5. SHS response per KL mode, in nm RMS of wavefront per um of KL surface (log 20261107 §4; data/20261107/a28_kl_check/kl_check.py). (a) Interaction matrix of 29 Oct (HeNe, 1003 SHS points, used area 2.69 mm); (b) matrix of 6 Nov 17:35 (laser diode, 710 points, 2.35 mm). Upper panels: grey open circles measured, black dots measured with the noise subtracted in quadrature, red squares predicted from the 6 Nov Zernike results with nothing adjusted (k = 0.852 and 0.745 for the two used areas, c = 1.987), blue triangles best free fit of k and c, green dashes noise per point of one matrix column. Lower panels: measured / predicted (red squares) and measured / free fit (blue triangles), mostly 0.94-1.04. Horizontal axis: KL mode index (0-based; modes 0-1 are tip and tilt, removed by the SHS processing). Conclusion: with nothing adjusted the prediction follows the mode-to-mode pattern of both matrices within a few percent, with the measured values about 3 % low on average.](fig/a28_kl_gain_per_mode.png)
+
+![Figure 7.6. (a) Difference between the measured and the predicted maps of the whole interaction matrix, as a fraction of the signal, against the assumed disk size k (common gain refitted at each k), blue 29 Oct, orange 6 Nov; dashed vertical lines: k predicted from the 6 Nov Zernike results (0.852, 0.745). The minimum falls at the predicted k on both days. (b) Common gain that best matches the matrix at each k; black dotted line: 1.987 from the Zernike runs. Only near the predicted k does the gain approach the expected 2. Log 20261107 §4; kl_check.py. Conclusion: the KL data choose the same disk size as the Zernike tests, and a gain close to 2 only at that size.](fig/a28_kl_k_scan.png)
+
+#### 7.3.7 SHS lenslet averaging: it explains only about 1 % of the gain gap
+
+**Adding the averaging of the slopes over each lenslet and the zonal map rebuild to the prediction moves the gain only
+from 1.91 to 1.93 (29 Oct) and from 1.89 to 1.92 (6 Nov); the Zernike results of 7.3.4 are not affected** (log
+20261107 §5).
+
+*Question.* After 7.3.6 the SHS reads the KL modes about 4 % below the prediction, and a little less again for the
+finer modes. The SHS does not see the wavefront point by point: each 75 µm lenslet averages the slope over its square
+and SHSWorks rebuilds the map from those averages ("zonal" reconstruction), which the prediction did not include.
+
+*Method* (`data/20261107/a28_lenslet/`): the forward model `lenslet_tools.py` averages the slopes over each lenslet
+(surface difference across the lenslet edges), rebuilds the map by zonal least squares in the Southwell and in the Fried
+geometry (SHSWorks only states "zonal"), and removes piston / tip / tilt on the mask as the measured pipeline does; a
+simpler variant averages the surface over the lenslet area. The rebuild was first checked on pure Zernikes
+(`recon_validation.out`): orders 2-3 exact; higher orders keep their own coefficient within 0.1 % and leak 1-7 % into
+lower terms (n = 4-7). The prediction written before running: if the averaging were the whole explanation, the gain
+would move to 1.97-2.01, the trend with mode order would vanish and the map residual would fall to the noise.
+
+Results (`lenslet_kl_check.out`; ± from leaving one of the 24 modes out at a time):
+
+| model | 29 Oct gain c | 29 Oct residual / signal | 6 Nov gain c | 6 Nov residual / signal | pupil radius on the SHS |
+|---|---|---|---|---|---|
+| point by point (7.3.6) | 1.911 ± 0.013 | 0.151 | 1.892 ± 0.010 | 0.219 | 1.575 / 1.566 mm |
+| lenslet-averaged slopes + rebuild | 1.932 ± 0.012 | 0.149 | 1.916 ± 0.009 | 0.216 | 1.576 / 1.567 mm |
+
+A row is one forward model, refitted (gain and disk size) on each matrix. Southwell and Fried give the same numbers.
+The trend of measured / predicted with KL order (per 10 modes) goes from −0.013 ± 0.007 to −0.003 ± 0.007 on 29 Oct
+and from −0.026 ± 0.006 to −0.015 ± 0.006 on 6 Nov. With anisotropy and decentre free the gain is 1.94 / 1.95 and the
+anisotropy 1.048 / 1.037, unchanged. The factors for the Zernike modes of 7.3.4 (defocus to trefoil) are 1.0000.
+
+![Figure 7.7. Effect of the SHS lenslet averaging on the predicted KL responses (log 20261107 §5; data/20261107/a28_lenslet/lenslet_kl_check.py). (a, b) Amplitude of the lenslet model relative to the point-by-point model, per KL mode, for the 29 Oct and 6 Nov matrices: green diamonds surface averaged over the lenslet area, blue squares and orange triangles lenslet-averaged slopes rebuilt in the Southwell and Fried geometries (on top of each other); the finer modes lose up to 3 %. (c, d) Measured / predicted per mode with the 6 Nov parameters and nothing fitted: black dots point by point, coloured symbols with the lenslet averaging (trend per 10 modes in the legend). (e, f) Same after refitting the gain c and the disk size k for each model (fitted values in the legend). Horizontal axis: KL mode index (0-based; tip and tilt excluded). Conclusion: the averaging flattens the trend with mode order on 29 Oct, halves it on 6 Nov, but leaves most of the gap to 1.](fig/a28_lenslet_gain_per_mode.png)
+
+#### 7.3.8 What it means, what remains open, and how it will be decided
+
+**Practical consequence.** The DM is not "miscalibrated by order": the commands are exact Zernikes, but of a pupil
+larger than the one the SHS fits on, and in surface units. A `ZernikeCmd` row of A nm (surface) reads on the SHS,
+in its 2.6 mm mask, about 2 k^n A nm of wavefront: ≈ 1.35 A for n = 2 and ≈ 1.1 A for n = 3, plus a tilt of about
+1.4 A for a coma (own arithmetic from 7.3.4). The 3 % gain gap below matters for absolute values, not for using the DM.
+
+**Still open** (register C-60):
+- **a ~3 % gain gap**: c = 1.93 / 1.92 from the KL matrices after the lenslet averaging, against 1.96-2.03 from the
+  Zernike runs and the 2 expected. Candidates, none tested (log 20261107 §5): the scale of the 15 Oct calibration itself
+  (both KL checks use the same IMCube, so an error there cannot show); the lenslet focal length SHSWorks uses to turn
+  spot shifts into slopes (it enters the gain directly); a real stretch in the imaging from the DM to the SHS.
+  *Own remark, not tested and not in the log:* at the 15° incidence on the DM the reflected path changes by
+  2 cos 15° = 1.93 times the surface, not 2; this equals the KL gain but not the Zernike values, so it is only a
+  candidate;
+- **a ~4 % difference between the two SHS axes**: k_v / k_u = 1.038 from the Zernike runs, 1.048 / 1.037 from the KL
+  matrices; it fits the 15° incidence (1/cos 15° = 1.035) but the mapping of the plane of incidence on the SHS axes is
+  not verified;
+- **a decentre of the disk** on the 6 Nov diode matrix (fit with decentre: χ²/dof 27 -> 6.6), and −20 / +46 µm on the
+  SHS in the Zernike fit; the finer KL modes are still read about 1.5 % less per 10 modes on 6 Nov;
+- the higher-order terms of 1-2.4 % (Z10-Z13) and the trefoil-to-astigmatism coupling of Figure 7.4; the symmetric
+  coupling of 0.6-0.9 % and the +1.1 % of the rotated run (7.2).
+
+**Independent review.** An independent-reviewer subagent checked §2 of log 20261107 (14:30) and §4 (15:10): verdict
+both times **"plausible, to be verified"**. Its cautions, kept in the text above: the two response estimates are
+independent estimators on the same frames, not independent data; the errors on k are the realistic ones quoted, not the
+formal fit errors; the geometry is only consistent; the anamorphic attribution to the 15° incidence is not proven;
+"confirmed" is too strong while the residuals are open; c -> surface was not proven by the data alone (it is now a
+user statement, 7.3.5). The pupil scale itself is well supported.
+
+**Deciding tests** (predictions written on 7 Nov before any data; log 20261107 §2):
+1. stored data: the 29 Oct KL interaction matrix through the same model must reproduce the per-mode KL responses
+   (1.6-1.8 per µm): **done** (7.3.6), passed for the pupil scale, with the 3 % gain gap;
+2. bench (A-33): `ZernikeCmd` tilt rows 1-2, + − + − + at 120 nm, SHS tilt read by the own slope fit: ratio
+   −c k ≈ **−1.59 / −1.65** (SHS x / y);
+3. bench (A-33): a spherical command built from the IMCube on the Fizeau pupil: SHS Z11 ≈ −0.91 and Z4 ≈ +1.68 per unit;
+4. software + one run (A-34): Zernike commands rebuilt on the SHS sub-pupil: R_n ≈ c for n = 2 and 3, coma x = coma y
+   within the anisotropy, coma -> tilt |ratio| < 0.1.
 
 ### 7.4 SHS flat with the laser diode
 
@@ -495,7 +767,7 @@ Run `data/20261106/20261106_173408_kl_flatten/` (17:34-17:43):
 - **57.0 → 25.0 nm RMS** (piston / tip / tilt removed; noise of one map 10 nm); SHSWorks field 43 69.4 → 29.3 nm;
 - command change from the Fizeau flat: max 0.019, RMS 0.0054 (normalised units).
 
-![Figure 7.1. KL loop on the SHS with the laser diode, 6 Nov 17:34-17:43 (log 20261106 §15; run 20261106_173408_kl_flatten). Top left and centre: SHS wavefront in nm (piston, tip and tilt removed; same colour scale, red positive, blue negative) on the lenslet grid (axes in lenslets), at the Fizeau flat (57.0 nm RMS) and after the loop (25.0 nm RMS); the white disc in the centre is the shadow of the central hole. Top right: command change from the Fizeau flat on the 97 actuators (normalised units, colour bar; at most 0.019). Bottom left: singular values of the measured interaction matrix, the red line marks the 24 modes kept. Bottom centre: wavefront RMS measured before each loop step. Bottom right: SHS response of each KL mode in nm RMS per µm of KL (modes 0-1 are tip and tilt, removed). Conclusion: the loop converges in about 3 steps to the noise floor with a small command change; a local bump at lenslet (22, 25) remains.](fig/kl_loop_diode_20261106.png)
+![Figure 7.8. KL loop on the SHS with the laser diode, 6 Nov 17:34-17:43 (log 20261106 §15; run 20261106_173408_kl_flatten). Top left and centre: SHS wavefront in nm (piston, tip and tilt removed; same colour scale, red positive, blue negative) on the lenslet grid (axes in lenslets), at the Fizeau flat (57.0 nm RMS) and after the loop (25.0 nm RMS); the white disc in the centre is the shadow of the central hole. Top right: command change from the Fizeau flat on the 97 actuators (normalised units, colour bar; at most 0.019). Bottom left: singular values of the measured interaction matrix, the red line marks the 24 modes kept. Bottom centre: wavefront RMS measured before each loop step. Bottom right: SHS response of each KL mode in nm RMS per µm of KL (modes 0-1 are tip and tilt, removed). Conclusion: the loop converges in about 3 steps to the noise floor with a small command change; a local bump at lenslet (22, 25) remains.](fig/kl_loop_diode_20261106.png)
 
 **A/B/A check** (`data/20261106/shs_flat/shs_aba.py` -> `shs_aba_174319.out/.png`): A = Fizeau flat, B = the new flat,
 order A B A B A, 6 maps per state on one mask of 725 points, same exposure and dark.
@@ -508,7 +780,7 @@ Noise of one map 8-11 nm. Own Noll fit on the mean maps (Z4-Z11): A has Z5 −29
 every term within ±6 nm. The own fit has the opposite sign of the SHSWorks Zernikes (`zernike_sign −1` of
 `ShsWorksSensor`), the magnitudes agree.
 
-![Figure 7.2. A/B/A on the SHS with the laser diode, 6 Nov 17:43 (log 20261106 §15). (a) Mean SHS wavefront with the Fizeau flat (3 states × 6 maps), (b) with the new SHS flat (2 × 6 maps); nm, piston / tip / tilt removed, same colour scale, axes in lenslets. (c) Map RMS of the five states in time order A B A B A; error bars = noise of one map / √6. Conclusion: the new flat lowers the SHS wavefront from 59 to 24 nm RMS, reproducibly; what remains is small-scale, with the bump at lenslet (22, 25).](fig/shs_aba_fizeau_vs_shsflat_20261106.png)
+![Figure 7.9. A/B/A on the SHS with the laser diode, 6 Nov 17:43 (log 20261106 §15). (a) Mean SHS wavefront with the Fizeau flat (3 states × 6 maps), (b) with the new SHS flat (2 × 6 maps); nm, piston / tip / tilt removed, same colour scale, axes in lenslets. (c) Map RMS of the five states in time order A B A B A; error bars = noise of one map / √6. Conclusion: the new flat lowers the SHS wavefront from 59 to 24 nm RMS, reproducibly; what remains is small-scale, with the bump at lenslet (22, 25).](fig/shs_aba_fizeau_vs_shsflat_20261106.png)
 
 ### 7.5 Strehl ratio at both foci: Fizeau flat vs SHS flat
 
@@ -534,9 +806,9 @@ Each entry is the mean SR of the 20 frames of one state at 632 nm. The frame-to-
 the GC (laser noise on 0.5 ms frames) and 0.01 on the Alvium. At 650 / 680 nm the values are 0.64 → 0.70 / 0.69 → 0.75
 (GC) and 0.60 → 0.64 / 0.65 → 0.69 (Alvium): the absolute SR moves by ~+0.04 per +20 nm, the difference B − A does not.
 
-![Figure 7.3. Strehl ratio of every state in time order (A = Fizeau flat, B = SHS flat of 6 Nov), each the mean of 20 dark-subtracted frames at its own best DM focus; error bars = standard deviation of the 20 frames (not of the mean). Colours: SR computed assuming 632 nm (red, the diode), 650 nm (orange), 680 nm (green). (a) GC1350 at the output focus, stage at 5.785 mm, wheel position 2; (b) Alvium at the intermediate focus, wheel position 4. Laser diode, 6 Nov 17:46-17:48 (log 20261106 §16). Conclusion: every B state is above both neighbouring A states on both cameras, at every assumed wavelength: by 0.05 (GC) and 0.04 (Alvium).](fig/strehl_aba_20261106.png)
+![Figure 7.10. Strehl ratio of every state in time order (A = Fizeau flat, B = SHS flat of 6 Nov), each the mean of 20 dark-subtracted frames at its own best DM focus; error bars = standard deviation of the 20 frames (not of the mean). Colours: SR computed assuming 632 nm (red, the diode), 650 nm (orange), 680 nm (green). (a) GC1350 at the output focus, stage at 5.785 mm, wheel position 2; (b) Alvium at the intermediate focus, wheel position 4. Laser diode, 6 Nov 17:46-17:48 (log 20261106 §16). Conclusion: every B state is above both neighbouring A states on both cameras, at every assumed wavelength: by 0.05 (GC) and 0.04 (Alvium).](fig/strehl_aba_20261106.png)
 
-![Figure 7.4. Mean PSF of 20 dark-subtracted frames, log10 of intensity / peak (colour bar), axes in units of λF at 632 nm, first A and first B state of the run. (a, b) GC1350 output focus with the Fizeau flat (SR 0.60) and the SHS flat (SR 0.67); (c, d) Alvium intermediate focus with the Fizeau flat (SR 0.57) and the SHS flat (SR 0.61). What to see: at the GC the Fizeau flat has a halo extending to the lower right that the SHS flat removes; at the Alvium a triangular, trefoil-like halo is there with both flats. Conclusion: the SHS flat cleans the output PSF; a trefoil-like aberration remains at the intermediate focus.](fig/psf_fizeau_vs_shsflat_20261106.png)
+![Figure 7.11. Mean PSF of 20 dark-subtracted frames, log10 of intensity / peak (colour bar), axes in units of λF at 632 nm, first A and first B state of the run. (a, b) GC1350 output focus with the Fizeau flat (SR 0.60) and the SHS flat (SR 0.67); (c, d) Alvium intermediate focus with the Fizeau flat (SR 0.57) and the SHS flat (SR 0.61). What to see: at the GC the Fizeau flat has a halo extending to the lower right that the SHS flat removes; at the Alvium a triangular, trefoil-like halo is there with both flats. Conclusion: the SHS flat cleans the output PSF; a trefoil-like aberration remains at the intermediate focus.](fig/psf_fizeau_vs_shsflat_20261106.png)
 
 - **Compared with 29-30 Oct (HeNe)**: then the SHS flat of 29 Oct degraded the Alvium (0.32-0.50 against 0.50-0.55 with
   the membrane flat, 6.5); today it improves it. Today's correction is small (max 0.019 from the Fizeau flat against
@@ -564,9 +836,15 @@ bench is off, the DM cannot be switched on again until the user is on site.**
 - **After the field lens** (register A-13; plan in log 20261106 §17): re-measure the DM -> SHS rotation with the
   unrotated basis and confirm the software correction (< 0.3°, method 7.1-7.2); new SHS flat with a new IM, A/B/A against
   `flat_shs_20261106`; GC focus and Strehl with F in the SR model set to the measured F/#.
-- **Response ratio per radial order** (~1.34 for n = 2, 1.06-1.16 for n = 3; 7.3): compare `ZernikeCmd` with the
-  interferometer on the same modes, and the SHS pupil mapping (register A-28). The +1.1 % of the rotated run and the
-  symmetric coupling of 0.6-0.9 % (7.2) are not explained.
+- **Response ratio per radial order** (~1.34 for n = 2, 1.06-1.16 for n = 3; 7.3). *Rewritten 7 Nov: largely
+  explained by the smaller SHS fit disk (k ≈ 0.82-0.85) and the reflection (commands in surface), C-58, C-59.* Open
+  (C-60, A-28): the ~3 % gain gap (IMCube scale, lenslet focal length, imaging stretch, 15° incidence), the ~4 %
+  anisotropy between the SHS axes, the decentre on the 6 Nov diode matrix, the +1.1 % of the rotated run and the
+  symmetric coupling of 0.6-0.9 % (7.2). Deciding tests on the bench: tilt rows and a spherical command (A-33; tilt
+  expected −1.59 / −1.65), then Zernike commands rebuilt on the SHS sub-pupil (A-34).
+- **Units** (7 Nov): every DM command and every "nm commanded" is mirror surface on the full Fizeau pupil (C-59). The
+  IMCube of 15 Oct used by the 7 Nov scripts was outside the repository (user's Downloads folder, 3.2); done 8 Nov:
+  copied with `cmd_matrix.fits` into `bench/IM_20261015_134515/` (log 20261108 §3).
 - **Source stability**: the laser diode drifts by up to ×1.6 in 30 min and jumps 5-9 % from frame to frame (register
   C-55, A-32); the SR of the GC on short exposures carries that noise.
 - The local bump at SHS lenslet (22, 25) survives the KL loop (7.4): not investigated.
@@ -600,7 +878,10 @@ Session logs in `logs/` of the repository:
 - `20261029_session.md` §1–3, §5–8, §11, §13–15 — KL units, new SHS IM and flat, cross measurements on SHS / GC1350 / Alvium, stroke vs the membrane flat, mount stress and stroke gain, double DM holder, saved flats.
 - `20261030_session.md` §3 (bench state at 13:00), §4 (interleaved A/B/A membrane flat vs GC flat), §6 (first-relay share of the correction).
 - `20261106_session.md` §2 (Zernike order 8), §5 (differential test with trefoil, rotation), §13 (software rotation), §15 (SHS flat with the laser diode, user decisions), §16 (Strehl A/B/A), §17 (plan after the field lens), §19-20 (end state, shutdown).
+- `20261107_session.md` §1 (Fringe -> Noll converter test), §2 (sub-pupil re-analysis of the 6 Nov differential runs), §3 (units: commands in mirror surface), §4 (check on the 29 Oct and 6 Nov KL interaction matrices), §5 (lenslet averaging).
 
 Data (6 Nov): `data/20261106/shs_diff/` (`dm_diff.py` -> `dm_diff_120712`, `dm_diff_141541`, `dm_diff_141946` `.json/.out`, console `dm_diff_run1.txt`, `dm_diff_rot_*.txt`; `rot_compare.py` -> `rot_compare.out`), `data/20261106/shs_flat/` (`kl_flatten_shs.py`, `shs_aba.py` -> `shs_aba_174319.*`), `data/20261106/20261106_173408_kl_flatten/`, `data/20261106/strehl/` (`strehl_ab.py`, `aberr_bench.py`, `strehl_lambda.py`, `psf_figure.py`, run `strehl_174601/`), DM holds `data/20261106/*_dm_hold/`; code `relay_align/lab/dm_modes.py`, `tests/test_dm_modes.py`; flat `bench/flat_shs_20261106.fits` (+ `.json`).
+
+Data (7 Nov, stored data only): `data/20261107/a28_subpupil/` (`raw_slopes.py` -> `raw_slopes.json/.out`, `centroids/`; `subpupil_fit.py` -> `subpupil_fit.json/.out`, `fig_ratio_vs_order.png`, `fig_coma_tilt_vs_k.png`, `fig_response_matrix.png`; `fizeau_pupil.py` -> `fizeau_pupil.json/.out`, `fig_fizeau_pupil.png`), `data/20261107/a28_kl_check/` (`kl_check.py` -> `kl_check.json/.out`, figures), `data/20261107/a28_lenslet/` (`lenslet_tools.py`, `recon_validation.py`, `lenslet_kl_check.py` and outputs); inputs `data/20261106/shs_diff/` (runs 120712, 141946 and their raw frames), `data/20261029/20261029_155552_kl_flatten/im_pack/`, `data/20261106/20261106_173408_kl_flatten/im_pack/`, `bench/KL_20261015/`, `bench/ZernikeCmd.fits`, and the 15 Oct IMCube (outside the repository, 3.2).
 
 Data: run folders under `data/20261014/` … `data/20261029/` as named above (29 Oct: `data/20261029/aberr/`, `20261029_155552_kl_flatten`; 30 Oct: `data/20261030/aberr/`); DM calibration inputs in `bench/` (`flatPosition.fits`, `ZernikeCmd.fits`, `KL_20261015/`, `kl_im_shs/`, `flat_shs_20261029.*`, `flat_gc_20261029.*`).
