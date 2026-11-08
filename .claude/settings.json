@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/bench/ZernikeCmd.fits)",
+      "Edit(**/bench/flatPosition.fits)",
+      "Edit(**/bench/flat_*)",
+      "Edit(**/bench/KL_*/**)",
+      "Edit(**/bench/kl_im_shs/**)",
+      "Edit(**/bench/**/*calib*)",
+      "Edit(**/data/**/*.fits)",
+      "Edit(**/data/**/*.big)",
+      "Edit(**/references/**)",
+      "Edit(**/zemax/originals/**)",
+      "Edit(**/private/**)",
+      "Edit(**/.claude/settings.json)",
+      "Edit(**/.claude/lab_policy.json)",
+      "Edit(**/.claude/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/Users/labot/git/relay_align/.claude/hooks/session_start.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/Users/labot/git/relay_align/.claude/hooks/guard.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:/Users/labot/git/relay_align/.claude/hooks/post_edit_checks.py",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

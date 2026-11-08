@@ -17,7 +17,8 @@ The repository is split by what a file *is*. Decide by this table before writing
 | `data/cam2/` | FARO CAM2 files (`.fcdx`, `.igs`) as exported, original names | user |
 | `data/photos/` | phone photos of the bench (`PXL_<UTC time>.jpg`, original names) | user |
 | `bench/` | DM calibration inputs used by the code (KL basis, IM, flats `flatPosition.fits`, `ZernikeCmd.fits`) | stays: code reads it |
-| `lab/` | configuration only (`lab_config.yaml`, crosshairs, GC pupil reference, environment) | code / user |
+| `lab/` | configuration only (`lab_config.yaml`, crosshairs, GC pupil reference, environment, frozen SHS configuration `shs_golden/`); `lab/history/` = dated copies `<name>_YYYYMMDD_HHMM.<ext>` of every configuration file before it is changed | code / user |
+| `notes/` | `open_questions.md`: questions for the user that the agent could not resolve, with the provisional assumption (format below) | agent / user |
 | `scripts/`, `relay_align/`, `tests/`, `guide/`, `docs/` | reusable code, the student guide and its generated docs (`docs/guide`, `docs/report`, `docs/ZOSPY_KNOWHOW.md`, tracked in git) | developers |
 | `tools/` | double-click launchers of the interactive bench tools (`alvium_crosshair.bat`, `gc_stage.bat`, `dm_flat.bat`, shared `_env.bat`); the code lives in `relay_align/lab/`; see `tools/README.md`. New operator tools go here, not in the repo root | developers |
 | `out/` | old scratch of the simulator (12 Oct); do not add to it | - |
@@ -29,7 +30,10 @@ elay_align\` | reviewer-ready copy of the reports and of their evidence: reports
    `logs/YYYYMMDD_session.md`. Never append a new day to an older log or folder.
 2. **Logs hold text, not data.** Never save images, FITS, npy or json in `logs/`. Embed figures in the log with a relative
    link to `data/`: `![caption](../data/20261028/otf/psf_fit.png)`. Refer to code and run folders as
-   `data/YYYYMMDD/...` (root-relative, in backticks).
+   `data/YYYYMMDD/...` (root-relative, in backticks). **Logs must be understandable without having followed the
+   work** (user, 7 Nov 2026). Every section opens with an "In plain words" paragraph: what was asked, what was done,
+   what came out, what it means, what comes next. No symbols, script names or run codes in that paragraph. The
+   technical details follow it, with every symbol defined.
 3. **One topic subfolder per experiment inside the day**: `data/YYYYMMDD/<topic>/` (e.g. `otf/`, `dm_sharpness/`,
    `shs_mask/`, `zemax/`). Scripts of the day live there and write their outputs next to themselves
    (`OUT = Path(__file__).resolve().parent`; `ROOT = OUT.parents[2]` from `data/YYYYMMDD/<topic>/`).
@@ -61,6 +65,41 @@ elay_align\` | reviewer-ready copy of the reports and of their evidence: reports
     serial behind the EX6002 USB server 192.168.34.115: KDC101 stage 27005591, KSC101 shutter 68800503).
 11. **Corrections in the open.** A wrong statement is never deleted silently: a dated "**Correction (HH:MM, ...)**" under
     it in the log, a dated line at the top of the report, a history line on the claim (status REFUTED / SUPERSEDED).
+12. **Configuration history** (user, 7 Nov 2026). Configuration files still being tuned (`lab/shs_golden/golden.yaml`
+    and `.par`, `lab/lab_config.yaml`, the crosshair and GC pupil references) may be changed, but never overwritten
+    without history: first copy the current version to `lab/history/<name>_YYYYMMDD_HHMM.<ext>`, then change it, then
+    write in the day log what changed, why, and the name of the copy. The guard hook prints this reminder.
+
+## Checks, doubts and protections (from the kit `kit_claude_code_banco_LOR`, merged 7 Nov 2026)
+
+- **Automatic cross-checks (project skills):** a number that does not add up, changes between sessions / sources /
+  settings, or two instruments disagree -> `discrepancy-triage` **before** proposing explanations; combining,
+  comparing or converting data of different sources, or touching a conversion function -> `conventions-audit`;
+  designing a measurement, judging repeatability or significance -> `measurement-protocol`; before writing a
+  conclusion as a result -> subagent `independent-reviewer` (quick check; the full review stays in `review/`).
+- **Principles:** a number without uncertainty, N and conditions is not a result; prediction and success criterion
+  written before looking at the data; absolute accuracy, repeatability and response to a known change are different
+  things; the expected value goes through the same pipeline as the measurement; suspect conventions, units, indices,
+  signs and settings before physics; every parameter written to an instrument is read back; a hypothesis is discarded
+  with a number and considered in both directions.
+- **When in doubt, do not stop:** decide whether the doubt blocks everything or one branch (almost always one
+  branch); check conventions in code / docs / a synthetic test first; if it stays open, add it to
+  `notes/open_questions.md` and continue:
+  `## Q-NNN <question>` / `- Opened: YYYY-MM-DD · Context:` / `- Why it matters:` / `- Provisional assumption:` /
+  `- If the assumption is wrong:`; the user answers below and adds `[closed]` to the title. Stop only if no useful
+  step is possible without the answer, and then end with a summary of what was done and the open questions.
+- **Never change a test because it fails**: fix the code, or explain why the test is wrong.
+- **Hooks** (`.claude/settings.json`, `.claude/lab_policy.json`, `.claude/hooks/`; only the user edits them):
+  `guard.py` denies edits / deletions of protected paths (calibration inputs and saved flats in `bench/`, raw FITS /
+  `.big` in `data/`, `references/`, `zemax/originals/`, `private/`, the hook configuration; copies from them are
+  allowed) and warns before a configuration file is changed (rule 12); `post_edit_checks.py` runs the tests tied to
+  a changed driver (`tests/test_conventions.py` for the Fringe -> Noll converters, `test_dm_modes`, `test_meross_plug`,
+  `test_shs_golden`, `test_vimba_camera`, `test_ksc101`); `session_start.py` prints the date, the day folders, the
+  open questions and these reminders. **No confirmation is asked for bench commands** (user decision, 7 Nov 2026).
+- **OFFLINE mode:** when the file `.claude/OFFLINE` exists the user is not in the lab: every command whose text or
+  Python script / module contains a hardware marker (driver modules, `relay_align.lab.devices`, the bench IPs,
+  `meross`) is denied; analysis of stored data only. Create it with `New-Item .claude\OFFLINE`, remove it with
+  `Remove-Item .claude\OFFLINE`. Day scripts that import `shs_robust` only to read files are also blocked then.
 
 Reorganisation of 28 Oct 2026: `scripts/reorganise_20261028.py` (logs/<day> -> data/<day>, docs -> references,
 lab/cam2 and photos -> data, docs/reports -> reports/archive; references rewritten). Backup of the old layout:
@@ -75,7 +114,9 @@ Read this before any bench action; it is here so that it survives a loss of cont
 | **Sources** | **SLS201 broadband lamp** (Thorlabs, halogen), **HeNe 632.8 nm**, **laser diode 632 nm** (since 6 Nov); **swapped by hand by the user only**; **all go through the wheel** since 6 Nov (on 5 Nov the SLS201 bypassed it). Ask which one is in before measuring; never assume | - | SHS: HeNe 32 ms (wheel 1), SLS201 140-185 ms (wheel 1), laser diode 13 ms (wheel 1) / 106 ms (wheel 2) (`lab/shs_golden/golden.yaml` `sources:`) |
 | **Filter wheel FW102C** | in the common source path; pos 1 **empty**, pos 2-6 **ND OD 1.21 / 1.52 / 2.27 / 2.95 / 3.65** (+-0.1, 632.8 nm, log 20261104 §3; `lab_config.yaml` `devices.filter_wheel.od`) | `relay_align/lab/fw102c.py` (`info / pos / set N`), FTDI serial TP03288515 (COM number changes; port busy if another program holds it) | Alvium with HeNe: pos 1 saturates at 183 us; **pos 2 -> 1.8 ms, pos 3 -> 4.3 ms, pos 4 -> 18 ms for peak ~0.5** (4 Nov). Flux noise HeNe 4.6 % rms frame to frame plus slow drifts. Laser diode (6 Nov): Alvium needs **pos 4** (724 us, peak 0.46), GC and SHS **pos 2** (1 ms, 106 ms); flux noise 5-9 % rms frame to frame and slow changes up to x1.6 in 30 min (log 20261106 §14) |
 | **Shutter** SH05R/M on KSC101 | in the source path: darks for **all** cameras (Alvium, GC, SHS) | `relay_align/lab/ksc101.py` (serial 68800503, via EX6002), `tools/shutter.bat`; open per action; **one program at a time** (a script and the shutter GUI together hung a script for 25 min, 6 Nov) | darks at the same exposure: `shs_golden.take_dark`, `laser_status.py` |
-| **DM ALPAO BAX699** | 97 actuators, 192.168.34.112, pupil mask on it | `scripts/dm_hold.py <flat.fits>` holds a command (STOP file releases); analysis scripts take it over and re-hold; `AlpaoDM.close()` resets to zero | Fizeau flat `data/20261104/20261104_155713_dm_hold/flatPosition.fits`; Zernike commands `bench/ZernikeCmd.fits` (rows Noll 1-10, per m of wavefront); SHS sees the DM transposed, sign -1, rotated **3.0 deg**: `relay_align/lab/dm_modes.rotate_basis(zc, -3)` removes it (log 20261106 §13); **no mechanical shim** (user, 6 Nov: superseded by the software rotation); re-measure the angle after any DM / SHS move |
+| **DM ALPAO BAX699** | 97 actuators, 192.168.34.112, pupil mask on it | `scripts/dm_hold.py <flat.fits>` holds a command (STOP file releases); analysis scripts take it over and re-hold; `AlpaoDM.close()` resets to zero | Fizeau flat `data/20261104/20261104_155713_dm_hold/flatPosition.fits`; Zernike commands `bench/ZernikeCmd.fits` (rows Noll 1-10, **per m of mirror surface**, so 2 m of wavefront; user,
+7 Nov 2026, correcting the earlier "per m of wavefront"), defined on the full Fizeau pupil of the DM, larger than the
+SHS fit disk (SHS reads about 2 k^n per unit, k ≈ 0.82; log 20261107 §2-3); SHS sees the DM transposed, sign -1, rotated **3.0 deg**: `relay_align/lab/dm_modes.rotate_basis(zc, -3)` removes it (log 20261106 §13); **no mechanical shim** (user, 6 Nov: superseded by the software rotation); re-measure the angle after any DM / SHS move |
 | **Alvium G1-2040m** (camera 1) | intermediate focus behind the pellicle, 192.168.35.114 (own NIC), 4512 x 4512, 2.74 um, Mono12 | `relay_align/lab/cam_viewer.py`, `tools/alvium_crosshair.bat`; in scripts: jumbo packets (`GVSPAdjustPacketSize`) + `DeviceLinkThroughputLimit` 100 MB/s, then **min exposure 183 us**; keep only frames with `get_status() == FrameStatus.Complete` (never `str(status)`: Python 3.11 prints the number); hot pixel at (2648, 2984) | see the wheel row |
 | **GC1350** | output focus, on the **MTS50 50 mm stage** (KDC101 27005591 via EX6002), 192.168.34.111, 4.65 um, Mono12 | `relay_align/lab/mts50.py` (home first), `tools/gc_stage.bat`, `gc_pupil_viewer.py`; Kinesis app closed | best focus without field lens x = 6.0-6.4 mm (6 Nov, after homing); cone scans 12-50 mm (`data/20261106/fnum/fn_scan.py`) |
 | **SHS** Optocraft SHR4-075-GE + SHSWorks 12.003.3 | output beam, 889 lenslet spots (HeNe) | `relay_align/lab/shs_robust.py` (`ShsLink`, timeout 30 s), settings **only** via `python -m relay_align.lab.shs_golden apply / tune / measure --source HeNe|SLS201`; `take_dark` before evaluating (dark subtraction on) | frozen configuration `lab/shs_golden/golden.yaml` (Zernike order 8, gates: spots, max grey 0.62-0.90) |

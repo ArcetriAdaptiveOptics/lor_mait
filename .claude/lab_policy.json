@@ -1,0 +1,101 @@
+{
+  "_readme": "Read by the hooks in .claude/hooks/ (adapted from kit_claude_code_banco_LOR, 7 Nov 2026). Glob patterns relative to the repo root, '/' also on Windows, '**' = any subfolder. Only the user edits this file (denied to the agent by .claude/settings.json).",
+
+  "protected_paths": {
+    "_why": "Never edited, overwritten or deleted by the agent: calibration inputs, saved flats, raw frames, references, Zemax originals, credentials, the hook configuration. Copies FROM them are allowed.",
+    "patterns": [
+      "bench/ZernikeCmd.fits",
+      "bench/flatPosition.fits",
+      "bench/flat_*",
+      "bench/KL_*/**",
+      "bench/kl_im_shs/**",
+      "bench/**/*calib*",
+      "data/**/*.fits",
+      "data/**/*.big",
+      "references/**",
+      "zemax/originals/**",
+      "private/**",
+      ".claude/settings.json",
+      ".claude/lab_policy.json",
+      ".claude/hooks/**"
+    ]
+  },
+
+  "config_history": {
+    "_why": "Configuration still being tuned (user, 7 Nov 2026): the agent may change it, but keeps a history instead of overwriting the same file.",
+    "patterns": [
+      "lab/shs_golden/golden.yaml",
+      "lab/shs_golden/*.par",
+      "lab/lab_config.yaml",
+      "lab/gc_pupil_ref.yaml",
+      "lab/cam1_crosshairs.yaml"
+    ],
+    "message": "before changing it, save the current version as lab/history/<name>_YYYYMMDD_HHMM.<ext> (copy, never move), then make the change and write in the day log what changed, why, and the name of the saved copy. Never overwrite an earlier copy."
+  },
+
+  "hardware_markers": {
+    "_why": "Used ONLY in OFFLINE mode (.claude/OFFLINE exists): a command whose text, or whose Python script / -m module, contains one of these strings is denied. Without OFFLINE nothing is asked (user decision, 7 Nov 2026). Day scripts reach the hardware through relay_align.lab modules, hence the module names.",
+    "patterns": [
+      "shs_robust", "ShsLink", "ShsWorksSensor", "shsworks_tcpip", "shs_golden",
+      "alpao", "asdk", "dm_hold", "dm_flat",
+      "relay_align.lab.devices", "lab import devices", "lab.devices import", "make_devices",
+      "vmbpy", "vimba", "cam_viewer", "gc_pupil_viewer", "alvium_crosshair",
+      "mts50", "gc_stage", "ksc101", "shutter.bat", "fw102c", "pylablib",
+      "meross", "bench_power",
+      "192.168.34.", "192.168.35."
+    ],
+    "scripts_always_hardware": ["scripts/dm_hold.py", "tools/*.bat"]
+  },
+
+  "offline_flag_file": ".claude/OFFLINE",
+
+  "checks_on_edit": {
+    "_why": "When the agent edits a file matching 'glob', the hook runs 'command' from the repo root (relay_align_lab environment through tools/_env.bat). If it fails, the agent gets the output and must fix the code first.",
+    "rules": [
+      {
+        "glob": "relay_align/lab/devices.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_conventions.py tests/test_vimba_camera.py",
+        "why": "Fringe -> Noll conversion of ShsWorksSensor; Alvium complete-frame grab."
+      },
+      {
+        "glob": "relay_align/lab/shs_robust.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_conventions.py tests/test_shs_golden.py",
+        "why": "Fringe -> Noll conversion noll_nm (C0-C17) used by the differential DM tests; frozen-configuration checks."
+      },
+      {
+        "glob": "relay_align/lab/shs_golden.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_shs_golden.py",
+        "why": "Frozen SHS configuration: apply / check / gates."
+      },
+      {
+        "glob": "relay_align/lab/dm_modes.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_dm_modes.py",
+        "why": "DM basis rotation and transposition (C-49, C-54)."
+      },
+      {
+        "glob": "relay_align/lab/meross_plug.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_meross_plug.py",
+        "why": "Bench mains plug: refusals, MSS425E never touched."
+      },
+      {
+        "glob": "relay_align/lab/ksc101.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_ksc101.py",
+        "why": "Shutter APT messages and dark acquisition order."
+      },
+      {
+        "glob": "relay_align/lab/darks.py",
+        "command": "call tools\\_env.bat && python -m pytest -q tests/test_ksc101.py",
+        "why": "Dark acquisition order and state restore."
+      },
+      {
+        "glob": ".claude/skills/**/scripts/*.py",
+        "command": "call tools\\_env.bat && python .claude/skills/conventions-audit/scripts/zernike_tools.py selftest && python .claude/skills/measurement-protocol/scripts/stats_tools.py selftest",
+        "why": "The reference tools of the skills must stay correct."
+      }
+    ],
+    "timeout_s": 300
+  },
+
+  "questions_file": "notes/open_questions.md",
+  "session_log_dir": "logs"
+}

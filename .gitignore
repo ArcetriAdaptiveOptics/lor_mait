@@ -38,3 +38,9 @@ review/checks/**/*.part
 
 # local secrets (Meross login etc.), never committed
 private/
+
+# OFFLINE flag of the bench hooks (local state, not versioned)
+.claude/OFFLINE
+
+# DM Fizeau interaction cube (94 MB, too large for GitHub): kept in bench/ and on the LAS copy only
+bench/IM_20261015_134515/IMCube.fits
