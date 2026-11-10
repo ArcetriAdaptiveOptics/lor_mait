@@ -110,10 +110,10 @@ sources:
     exposure_us: 32000
     n_spots: 889
     n_spots_tol: 0
-  SLS201:                             # Thorlabs SLS201 broadband lamp through the fibre (log 20261105 §15, 20261106)
-    exposure_us: 150000               # 150-185 ms on 5 Nov, 144-156 ms on 6 Nov (spot level 0.72-0.78 FS)
-    n_spots: 887                      # one or two rim spots below the threshold with the lamp: 887-888 (log 20261105 §15)
-    n_spots_tol: 1
+  SLS201:                             # Thorlabs SLS201 broadband lamp through the filter wheel injection, wheel position 1 (log 20261109 §3)
+    exposure_us: 380000               # 380 ms for 0.76 FS on 9 Nov through the wheel; 144-185 ms on 5-6 Nov were lamp -> fibre port directly, bypassing the wheel (user, 9 Nov)
+    n_spots: 875                      # 874-875 on 9 Nov (apodised pupil, edge/centre 0.34); 887-888 with the direct injection of 5-6 Nov
+    n_spots_tol: 2
   diode:                              # laser diode 632 nm (6 Nov 2026), wheel position 2 (OD 1.21) (log 20261106 §14-15)
     exposure_us: 110000               # 106-114 ms for a spot level of ~0.72 at wheel 2 (13 ms at wheel 1); power drifts x1.6 / 30 min
     n_spots: 864                      # 861-872 spots: strongly apodised, mottled pupil (edge/centre 0.37), rim spots near threshold
