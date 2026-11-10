@@ -1,12 +1,35 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 8 Nov 2026 · sources: session logs 21 Oct – 8 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 10 Nov 2026 · sources: session logs 21 Oct – 10 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*10 Nov 2026 (corrections in the open after the independent review `review/review_20261109_output_fnumber.md`,
+findings R-20261109-01 to -04, -06, -11, proposal P1; numbers recomputed by our own sessions, log 20261110 §4, scripts
+`data/20261110/p1_pitch/shs_fnumber_recompute.py` -> `shs_fnumber_recompute.out` / `.json` and
+`data/20261110/p1_pitch/pitch_check.py` -> `pitch_check.out`). What changed, in plain words:*
+*(1) **Every F/# measured with the SHS was 1.05 % too slow.** To convert the pupil diameter from camera pixels to
+lenslets, the old scripts assumed that one lenslet spans 3008 / 137 = 21.956 pixels; it spans 75 µm / 3.45 µm =
+21.739 pixels nominally, and 21.728 ± 0.005 pixels measured today on the 6 Nov frames. All SHS F/# values are
+multiplied by 0.98961: 6 Nov lamp 17.45 -> **17.27**, laser diode 17.53 -> **17.35**; older values rescaled the same
+way (frames not re-measured). The SHS and the cone scan now agree within 0.6 %, instead of the SHS being 1.6 % slower.
+(2) **The SHS marginal-ray F/# is now taken from the rim fit** (user decision, 10 Nov): F/17.13 (lamp) and F/17.14
+(diode).*
+*(3) **"F/17.2 ± 0.35" is withdrawn as a best value**: the 20 corrected values were not 20 independent measurements, and
+the laser-diode correction used a pupil profile that does not describe the beam during that scan. It is replaced by a
+table of the lamp estimates, each with the absolute scale it depends on (4.8.5): the methods that locate the rim of
+the beam directly give F/17.04-17.17 (17.37 on the half of the scan nearest to focus, where the method is weakest); the
+methods that need a simulated correction spread over 16.98-17.57.
+**The decision is unchanged: no new mask cut.** A measurement that needs no beam model (defocus rate on the SHS,
+review proposal P2) was attempted on 10 Nov but could not be measured: the DM did not act (its driver was off), so it is still to do (log 20261110 §3).*
+*(4) The uncertainty budget (3.4) now carries the stage scale (catalogue 0.6 %; first interferometer check 10 Nov).
+Changed sections, each with a dated note: 1, 2.3, 3.1, 3.4, 4.1, 4.2, 4.3, 4.6, 4.7, 4.8 (introduction, 4.8.1,
+4.8.2, 4.8.5, 4.8.7), 5, 6.3, 6.4, 7, 8.
+Old values are kept, struck or marked "superseded (10 Nov 2026)".*
 
 *8 Nov 2026 (from log 20261107 §6 and log 20261108 §2, stored data only, no new bench measurement): new section 3.9
 (what each F/# method calls the "edge" of the beam; the F/# of this report is the geometric marginal-ray F/#, as the
 OpticStudio working F/#) and new section 4.8 (why the estimates disagree: inventory, simulation of a beam of known F/#
 with the measured pupil profiles, the window dependence, the pupil rim, the literature, next steps). **New best value
-for the current mask: F/17.2 ± 0.35 (±2 %)**, against the target 16.89; it replaces the "F/17.17 / 17.16 with a ±3-5 %
+for the current mask: F/17.2 ± 0.35 (±2 %)** *(withdrawn 10 Nov, see above)*, against the target 16.89; it replaces the "F/17.17 / 17.16 with a ±3-5 %
 systematic" of 6 Nov and the F/17.1 ± 0.3 written in log 20261107 §6. The 6 Nov reading of the window dependence
 (hypothesis "the profile changes shape along the cone", 4.7) is superseded: the exposure changes are ruled out, the
 most likely cause is the Fresnel fit trading blur against radius on images with rings. Summary (1), glossary (2.3: a
@@ -55,16 +78,18 @@ Current best value for each configuration (all at the output focus, no field len
 
 | pupil stop | date | best method | bench F/# | OpticStudio F/# | bench / model |
 |---|---|---|---:|---:|---:|
-| circular mask 19.3 mm on the flat, sphere at 660 mm (old geometry) | 22 Oct | SHS, 50 % edge | 14.42 | 13.43 | +7.4 % |
-| circular mask 19.3 mm on the flat, final-design geometry | 26 Oct | SHS, 50 % edge (pupil not sharply imaged) | 19.44 | 17.62 | +10.3 % (biased, see 4.2) |
+| circular mask 19.3 mm on the flat, sphere at 660 mm (old geometry) | 22 Oct | SHS, 50 % edge | ~~14.42~~ **14.27** (10 Nov: lenslet pitch corrected, × 0.98961) | 13.43 | ~~+7.4 %~~ **+6.3 %** |
+| circular mask 19.3 mm on the flat, final-design geometry | 26 Oct | SHS, 50 % edge (pupil not sharply imaged) | ~~19.44~~ **19.24** (10 Nov: × 0.98961) | 17.62 | ~~+10.3 %~~ **+9.2 %** (biased, see 4.2) |
 | retaining ring 23 mm on the flat | 27 Oct | cone scan + Fresnel fit, LED | **15.82** | 14.78 | **+7.0 %** |
 | DM membrane 22.5 mm (no mask) | 28 Oct | cone scan + Fresnel fit, halogen | **15.86** | 15.11 | **+5.0 %** |
 | design mask 19.7 x 20.6 mm (V x H), 2-3 mm off the membrane | 28 Oct | cone scan + Fresnel fit, halogen | **18.09** | 16.89 (mask *on* the membrane) | not comparable (standoff not in the model) |
-| **new mask, 20-20.5 x 22-22.5 mm (user estimate; to be confirmed), same standoff** | 28-29 Oct | SHS, 50 % edge | **17.34-17.58 (SHS scale)**, 17.45 after the final centring; 16.6-17.3 on the cone scale (own scaling of 17.58) | 17.71 for a 19.2 mm / 16.89 for a 20.135 mm circular stop on the DM | not comparable (mask shape and standoff not in the model) |
+| **new mask, 20-20.5 x 22-22.5 mm (user estimate; to be confirmed), same standoff** | 28-29 Oct | SHS, 50 % edge | ~~17.34-17.58 (SHS scale), 17.45 after the final centring~~ **17.16-17.40 (SHS scale), 17.27 after the final centring** (10 Nov: × 0.98961, frames not re-measured); 16.6-17.3 on the cone scale (own scaling of 17.58; unchanged by the correction, which cancels in the ratio of two SHS values) | 17.71 for a 19.2 mm / 16.89 for a 20.135 mm circular stop on the DM | not comparable (mask shape and standoff not in the model) |
 | same, DM on the GC flat | 30 Oct | depth of focus, HeNe (own analysis, 3.8) | **16.72-17.17** from the defocus rate (~16.9 after the known-case bias); 16.85 from the PSF scale | as above | as above |
 | same, DM on the Fizeau flat | 6 Nov | cone scan + Fresnel fit, SLS201 lamp (4.7) | **17.17** (10 mm windows: 16.8-17.7) | as above | as above |
 | same, DM on the SHS flat of 6 Nov | 6 Nov | cone scan + Fresnel fit, 632 nm laser diode (4.7) | **17.16** (10 mm windows: 15.9-17.8) | as above | as above |
-| **same, both 6 Nov scans, all estimators** | 7-8 Nov (stored data) | 5 estimators x 2 sources, each corrected to the marginal-ray F/# by simulation (4.8) | **17.2 ± 0.35** (band 16.8-17.6) | 16.89 (target) | +1.8 %, inside the band |
+| same, DM on the Fizeau flat (10 Nov: row added, R-20261109-11) | 6 Nov (recomputed 10 Nov) | SHS pupil: **rim fit** (marginal ray) / 50 % edge, lenslet pitch measured (3.1, 4.7) | **17.13** / 17.27 (lamp); **17.14** / 17.35 (laser diode); SHS scale: collimator 50 mm nominal, ±1 % | as above | as above |
+| ~~**same, both 6 Nov scans, all estimators**~~ *(superseded 10 Nov 2026, see next row)* | ~~7-8 Nov (stored data)~~ | ~~5 estimators x 2 sources, each corrected to the marginal-ray F/# by simulation (4.8)~~ | ~~**17.2 ± 0.35** (band 16.8-17.6)~~ | ~~16.89 (target)~~ | ~~+1.8 %, inside the band~~ |
+| **same, lamp only, every estimate with its own scale (10 Nov)** | 6 Nov lamp data (+ HeNe 30 Oct) | table of 4.8.5: Fresnel fit (whole scan, far half), SHS rim fit, simulation-corrected estimators, depth of focus | **17.04-17.17** from the methods that locate the rim directly (17.37 on the near half of the scan); 16.98-17.57 after simulated corrections; 16.7-17.2 depth of focus (HeNe) | 16.89 (target) | +0.9 % to +1.7 % for the direct methods; not a single best value |
 
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
@@ -75,13 +100,22 @@ from the profile alone (own simulation, log 20261107 §6), on top of the ±2 % s
 cone-scan 50 % edge and second-moment values elsewhere in the report read 2-8 % slower (3.9, 4.8). The values are kept
 as measured; 4.8 gives the conversion.
 
+*Note (10 Nov 2026):* every SHS value of this report computed before 10 Nov used a lenslet size of 21.956 camera
+pixels instead of the measured 21.728 (3.1): the SHS diameters were 1.05 % too small and the SHS F/# 1.05 % too slow.
+In the table and in the tables of 4.1-4.7 the old values are struck and the corrected ones (× 0.98961) written next to
+them; where a value is quoted in running text without a correction, multiply it by 0.98961. The 22 Oct and 26 Oct
+bench / model gaps were recomputed from the corrected SHS values and the model values of the same rows (14.27 / 13.43
+= 1.063; 19.24 / 17.62 = 1.092; own arithmetic). From 10 Nov the SHS marginal-ray F/# is the **rim fit** (4.8.4), not
+the 50 % edge.
+
 - The reference method is the **cone scan with a Fresnel/Debye diffraction fit of the beam edge** (camera on a
   motorised stage in the converging beam): straight-line residuals 0.4-1.6 µm RMS on the round stops, independent of the
   assumed source spectrum to 0.2 % on round stops (1.2 % on the elliptical design mask). All fixed-level edge
   estimators give a too-slow F/# by 2-5 % (log 20261027 §11, log 20261028 §11.3). Estimated total uncertainty of a
   single Fresnel value ±0.5-1 % (section 3.4); the ± quoted in the tables are statistical only.
 - The SHS pupil diameter (F = 50 mm / D) depends by ±2 % on how sharply the stop is imaged on the lenslets, and the
-  focal length of its collimator is not characterised (log 20261026 §10).
+  focal length of its collimator is not characterised (log 20261026 §10). *(10 Nov: all SHS F/# before 10 Nov were
+  also 1.05 % too slow because of a wrong lenslet size in pixels; corrected, 3.1.)*
 - OTF cut-off and a 2-D PSF fit, tried on 28 Oct, bracket the cone value but are not precise enough to decide
   (log 20261028 §7, §9).
 - **The bench is 5-7 % slower than OpticStudio for the same stop.** The relay after the intermediate focus (sphere
@@ -90,10 +124,12 @@ as measured; 4.8 gives the conversion.
 - The design mask (19.7 x 20.6 mm, V x H) stops down 5-7 % more than designed and gives a 6-9 % elliptical beam, because it
   sits 2-3 mm in front of the membrane and is crossed twice at 15° incidence (log 20261028 §10-11).
 - A new mask, **20.2 x 22.8 mm (V x H)**, was sized from the bench measurements and
-  mounted on 28 Oct. The SHS shows a round pupil (axis ratio 1.007) and F/17.58 on its own scale (log 20261028 §12).
+  mounted on 28 Oct. The SHS shows a round pupil (axis ratio 1.007) and F/~~17.58~~ 17.40 (10 Nov, pitch corrected)
+  on its own scale (log 20261028 §12).
   Size of the mask as cut: **20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic)**; the 28 Oct log has 20.2 x 22.8 mm (size given for the cut) and 20.4 x 23.1 mm
   was recalled earlier on 29 Oct (log 20261029 §5, §15).
-- 29 Oct, new DM mount and centring: SHS F/17.55 -> 17.34 -> 17.45 between grabs, 17.46 at the end of the day; the
+- 29 Oct, new DM mount and centring: SHS F/17.55 -> 17.34 -> 17.45 between grabs, 17.46 at the end of the day
+  (10 Nov, pitch corrected: 17.37 -> 17.16 -> 17.27, 17.28); the
   pupil size changed by up to 1.2 % with DM + mask moved together, cause not identified (log 20261029 §4, §14).
 - 30 Oct, a new and independent method: the **depth of focus** of the HeNe spot along the stage (a phase-diversity
   fit of 121 through-focus images, section 3.8) gives, for the current mask, **F/16.72** with a free Gaussian pupil
@@ -107,8 +143,11 @@ as measured; 4.8 gives the conversion.
   is larger than the 1.7 % offset from the target and much larger than the ±0.2 % budget of the round stops. The
   window dependence is therefore not caused by the lamp spectrum; own reading: the beam profile changes shape along
   the cone (apodised pupil, coherent fringes), which the Fresnel model does not follow (hypothesis C-56). The SHS
-  gives F/17.45 (lamp) and 17.53 (diode) on its own scale, 1.6 % slower than the Fresnel value as on 26 Oct.
+  gives F/~~17.45~~ (lamp) and ~~17.53~~ (diode) on its own scale, ~~1.6 % slower than the Fresnel value as on 26 Oct~~.
   *(8 Nov: the "own reading" is superseded by 4.8.3; the "±3-5 % systematic" is replaced by the ±2 % below.)*
+  *(10 Nov: with the measured lenslet size the SHS gives 17.27 (lamp) and 17.35 (diode) at the 50 % edge, and
+  17.13 / 17.14 from the rim fit; against the Fresnel 17.17 this is 1.006 and 0.998 for the lamp: **the SHS and the cone
+  scan agree within 0.6 %**, not "1.6 % slower" (3.1, 4.7).)*
 - **7-8 Nov, why the estimates disagree (4.8, stored data only).** The 45 F/# estimates made since October differ
   mostly because each method puts the "edge" of the beam in a different place (3.9). Our pupil is brighter in the
   centre than at the rim and has a central shadow; on such a beam the half-height edge reads 3-5 % slower and the
@@ -117,16 +156,29 @@ as measured; 4.8 gives the conversion.
   (within 0.5 % for the laser diode, about 1.5 % for the lamp). The window dependence of 6 Nov is **not** caused by the
   exposure changes during the scans (nor by darks, flux drift, saturation or smear); most likely the Fresnel fit trades
   the fitted blur against the radius on images with rings. Each estimator corrected by its simulated offset, with a pupil
-  rim as sharp as the SHS shows (≤ 0.01 of the radius), gives **F/17.2 ± 0.35 (±2 %)**: 1.8 % slower than the target
-  16.89, which lies inside the band; so does the 17.4 of the membrane calibration. With today's methods the bench cannot
+  rim as sharp as the SHS shows (≤ 0.01 of the radius), gives ~~**F/17.2 ± 0.35 (±2 %)**: 1.8 % slower than the target
+  16.89, which lies inside the band; so does the 17.4 of the membrane calibration~~. With today's methods the bench cannot
   tell 16.9 from 17.2; a forward-model fit of the whole image stack and cleaner images (dust) are the next steps.
+  *(Superseded 10 Nov 2026, review R-20261109-02 to -04.)* **10 Nov: the "F/17.2 ± 0.35" is withdrawn.** In plain
+  words: each corrected value was the bench Fresnel value multiplied by how well the simulation matched the bench for
+  that estimator, so the 20 values restated one measurement 20 times instead of being 20 measurements; and the laser-diode
+  scan was corrected with a pupil profile recorded an hour earlier in another source and mirror state, so it is a test
+  of the method, not a second measurement. "Within 0.5 % for the laser diode" above is therefore **not supported**. What
+  remains is the lamp table of 4.8.5: F/17.04-17.17 from the methods that locate the rim directly (cone scan with the
+  Fresnel fit, far half and whole scan; SHS rim fit), 0.9-1.7 % slower than the target, with the scales of the stage
+  (up to 0.6 %, 3.4) and of the SHS collimator (±1 %) not yet verified.
 - **Decision: still no new mask cut.** *(Pending until 6 Nov: "the broadband cone scan with the current mask
   decides".)* The scan was made, but its systematic (±3-5 %) does not allow to tell 16.9 from 17.4. The indicators
-  now read: Fresnel 17.16-17.17, depth of focus ~16.9 (HeNe, 30 Oct), membrane calibration 17.4 (6.3), SHS 17.45. The
+  now read: Fresnel 17.16-17.17, depth of focus ~16.9 (HeNe, 30 Oct), membrane calibration 17.4 (6.3), SHS ~~17.45~~
+  (10 Nov: 17.27 at the 50 % edge, 17.13 rim fit). The
   next decision point is the field lens (requirement F/17.7; model F/17.71 at 632.8 nm, ~F/18.0 if the bench stays
   1.7 % slow, own scaling), and a Fresnel fit with the measured pupil profile of the source (7). *8 Nov: the decision
   stands with the corrected value F/17.2 ± 0.35 (±2 %), which still does not separate 16.89 from 17.4; the offline
-  forward-model fit (4.8.7) comes before any new cut.*
+  forward-model fit (4.8.7) comes before any new cut.* *10 Nov: the decision stands (no new cut) on the lamp table of
+  4.8.5 (F/17.04-17.17 from the direct methods; the SHS now reads 17.13-17.27, not 17.45). These values lie closer
+  to 16.89 than to 17.4, but the absolute scales are not verified to better than about 1 %. A measurement that needs no
+  model of the beam edge, the defocus rate on the SHS (review proposal P2), was run on 10 Nov; result: see log 20261110
+  §3.*
 
 ## 2. Target and model
 
@@ -198,6 +250,9 @@ and a relay magnification F_out / F_int = 2.491 (log 20261027 §13).
 | **second moments × 3.04** | beam diameter from the intensity-weighted second moment of the image, scaled by a fixed factor; its scale depends on the shape of the profile | – |
 | | **Correction (8 Nov):** the factor is not the same for both scans: it is the median over the scan of (50 % edge diameter / σ), with σ = sqrt(⟨r²⟩), and it is **2.80 for the lamp scan and 3.04 for the diode scan** (`fit.json` of each scan; log 20261107 §6, `inventory.csv`). The values in 4.7 were computed with the right factor of each scan; only the label "× 3.04" was wrong for the lamp. | |
 | **SHS scale** | F/# from the SHS: F = 50 mm / D, D the 50 % edge diameter of the pupil on the lenslets (3.1) | lenslets of 75 µm |
+| | **Correction (10 Nov):** one lenslet is 21.728 camera pixels (measured), not the 3008 / 137 = 21.956 used by the scripts before 10 Nov; every SHS F/# before 10 Nov is 1.05 % too slow (× 0.98961, 3.1). Since 10 Nov the SHS marginal-ray F/# uses D = 2 R, R the rim-fit radius (4.8.4). | |
+| **lenslet pitch in pixels** (10 Nov) | size of one SHS lenslet (75 µm) on the SHS camera (3.45 µm pixels): 21.739 px nominal; measured as the period of the spot lattice in the image | 21.728 px |
+| **rim fit** (10 Nov in this role) | fit of the lenslet powers with a pupil profile cut by a slightly blurred hard rim, integrated over each lenslet (4.8.4); its radius R (area-equivalent radius of the fitted ellipse, in units of the fitted lenslet lattice) is the radius of the rim itself, i.e. of the marginal ray; F = 50 mm / (2 R × 75 µm) | R in lenslets |
 | **apodisation**, **edge / centre** | the beam is brighter in the centre than at the edge; measured on the SHS as the irradiance at 0.85-0.95 of the edge radius divided by the median at 0.3-0.6 R (1 = uniform) | 0.30-0.59 |
 | **uniformity** | standard deviation / mean of the SHS irradiance between 0.30 and 0.85 R (includes the lenslet-scale pattern) | 0.20-0.35 |
 | **first azimuthal harmonic** | amplitude of the cos φ term of the irradiance around the pupil, as a fraction of the mean: "one side brighter" | % |
@@ -231,6 +286,9 @@ and a relay magnification F_out / F_int = 2.491 (log 20261027 §13).
 
 ### 3.1 SHS pupil diameter
 
+*10 Nov 2026: correction of the lenslet size in pixels (below, "Lenslet pitch"); every SHS F/# of this section and of
+4.1-4.7 is 1.05 % too slow and is corrected where it appears in a table; the rim fit becomes the SHS marginal-ray value.*
+
 The Optocraft SHR4-075-GE (75 µm lenslets) sits behind a collimator at the output focus (Thorlabs AC254-050-B, f = 50 mm,
 nominal; not characterised). F = 50 mm / D, with D the pupil diameter on the lenslets (log 20261021 §2.3, log 20261026 §4).
 
@@ -245,6 +303,37 @@ nominal; not characterised). F = 50 mm / D, with D the pupil diameter on the len
   diameter. Scatter ~0.2-0.3 lenslet on the mean diameter (log 20261023 §14). A background-robust version (level
   outside taken 6-10 lenslets beyond the edge) handles the broadband sources; it agrees with dark subtraction and
   differs from the first version by 0.05-0.8 % (log 20261026 §7).
+- **Rim fit (in use from 10 Nov, user decision).** The lenslet powers are fitted with a smooth pupil profile cut by a
+  hard rim blurred by a Gaussian, integrated over each lenslet, on a fitted lenslet lattice (`shs_rim.py`, 4.8.4). Its
+  radius R is the rim itself, so F = 50 mm / (2 R × 75 µm) is the marginal-ray F/# on the SHS scale; the 50 % edge reads
+  0.4 % (lamp) to 1.3 % (laser diode) slower than the rim from the pupil profile alone (own simulation, 4.8.2).
+
+**Lenslet pitch in pixels (correction of 10 Nov 2026; review R-20261109-01; log 20261110 §4).** The diameter is
+measured in camera pixels and divided by the size of one lenslet in pixels. The scripts used up to 10 Nov
+(`data/20261022/shs_raw_frame.py`, `data/20261023/shs_pupil_edge_check.py`, `data/20261026/shs_fnumber_raw.py`,
+`data/20261029/shs_mask/shs_fnumber_raw.py`, `data/20261106/pupil/pupil_quality.py`) took it as the image width / 137
+= 3008 / 137 = **21.956 px**, i.e. they assumed 137 lenslets across the sensor. Nominally it is 75 µm / 3.45 µm =
+**21.739 px** (138.4 lenslets across the 10.38 mm sensor). Measured today, independently of the review, as the period
+of the spot lattice in the Fourier transform of the 6 Nov raw frames (5th harmonic, x and y; `pitch_check.py` ->
+`pitch_check.out`, `shs_fnumber_recompute.py` -> `.out` / `.json`): **21.7280 ± 0.0051 px** (lamp, N = 20: 10 frames ×
+2 axes) and **21.7306 ± 0.0013 px** (laser diode, N = 12), the same as the lattice fitted by the rim fit (21.728 /
+21.735 px). (Frames taken on 10 Nov with the DM at zero give 21.62 px: a curved wavefront changes the spot spacing,
+so only frames on a flat DM measure the pitch.) Every SHS diameter in lenslets of the old scripts was therefore
+**1.05 % too small** and every SHS F/# **1.05 % too slow**: corrected values = old × 0.98961. The rim fit fitted its
+own lattice and is not affected. The model target "39.5 lenslets" (2.1) is not affected either.
+
+| SHS value | before 10 Nov | corrected (10 Nov) | note |
+|---|---:|---:|---|
+| 6 Nov, lamp, 50 % edge (38.200 -> 38.601 lenslets) | 17.452 | **17.271** | recomputed on the frames |
+| 6 Nov, laser diode, 50 % edge (38.022 -> 38.416 lenslets) | 17.534 | **17.354** | recomputed on the frames |
+| 6 Nov, lamp, rim fit (R = 19.460 ± 0.004 lenslets, N = 10 frames) | not used | **17.13** | marginal ray |
+| 6 Nov, laser diode, rim fit (R = 19.442 ± 0.002 lenslets, N = 6 frames) | not used | **17.145** | marginal ray |
+| 29 Oct 15:30 (new mask, centred) / 28 Oct | 17.45 / 17.58 | 17.27 / 17.40 | × 0.98961, frames not re-measured |
+| 26 Oct, 23 mm ring, sharpest pupil | 16.06 | 15.89 | × 0.98961, frames not re-measured |
+| 22 Oct, 19.3 mm mask | 14.42 | 14.27 | × 0.98961, frames not re-measured |
+
+The factor for the old frames is the lamp pitch of 6 Nov; the frames of 22-29 Oct were taken with other sources and DM
+shapes and their pitch was not re-measured.
 
 **Bias: imaging of the stop on the lenslets.** The beam after the collimator is collimated, but the stop edge is
 imaged on the lenslets only if the lens is conjugated. With an out-of-focus pupil the edge shows Fresnel ringing and
@@ -252,7 +341,9 @@ the 50 % point falls inside the geometric edge. Moving only the collimator (23 m
 touched) the pupil grew monotonically with edge sharpness: 39.97 -> 40.49 -> 41.51 lenslets, F/16.68 -> 16.47 -> 16.06,
 a 3.9 % spread; Z4 changed by 43 nm only. **The SHS F/# carries a systematic of about ±2 %**; the sharpest pupil gives
 the least biased value (log 20261026 §8-10). Against the cone scan + Fresnel fit (15.82), the sharpest SHS value
-(16.06) is 1.5 % slower, within the unknown collimator focal length (log 20261027 §11.3).
+(16.06) is ~~1.5 % slower~~, within the unknown collimator focal length (log 20261027 §11.3). *(10 Nov: with the
+corrected lenslet pitch the sharpest value is 15.89, 0.5 % slower than the Fresnel 15.82 (15.89 / 15.816 = 1.005);
+the F/16.68 -> 16.47 -> 16.06 series becomes 16.51 -> 16.30 -> 15.89, the same 3.9 % spread.)*
 
 The beam on the SHS is strongly apodized (flux per lenslet at the edge 0.45-0.55 of the centre), but cut by a sharp
 edge (80 % -> 20 % within 1.25 lenslets); including the faint tail up to 95 % of the flux moves the F/# by 0.4 % only
@@ -263,7 +354,8 @@ how round, how uniform and how well centred is the pupil the SHS sees, and does 
 (1) `pupil_grab.py` takes a shutter dark and N raw SHS frames with the frozen SHSWorks configuration (report
 `shs_repeatability`); (2) each frame, dark subtracted, is smoothed over one lenslet; (3) the 50 % edge is found on 180
 radial profiles and fitted with an ellipse: its area-equivalent diameter D in lenslets gives the SHS-scale F/#
-(F = 50 mm / (D × 75 µm), e.g. 38.20 lenslets -> F/17.45) and its axis ratio the roundness; (4) the azimuthal median of
+(F = 50 mm / (D × 75 µm), e.g. 38.20 lenslets -> F/17.45; *10 Nov: with the measured lenslet size 38.60 lenslets ->
+F/17.27*) and its axis ratio the roundness; (4) the azimuthal median of
 the irradiance against r / R50 gives the radial profile, from which the edge / centre ratio and the uniformity are read
 (glossary 2.3); (5) the dark disc in the centre (shadow of the hole of the 45° holed mirror) gives the hole diameter as
 a fraction of D and its offset from the pupil centre. Each number is the mean over the frames, with their standard
@@ -343,12 +435,30 @@ Performance:
   manufacturer value, < 0.1 %), stage scale (encoder, < 0.1 %), angle between the stage axis and the beam (a 43 px
   drift of the centroid over 40 mm on 28 Oct is ~0.3 deg, i.e. cos error < 0.01 %). Total **±0.5-1 %** for a single
   Fresnel value; the statistical errors in the tables (±0.003-0.04) are much smaller and do not describe it.
+  *10 Nov 2026 (review R-20261109-06; log 20261110 §2): the "stage scale (encoder, < 0.1 %)" above is **superseded**.*
+  The encoder sits on the motor, not on the carriage: its read-back equals the command because both are motor counts,
+  and says nothing about how far the carriage really moved. The stage maker's catalogue allows an error of the travel
+  of about **0.6 %** (lead-screw pitch; web search of the catalogue by the reviewer, to be confirmed on the data sheet
+  of this unit); this term is now in the budget until the stage is calibrated. It scales every cone-scan F/# (and the
+  depth of focus, by half) and is common to all estimators and sources, so no comparison between them can reveal it.
+  **First check (10 Nov, log 20261110 §2):** the carriage was followed by a laser interferometer over 34 steps of 1 mm
+  between 30 and 49 mm, going out and coming back: the carriage moved on average **0.79 % less** than the encoder said
+  (ratio 0.99208, standard deviation of a single step 0.6 %, error of the mean 0.1 %; `data/20261110/stage_cal/
+  steps_analysis.py` -> `steps_analysis.out`); the 7 steps with the cleanest interferometer signal give 0.30 % short
+  (mean ratio 0.99705). The interferometer signal was weak, so the single steps scatter by about 0.5 %; this is **not
+  yet a calibration** and no correction is applied. If confirmed, a carriage moving 0.3-0.8 % less than the encoder
+  means that the true distances are shorter, the true growth of the beam per mm larger, and every cone-scan F/# of this
+  report 0.3-0.8 % too slow (own arithmetic: F scales with the true distance divided by the encoder distance).
+  Pixel pitch and stage scale together: up to about ±0.6-0.8 % on every cone-scan value, on top of the method terms.
 - The method has not been validated on a system of known F/#. The SHS is an independent check (collimator focal
-  length and lenslet pitch instead of camera pixels and stage), and it gives an even slower beam (section 5).
+  length and lenslet pitch instead of camera pixels and stage), and it gives ~~an even slower beam~~ (section 5).
+  *(10 Nov: with the corrected lenslet pitch the SHS agrees with the Fresnel fit within 0.6 % (50 % edge) and 0.3 %
+  (rim fit) on the lamp, 3.1, 5.)*
   *8 Nov: tested on simulated scans of known F/# with the measured pupil profiles (4.8.2): with a hard pupil rim the
   Fresnel fit recovers the true F/# within 0.1-0.6 %; a soft rim of 0.0075-0.04 of the radius biases it by 0.8-2 %
   (4.8.4). The window dependence of the bench scans is not reproduced by the simulation and is traced to the fit
-  itself (4.8.3). The budget for the current mask is now the ±2 % of 4.8.5.*
+  itself (4.8.3). ~~The budget for the current mask is now the ±2 % of 4.8.5.~~* *(10 Nov: the ±2 % band is withdrawn,
+  4.8.5; the lamp estimates are listed there with the scale each depends on.)*
 
 ![Fresnel fit of the LED cone scan with the 23 mm ring: profiles, R_g residuals, sliding F/#, R_g / R50](fig/fresnel_fit_led_ring23.png)
 
@@ -515,7 +625,8 @@ Section 4.8 computes these corrections by simulation and applies them.
 - 22 Oct, flat mirror with a **circular 19.3 mm mask**: raw SHS frame, 50 % edge: **F/14.42** (tan 14.97 / sag 13.89),
   model with the sphere radius fitted to the re-measured distances (R = 865.1 mm, inside the 862 ± 4 mm test report):
   13.43 (13.67 / 13.20) -> **+7.4 %** (tan +9.6 %, sag +5.2 %) (log 20261024 §1). The pupil axis ratio was 1.079 vs 1.035
-  in the model.
+  in the model. *(Superseded 10 Nov 2026, lenslet pitch, 3.1: F/14.27 (tan 14.81 / sag 13.75) -> **+6.3 %** (tan
+  +8.4 %, sag +4.2 %); own rescaling × 0.98961 against the same model values; the axis ratio is not affected.)*
 - The sphere was cleared as the cause: no radius reproduces both the SHS F/# and the measured focus distance
   (log 20261022 §5d-5f).
 
@@ -524,7 +635,9 @@ Section 4.8 computes these corrections by simulation and applies them.
 ### 4.2 Final-design geometry, circular 19.3 mm mask on the flat (26 Oct)
 
 After the moves of 22-23 Oct (sphere at 603.87 mm, FARO): SHS 34.30 lenslets -> **F/19.44** (tan 20.06 / sag 18.83;
-background-robust re-analysis 19.60) vs model 17.62 -> +10.3 %; axis ratio 1.065 vs 1.035 (log 20261026 §2-3, §7). These
+background-robust re-analysis 19.60) vs model 17.62 -> +10.3 %; axis ratio 1.065 vs 1.035 (log 20261026 §2-3, §7)
+*(superseded 10 Nov 2026, lenslet pitch, 3.1: F/19.24 (tan 19.85 / sag 18.63; re-analysis 19.40) -> **+9.2 %**, own
+rescaling × 0.98961)*. These
 were taken with the morning conjugation of the SHS collimator and are probably biased slow by a few % (3.1). A mask
 scaled from this measurement (22.9 x 21.5 mm, log 20261026 §4) is **superseded**.
 
@@ -536,8 +649,8 @@ been the stop** (log 20261026 §5).
 
 | method | F/# | source |
 |---|---:|---|
-| SHS, morning conjugation (HeNe / broadband) | 16.72 / 16.68 | log 20261026 §5, §7 |
-| SHS, sharpest pupil image | 16.06 | log 20261026 §10 |
+| SHS, morning conjugation (HeNe / broadband) | ~~16.72 / 16.68~~ 16.55 / 16.51 (10 Nov: pitch, × 0.98961) | log 20261026 §5, §7 |
+| SHS, sharpest pupil image | ~~16.06~~ 15.89 (10 Nov: pitch, × 0.98961) | log 20261026 §10 |
 | manual camera steps | 16.7-18.3 | log 20261026 §13 (superseded) |
 | cone scan, 30 % edge (HeNe) | 16.2 ± 0.1 | log 20261027 §3 (**superseded**) |
 | cone scan, 50 % edge (LED) | 16.27 ± 0.03 | log 20261027 §8 |
@@ -596,11 +709,16 @@ the mask stops down more than designed, and the beam is 6-9 % elliptical instead
 Size: 20-20.5 x 22-22.5 mm (user estimate, 29 Oct evening; to be confirmed by the mechanic); 20.2 x 22.8 mm in log 20261028 §11.3, 20.4 x 23.1 mm recalled earlier on 29 Oct (log 20261029 §5, §15). SHS only so
 far (log 20261028 §12-13, log 20261029 §4, §14):
 
+*10 Nov 2026: the lenslet counts and F/# of this table used the wrong lenslet size in pixels (3.1); corrected values
+(× 1.0105 for the diameters, × 0.98961 for the F/#; frames not re-measured) in the added rows.*
+
 | | 26 Oct, flat + 23 mm ring | 28 Oct, DM + new mask | 29 Oct 14:39, new DM mount | 15:13 | **15:30, centred** | 18:44 |
 |---|---|---|---|---|---|---|
 | pupil, 50 % edge [lenslets] | 39.88 | 37.93 | 37.99 | 38.44 | **38.20** | 38.19 |
 | axes, axis ratio | 40.49 x 39.29, 1.030 | 38.06 x 37.80, **1.007** | 38.07 x 37.93 | 38.57 x 38.32 | 38.33 x 38.09 | - |
-| SHS F/# | 16.72 | 17.58 (17.52 / 17.64) | 17.55 | 17.34 | **17.45** | 17.46 |
+| SHS F/# (superseded 10 Nov) | ~~16.72~~ | ~~17.58 (17.52 / 17.64)~~ | ~~17.55~~ | ~~17.34~~ | ~~**17.45**~~ | ~~17.46~~ |
+| pupil, 50 % edge, corrected [lenslets] (10 Nov) | 40.30 | 38.33 | 38.39 | 38.84 | **38.60** | 38.59 |
+| SHS F/#, corrected (10 Nov) | 16.55 | 17.40 (17.34 / 17.46) | 17.37 | 17.16 | **17.27** | 17.28 |
 
 - The pupil is round, as intended (axis ratio ≤ 1.007).
 - On 29 Oct the pupil changed by up to 1.2 % between grabs although DM and mask moved together (DM centring moves,
@@ -609,7 +727,10 @@ far (log 20261028 §12-13, log 20261029 §4, §14):
 - Converting the SHS value to the cone scale depends on the SHS conjugation, which was not re-checked (own scaling):
   with the 26 Oct 15:04 pair (SHS 16.72 <-> Fresnel 15.82) **F ~16.6**; if the SHS is at its sharpest-pupil position
   (SHS 16.06) **F ~17.3**. Target 16.89 lies inside this range. The same scaling applied to the 29 Oct values
-  (17.45) gives ~0.7 % faster numbers (own scaling). **The cone scan + Fresnel fit is needed.**
+  (17.45) gives ~0.7 % faster numbers (own scaling). **The cone scan + Fresnel fit is needed.** *(10 Nov: this
+  scaling is not changed by the lenslet-pitch correction, which multiplies both SHS values of each ratio by the same
+  factor. With the corrected pitch the SHS needs no conversion at this level: on 6 Nov it agrees with the cone scan
+  within 0.6 %, 4.7.)*
 
 ![Raw SHS frame with the new mask and the 50 % edge outline (28 Oct, 16:35)](fig/shs_raw_new_mask.png)
 
@@ -631,7 +752,7 @@ Peak / flux maximum 0.109 at x = 3.3 mm (28 Oct, uncorrected DM: 0.078). Fit on 
 - **F/# of the current mask from the depth of focus: 16.7-17.2; from the PSF scale: 16.85** (log 20261030 §5).
   Correcting the free-apodisation value by the -1.1 % of the known case gives **~16.9** (own arithmetic).
 - Residual aberration fitted at the output with the GC flat: Z5 -0.058 waves (~37 nm), Z10 +0.018, others ≤ 0.02 waves.
-- Comparison: target 16.89; SHS 17.45, i.e. 16.6-17.3 on the cone scale (own scaling, above); membrane calibration of
+- Comparison: target 16.89; SHS 17.45 (17.27 after the 10 Nov pitch correction), i.e. 16.6-17.3 on the cone scale (own scaling, above); membrane calibration of
   6.3: 17.4-17.8 for the mask as estimated by the user. **The depth of focus does not support "the mask is ~3 % too
   small"**; it is consistent with the target and with the lower half of the SHS range.
 - Limits: the apodisation systematic (3.8) is as large as the difference being judged; with the measured SHS
@@ -657,6 +778,10 @@ from the target. The data do not justify a new mask cut.**
 *8 Nov: the global values and the window ranges below stand as measured. Their reading changed (4.8): the window
 dependence comes from the Fresnel fit, not from the beam (4.8.3), and all estimators of these two scans, corrected by
 simulation, give F/17.2 ± 0.35 (±2 %) (4.8.5), which replaces "±3-5 %" as the uncertainty of the current mask.*
+
+*10 Nov 2026: the SHS F/# of this section are corrected for the lenslet size in pixels (3.1): 17.452 -> 17.271 (lamp),
+17.53 -> 17.35 (diode); rim fit 17.13 / 17.14 added; the "SHS 1.6 % slower than Fresnel" becomes 0.6 % (50 % edge) and
+−0.2 % (rim fit). The "F/17.2 ± 0.35" of the 8 Nov note is withdrawn (4.8.5).*
 
 **Question.** Is the current mask at the target F/16.89 (A-19 / A-1 in the register)? This is the measurement that
 6.3 (30 Oct) left as the decision.
@@ -725,8 +850,9 @@ shown).
 
 | quantity | SLS201 lamp | laser diode 632 nm | HeNe (30 Oct, log 20261030 §8) |
 |---|---|---|---|
-| 50 % edge diameter D | 38.200 lenslets | 38.02 lenslets | – |
-| SHS-scale F/# (F = 50 mm / D) | **17.452** | **17.53** | 17.45-17.46 (29 Oct, C-10) |
+| 50 % edge diameter D | ~~38.200~~ 38.601 lenslets (10 Nov) | ~~38.02~~ 38.416 lenslets (10 Nov) | – |
+| SHS-scale F/# (F = 50 mm / D) | ~~17.452~~ **17.271** (10 Nov) | ~~17.53~~ **17.354** (10 Nov) | ~~17.45-17.46~~ 17.27-17.28 (29 Oct, C-10; × 0.98961) |
+| SHS-scale F/#, rim fit (marginal ray; 4.8.4; added 10 Nov) | **17.13** (R = 19.460 ± 0.004 lenslets, N = 10) | **17.145** (R = 19.442 ± 0.002, N = 6) | – |
 | axis ratio | 1.004 | 1.007 | – |
 | edge / centre (0.85-0.95 R vs 0.3-0.6 R) | **0.59** | **0.37** | 0.30 |
 | radial profile | falls linearly from ~1.08 at 0.3 R to ~0.55 at 0.97 R | peaks at 0.2 R, falls almost linearly to ~0.35 at the edge | – |
@@ -735,16 +861,21 @@ shown).
 | hole shadow diameter / D | 0.104 | 0.103 | – |
 | hole shadow offset from the pupil centre | 1.24 lenslets (3 % of D) along camera y, 0.05 along x | – | – |
 
-![Figure 4.7d. SHS pupil with the SLS201 lamp, mean of 10 raw frames, dark subtracted, DM on the Fizeau flat (6 Nov 13:01, log 20261106 §8). (a) Irradiance map smoothed over one lenslet, normalised to the median inside the pupil (colour bar), axes in camera pixels (one lenslet ≈ 22 px); orange line = 50 % edge, 38.20 lenslets = F/17.45 on the SHS scale; the dark square in the centre is the shadow of the hole of the 45° holed mirror. (b) Azimuthal median of the irradiance against radius in units of the 50 % edge radius (dashed vertical line = edge, dotted horizontal = 50 %). What to see: round edge, a darker cross along the two axes through the centre, a profile falling linearly from 0.3 R to the edge. Conclusion: round pupil, moderately apodised (edge 0.59 of the centre).](fig/shs_pupil_quality_lamp_20261106.png)
+![Figure 4.7d. SHS pupil with the SLS201 lamp, mean of 10 raw frames, dark subtracted, DM on the Fizeau flat (6 Nov 13:01, log 20261106 §8). (a) Irradiance map smoothed over one lenslet, normalised to the median inside the pupil (colour bar), axes in camera pixels (one lenslet ≈ 22 px); orange line = 50 % edge, 38.20 lenslets = F/17.45 on the SHS scale (10 Nov: 38.60 lenslets = F/17.27 with the measured lenslet size, 3.1); the dark square in the centre is the shadow of the hole of the 45° holed mirror. (b) Azimuthal median of the irradiance against radius in units of the 50 % edge radius (dashed vertical line = edge, dotted horizontal = 50 %). What to see: round edge, a darker cross along the two axes through the centre, a profile falling linearly from 0.3 R to the edge. Conclusion: round pupil, moderately apodised (edge 0.59 of the centre).](fig/shs_pupil_quality_lamp_20261106.png)
 
 ![Figure 4.7e. The same for the laser diode, mean of 6 raw frames of 13 ms (6 Nov 16:54, log 20261106 §14); same panels and colour scale as Figure 4.7d. What to see: the irradiance peaks at 0.2 R (1.35 times the median) and falls almost linearly to ~0.35 at the edge; the map is mottled on the lenslet scale, with single dark lenslets near the rim. Conclusion: strongly apodised, mottled illumination; the 50 % edge diameter is 0.5 % smaller than with the lamp because of the profile, not because the pupil changed.](fig/shs_pupil_quality_diode_20261106.png)
 
 - **The pupil is round with both sources** (axis ratio 1.004-1.007), as on 28-29 Oct (C-10).
 - **The apodisation depends on the source**: edge / centre 0.59 (lamp), 0.37 (diode), 0.30 (HeNe). It must be measured
   with the source in use for any method that models the pupil (depth of focus 3.8, Fresnel fit 3.4) (A-18).
-- **SHS scale vs Fresnel**: 17.452 / 17.174 = **1.016** with the lamp on the same day; on 26 Oct the sharpest SHS value
-  was 1.5 % slower than Fresnel (C-04). The offset is constant within the ±2 % SHS systematic. With the diode the 50 %
+- **SHS scale vs Fresnel**: ~~17.452 / 17.174 = **1.016** with the lamp on the same day; on 26 Oct the sharpest SHS value
+  was 1.5 % slower than Fresnel (C-04). The offset is constant within the ±2 % SHS systematic.~~ With the diode the 50 %
   edge gives 17.53, +0.5 % from the lamp: an estimator effect of the illumination profile (C-04).
+  *(Superseded 10 Nov 2026, lenslet pitch, 3.1.)* **10 Nov:** with the lamp on the same day, SHS / Fresnel =
+  17.27 / 17.17 = **1.006** at the 50 % edge and 17.13 / 17.17 = **0.998** with the rim fit; on 26 Oct, 15.89 / 15.82 =
+  1.005. **The SHS and the cone scan agree within 0.6 % (0.2 % with the rim fit)**, two instruments that share no
+  scale (collimator and lenslets against camera pixels and stage). The diode 50 % edge (17.35) is still +0.5 % from the
+  lamp; the rim fits of the two sources agree within 0.1 % (17.13 / 17.145).
 - The hole shadow is 10 % of the pupil diameter. Its offset of 1.24 lenslets (3 % of D) from the pupil centre is of the
   same size as on 5 Nov (1.4 lenslets, report `shs_repeatability` 4.3); the direction cannot be compared, because the
   two analyses use different coordinates.
@@ -753,11 +884,12 @@ shown).
 
 | indicator | F/# | date, source | systematic | reference |
 |---|---|---|---|---|
-| **all estimators of the two 6 Nov scans, corrected to the marginal ray (added 8 Nov)** | **17.2 ± 0.35** | 7-8 Nov, stored data | ±2 % (spread of estimators and sources) | 4.8.5 |
+| ~~**all estimators of the two 6 Nov scans, corrected to the marginal ray (added 8 Nov)**~~ *(withdrawn 10 Nov, 4.8.5)* | ~~**17.2 ± 0.35**~~ | ~~7-8 Nov, stored data~~ | ~~±2 % (spread of estimators and sources)~~ | 4.8.5 |
+| **lamp estimates that locate the rim directly (10 Nov)**: Fresnel whole scan / far half; SHS rim fit | **17.17 / 17.04; 17.13** | 6 Nov, lamp | stage scale (≤ 0.6 %, 3.4) and pixel for the cone; collimator (±1 %) for the SHS | 4.8.5 |
 | cone scan + Fresnel fit, global | 17.17 / 17.16 | 6 Nov, lamp / diode | ±3-5 % (windows) *(8 Nov: superseded by the row above)* | this section |
 | depth of focus (own analysis) | 16.7-17.2, ~16.9 after the known-case bias | 30 Oct, HeNe | 3-6 % (apodisation) | 3.8, 4.6 |
 | membrane calibration of the sizing (own computation) | 17.4 for the mask as specified | 28 Oct | 2.8 % between calibrations | 6.3 |
-| SHS scale | 17.45 (lamp), 17.53 (diode) | 6 Nov | ±2 %, 1.5-1.6 % slow of Fresnel | 3.1 |
+| SHS scale | ~~17.45 (lamp), 17.53 (diode)~~ 17.27 / 17.35 at the 50 % edge, 17.13 / 17.145 rim fit (10 Nov) | 6 Nov | ±2 % (conjugation), collimator ±1 %; ~~1.5-1.6 % slow of Fresnel~~ 0.6 % slow (50 % edge) / 0.2 % fast (rim) of Fresnel (10 Nov) | 3.1 |
 | target | 16.89 | OpticStudio | – | 2.1 |
 
 **Limits.** One scan per source; the two scans differ in DM command too (Fizeau flat vs SHS flat), which changes the
@@ -774,6 +906,10 @@ Stored data only: no instrument was opened. Terms: glossary 2.3, 2.4; definition
 differently on a non-uniform pupil; a simulation of a beam of known F/# with the measured pupil profiles reproduces
 the offsets. Correcting every estimator by its simulated offset gives F/17.2 ± 0.35 (±2 %), 1.8 % slower than the
 target 16.89, which lies inside that band. The method cannot yet tell 16.9 from 17.2.**
+
+*10 Nov 2026 (review R-20261109-02, -03, -04): the explanation of the offsets stands as a pattern; **the best value
+"F/17.2 ± 0.35" is withdrawn** and replaced by the lamp table of 4.8.5; the laser-diode corrections are a test of the
+method, not a measurement (4.8.2); the SHS values of 4.8.1 are corrected for the lenslet size (3.1).*
 
 **Question** (user, 7 Nov). Why do our many F/# values disagree with each other, even leaving the target aside, and
 what is the best value we can give today?
@@ -793,8 +929,9 @@ second-moment values were divided by the Fresnel value of the same images, so th
 | same | same | 6 Nov, laser diode | 17.16 | windows 15.88-17.78 | 1 |
 | cone scan, 50 % edge | half of the local step | 6 Nov, lamp / diode | 17.83 / 17.62 | windows 17.37-18.63 / 17.27-18.46 | 1.038 / 1.027 |
 | cone scan, second moments × median k | σ × 2.80 (lamp) / × 3.04 (diode) | 6 Nov, lamp / diode | 18.58 / 18.37 | windows 18.38-18.75 / 18.30-18.43 | 1.082 / 1.071 |
-| SHS pupil, 50 % edge | half of the local step on the pupil image | 6 Nov, lamp / diode | 17.45 / 17.53 | ±2 % scale (3.1) | 1.016 / 1.021 |
-| SHS pupil, 50 % edge | same | 28 Oct / 29 Oct | 17.58 / 17.45 | 17.34-17.55 on 29 Oct | – |
+| SHS pupil, 50 % edge | half of the local step on the pupil image | 6 Nov, lamp / diode | ~~17.45 / 17.53~~ 17.27 / 17.35 (10 Nov) | ±2 % scale (3.1) | ~~1.016 / 1.021~~ 1.006 / 1.011 (10 Nov) |
+| SHS pupil, rim fit (added 10 Nov) | rim of the pupil (marginal ray), 4.8.4 | 6 Nov, lamp / diode | 17.13 / 17.145 | collimator ±1 % | 0.997 / 0.999 |
+| SHS pupil, 50 % edge | same | 28 Oct / 29 Oct | ~~17.58 / 17.45~~ 17.40 / 17.27 (10 Nov) | ~~17.34-17.55~~ 17.16-17.37 on 29 Oct (10 Nov) | – |
 | depth of focus F_def (own fit, 3.8) | defocus rate, Gaussian apodisation free / SHS-measured | 30 Oct, HeNe | 16.72 / 17.17 | – | 0.974 / 1.000 (to the lamp Fresnel value) |
 | depth of focus F_scale | PSF size on the pixels | 30 Oct, HeNe | 16.85 | – | 0.981 |
 | sizing predictions (own, 6.3) | Fresnel-scaled | 28 Oct | 16.89 / 17.38 | design-mask / membrane calibration | – |
@@ -842,7 +979,8 @@ analysis code is the same as on the bench, so b includes every step of the pipel
 A row is one method; bench columns: F/# divided by the Fresnel F/# of the same scan; simulation columns: F/# divided
 by the Fresnel F/# of the simulated scan (last row: Fresnel divided by the true 17.17).
 
-- The offsets are reproduced: within 0.5 % for the diode, within about 1.5 % for the lamp.
+- The offsets are reproduced: ~~within 0.5 % for the diode~~, within about 1.5 % for the lamp. *(10 Nov 2026: "within
+  0.5 % for the diode" is **not supported**, review R-20261109-03, see the note below.)*
 - On the simulated scans the Fresnel fit recovers the true F/# within 0.1-0.6 % (hard rim), its 10 mm windows stay
   within about ±1.5 %, and its fitted blur stays near zero; on the bench the windows move by 5-11 % and the fitted blur
   of the diode scan grows to 70 µm (Figure 4.8b, panels b and d). The window dependence is therefore **not** a property
@@ -864,6 +1002,18 @@ by the Fresnel F/# of the simulated scan (last row: Fresnel divided by the true 
 - Aberrations, the near field of the pupil (the real pupil is re-imaged, not at infinity) and a source of finite
   angular size other than the 10 µm lamp blur are not simulated, so the simulation cannot rule them out.
 - The rim was assumed hard; 4.8.4 measures it and shows that the biases depend on it.
+- **Added 10 Nov 2026 (review R-20261109-03): the laser-diode pupil profile does not describe the beam of the diode
+  scan.** Every correction that does not locate the rim itself (50 % edge, second moments) depends on the pupil
+  profile. For the lamp, the SHS frames (13:01) and the cone scan (13:02) were taken together, with the DM on the same
+  flat. For the laser diode, the SHS frames were taken at **16:54 with the filter wheel at position 1 and the DM on the
+  Fizeau flat**, while the scan ran at **17:49 with the wheel at position 2 and the DM on the SHS flat**, and the diode
+  flux drifts by up to ×1.6 in 30 min (log 20261106 §14; bench recap). The profile used is therefore not known to
+  describe the beam during the scan. In plain words: **the diode scan is a test of the method, not a second measurement
+  of the F/#**, and the agreement "within 0.5 %" of the diode ratios cannot be read as a validation. The reviewer's own
+  computation with encircled-energy radii (not repeated by us) finds the diode values 2.5 % faster than the lamp with
+  every profile-based estimator, consistent with a wrong profile. The profile is also an azimuthal median and is
+  extrapolated over the outer 10 % of the radius, for both sources. For any profile-based estimator the SHS profile must
+  be taken immediately before and after the scan, with the same source state and DM flat (A-37).
 
 ![Figure 4.8b. Simulated cone scans of known F/17.17 with the measured pupil profiles, analysed with copies of the bench programs, compared with the bench scans of 6 Nov (log 20261107 §6, `data/20261107/fnum_triage/cone_sim_compare.png`). (a) Each estimator (columns: Fresnel fit, 50 % edge, second moments × median k, second moments × pupil k, thresholds at 5 %, 13.5 % and 50 % of the image maximum) divided by the true F/#, for seven pupil models (dots: grey uniform, black uniform with hole, orange lamp profile with hole and halogen band, light orange without hole, red diode profile with hole at 632 nm, pink without hole, blue Gaussian edge 0.30 with hole, violet diode with hole and soft rim 0.04); thin bars on the Fresnel column: range of the 10 mm windows; stars and thick bars at the right of a column: the bench, estimator divided by the bench Fresnel value (orange lamp, red diode). (b) Fresnel F/# in sliding 10 mm windows against the window centre (distance from focus): simulations solid, divided by the true F/#; bench dashed, divided by its global Fresnel value. (c) Ratio of the marginal-ray radius to the 50 % edge radius along the scan (simulations solid, true radius; bench dashed, fitted R_g). (d) Blur fitted by the Fresnel fit along the scan, in µm. What to see: (a) the bench stars sit among the simulated dots of the 50 % edge and second-moment columns; (b) the simulated windows stay within about 1.5 %, the bench diode windows drop by 6-7 % beyond 30 mm; (d) the fitted blur stays below 10 µm in the simulations and grows to 70 µm on the bench diode scan. Conclusion: the offsets between methods are reproduced; the window dependence is not.](fig/fnum_cone_sim_compare_20261107.png)
 
@@ -950,6 +1100,10 @@ corrected values move with it?
 
 #### 4.8.5 Result: the best value of the output F/# of the current mask
 
+*10 Nov 2026 (review R-20261109-02, -03, -04; user decision): the "Result: F/17.2 ± 0.35" below is **withdrawn**, for
+the reasons given in "Correction of 10 Nov" at the end of this section, and replaced by a table of the lamp estimates,
+each with the absolute scale it depends on. The 8 Nov text is kept, struck where it no longer holds.*
+
 **Corrected values** (`rim_sensitivity.out`; log 20261108 §2): 5 estimators × 2 sources, each divided by its simulated
 bias, for the rims compatible with the SHS (hard and s = 0.0075 R), 20 values:
 
@@ -962,8 +1116,9 @@ bias, for the rims compatible with the SHS (hard and s = 0.0075 R), 20 values:
 Each cell gives the smallest and largest corrected F/# among the estimators named in the row; the outliers are the lamp
 moments × median k (17.49-17.57) and the diode moments × simulated k (16.80-16.84) (Figure 4.8e).
 
-**Result: F/17.2 ± 0.35 (±2 %)** for the current mask without field lens, as a marginal-ray F/# (log 20261108 §2). It
-replaces the F/17.1 ± 0.3 of log 20261107 §6 and the "F/17.17 / 17.16, systematic ±3-5 %" of 4.7. What the numbers are:
+~~**Result: F/17.2 ± 0.35 (±2 %)** for the current mask without field lens, as a marginal-ray F/# (log 20261108 §2).~~
+*(Withdrawn 10 Nov 2026, see below.)* It
+replaced the F/17.1 ± 0.3 of log 20261107 §6 and the "F/17.17 / 17.16, systematic ±3-5 %" of 4.7. What the numbers are:
 - 17.2 is the mean of the 20 corrected values (17.18), rounded;
 - **± 0.35 is a systematic band, not a statistical standard deviation**: ±2 % of 17.2, rounded, chosen to describe the
   spread between estimators and sources. The exact half-range of the 20 values is 0.39 (±2.2 %, band 16.8-17.6); their
@@ -979,7 +1134,57 @@ rim is included), but the 20 values come from the same two scans and the same
 
 **With present methods the bench cannot tell F/16.9 from F/17.2.**
 
-![Figure 4.8e. Corrected bench F/# of the current mask for each estimator and each assumed pupil rim (log 20261108 §2, `data/20261107/fnum_checks/rim_sensitivity.png`). (a) SLS201 lamp scan, (b) 632 nm laser-diode scan: columns are the estimators (Fresnel fit with free blur, Fresnel fit with blur proportional to the distance from focus, 50 % edge, second moments × median k, second moments × simulated k); dots the bench value divided by the simulated bias for each rim model (black hard rim, blue soft rim s = 0.0075 as measured on the SHS, green s = 0.02, yellow s = 0.04, red one-sided ramp over the last 4 % of the radius); grey crosses the uncorrected bench values; grey band 17.1 ± 1 % (the expectation written before the run); dotted line the target 16.89. (c) Simulated bias (estimator / true 17.17) of each estimator per rim model, filled circles lamp, open squares diode, same colours. What to see: with the rims allowed by the SHS (black, blue) the corrected values spread from 16.8 to 17.6, wider than the ±1 % band that was predicted; the spread comes from the estimators more than from the rim. Conclusion: F/17.2 with a ±2 % band.](fig/fnum_rim_sensitivity_20261108.png)
+**Correction of 10 Nov 2026: why "F/17.2 ± 0.35" is withdrawn, and what replaces it** (review
+`review/review_20261109_output_fnumber.md`, R-20261109-02, -03, -04; user decision of 10 Nov; log 20261110 §4).
+
+*In plain words.* The 20 "corrected values" looked like five methods agreeing on two beams. They are not. Each
+corrected value is the bench value of a method divided by the offset that the simulation predicts for that method;
+and the simulation was itself judged by how well it reproduced the bench ratio of that method to the Fresnel fit.
+Worked through, every corrected value equals the bench Fresnel F/# times a number that says how well the simulation
+matched the bench for that method. So the mean (17.18) restates "the Fresnel fit gave 17.17", and the spread (±2 %)
+says "the simulation matches the bench within about 2 %": **the 20 values were not an independent combination**, and
+their mean is not a measurement of the F/# by five methods. Moreover the band left out the largest known term, the
+change of the Fresnel F/# along the scan (lamp 17.37 in the near half and 17.04 in the far half; diode 17.63 and 16.30;
+`data/20261107/fnum_checks/exposure_check.out`), and the laser-diode corrections used a pupil profile that does not
+describe the beam during that scan (4.8.2, note of 10 Nov), so the diode scan is a test of the method, not a second
+measurement. What is left is the lamp scan, where the SHS pupil frames and the cone scan were taken at the same time,
+and the HeNe depth of focus of 30 Oct. The table lists them with the absolute scale each one depends on; **no single
+best value is formed from them.**
+
+| estimate (current mask, no field lens) | F/# | absolute scale it depends on | source (stored output) |
+|---|---:|---|---|
+| cone scan + Fresnel fit, whole scan 12-50 mm, lamp | 17.174 ± 0.025 (statistical) | stage travel, camera pixel (4.65 µm), hard-edge diffraction model with a blur free per image | log 20261106 §10; `data/20261106/fnum/fresnel_fit_fn_scan_mask_sls201_130202.json` |
+| same, far half 36-50 mm / near half 16-35 mm | **17.036 ± 0.030** / 17.372 ± 0.057 | as above; the far half has the larger Fresnel number, where the edge model matters least (3.4, glossary 2.4) | log 20261108 §2; `data/20261107/fnum_checks/exposure_check.out` |
+| same, blur forced to grow in proportion to the distance from focus | 17.149 | as above | log 20261108 §2; `data/20261107/fnum_checks/rim_sensitivity.out` (bench raw values) |
+| SHS pupil, rim fit (marginal ray), lamp, 10 frames at 13:01 | **17.13** (R = 19.460 ± 0.004 lenslets) | SHS collimator focal length (nominal 50 mm, ±1 %, never measured), lenslet pitch 75 µm; no camera pixel, no stage | log 20261108 §2, log 20261110 §4; `data/20261107/fnum_checks/shs_rim.json`, `data/20261110/p1_pitch/shs_fnumber_recompute.out` |
+| SHS pupil, 50 % edge, lamp (pitch corrected) | 17.27 | as the rim fit; reads 0.4 % slower than the rim from the pupil profile alone (own simulation, 4.8.2) | log 20261110 §4; `shs_fnumber_recompute.out` |
+| cone-scan estimators corrected by the simulated offset, lamp, hard rim / measured rim (s = 0.0075 R): Fresnel free blur, Fresnel proportional blur, 50 % edge, moments × median k, moments × simulated k | 17.23 / 17.32; 17.22 / 17.30; 16.98 / 17.10; 17.49 / 17.57; 17.13 / 17.19 | stage, pixel, **and the simulation** (pupil profile, rim, diffraction model); not independent of the first row (above) | log 20261108 §2; `data/20261107/fnum_checks/rim_sensitivity.out` |
+| depth of focus F_def, HeNe, 30 Oct (free / SHS-measured apodisation; ~16.9 after the known-case bias) | 16.72 / 17.17 | stage travel (enters as its square root, i.e. half), wavelength, pupil apodisation model (3-6 %) | log 20261030 §5; 4.6 |
+| PSF scale F_scale, HeNe, 30 Oct | 16.85 | camera pixel, wavelength | log 20261030 §5; 4.6 |
+| encircled-energy radii at 30-70 % of the light, lamp, with the simultaneous SHS profile | (16.93-17.09) | stage, pixel, pupil profile | **reviewer's own computation, not yet repeated by us** (`review/checks/check_20261109_fnumber_stdout.txt`); not used |
+
+A row is one estimate; "absolute scale" is what would have to be wrong for the value to be wrong by the same factor.
+
+**Reading (10 Nov).**
+- The estimates that find the rim of the beam directly, without a simulated correction, give **F/17.04-17.17** with the
+  lamp: the Fresnel fit on the whole scan (17.17) and on its far half (17.04), and the SHS rim fit (17.13). The cone
+  scan and the SHS share no scale (camera pixels and stage against collimator and lenslets) and agree within 0.3 %.
+  The near half of the scan (17.37) lies outside this range; it is where the beam is smallest and the diffraction model
+  matters most, so it is the weakest part of the method (review R-20261109-05).
+- The target 16.89 is 0.9-1.7 % below these values; the 17.4 of the membrane calibration (6.3) is 1.3-2.1 % above them.
+  The scales are not verified to better than about 1 %: the stage up to 0.6 % (first interferometer check: the
+  carriage moves 0.3-0.8 % less than the encoder says, which would make the cone values 0.3-0.8 % too slow; not yet a
+  calibration, 3.4) and the SHS collimator ±1 %. **So the bench still cannot say whether the mask is at 16.89 or 1 %
+  slower; it argues against 17.4 but does not exclude it at the level of the unverified scales.**
+- The simulation-corrected values spread over 16.98-17.57; they depend on the simulation and add no independent
+  information on the absolute value.
+- **Decision unchanged: no new mask cut.**
+- **Model-free measurement of 10 Nov.** The defocus rate read by the SHS while the DM changes the focus (review
+  proposal P2: the focus shift per unit of defocus depends on the F/#, on the stage travel and on the SHS wavefront
+  scale, but not on a model of the beam edge, the pupil illumination, the collimator focal length or the camera pixel)
+  was attempted on 10 Nov but not measured: the DM did not act (driver off); plan and scripts are ready (log 20261110 §3).
+
+![Figure 4.8e. Corrected bench F/# of the current mask for each estimator and each assumed pupil rim (log 20261108 §2, `data/20261107/fnum_checks/rim_sensitivity.png`). (a) SLS201 lamp scan, (b) 632 nm laser-diode scan: columns are the estimators (Fresnel fit with free blur, Fresnel fit with blur proportional to the distance from focus, 50 % edge, second moments × median k, second moments × simulated k); dots the bench value divided by the simulated bias for each rim model (black hard rim, blue soft rim s = 0.0075 as measured on the SHS, green s = 0.02, yellow s = 0.04, red one-sided ramp over the last 4 % of the radius); grey crosses the uncorrected bench values; grey band 17.1 ± 1 % (the expectation written before the run); dotted line the target 16.89. (c) Simulated bias (estimator / true 17.17) of each estimator per rim model, filled circles lamp, open squares diode, same colours. What to see: with the rims allowed by the SHS (black, blue) the corrected values spread from 16.8 to 17.6, wider than the ±1 % band that was predicted; the spread comes from the estimators more than from the rim. Conclusion (8 Nov): F/17.2 with a ±2 % band; withdrawn on 10 Nov, the corrected values are not independent of the Fresnel value and the diode corrections rest on a profile that does not describe the diode scan (4.8.5).](fig/fnum_rim_sensitivity_20261108.png)
 
 #### 4.8.6 What the literature suggests
 
@@ -1010,6 +1215,13 @@ marginal-ray F/# (above, Conventions).
 
 #### 4.8.7 Next steps
 
+*10 Nov 2026: following the review of 9 Nov, the model-free measurements come before more analysis of the 6 Nov
+scans: the defocus rate on the SHS (P2, attempted on 10 Nov, not measured because the DM did not act, log 20261110 §3), the stage scale against the
+interferometer (P8, first check 10 Nov, 3.4), a two-hole (Hartmann) mask at the pupil stop (P3, needs a drilled
+plate). The SHS pupil scripts need one shared function for the lenslet pitch (3.1). Any repeated cone scan takes SHS
+pupil frames immediately before and after it, with the same source state and DM flat (4.8.2). The items below stay,
+after these.*
+
 - **Offline first (WRITING, stored scans; A-35):** implement the forward-model fit of the whole image stack with the
   measured pupil profile, hole and rim of each source; test it on the simulated scans of known F/# (at least two true
   F/#, e.g. 16.89 and 17.6, which also tests whether the biases depend on F: A-36), then apply it to the two 6 Nov scans
@@ -1038,11 +1250,15 @@ marginal-ray F/# (above, Conventions).
 
 ## 5. Bench vs model
 
+*10 Nov 2026: the SHS row (19.3 mm) is corrected for the lenslet size in pixels (3.1), +7.4 % -> +6.3 %; the last
+bullet ("the SHS measures an even slower beam") is superseded: with the corrected pitch the SHS agrees with the cone
+scan within 0.6 %. The 5-7 % range of the gap is unchanged.*
+
 For the same stop the bench is consistently slower than OpticStudio:
 
 | stop | bench (best) | model | gap | source |
 |---|---:|---:|---:|---|
-| 19.3 mm, sphere 660 mm | 14.42 (SHS) | 13.43 | +7.4 % | log 20261024 §1 |
+| 19.3 mm, sphere 660 mm | ~~14.42~~ 14.27 (SHS; 10 Nov, pitch corrected) | 13.43 | ~~+7.4 %~~ +6.3 % | log 20261024 §1; 3.1 |
 | 23 mm ring | 15.82 (Fresnel) | 14.78 | **+7.0 %** | log 20261027 §11.3 |
 | 22.5 mm membrane | 15.86 (Fresnel) | 15.11 | **+5.0 %** | log 20261028 §11.3 |
 
@@ -1069,9 +1285,13 @@ What was checked:
   with the membrane. If so, ~4 % is unexplained in both configurations, and the "beam size" term already counted in the
   2.7 % above must not be counted twice. To be closed by measuring the ring with the caliper.
 - The SHS is independent of the camera scale and of the stage (collimator focal length and lenslet pitch), and it
-  measures an even slower beam: the gap is unlikely to come from the cone-scan method alone. The AC254-050-B focal
+  ~~measures an even slower beam~~: the gap is unlikely to come from the cone-scan method alone. ~~The AC254-050-B focal
   length tolerance (~±1 %, and the -B coating is optimised for the NIR, not 633 nm) covers most of the 1.5 % between
-  the sharpest SHS value and the cone.
+  the sharpest SHS value and the cone.~~ *(Superseded 10 Nov 2026.)* **10 Nov:** with the corrected lenslet pitch
+  (3.1) the SHS **agrees with the cone scan**: 15.89 against 15.82 with the 23 mm ring (+0.5 %), 17.27 (50 % edge) and
+  17.13 (rim fit) against 17.17 with the current mask and the lamp (+0.6 % / −0.2 %). Two instruments that share no
+  scale give the same F/# within the ±1 % tolerance of the collimator focal length; so the 5-7 % gap to OpticStudio is
+  not an artefact of the cone-scan scale.
 
 For the DM mask the gap does not matter: the mask is sized from the bench measurement, not from the model (section 6).
 
@@ -1161,12 +1381,18 @@ sqrt(V (H - L) cos 15°)):
   the measured pupil profile of the source (7).
 - **Update 8 Nov (4.8):** all estimators of the two scans, corrected to the marginal-ray F/# by simulation, give
   **F/17.2 ± 0.35 (±2 %)**; both cases above (16.89 and 17.38) lie inside this band. **The recommendation stands: no new
-  cut** before the offline forward-model fit (A-35) and repeated scans after cleaning (A-37).
+  cut** before the offline forward-model fit (A-35) and repeated scans after cleaning (A-37). *(10 Nov: the F/17.2 ±
+  0.35 is withdrawn, 4.8.5.)*
+- **Update 10 Nov (4.8.5, review of 9 Nov):** the lamp estimates that locate the rim directly give F/17.04-17.17
+  (cone scan and SHS rim fit, which share no scale); 16.89 lies 0.9-1.7 % below, 17.38 (membrane calibration)
+  1.3-2.1 % above, with the stage and collimator scales not yet verified to 1 %. The data lean towards the design-mask
+  calibration but do not exclude the membrane one. **The recommendation stands: no new cut**; the model-free defocus-rate
+  measurement (attempted 10 Nov, not measured because the DM did not act, log 20261110 §3) and a two-hole mask come first.
 
 ### 6.4 Mounting and SHS check
 
 The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §12-14):
-- SHS pupil round (1.007), SHS F/17.58 (4.6).
+- SHS pupil round (1.007), SHS F/~~17.58~~ 17.40 (4.6; 10 Nov, lenslet pitch corrected).
 - Centring with the shadow of the hole of the 45° holed mirror (assumed to mark the beam axis; not verified): after a
   DM move by the user, hole - pupil = +3.1 % / -0.7 % of the pupil (SHS x / y), ~0.63 / -0.14 mm in the beam (own
   scaling). The plane-of-reflection axis is within the 1 % tolerance; the vertical axis is ~0.6 mm off.
@@ -1187,9 +1413,12 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   saturation and smear ruled out; most likely the fit trading blur against radius on images with rings (4.8.3). Next:
   the forward-model fit of the whole stack offline (A-35), its test at two true F/# (A-36), dust cleaning and repeated
   scans (A-37).*
-- **Best value of the current mask** (new, 8 Nov, 4.8.5): F/17.2 ± 0.35 (±2 %, a systematic band); the MORFEO
+- **Best value of the current mask** (new, 8 Nov, 4.8.5): ~~F/17.2 ± 0.35 (±2 %, a systematic band)~~ *(withdrawn
+  10 Nov: not an independent combination; replaced by the lamp table of 4.8.5, direct methods 17.04-17.17)*; the MORFEO
   tolerance is reported as ±1 % (secondary source). Open: scan-to-scan repeatability, the window instability, the
-  dependence of the simulated biases on the true F/#, the rim on the GC1350 assumed equal to the SHS one.
+  dependence of the simulated biases on the true F/#, the rim on the GC1350 assumed equal to the SHS one. *10 Nov: also
+  open: the stage scale (catalogue 0.6 %, first check 0.3-0.8 % short, 3.4), the SHS collimator focal length (±1 %),
+  a measurement on a beam of known F/# (A-7); the defocus-rate measurement (attempted 10 Nov, DM not acting, log 20261110 §3; still to do).*
 - **Field lens** (105 mm after the holed fold; register A-13): output focus ~66 mm farther (904.3 -> 970.0 mm at
   632.8 nm, beyond the 50 mm stage travel, the SHS / GC mount moves); model F/17.71, ~F/18.0 if the bench stays 1.7 %
   slow (own scaling). Plan of what to re-measure: log 20261106 §17 (SHS state, DM -> SHS rotation, pupil quality, SHS
@@ -1217,7 +1446,9 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   spread between spectra); LED and halogen spectra not measured. *(8 Nov: window and rim dependence tested on the
   current mask, 4.8.3-4.8.4.)*
 - SHS collimator (AC254-050-B) focal length and conjugation: the SHS scale (±2 %) and its calibration against the
-  cone scan for the new mask.
+  cone scan for the new mask. *(10 Nov: after the lenslet-pitch correction the SHS and the cone scan agree within
+  0.6 %, 3.1, 4.7; the focal length itself is still nominal. One shared function for the lenslet pitch in the SHS pupil
+  scripts, with a test, is needed.)*
 - Ring diameter and mask standoff/plate measured with the caliper (the per-axis calibration depends on t + d).
 - Apodization of the pupil (edge at 45-55 % of the centre with the HeNe fiber) vs the uniform ELT pupil. *(6 Nov:
   measured per source on the SHS: 0.59 lamp, 0.37 laser diode, 0.30 HeNe, 4.7; it depends on the source and fibre.)*
@@ -1253,6 +1484,12 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   `fresnel_fit_dark.py` -> `fresnel_fit_*_dark*.json/.png`; `shs_rim.py` -> `.json` / `.png`; `cone_sim_rim.py` ->
   `cone_sim_rim_*.json`, `cone_sim_rim_run.txt`; `rim_sensitivity.py` -> `.out` / `.json` / `.png`); illustration of
   3.9: `data/20261108/fnum_report/edge_definitions.py` -> `edge_definitions.png` / `.json` (8 Nov, writing session)
+- `logs/20261110_session.md` §2 (first stage-scale check against the interferometer), §3 (defocus rate on the SHS,
+  review P2), §4 (lenslet pitch and SHS F/# recomputed); scripts and outputs: `data/20261110/p1_pitch/pitch_check.py`
+  -> `pitch_check.out`, `shs_fnumber_recompute.py` -> `shs_fnumber_recompute.out` / `.json`;
+  `data/20261110/stage_cal/steps_analysis.py` -> `steps_analysis.out` / `.png`
+- `review/review_20261109_output_fnumber.md` (independent review of 9 Nov; findings R-20261109-01 to -11, proposals
+  P1-P8), with the reviewer's checks in `review/checks/check_20261109_*`
 - `reports/archive/20261027_LAS_Fnumber_summary_IT.pdf` (Italian summary of 26-27 Oct; its F/16.2, ~9 % gap and
   22.0 / 22.4 x 21.7 mm stop are superseded by this report)
 - Scripts: `data/20261026/shs_fnumber_raw.py`, `data/20261027/fn_scan.py`, `fn_scan_fit.py`, `data/20261027/fresnel/fresnel_fit.py`,

@@ -1,0 +1,6 @@
+predicted outline (mask 20.2 x 22.8, L 1.93): harmonics of r/mean - 1: n=1: 0.00 %, n=2: 0.65 %, n=3: 0.00 %, n=4: 0.70 %, n=6: 0.28 %; after removing n = 1, 2: rms 0.56 %, min -0.67 %, max +1.67 %
+GC1350 lamp x = 40.00 mm (R50 197 px): harmonics n=1: 2.96 %, n=2: 2.52 %, n=3: 0.77 %, n=4: 0.83 %, n=6: 0.23 %; after removing n = 1, 2: rms 1.29 %, min -1.97 % at 75 deg, max +5.49 %
+GC1350 lamp x = 45.00 mm (R50 228 px): harmonics n=1: 3.09 %, n=2: 2.23 %, n=3: 0.62 %, n=4: 0.66 %, n=6: 0.26 %; after removing n = 1, 2: rms 1.14 %, min -2.14 % at 125 deg, max +5.20 %
+GC1350 lamp x = 49.95 mm (R50 259 px): harmonics n=1: 3.20 %, n=2: 1.89 %, n=3: 0.48 %, n=4: 0.72 %, n=6: 0.16 %; after removing n = 1, 2: rms 1.10 %, min -2.16 % at 125 deg, max +5.05 %
+SHS lamp (mean frame, smoothed over one lenslet; R 19.20 lenslets): harmonics n=1: 0.34 %, n=2: 0.20 %, n=3: 0.54 %, n=4: 0.55 %, n=6: 0.19 %; after removing n = 1, 2: rms 1.00 %, min -2.75 % at 235 deg, max +1.62 %
+SHS diode (mean frame, smoothed over one lenslet; R 18.10 lenslets): harmonics n=1: 2.39 %, n=2: 0.67 %, n=3: 0.88 %, n=4: 0.72 %, n=6: 0.68 %; after removing n = 1, 2: rms 2.12 %, min -9.92 % at 185 deg, max +3.39 %

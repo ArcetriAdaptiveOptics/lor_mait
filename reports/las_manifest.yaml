@@ -346,3 +346,22 @@ entries:
             "data/20261106/fnum/fresnel_fit_fn_scan_*", data/20261106/fnum/fresnel_fit.py, data/20261106/fnum/fn_scan.py,
             data/20261106/fnum/fn_scan_fit.py, data/20261106/pupil/raw_130109/, data/20261106/pupil/raw_165418/,
             "data/20261106/pupil/pupil_quality_*", data/20261027/fresnel/]
+  # ------------------------------------------------------------------ 10 Nov 2026 (review P1, P8, P2 attempt)
+  - claim: C-04, C-10, C-51, C-61, C-62
+    report: output_fnumber §1, §3.4, §4; claims C-04, C-62
+    why: >-
+      10 Nov 2026 (log 20261110 §2-4, review R-20261109-01/06, P1/P8). p1_pitch/: pitch_check.py measures the SHS lenslet
+      pitch by Fourier analysis of the raw frames data/20261106/pupil/raw_130109/ (and today's
+      data/20261110/20261110_190914_shs_p2rim/); shs_fnumber_recompute.py recomputes the 6 Nov SHS F-numbers from
+      data/20261106/pupil/pupil_quality_*.json and data/20261107/fnum_checks/shs_rim.json. stage_cal/: first stage-scale
+      check with the IDS3010 (stage_cal.py, steps_analysis.py reads stage_cal_steps_185034.out). p2_defocus/: the P2
+      attempt (DM not acting) and the analysis script ready for the run.
+    paths: [data/20261110/p1_pitch/, data/20261110/stage_cal/, data/20261110/p2_defocus/,
+            data/20261110/20261110_190914_shs_p2rim/, data/20261106/pupil/raw_130109/, data/20261106/pupil/raw_165418/,
+            "data/20261106/pupil/pupil_quality_*", data/20261107/fnum_checks/]
+  - claim: C-04, C-64
+    report: output_fnumber §3.1 (scripts with the old lenslet pitch, cited by R-20261109-01); summaries 20261109
+    why: >-
+      the 22 Oct SHS raw-frame script cited for the old pitch (width / 137), and the figure script of the week recap
+      of 9 Nov (reports/summaries/20261109.md)
+    paths: [data/20261022/shs_raw_frame.py, data/20261109/week_recap/]

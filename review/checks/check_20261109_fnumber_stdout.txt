@@ -1,0 +1,111 @@
+== A. SHS lenslet pitch on the camera
+frame 3008 x 3000 px; pitch assumed by pupil_quality.py / shs_fnumber_raw.py = width/137 = 21.956 px
+lenslet 75 um / pixel 3.45 um (lab/shs_golden/golden.yaml) = 21.739 px; sensor width = 138.37 lenslets
+  lamp (SLS201), raw_130109: fitted spot lattice pitch 21.728 px (assumed / fitted = 1.0105); rim radius 19.460 +- 0.004 lenslets -> F(rim, f = 50 mm) = 17.129
+  laser diode, raw_165418: fitted spot lattice pitch 21.735 px (assumed / fitted = 1.0102); rim radius 19.442 +- 0.002 lenslets -> F(rim, f = 50 mm) = 17.145
+== B. SHS 50 % edge values of the report rescaled to the fitted pitch (F_true = F_report x fitted / assumed)
+  6 Nov lamp               report  17.45 ->  17.27
+  6 Nov diode              report  17.53 ->  17.35
+  29 Oct 15:30             report  17.45 ->  17.27
+  28 Oct                   report  17.58 ->  17.40
+  26 Oct sharpest (ring)   report  16.06 ->  15.90
+  26 Oct morning (ring)    report  16.72 ->  16.55
+  22 Oct                   report  14.42 ->  14.27
+  26 Oct 19.3 mm           report  19.44 ->  19.24
+  SHS / Fresnel on 6 Nov (lamp): report 17.452/17.174 = 1.0162; with the fitted pitch 1.0056
+  26 Oct sharpest SHS / Fresnel (ring): report 16.06/15.82 = 1.0152; with the fitted pitch 1.0048
+== C. 50 % radius fitted with R50 = (x - x0)/(2F) - c sqrt(x - x0): F, x0 [mm], c [mm^0.5], rms [um]
+  lamp  bench              range 16-50: F 15.144 +- 0.108  x0 2.21 +- 0.29  c 53.83 +- 2.82 e-3  rms 0.81 um   (straight line: F 17.835)
+  lamp  bench              range 20-50: F 15.158 +- 0.179  x0 2.26 +- 0.53  c 53.41 +- 4.87 e-3  rms 0.84 um   (straight line: F 17.681)
+  lamp  bench              range 16-40: F 15.099 +- 0.220  x0 2.08 +- 0.54  c 55.06 +- 5.46 e-3  rms 0.79 um   (straight line: F 18.113)
+  lamp  simulated F/17.17  range 16-50: F 15.374 +- 0.091  x0 1.53 +- 0.25  c 52.57 +- 2.33 e-3  rms 0.65 um   (straight line: F 18.040)
+  lamp  simulated F/17.17  range 20-50: F 14.979 +- 0.092  x0 0.25 +- 0.31  c 63.79 +- 2.68 e-3  rms 0.43 um   (straight line: F 17.932)
+  lamp  simulated F/17.17  range 16-40: F 15.796 +- 0.182  x0 2.44 +- 0.39  c 43.22 +- 3.97 e-3  rms 0.65 um   (straight line: F 18.317)
+  diode bench              range 16-50: F 16.297 +- 0.228  x0 5.06 +- 0.42  c 23.61 +- 4.57 e-3  rms 1.96 um   (straight line: F 17.623)
+  diode bench              range 20-50: F 17.552 +- 0.244  x0 7.39 +- 0.36  c -0.75 +- 4.09 e-3  rms 1.31 um   (straight line: F 17.508)
+  diode bench              range 16-40: F 14.395 +- 0.288  x0 1.20 +- 0.83  c 66.03 +- 8.17 e-3  rms 1.01 um   (straight line: F 17.702)
+  diode simulated F/17.17  range 16-50: F 16.070 +- 0.162  x0 4.77 +- 0.32  c 28.80 +- 3.40 e-3  rms 1.38 um   (straight line: F 17.660)
+  diode simulated F/17.17  range 20-50: F 16.702 +- 0.187  x0 6.10 +- 0.33  c 15.35 +- 3.61 e-3  rms 1.10 um   (straight line: F 17.560)
+  diode simulated F/17.17  range 16-40: F 14.592 +- 0.145  x0 1.75 +- 0.39  c 61.81 +- 3.93 e-3  rms 0.52 um   (straight line: F 17.780)
+== D. own second moments and encircled-energy radii from the FITS frames (light - shutter dark)
+  lamp: second moment sigma = sqrt(<r^2>) [radial], F_sigma = 1/(2 d sigma/dx) (no factor k): integration limit (x R50), threshold
+     limit 1.2 thr 0.00: F_sigma all 25.863  16-35 25.988  36-50 25.780  (halves differ -0.80 %)  rms 0.76 um
+     limit 1.2 thr 0.02: F_sigma all 25.955  16-35 26.028  36-50 25.921  (halves differ -0.41 %)  rms 0.64 um
+     limit 1.4 thr 0.00: F_sigma all 25.809  16-35 25.907  36-50 25.742  (halves differ -0.64 %)  rms 0.70 um
+     limit 1.4 thr 0.02: F_sigma all 26.017  16-35 26.116  36-50 25.937  (halves differ -0.69 %)  rms 0.70 um
+     limit 1.7 thr 0.00: F_sigma all 25.717  16-35 25.809  36-50 25.659  (halves differ -0.58 %)  rms 0.69 um
+     limit 1.7 thr 0.02: F_sigma all 26.018  16-35 26.118  36-50 25.937  (halves differ -0.70 %)  rms 0.70 um
+     limit 2.2 thr 0.00: F_sigma all 25.582  16-35 25.609  36-50 25.677  (halves differ +0.27 %)  rms 0.69 um
+     limit 2.2 thr 0.02: F_sigma all 26.018  16-35 26.118  36-50 25.937  (halves differ -0.70 %)  rms 0.70 um
+  lamp: encircled-energy radii, total flux inside 1.3 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 35.404  16-35 35.618  36-50 35.283 (-0.94 %)  focus 5.75 mm  rms 0.93 um
+     p 0.5: F_p all 26.931  16-35 27.011  36-50 26.926 (-0.32 %)  focus 5.86 mm  rms 0.73 um
+     p 0.7: F_p all 21.931  16-35 21.787  36-50 22.051 (+1.21 %)  focus 6.46 mm  rms 1.11 um
+     p 0.8: F_p all 20.031  16-35 20.146  36-50 19.983 (-0.81 %)  focus 6.92 mm  rms 1.04 um
+     p 0.9: F_p all 18.717  16-35 18.940  36-50 18.522 (-2.21 %)  focus 6.88 mm  rms 1.86 um
+  lamp: encircled-energy radii, total flux inside 1.6 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 35.374  16-35 35.568  36-50 35.264 (-0.85 %)  focus 5.70 mm  rms 0.90 um
+     p 0.5: F_p all 26.906  16-35 26.980  36-50 26.924 (-0.21 %)  focus 5.82 mm  rms 0.72 um
+     p 0.7: F_p all 21.894  16-35 21.739  36-50 22.030 (+1.34 %)  focus 6.44 mm  rms 1.15 um
+     p 0.8: F_p all 20.005  16-35 20.122  36-50 19.950 (-0.85 %)  focus 6.89 mm  rms 1.05 um
+     p 0.9: F_p all 18.707  16-35 18.927  36-50 18.511 (-2.19 %)  focus 6.81 mm  rms 1.85 um
+  lamp: encircled-energy radii, total flux inside 2.0 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 35.343  16-35 35.531  36-50 35.261 (-0.76 %)  focus 5.69 mm  rms 0.90 um
+     p 0.5: F_p all 26.880  16-35 26.946  36-50 26.908 (-0.14 %)  focus 5.80 mm  rms 0.73 um
+     p 0.7: F_p all 21.865  16-35 21.705  36-50 22.022 (+1.46 %)  focus 6.43 mm  rms 1.19 um
+     p 0.8: F_p all 19.986  16-35 20.103  36-50 19.941 (-0.81 %)  focus 6.87 mm  rms 1.06 um
+     p 0.9: F_p all 18.694  16-35 18.911  36-50 18.509 (-2.12 %)  focus 6.77 mm  rms 1.82 um
+  diode: second moment sigma = sqrt(<r^2>) [radial], F_sigma = 1/(2 d sigma/dx) (no factor k): integration limit (x R50), threshold
+     limit 1.2 thr 0.00: F_sigma all 27.656  16-35 27.656  36-50 27.722  (halves differ +0.24 %)  rms 0.49 um
+     limit 1.2 thr 0.02: F_sigma all 27.860  16-35 27.837  36-50 27.916  (halves differ +0.29 %)  rms 0.47 um
+     limit 1.4 thr 0.00: F_sigma all 27.605  16-35 27.602  36-50 27.662  (halves differ +0.22 %)  rms 0.47 um
+     limit 1.4 thr 0.02: F_sigma all 27.910  16-35 27.935  36-50 27.918  (halves differ -0.06 %)  rms 0.48 um
+     limit 1.7 thr 0.00: F_sigma all 27.505  16-35 27.488  36-50 27.623  (halves differ +0.49 %)  rms 0.53 um
+     limit 1.7 thr 0.02: F_sigma all 27.910  16-35 27.937  36-50 27.918  (halves differ -0.07 %)  rms 0.48 um
+     limit 2.2 thr 0.00: F_sigma all 27.372  16-35 27.240  36-50 27.668  (halves differ +1.57 %)  rms 0.83 um
+     limit 2.2 thr 0.02: F_sigma all 27.910  16-35 27.937  36-50 27.917  (halves differ -0.07 %)  rms 0.48 um
+  diode: encircled-energy radii, total flux inside 1.3 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 40.850  16-35 40.850  36-50 40.813 (-0.09 %)  focus 5.74 mm  rms 0.70 um
+     p 0.5: F_p all 29.952  16-35 29.924  36-50 30.033 (+0.36 %)  focus 5.73 mm  rms 0.72 um
+     p 0.7: F_p all 23.687  16-35 23.682  36-50 23.753 (+0.30 %)  focus 5.89 mm  rms 0.61 um
+     p 0.8: F_p all 21.110  16-35 20.907  36-50 21.374 (+2.23 %)  focus 6.24 mm  rms 1.44 um
+     p 0.9: F_p all 19.028  16-35 19.158  36-50 18.924 (-1.22 %)  focus 6.58 mm  rms 1.19 um
+  diode: encircled-energy radii, total flux inside 1.6 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 40.810  16-35 40.801  36-50 40.774 (-0.07 %)  focus 5.71 mm  rms 0.70 um
+     p 0.5: F_p all 29.918  16-35 29.889  36-50 30.011 (+0.41 %)  focus 5.70 mm  rms 0.72 um
+     p 0.7: F_p all 23.652  16-35 23.651  36-50 23.728 (+0.33 %)  focus 5.86 mm  rms 0.64 um
+     p 0.8: F_p all 21.066  16-35 20.865  36-50 21.350 (+2.32 %)  focus 6.22 mm  rms 1.46 um
+     p 0.9: F_p all 19.015  16-35 19.152  36-50 18.902 (-1.31 %)  focus 6.52 mm  rms 1.24 um
+  diode: encircled-energy radii, total flux inside 2.0 x R50: F_p = 1/(2 d r_p/dx)
+     p 0.3: F_p all 40.785  16-35 40.765  36-50 40.784 (+0.05 %)  focus 5.69 mm  rms 0.69 um
+     p 0.5: F_p all 29.896  16-35 29.851  36-50 30.025 (+0.58 %)  focus 5.67 mm  rms 0.73 um
+     p 0.7: F_p all 23.626  16-35 23.611  36-50 23.732 (+0.51 %)  focus 5.84 mm  rms 0.67 um
+     p 0.8: F_p all 21.036  16-35 20.823  36-50 21.360 (+2.58 %)  focus 6.20 mm  rms 1.59 um
+     p 0.9: F_p all 19.005  16-35 19.136  36-50 18.917 (-1.14 %)  focus 6.47 mm  rms 1.20 um
+== E. own Debye simulation (radial profiles, F_true 17.17, focus 6.2 mm): encircled-energy radii vs marginal ray
+  lamp  rim at 1.000 x SHS R50: sqrt(<t^2>) 0.6612; t_p (geometric) 0.4799 0.6363 0.7808 0.8523 0.9252 | F_p x t_p / F_true: 1.0021 1.0013 1.0016 0.9883 1.0150 
+  lamp  rim at 1.008 x SHS R50: sqrt(<t^2>) 0.6604; t_p (geometric) 0.4787 0.6352 0.7798 0.8516 0.9247 | F_p x t_p / F_true: 1.0021 1.0013 1.0018 0.9883 1.0148 
+  lamp  rim at 1.019 x SHS R50: sqrt(<t^2>) 0.6592; t_p (geometric) 0.4771 0.6335 0.7783 0.8505 0.9240 | F_p x t_p / F_true: 1.0021 1.0012 1.0021 0.9881 1.0145 
+  diode rim at 1.000 x SHS R50: sqrt(<t^2>) 0.6048; t_p (geometric) 0.4058 0.5545 0.7090 0.7925 0.8848 | F_p x t_p / F_true: 1.0013 1.0012 1.0028 1.0032 0.9961 
+  diode rim at 1.008 x SHS R50: sqrt(<t^2>) 0.6029; t_p (geometric) 0.4039 0.5522 0.7065 0.7901 0.8828 | F_p x t_p / F_true: 1.0012 1.0012 1.0024 1.0033 0.9953 
+  diode rim at 1.019 x SHS R50: sqrt(<t^2>) 0.6004; t_p (geometric) 0.4013 0.5490 0.7031 0.7867 0.8798 | F_p x t_p / F_true: 1.0010 1.0014 1.0018 1.0033 0.9942 
+   bench marginal-ray F/# from the encircled-energy radii: F = F_p x t_p (total flux inside 1.6 R50), per rim position
+  lamp  rim at 1.000 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.98 17.12 17.09 17.05 17.31 | from sigma (limit 1.4, no threshold): 17.07
+  lamp  rim at 1.008 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.93 17.09 17.07 17.04 17.30 | from sigma (limit 1.4, no threshold): 17.04
+  lamp  rim at 1.019 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.88 17.05 17.04 17.01 17.28 | from sigma (limit 1.4, no threshold): 17.01
+  diode rim at 1.000 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.56 16.59 16.77 16.69 16.82 | from sigma (limit 1.4, no threshold): 16.69
+  diode rim at 1.008 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.48 16.52 16.71 16.64 16.79 | from sigma (limit 1.4, no threshold): 16.64
+  diode rim at 1.019 x SHS R50: F from p = (0.3, 0.5, 0.7, 0.8, 0.9): 16.38 16.43 16.63 16.57 16.73 | from sigma (limit 1.4, no threshold): 16.57
+== F. aperture left by the double pass through the mask (two ellipses shifted by L along H, seen at 15 deg)
+  mask 20.2 x 22.8 (V x H), L 1.93: beam radius H 10.079, V 10.064 mm (ratio 1.0016); r(phi)/ellipse - 1: min -1.97 % at 59 deg, rms 0.68 %; area-equivalent radius 9.962 mm
+  mask 20.25 x 22.25 (V x H), L 1.93: beam radius H 9.814, V 10.087 mm (ratio 0.9729); r(phi)/ellipse - 1: min -2.02 % at 60 deg, rms 0.70 %; area-equivalent radius 9.839 mm
+== G. the 20 'corrected' values of rim_sensitivity.out (hard rim and s = 0.0075; 5 estimators x 2 sources)
+  mean 17.184, sd 0.184, range 16.80-17.57
+  the corrections are estimator / (simulated estimator / 17.17): with the bench ratio to Fresnel r_b and the simulated r_s,
+  corrected = F_Fresnel,bench x (r_b / r_s) / b_Fresnel; every value is the bench Fresnel F times a bench/simulation mismatch:
+     lamp 50 % edge          : r_b / r_s = 0.9847 -> 16.97
+     lamp moments median k   : r_b / r_s = 1.0154 -> 17.49
+     diode 50 % edge         : r_b / r_s = 0.9955 -> 17.14
+     diode moments median k  : r_b / r_s = 0.9972 -> 17.17
+  Fresnel F/# of the bench scans in the two halves of the scan (exposure_check.out): lamp 17.37 / 17.04, diode 17.63 / 16.30;
+  far half only (largest Fresnel numbers), corrected by b = 0.997: lamp 17.09, diode 16.35
