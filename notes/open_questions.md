@@ -27,3 +27,10 @@ Listed at session start by `.claude/hooks/session_start.py`.
 - If the assumption is wrong: c ≈ 2 needs another cause (SHS slope scale, DM gain change since 15 Oct).
 - Also needed: the Fizeau pixel scale (mm / px) or the verified DM actuator pitch (catalogue 2.5 mm assumed) for the
   geometric k.
+
+## Q-002 Was the SLS201 lamp injection changed between 9 and 11 Nov?
+- Opened: 2026-11-11 · Context: log 20261111 §1. Same wheel position (1, empty), SHS exposure for the same signal 240 ms on 11 Nov against 380 ms on 9 Nov (884 against 875 spots).
+- Why it matters: lamp references of 9 Nov (flux, pupil illumination) may not be comparable with today's.
+- Provisional assumption: the fibre / lamp coupling was touched (or the lamp warmed up differently); today's data use today's exposure and today's pupil radius only.
+- If the assumption is wrong: look for another cause of a x1.6 flux change (wheel position read-back, lamp setting) before comparing lamp data across days.
+- Answer (user, 2026-11-11 17:30): the lamp was not touched between 10 and 11 Nov. So the provisional assumption does not hold for that interval; the x1.6 flux change against 9 Nov is unexplained (not yet checked: 9 to 10 Nov, lamp warm-up, wheel read-back). Kept open; lamp data of different days are compared only through quantities that do not depend on the flux.

@@ -365,3 +365,18 @@ entries:
       the 22 Oct SHS raw-frame script cited for the old pitch (width / 137), and the figure script of the week recap
       of 9 Nov (reports/summaries/20261109.md)
     paths: [data/20261022/shs_raw_frame.py, data/20261109/week_recap/]
+  # ------------------------------------------------------------------ 11 Nov 2026 (P2 defocus rate, cone repeats, tilt test)
+  - claim: C-67, C-68, C-58
+    report: output_fnumber §4.9; dm_calibration §7.3.9; claims C-67, C-68, C-58
+    why: >-
+      11 Nov 2026 (log 20261111 §1-6). p2_defocus/: the three defocus-rate runs (p2_run*.py -> run_*/), p2_analysis_v2.py,
+      p2_v2_estimators.py, dm_spher.py and their outputs. fnum/: seven lamp cone scans (fn_scan.py -> fn_scan_rep*/),
+      fn_scan_fit.py, fresnel_fit_dark.py, cone_rep_summary.py, rim_cone.py (reads the SHS frames *_shs_conerim_a..g and
+      data/20261107/fnum_checks/shs_rim.py). a33_tilt/: tilt_test.py, the per-run results (json / png / txt),
+      tilt_summary.py and the raw frames of the two +-480 nm runs (the +-120 nm raw frames stay in the lab data).
+      stage_cal/: interferometer contrast along the travel.
+    paths: [data/20261111/p2_defocus/, data/20261111/fnum/, data/20261111/stage_cal/,
+            "data/20261111/a33_tilt/*.py", "data/20261111/a33_tilt/*.json", "data/20261111/a33_tilt/*.png",
+            "data/20261111/a33_tilt/*.out", "data/20261111/a33_tilt/*.txt",
+            data/20261111/a33_tilt/run_184448/, data/20261111/a33_tilt/run_194654/,
+            "data/20261111/20261111_*_shs_conerim_*/", data/20261111/20261111_120803_shs_p2rim/]

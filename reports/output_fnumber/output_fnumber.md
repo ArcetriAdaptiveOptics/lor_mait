@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 10 Nov 2026 · sources: session logs 21 Oct – 10 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 11 Nov 2026 · sources: session logs 21 Oct – 11 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*11 Nov 2026 (log 20261111 §2-5): new section 4.9. (1) The model-free measurement asked by the review (focus shift per nm of defocus commanded with the DM) gives **F = 17.0 ± 0.1**; it excludes neither 16.89 nor 17.2. (2) The lamp cone scan, repeated seven times, repeats to 0.04 % in one mirror state, but its F/# changes by 0.6 % between the two DM flats (17.09 and 16.99) for a reason not understood. (3) **The 17.17 of the 6 Nov lamp scan is not reproduced**: that scan started 1.5 min after a DM command (a scan started 1 min after a command is biased by 0.7 % today) and should no longer be quoted as the cone-scan value (C-65 history, C-67, C-68).*
 
 *10 Nov 2026 (corrections in the open after the independent review `review/review_20261109_output_fnumber.md`,
 findings R-20261109-01 to -04, -06, -11, proposal P1; numbers recomputed by our own sessions, log 20261110 §4, scripts
@@ -90,6 +92,7 @@ Current best value for each configuration (all at the output focus, no field len
 | same, DM on the Fizeau flat (10 Nov: row added, R-20261109-11) | 6 Nov (recomputed 10 Nov) | SHS pupil: **rim fit** (marginal ray) / 50 % edge, lenslet pitch measured (3.1, 4.7) | **17.13** / 17.27 (lamp); **17.14** / 17.35 (laser diode); SHS scale: collimator 50 mm nominal, ±1 % | as above | as above |
 | ~~**same, both 6 Nov scans, all estimators**~~ *(superseded 10 Nov 2026, see next row)* | ~~7-8 Nov (stored data)~~ | ~~5 estimators x 2 sources, each corrected to the marginal-ray F/# by simulation (4.8)~~ | ~~**17.2 ± 0.35** (band 16.8-17.6)~~ | ~~16.89 (target)~~ | ~~+1.8 %, inside the band~~ |
 | **same, lamp only, every estimate with its own scale (10 Nov)** | 6 Nov lamp data (+ HeNe 30 Oct) | table of 4.8.5: Fresnel fit (whole scan, far half), SHS rim fit, simulation-corrected estimators, depth of focus | **17.04-17.17** from the methods that locate the rim directly (17.37 on the near half of the scan); 16.98-17.57 after simulated corrections; 16.7-17.2 depth of focus (HeNe) | 16.89 (target) | +0.9 % to +1.7 % for the direct methods; not a single best value |
+| **same, DM on the SHS flat / Fizeau flat (11 Nov)** | 11 Nov | defocus rate with the DM and the SHS (model-free, 4.9.1-4.9.2); seven lamp cone scans + Fresnel fit (4.9.3) | **17.0 ± 0.1** (defocus rate); **17.09 / 16.99** (cone scan, SHS flat / Fizeau flat; repeatability 0.007); the 17.17 of 6 Nov not reproduced | as above | +0.6 to +1.2 %, uncertainty of the same size |
 
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
@@ -1215,6 +1218,8 @@ marginal-ray F/# (above, Conventions).
 
 #### 4.8.7 Next steps
 
+*11 Nov 2026: the defocus rate (P2) and the repeated lamp cone scans (A-37, lamp only) are done: section 4.9. Still to do: stage scale (A-39), a mask with five calibrated pins on the DM (A-40, replaces the two-hole mask P3), the diode scans after cleaning.*
+
 *10 Nov 2026: following the review of 9 Nov, the model-free measurements come before more analysis of the 6 Nov
 scans: the defocus rate on the SHS (P2, attempted on 10 Nov, not measured because the DM did not act, log 20261110 §3), the stage scale against the
 interferometer (P8, first check 10 Nov, 3.4), a two-hole (Hartmann) mask at the pupil stop (P3, needs a drilled
@@ -1247,6 +1252,108 @@ after these.*
   exposure exclusion is convincing but the blur / radius mechanism is inferred; the rim on the GC1350 is assumed equal to
   the SHS one. Its cheapest proposed checks are A-36 and the windows of the fixed / proportional-blur fits (partly
   available, 4.8.3).
+
+### 4.9 Current mask: F/# from the defocus rate (model-free) and repeatability of the cone scan (11 Nov)
+
+**The output F/# is 17.0 ± 0.1 from the defocus rate and 17.0-17.1 from repeated cone scans: two independent
+methods agree, and neither can yet tell the model value 16.89 from 17.2.** (log 20261111 §2-5; claims C-67, C-68.)
+
+#### 4.9.1 Defocus rate: method
+
+*Question.* The cone scan needs a definition of the beam edge (3.9). Is there a measurement of the F/# that does
+not? *Idea* (review proposal P2, plan `reports/plans/20261110_p2_defocus_rate.md`): when the DM adds a known amount
+of defocus to the wavefront, the focus moves along the beam by an amount that depends only on the F/#.
+
+*Derivation.* A defocus with Noll coefficient a4 (RMS over the full pupil, in nm of wavefront) is the wavefront
+W(ρ) = a4 √3 (2ρ² − 1), ρ the radius in the pupil in units of the pupil radius. Its ρ² term is 2√3 a4 ρ². A shift
+dz of the focus along the axis of a beam of F-number F is the wavefront dz ρ² / (8 F²). Equating the two:
+dz = 16 √3 F² a4, hence **F = sqrt(dz / (16 √3 a4))**. For F/16.89 the focus moves 7.91 µm per nm of a4 (126.5 nm of
+a4 per mm), for F/17.2 8.20 µm per nm (122.0 nm per mm).
+
+*Steps* (lamp SLS201, DM on the SHS flat of 6 Nov):
+1. the DM adds a focus command in 16 states (steps between −600 and +600 nm, in mixed order, with four returns to
+   zero to see drifts);
+2. in each state the SHS reads the defocus actually produced (17 readings spread over the camera scan; a4 is taken
+   from the curvature the SHS measures and the pupil radius measured on its raw frame, so it refers to the full pupil);
+3. in each state the GC1350 camera is scanned through the focus on the stage (the scan is centred on the focus
+   predicted from the SHS reading) and the position of best focus is extracted from the curve of the spot size
+   against position (one parabola through the whole curve: the estimator fixed before the run);
+4. a straight line through "best focus against a4" (16 points) gives the slope dz / a4, and F from the formula.
+
+Success criteria written before the run: slope known to 0.9 % or better; every best focus within 0.45 mm of the
+middle of its scan; a candidate F/# is excluded if it is more than 2 combined standard errors away.
+
+#### 4.9.2 Defocus rate: result
+
+Three runs were needed (log 20261111 §2-4). Run 1: too noisy (17.25 ± 0.12; scans too coarse). Run 2: not valid (the
+focus fell near the end of several scans). Run 3 (15:21-16:03), with centred scans, meets the criteria:
+
+| quantity | value |
+|---|---|
+| best focus minus the middle of the scan, 16 states | −0.30 to +0.26 mm |
+| slope (spot size, whole curve) | −8.037 ± 0.035 µm per nm (0.44 %, standard error of the fit) |
+| scatter of the 16 points about the line | 34 µm RMS |
+| **F, pre-fixed estimator** | **17.03 ± 0.04** (statistical) |
+| F, pre-fixed cross-check (image sharpness near its peak) | 17.09 ± 0.04 |
+| F, ten different estimators of the best focus on the same data | 16.96 to 17.13 (Figure 4.9b) |
+
+The spread between estimators (±0.085) is larger than the statistical error of each, so it is taken as the method
+uncertainty: sqrt(0.037² + 0.085²) = 0.09, rounded to **F = 17.0 ± 0.1**. One reason for the spread was found and
+measured: the DM focus command also produces a secondary spherical aberration (Noll 22) of 0.53 ± 0.05 % of the
+defocus (primary spherical: 0.02 ± 0.15 %, none), which moves the focus of smallest spot and the focus of sharpest
+image by different amounts (own estimate: 0.4 % in F; correction not applied because it was found after seeing the
+data). By the rule of the plan, F/16.89 is 1.5 combined errors below and F/17.2 is 1.8 above: **neither is excluded**.
+
+Not included in the ±0.1 (they are common to the cone scan too, or untested): the scale of the stage travel (the
+10 Nov check suggests 0.3-0.8 % short, which would lower F by 0.15-0.4 %; C-66); the wavefront scale of the SHS
+(lenslet pitch and focal length; F goes as its inverse square root); the pupil radius on the SHS (F goes as 1/R).
+
+![Figure 4.9a. Defocus-rate measurement, run 3 (11 Nov, 16 DM focus states, lamp). (a) Three of the 16 camera scans of the spot size with their parabolas; the minimum is the best focus. (b) Best focus against the defocus measured by the SHS, with the fitted line: its slope gives the F/#. (c) Distance of each point from the line (34 µm RMS); dashed lines = where the points would lie for F/16.89 (green) and F/17.2 (purple): the points follow neither. (d) Drift of the defocus during each scan (up to 40 nm in 100 s), one line per state.](fig/p2_defocus_run3_20261111.png)
+
+![Figure 4.9b. (a) F/# from the same defocus-rate data with ten ways of extracting the best focus from each camera scan (rows), for run 2 (grey squares, not valid) and run 3 (blue dots); bars = statistical error from the scatter of the 16 DM states; dashed lines = model value 16.89 (green) and 17.2 (purple). In run 3 the estimators span 16.96-17.13. (b) Signal contrast of the laser interferometer along the stage travel on 11 Nov: usable only at the far end, so the stage scale could not be measured.](fig/p2_estimators_20261111.png)
+
+#### 4.9.3 Repeated cone scans: repeatability, and dependence on the mirror shape
+
+*Question* (action A-37): how well does the cone scan with the Fresnel fit (3.4) repeat, and is the difference
+between days real? Seven scans with the lamp, same settings as on 6 Nov (stage 12-50 mm in 1 mm steps), in two
+mirror states: the "SHS flat" (the DM shape that makes the SHS read flat, saved 6 Nov) and the "Fizeau flat" (the
+shape that is flat on the Fizeau interferometer, held on 6 Nov). "Geometric F" is the F/# of the Fresnel fit; "edge
+F" is the straight line through the diameter at 50 % of the plateau (about 5 % high, 3.9).
+
+| scan | mirror state, time since the DM command | geometric F ± fit error | edge F |
+|---|---|---|---|
+| 6 Nov | Fizeau flat, 1.5 min; lamp not through the wheel | 17.173 ± 0.025 | 17.835 |
+| 1 | SHS flat, 1 min | 16.974 ± 0.016 | 17.842 |
+| 2-5 | SHS flat, 9 to 38 min | 17.082, 17.095, 17.099, 17.091 (each ± 0.017) | 17.949-17.981 |
+| 6, 7 | Fizeau flat, 15 min each | 16.978 ± 0.029, 17.011 ± 0.024 | 17.904, 17.937 |
+
+What the data show (Figure 4.9c):
+- **Repeatability in one state: 0.04 %.** Scans 2-5: mean 17.092, standard deviation 0.007 (N 4, 40 min, one lamp,
+  one stage homing). This is repeatability, not accuracy.
+- **A scan started right after a DM command is biased.** Scan 1 is 0.7 % low: the SHS read +42 nm of defocus at its
+  start and −4 nm 25 min later; the focus moved during the scan. Rule adopted: no cone scan earlier than 15 min
+  after a DM command.
+- **The fitted F depends on the mirror shape by 0.6 %.** Settled Fizeau flat: 16.98 and 17.01 (they agree within
+  the fit errors), against 17.09 with the SHS flat. The SHS sees the same defocus (within 10 nm) and the same pupil
+  radius (within 0.05 %) in both states, so this is not a real 0.6 % change of the beam; it is not understood
+  (candidate, not tested: the 40-50 nm of astigmatism of the Fizeau flat moves the 50 % edge).
+- **The 17.17 of 6 Nov is not reproduced** by either settled Fizeau-flat scan. That scan started 1.5 min after a DM
+  command and its lamp path was different; its curve shows the same signature as scan 1. It should not be used as
+  the value of the cone scan (history on C-65).
+
+Result: **geometric F = 17.09 (SHS flat) and 16.99 (Fizeau flat); as an absolute value 17.05 ± 0.1**, where ±0.1
+covers the two mirror states and not the common scale errors (stage, pixel, Fresnel model).
+
+![Figure 4.9c. Seven lamp cone scans of 11 Nov and the scan of 6 Nov. (a) Cone diameter (50 % edge) at each camera position minus the mean of scans 2-5. Scans 2-5 (blue, green, orange, purple; SHS flat) stay within ±5 µm. Scan 1 (red, started 1 min after the DM command) starts 15 µm low and converges: the focus moved during the scan. Scans 6 and 7 (brown, olive; Fizeau flat held 15 min) lie together 17-22 µm low. The 6 Nov scan (black) lies a further 5-10 µm lower up to 35 mm and joins them from 40 mm. (b) Edge F; bars = fit error; (F) = Fizeau flat. (c) Geometric F from the Fresnel fit; bars = fit error; grey band = mean ± standard deviation of scans 2-5.](fig/cone_rep_20261111.png)
+
+#### 4.9.4 What it means
+
+Two methods with different weaknesses (the defocus rate needs no edge definition; the cone scan needs no SHS
+scale) give 17.0 ± 0.1 and 17.05 ± 0.1. Both depend on the stage scale, which could not be checked (interferometer
+signal too weak, A-39). The bench is 0.6-1 % slower than the model value 16.89, with an uncertainty of the same
+size. Next: a mask with five calibrated pins on the DM (A-40) to give known lengths in the pupil, the interferometer
+realigned (A-39), then the field lens (A-13). Independent quick reviews of the log sections: "plausible, to be
+verified"; their corrections are in the text above.
 
 ## 5. Bench vs model
 
@@ -1403,6 +1510,7 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 
 ## 7. Open points
 
+- *11 Nov (4.9):* **why the cone-scan F/# differs by 0.6 % between the two DM flats** while the SHS reads the same defocus and pupil radius; **stage scale** (A-39: the interferometer needs realignment by hand); **absolute pupil scale** with a mask of five calibrated pins on the DM (A-40); rule: no cone scan earlier than 15 min after a DM command.
 - **Cone scan + Fresnel fit with the new mask in the final configuration** (new DM mount done; after the holed flat is
   re-mounted stress-free and the DM flat is final): is it F/16.89? SHS says 16.6-17.3 (cone scale, own scaling), the
   depth of focus 16.7-17.2 (30 Oct). This decides whether the mask needs another cut. *(6 Nov: done without the field
@@ -1499,3 +1607,5 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
   `data/20261028/zemax/`, `data/20261029/zemax/`
 - Figures in `fig/`, copied from `data/20261022`-`data/20261108` (the 28 Oct cone-scan products are stored under
   `data/20261027/` next to the scan scripts)
+- `logs/20261111_session.md` §2-4 (defocus rate, three runs; spherical aberration of the DM focus command; interferometer contrast), §5 (seven lamp cone scans, SHS defocus and pupil radius before / after)
+- 11 Nov scripts and outputs: `data/20261111/p2_defocus/p2_run_v3.py` -> `run_152134/`; `p2_analysis_v2.py` -> `run_152134/p2_analysis_v2.out` / `.png`; `p2_v2_estimators.py` -> `run_152134/p2_v2_estimators.out`; `dm_spher.py` -> `dm_spher.out`; `p2_summary_plot.py` -> `p2_summary.png`; `data/20261111/fnum/fn_scan.py` -> `fn_scan_rep1_161517/` ... `fn_scan_rep7_201500/`; `fn_scan_fit.py`, `fresnel_fit_dark.py` -> `fresnel_fit_fn_scan_rep*_blurfree_darkpix.json`; `cone_rep_summary.py` -> `cone_rep_summary.out` / `.png`; `rim_cone.py` -> `rim_cone.out`; plan `reports/plans/20261110_p2_defocus_rate.md`

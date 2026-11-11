@@ -1,5 +1,7 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 7 Nov 2026 · sources: session logs 14 Oct – 7 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 11 Nov 2026 · sources: session logs 14 Oct – 11 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*11 Nov 2026 (log 20261111 §6): new section 7.3.9, the bench test of the sub-pupil with a commanded tilt. The SHS reads 1.67 (Noll 2) and 1.62 (Noll 3) per nm commanded, inside the range predicted on 7 Nov (1.56-1.70); the value without sub-pupil (1.9-2.0) is excluded. The test as designed in advance (120 nm) was inconclusive and the amplitude was raised to 480 nm after seeing it, so the claim stays partial (C-58); the test with a focus or spherical command is still to do.*
 
 *7 Nov 2026 (log 20261107 §1-5, analysis of stored data; the bench was off): **correction of the DM units** — the commands sent to the BAX699 (`bench/ZernikeCmd.fits`, the KL basis, the IMCube) are in metres of mirror **surface**, not of wavefront (user, 7 Nov); the glossary (2.5) said "per m of wavefront" while 3.2 said "surface": both now say surface, and every "nm commanded" in this report is nm of mirror surface on the full Fizeau pupil (register C-59). **Section 7.3 rewritten**: the response ratio per radial order (~1.34 for defocus and astigmatism, ~1.1 for coma and trefoil) is explained by the SHS fitting its Zernikes on a disk about 0.82-0.85 times the size of the pupil the DM commands are defined on, and the common factor ~2 by the reflection (surface -> wavefront) (C-58, C-59; residuals C-60); the 6 Nov statement "why it is not 1, and not the same for all orders, is open" is superseded. New glossary 2.6; figures renumbered (new Figures 7.1-7.7 in 7.3; the former 7.1-7.4 are now 7.8-7.11). Summary (1), 3.2, 3.3 and open points (8) updated. The IMCube is not in `bench/` as 3.2 implied: it is in the user's Downloads folder (3.2).* *8 Nov 2026: IMCube copied into `bench/IM_20261015_134515/` (log 20261108 §3).*
 
@@ -744,10 +746,53 @@ user statement, 7.3.5). The pupil scale itself is well supported.
 1. stored data: the 29 Oct KL interaction matrix through the same model must reproduce the per-mode KL responses
    (1.6-1.8 per µm): **done** (7.3.6), passed for the pupil scale, with the 3 % gain gap;
 2. bench (A-33): `ZernikeCmd` tilt rows 1-2, + − + − + at 120 nm, SHS tilt read by the own slope fit: ratio
-   −c k ≈ **−1.59 / −1.65** (SHS x / y);
+   −c k ≈ **−1.59 / −1.65** (SHS x / y); **done 11 Nov (7.3.9): magnitudes 1.62 / 1.67, inside the predicted range at 480 nm; inconclusive at 120 nm; relative sign of the two axes not matched**;
 3. bench (A-33): a spherical command built from the IMCube on the Fizeau pupil: SHS Z11 ≈ −0.91 and Z4 ≈ +1.68 per unit;
 4. software + one run (A-34): Zernike commands rebuilt on the SHS sub-pupil: R_n ≈ c for n = 2 and 3, coma x = coma y
    within the anisotropy, coma -> tilt |ratio| < 0.1.
+
+#### 7.3.9 Bench test with a commanded tilt (11 Nov)
+
+**A commanded tilt is read by the SHS as 1.67 (Noll 2) and 1.62 (Noll 3) times the command: inside the range
+predicted on 7 Nov (1.56-1.70) and well below the 1.9-2.0 expected without a sub-pupil. The test as first designed
+was inconclusive; the claim stays "partial".** (log 20261111 §6; deciding test 2 of 7.3.8; register C-58, A-33.)
+
+*Method.* The DM holds the SHS flat plus a tilt of amplitude +A, −A, +A, ... (first the `ZernikeCmd` row of Noll 2,
+then Noll 3; command basis rotated by −3°, 7.2). Each inner state minus the mean of its two neighbours gives one
+"(+) minus (−)" difference, in which offsets and linear drifts cancel. The same states are read in two ways: our own
+analysis of the raw SHS frames (mean displacement of the about 935 spots inside the 1.300 mm fit radius, converted
+with the lenslet focal length 1.7018 mm) and the tilt reported by SHSWorks. The response is the tilt read (Noll RMS
+on the 1.300 mm disk) per nm commanded. Criterion written before the first run: response inside 1.56-1.70 and the
+differences of a run agreeing within 3 %.
+
+| run | amplitude A, wait after each command, differences | Noll 2 (read on SHS y): own / SHSWorks | Noll 3 (read on SHS x): own / SHSWorks |
+|---|---|---|---|
+| 1 | 120 nm, 10 s, 3 | 1.668 / 1.576 | 1.610 / 1.659 |
+| 2 | 120 nm, 60 s, 3 | 1.744 / 1.680 | 1.558 / 1.649 |
+| 3 | 480 nm, 20 s, 7 | 1.658 / 1.680 | 1.613 / 1.631 |
+| 4 | 480 nm, 20 s, 7 | 1.666 / 1.678 | 1.616 / 1.629 |
+| predicted | | 1.65 | 1.59 |
+
+(Each value is the mean of the differences of the run; they share states, so no standard error is quoted.)
+
+- **Runs 1-2 (the design fixed in advance) are inconclusive.** With 120 nm the spots move 1.0 µm (0.3 pixel); the
+  values change by up to 6.6 % from run to run, the 3 % criterion fails and one mean (1.744) is outside the range.
+- **Runs 3-4**, with the amplitude raised to 480 nm *after seeing runs 1-2*: all means inside the range, the two
+  runs agree to 0.5 % or better, the differences inside a run span 1-2 % (one exception: own analysis, Noll 3, run 4:
+  4.8 %). The two analyses differ by about 1 % (not explained).
+- Ratio of the two axes: 1.030 in both analyses (predicted 1.038).
+- **Result: 1.67 ± 0.01 and 1.62 ± 0.01** (± = half the gap between the two analyses; common SHS scale constants not
+  included). The value without sub-pupil (1.9-2.0) is 13 % above them, and 9 % above the highest 120 nm mean.
+
+Limits: (i) a tilt tests only the product "gain c × pupil ratio k": a calibration 15-18 % weaker with no sub-pupil
+would read the same; the k^n law needs a focus or spherical command (deciding test 3, not done); (ii) the
+prediction has the same sign on both axes, the own analysis gives opposite signs (−1.66 on y, +1.61 on x; SHSWorks
+both positive): an axis flip in one of the conventions, not resolved, so only magnitudes are compared; (iii) about
+15 % of the spots, in the upper left of the pupil, move irregularly (Figure 7.13a, b; cause not investigated).
+
+![Figure 7.12. Response of the SHS to a commanded tilt, four runs of 11 Nov. (a) Tilt Noll 2 read on the SHS y axis, (b) tilt Noll 3 read on the x axis. Each point is one "(+) minus (−)" difference, in time order; blue dots = own analysis of the raw frames, orange squares = SHSWorks; short horizontal lines = mean of the run. Grey band = range predicted on 7 Nov, dashed line = predicted value, red band = value expected if the SHS saw the whole commanded area. With ±120 nm (runs 1, 2) the points scatter by several per cent; with ±480 nm (runs 3, 4) they are tight, inside the predicted range, and repeat.](fig/tilt_summary_20261111.png)
+
+![Figure 7.13. Run 4 (±480 nm, 9 alternated states). (a), (b) Displacement of every SHS spot between the +480 and −480 nm states for the two tilt commands (arrows magnified 62 times, colour = displacement in µm): uniform over the pupil, as a tilt must be, except in the upper left where the arrows are irregular. (c) The 7 differences of each response (absolute value): main axis at 1.6-1.7 inside the grey predicted band, other axis near zero.](fig/tilt_run4_20261111.png)
 
 ### 7.4 SHS flat with the laser diode
 
@@ -832,6 +877,7 @@ bench is off, the DM cannot be switched on again until the user is on site.**
 
 ## 8. Open points
 
+- *11 Nov (7.3.9):* sub-pupil test with a **focus or spherical command** (rest of A-33); the **sign of the two tilt axes** between prediction, own analysis and SHSWorks; the **irregular spots in the upper left** of the pupil; the 1 % gap between the own analysis and SHSWorks.
 *6 Nov: first four items added (section 7); the rest as of 30 Oct.*
 - **After the field lens** (register A-13; plan in log 20261106 §17): re-measure the DM -> SHS rotation with the
   unrotated basis and confirm the software correction (< 0.3°, method 7.1-7.2); new SHS flat with a new IM, A/B/A against
@@ -885,3 +931,5 @@ Data (6 Nov): `data/20261106/shs_diff/` (`dm_diff.py` -> `dm_diff_120712`, `dm_d
 Data (7 Nov, stored data only): `data/20261107/a28_subpupil/` (`raw_slopes.py` -> `raw_slopes.json/.out`, `centroids/`; `subpupil_fit.py` -> `subpupil_fit.json/.out`, `fig_ratio_vs_order.png`, `fig_coma_tilt_vs_k.png`, `fig_response_matrix.png`; `fizeau_pupil.py` -> `fizeau_pupil.json/.out`, `fig_fizeau_pupil.png`), `data/20261107/a28_kl_check/` (`kl_check.py` -> `kl_check.json/.out`, figures), `data/20261107/a28_lenslet/` (`lenslet_tools.py`, `recon_validation.py`, `lenslet_kl_check.py` and outputs); inputs `data/20261106/shs_diff/` (runs 120712, 141946 and their raw frames), `data/20261029/20261029_155552_kl_flatten/im_pack/`, `data/20261106/20261106_173408_kl_flatten/im_pack/`, `bench/KL_20261015/`, `bench/ZernikeCmd.fits`, and the 15 Oct IMCube (outside the repository, 3.2).
 
 Data: run folders under `data/20261014/` … `data/20261029/` as named above (29 Oct: `data/20261029/aberr/`, `20261029_155552_kl_flatten`; 30 Oct: `data/20261030/aberr/`); DM calibration inputs in `bench/` (`flatPosition.fits`, `ZernikeCmd.fits`, `KL_20261015/`, `kl_im_shs/`, `flat_shs_20261029.*`, `flat_gc_20261029.*`).
+
+Data (11 Nov): `logs/20261111_session.md` §6; `data/20261111/a33_tilt/tilt_test.py` -> `run_172602/`, `run_181558/` (120 nm), `run_184448/`, `run_194654/` (480 nm), `tilt_test_run1_10s.json` ... `tilt_test_run4_480nm.json` / `.png`; `tilt_summary.py` -> `tilt_summary.out` / `.png`.
