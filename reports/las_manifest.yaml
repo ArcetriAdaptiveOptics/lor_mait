@@ -380,3 +380,13 @@ entries:
             "data/20261111/a33_tilt/*.out", "data/20261111/a33_tilt/*.txt",
             data/20261111/a33_tilt/run_184448/, data/20261111/a33_tilt/run_194654/,
             "data/20261111/20261111_*_shs_conerim_*/", data/20261111/20261111_120803_shs_p2rim/]
+  # ------------------------------------------------------------------ 11 Nov 2026 (shs_repeatability rewrite, writing session)
+  - claim: C-43, C-45, C-55
+    report: shs_repeatability §1, §3.1-3.3, Figures 1-4; claims C-43, C-45, C-55 history
+    why: >-
+      Own re-analysis of stored data (11 Nov, after review/review_20261111_shs_repeatability.md): shs_noise_figs.py reads
+      the 40-min run and the A/B/A blocks of 5 Nov, the offline threshold / brightness cases, the lamp checks bb_check_*,
+      the 6 Nov lamp reference and diode status runs, the 6 and 9 Nov shs_aba runs, the 9 Nov diode tune output and the
+      11 Nov conerim_d..g SHS results (DM on the Fizeau flat, holds 175059 / 195927), and writes the four figures, .out and .json.
+    paths: [data/20261111/shs_noise/, data/20261109/crosscheck/shs_dark_tune.py, data/20261109/crosscheck/shs_dark_tune_140306.out,
+            data/20261109/shs_flat/, data/20261111/20261111_175059_dm_hold/, data/20261111/20261111_195927_dm_hold/]

@@ -75,6 +75,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   its caveats. Weaken C-43 / C-45 where they read as session-to-session statements. Proposal P2 below gives a clean
   measurement.
 
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. Title changed to "SHS noise and stability". New §3.2 of the report compares the same DM command (Fizeau flat) in every stored reading, 14 readings on 4 days (5-11 Nov), SHSWorks Zernikes from one code path (`data/20261111/shs_noise/shs_noise_figs.py` -> `.out`, Figure 3, table of §3.2); your own-fit diode comparison (19.8 nm RMS against 3.2 nm) is cited there. Result: Z5 spans −16 to +45 nm, sd 22 nm; Z4 sd 11 nm; Z6-Z11 sd 3-6 nm; with the caveats you list plus the injection change and the fixed threshold as a candidate cause. C-43 history line; state of knowledge item 8 corrected. Clean measurement: A-41 (your P2, with an offline step 0 added).
+
 ### R-20261111-02 [major] "~45 nm of Z5 between the two sources" (§4.10, C-51/C-55) mixes source and time; the same source moved by ~24 nm between days
 
 - Target: §1 point 8, §4.10 ("~45 nm of Z5 between the two sources, with the same DM command and the same frozen
@@ -96,6 +98,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   ~5 nm (own fit) at 4.5 h apart on 9 Nov; the source and the bench change are not separated". The test that
   separates them is an A/B/A with alternating sources, lamp-diode-lamp, within 15 min (P2). The per-source spot gate
   stays justified by the spot count, independently of this.
+
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. Report §3.3 and Appendix B (correction in the open): the 45 nm compares readings 3.8 h apart; on 9 Nov lamp − diode is −8.5 ± 2.3 nm in the SHSWorks Zernikes (your own fit: +5.2, opposite sign convention); the lamp reading moved by +24 nm between 6 and 9 Nov and by +19 ± 4 nm within 2.3 h on 11 Nov (a new data point, same lamp, DM re-commanded). Stated in both directions: a source effect is neither shown nor excluded. C-55 history line, the astigmatism statement withdrawn as a source effect; state of knowledge item 11 corrected. Test: lamp-diode-lamp within 15 min (A-41 step 2).
 
 ### R-20261111-03 [major] "White noise, averaging to 1.5-2.5 nm" is shown only up to 16 frames (4 min); the longer-time behaviour and a 3σ drift in Z4 are not discussed
 
@@ -126,6 +130,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   (4 min); longer times not covered by this run; Z4 drift 11 ± 4 nm/h". In C-45 change "drift ≤ 11 nm/h" to "Z4
   drift +11 ± 4 nm/h (3σ), others consistent with zero". A 2-4 h run with the lamp (P2) gives the long-time part.
 
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. Report §3.1: Allan log-log figure (Figure 1, with error bars 1/√(2 × differences)) and time series (Figure 2) replace the table-only presentation; "white up to 16 frames (4 min); nothing beyond 8 min; Z4 drift +11 ± 4 nm/h (2.9 SE)". Your numbers are reproduced exactly by our script. Also added: Z11 drift −2.6 ± 1.2 nm/h (2.2 SE) and Z7 correlation with the spot level −0.25 (~3 SE, at most 6 % of its variance). C-45 rewritten, MEASURED -> PARTIAL, old wording in its history. Long run: A-41 step 3.
+
 ### R-20261111-04 [major] The dominant number, ~10 nm per frame in Z4-Z6, has no identified cause (A-22 open since 5 Nov)
 
 - Target: §1 point 5, §4.6, C-45 ("cause … not separated (A-22)").
@@ -146,6 +152,8 @@ them clear with plots and measurements". This review answers why, and what to ch
 - Suggested action: a bench action (P3), and in the report one sentence that says what is known (not flux; white
   at 15 s; same with lamp and HeNe) and what is not.
 
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. Report §3.1 now states what is known (not the light level, white at 15 s, same with the lamp) and what is not. One more hint from stored data: the 5 Nov gain-10 block at 3.2 ms (10 times fewer photo-electrons for the same grey levels) scattered like gain 1 (sd 13 / 11 / 8 nm against ~9 / 10 / 10), so photon noise is probably not dominant (one block). Your P3(i) is corrected: wheel 2 at 16 times the exposure gives the same photons per frame, not 16 times fewer; it tests fluctuations faster than the exposure. The photon-noise test is gain 10 at a tenth of the exposure. Both are in A-43 (continues A-22).
+
 ### R-20261111-05 [minor] SHSWorks Zernikes jump by 40-90 nm in two states of the 9 Nov diode run while the own fit of the same frames is stable to 1-2 nm
 
 - Target: §2.4 and §5 (the report and the gates rely on SHSWorks Zernikes); `data/20261109/shs_flat/shs_aba_140616.json`.
@@ -161,6 +169,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   lenslets (as `shs_aba.py` already does), which does not depend on which rim spots SHSWorks keeps. For the bench:
   store the spot count in every script that reads the SHS (A-26 extension).
 
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. Report §4: "SHSWorks Zernikes are reliable only behind the gates"; the 9 Nov 14:06 run is shown as unreliable (open symbol) in Figure 3 and left out of the statistics. Storing the spot count, spot level and reconstruction error per frame in every reader, and applying the gates in every reader: A-42 (with your P4).
+
 ### R-20261111-06 [minor] Superseded and out-of-scope material sits in the main flow
 
 - Target: the header (three correction paragraphs before §1), §1 points 7-9 with dated insertions, §4.7 (superseded),
@@ -171,6 +181,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   units corrections that do not affect the stability numbers.
 - Suggested action: one dated "History" box at the end, with the top line only pointing to it. Move §4.7-4.9 to
   `dm_calibration`, leaving a one-paragraph pointer.
+
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted. The three header paragraphs are now one dated line at the top pointing to Appendix B (history and corrections). §3.8 and §4.7-4.9 moved to report `dm_calibration` as new section 7.7 (Figures 7.14-7.15, numbers unchanged, its glossary pointers updated); §4.10-4.12 condensed into Appendix A.6-A.8.
 
 ### R-20261111-07 [note] Why the report is hard to read, and a proposed outline
 
@@ -187,6 +199,8 @@ them clear with plots and measurements". This review answers why, and what to ch
   The figures that would answer these at a glance are missing: an Allan log-log plot, one plot of the same DM state
   across sessions, and a "sensitivity bar chart" (Δ of each coefficient for each factor, with its error).
 - Suggested action: see P1.
+
+**Answer** (11 Nov 2026, writing session, uncommitted): accepted; outline P1 followed: §1 one table with N and conditions (one frame, mean of 16, drift, same day, other days, each factor), four figures (Allan, time series, same state across sessions, sensitivity bars per factor in two panels: settings / source and time), §4 how to measure in half a page, §5 limits, Appendix A (how the configuration was found, with its figures), Appendix B (history). P5 (which "nm"): the report states that stability statements use SHSWorks values only; fixing the own-fit mask is in A-42. A quick independent-reviewer check of the new §3.2-3.3 (before publication) led to more cautious wording ("readings on 4 days", the reading noise as yardstick, the fixed threshold as a candidate cause, the saturation comparison unpaired).
 
 ## Proposed improvements
 

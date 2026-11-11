@@ -1,6 +1,8 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
 *Report — status 11 Nov 2026 · sources: session logs 14 Oct – 11 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
 
+*11 Nov 2026 (evening, writing session): new section 7.7, the DM used as a known test signal for the SHS on 5 Nov ("+ − + − +" test, HeNe and lamp; Figures 7.14-7.15), moved here unchanged in substance from report `shs_repeatability` (former §3.8, §4.7-4.9) after the review `review/review_20261111_shs_repeatability.md` (R-20261111-06). No number changed. Glossary pointers to the old sections updated.*
+
 *11 Nov 2026 (log 20261111 §6): new section 7.3.9, the bench test of the sub-pupil with a commanded tilt. The SHS reads 1.67 (Noll 2) and 1.62 (Noll 3) per nm commanded, inside the range predicted on 7 Nov (1.56-1.70); the value without sub-pupil (1.9-2.0) is excluded. The test as designed in advance (120 nm) was inconclusive and the amplitude was raised to 480 nm after seeing it, so the claim stays partial (C-58); the test with a focus or spherical command is still to do.*
 
 *7 Nov 2026 (log 20261107 §1-5, analysis of stored data; the bench was off): **correction of the DM units** — the commands sent to the BAX699 (`bench/ZernikeCmd.fits`, the KL basis, the IMCube) are in metres of mirror **surface**, not of wavefront (user, 7 Nov); the glossary (2.5) said "per m of wavefront" while 3.2 said "surface": both now say surface, and every "nm commanded" in this report is nm of mirror surface on the full Fizeau pupil (register C-59). **Section 7.3 rewritten**: the response ratio per radial order (~1.34 for defocus and astigmatism, ~1.1 for coma and trefoil) is explained by the SHS fitting its Zernikes on a disk about 0.82-0.85 times the size of the pupil the DM commands are defined on, and the common factor ~2 by the reflection (surface -> wavefront) (C-58, C-59; residuals C-60); the 6 Nov statement "why it is not 1, and not the same for all orders, is open" is superseded. New glossary 2.6; figures renumbered (new Figures 7.1-7.7 in 7.3; the former 7.1-7.4 are now 7.8-7.11). Summary (1), 3.2, 3.3 and open points (8) updated. The IMCube is not in `bench/` as 3.2 implied: it is in the user's Downloads folder (3.2).* *8 Nov 2026: IMCube copied into `bench/IM_20261015_134515/` (log 20261108 §3).*
@@ -89,7 +91,7 @@ Field 43 is the SHSWorks "corrected wave-front" (piston/tip/tilt removed by SHSW
 | **DM mode** | one row of `bench/ZernikeCmd.fits`: the command that produces one Noll Zernike on the interferometer (rows 1-10 = Z1-Z10: 3 defocus, 4-5 astigmatism, 6-7 coma, 8-9 trefoil), defined on the full Fizeau pupil (7.3) | per m RMS of mirror **surface**. **Correction (7 Nov 2026):** was "per m of wavefront", which contradicted 3.2; the user confirmed that all BAX699 commands are in surface units (log 20261107 §3, C-59); the reflected wavefront is 2 × the surface |
 | **azimuthal order m** | the number of times a Zernike repeats around the pupil: coma m = 1, astigmatism m = 2, trefoil m = 3; each comes as a cos / sin pair | – |
 | **target term, partner term** | the SHS Zernike that a DM mode should move (e.g. Z5 for astigmatism), and the other member of the same pair (Z6) | – |
-| **+ − + − + test** | five SHS states with the flat plus / minus A of one DM mode; the three inner states give three estimates of the response to a step of 2A, free of the static wavefront and of a linear drift (report `shs_repeatability` 3.8) | 12 frames per state |
+| **+ − + − + test** | five SHS states with the flat plus / minus A of one DM mode; the three inner states give three estimates of the response to a step of 2A, free of the static wavefront and of a linear drift (7.7.1) | 12 frames per state |
 | **response ratio R** | SHS coefficient change (nm of wavefront) / DM amplitude commanded (nm of mirror surface, see DM mode) (called "gain" in the register and the scripts) | nm / nm |
 | **full amplitude** | sqrt(target² + partner²) / 2A: the response including the part that leaks into the partner | dimensionless |
 | **cross-talk ratio r** | change of the partner term / change of the target term for one DM mode | dimensionless |
@@ -100,7 +102,7 @@ Field 43 is the SHSWorks "corrected wave-front" (piston/tip/tilt removed by SHSW
 | **Strehl ratio (SR), own model** | peak fraction of the PSF (peak pixel / total flux in the window) divided by that of a pixel-integrated Airy pattern with the central obscuration, at the same sub-pixel position; assumes the F/# at each focus (F 16.9 at the GC, 6.78 at the Alvium, own scaling) and the wavelength | 0-1 |
 | **A/B/A** | interleaved comparison A B A B A of two DM commands: a drift affects A and B alike and cancels in the difference | – |
 | **best DM focus** | before each SR reading the DM focus mode (KL 4) is scanned and set to the sharpest image, so that each camera is compared at its own focus | µm of KL |
-| **laser diode** | the 632 nm source used since 6 Nov 16:20 (user), through the fibre and the filter wheel; flux noise 5-9 % from frame to frame (report `shs_repeatability` 4.10) | – |
+| **laser diode** | the 632 nm source used since 6 Nov 16:20 (user), through the fibre and the filter wheel; flux noise 5-9 % from frame to frame (register C-55; report `shs_repeatability` Appendix A.6) | – |
 | **wheel position** | FW102C filter wheel: position 2 = OD 1.21 (GC and SHS), position 4 for the Alvium | – |
 
 ### 2.6 Terms used in section 7.3 (glossary, 7 Nov)
@@ -423,7 +425,7 @@ Worked example (trefoil, 12:07, A = 120 nm): for DM mode 8 the A-B-A differences
 r = −0.162; for mode 9, Z10 / Z9 = +0.149. Rotation part (−0.162 − 0.149) / 2 = −0.156, i.e. θ = atan(0.156) / 3 =
 2.95°; symmetric part (−0.162 + 0.149) / 2 = −0.006 (`rot_compare.out`).
 
-**Measurement** (`data/20261106/shs_diff/dm_diff.py`, the + − + − + test of report `shs_repeatability` 3.8): DM modes
+**Measurement** (`data/20261106/shs_diff/dm_diff.py`, the + − + − + test of 7.7.1): DM modes
 3 (defocus), 4-5 (astigmatism), 6-7 (coma) and 8-9 (trefoil), A = 60 and 120 nm, 12 accepted SHS frames per state,
 2 raw frames saved per state; SLS201 lamp, exposure 144 ms, spot gate 887 ± 1; 70 states, all valid (12:07-13:00).
 The differences D1-D3 of each run give the response of every SHS term, with its standard error.
@@ -874,6 +876,120 @@ At the end of the bench work the SHS flat was held by `data/20261106/20261106_17
 17:48:25-17:48:53 between the Strehl script and the new hold); at 18:09:46 the hold was stopped (DM reset to zero and
 released) and at 18:10:21 the bench was switched off through the remote mains plug (log 20261106 §19-20). **Once the
 bench is off, the DM cannot be switched on again until the user is on site.**
+
+### 7.7 The DM as a known test signal for the SHS (5 Nov 2026)
+
+*Moved here on 11 Nov 2026 from report `shs_repeatability` (its former §3.8 and §4.7-4.9), as asked by the independent
+review `review/review_20261111_shs_repeatability.md` (R-20261111-06): these results are about the response of the
+DM-SHS chain, not about the stability of the SHS. Text condensed, numbers and figures unchanged. Units as in the rest
+of this report: "nm commanded" is nm of mirror surface on the full Fizeau pupil (C-59), the SHS reads nm of wavefront;
+the ratio is therefore about 2 × k^n (7.3), not 1. Sources: log 20261105 §12, §14-15; register C-46, C-47, C-48, C-49.*
+
+**Conclusion first. A DM Zernike of known amplitude, switched back and forth, is read by the SHS with a response ratio
+that one run of five states measures to about 1 %. With the stable SLS201 lamp it is 1.34 ± 0.02 for astigmatism,
+linear within ±3-5 % from 30 to 120 nm commanded and independent of the spot brightness within ±1.5 % from 0.65 to
+0.83 of full scale. With the HeNe laser the same test wandered by up to 30 % because the laser brightness changed. The
+ratio depends on the radial order (~1.34 for defocus and astigmatism, 1.06-1.16 for coma), which 7.3 explains.**
+
+Terms (besides 2.5): **amplitude A** = the commanded size of the DM mode, nm RMS of surface; **spot level** = the
+brightest spot of an SHS frame as a fraction of the camera full scale (4095 grey levels); **frozen configuration,
+threshold, gates** = the fixed SHSWorks settings and acceptance criteria of report `shs_repeatability` (§2 and §4
+there). Every command stays below 0.14 of the DM range, where the DM is linear.
+
+#### 7.7.1 Method: the "+ − + − +" test
+
+1. The DM command is the Fizeau flat plus s × A × (DM mode); s takes the values +1, −1, +1, −1, +1: five states in a
+   row (`data/20261105/shs_diff/dm_diff.py`).
+2. In each state 12 accepted SHS frames are averaged: means M1 ... M5.
+3. The three inner states give three estimates of the response to a step of 2A: D1 = M2 − (M1 + M3)/2,
+   D2 = M3 − (M2 + M4)/2, D3 = M4 − (M3 + M5)/2, each taken with the sign of its state.
+4. R = (weighted mean of D1, D2, D3) / 2A. The spread of the three estimates checks the repeatability within the run.
+
+Why it works: write the mean of state j, taken at time t_j, as M_j = W0 + s_j R A + c t_j + noise, where W0 is the
+unknown static wavefront of the bench and c t_j a slow drift. For the second state
+M2 − (M1 + M3)/2 = W0 − R A + c t2 − [W0 + R A + c (t1 + t3)/2] = −2 R A, because t2 = (t1 + t3)/2: the static
+wavefront and a linear drift cancel.
+
+![Figure 7.14. How the "+ − + − +" test works, on one real run: SLS201 lamp, DM mode 4 (astigmatism), A = 60 nm, log 20261105 §15. (a) Each dot is the Z5 coefficient read by the SHS in one frame while the DM alternates between the flat + 60 nm (blue) and the flat − 60 nm (orange) of astigmatism; 12 frames per state, about 40 s each; bars and labels = state means M1 to M5. The +A states read a negative Z5 (the SHS sees the DM with sign −1, C-49). The two levels sit about −19 nm off zero: that offset is the bench's own astigmatism and it cancels in the differences. (b) The three differences D1, D2, D3 divided by 2A, with the standard errors from the 12 frames of each state; they agree within the errors, and their weighted mean, R = 1.312 ± 0.013 (green line and band), is the result of the run. Dotted line: R = 1.](fig/fig_method_pmpmp.png)
+
+#### 7.7.2 First test, defocus and astigmatism against the flat (HeNe)
+
+`data/20261105/shs_robust/dm_known.py` (log 20261105 §12): flat ± A of one DM mode alternating with the flat, 8
+accepted frames per state. "Response" = coefficient minus its value at the flat for the +A / −A states.
+
+| A | DM mode | Z4 response [nm] | Z5 response [nm] | Z6 cross-talk [nm] | R |
+|---|---|---|---|---|---|
+| ±150 nm | 3 (defocus) | −197.5 / +201.2 | +0.5 / −11.1 | +16.2 / −10.6 | 1.329 |
+| ±120 nm | 3 (defocus) | −158.1 / +162.6 | −0.5 / −21.8 | +9.3 / −12.6 | 1.336 |
+| −150 nm | 4 (astigmatism) | −13.4 | +183.2 | +23.5 | ~~1.221~~ |
+| ±120 nm | 4 (astigmatism) | +1.3 / −5.1 | −148.8 / +145.9 | −6.0 / +21.3 | ~~1.228~~ |
+
+**Correction (5 Nov 2026, 14:50; log 20261105 §14).** The astigmatism ratio 1.22 is biased low: the +A state had a
+median spot level of 0.90 of full scale, so single camera images inside the 4-image average saturated (only 4 of 8
+frames passed the gates); the same state read −150.8 nm there, −179 nm unsaturated and −186 nm in the "+ − + − +"
+test. The astigmatism ratio is 1.31-1.35 (7.7.3-7.7.4, C-46 superseded by C-47). The defocus ratio stands: the two
+amplitudes give the same R within 0.5 %, + and − agree within 2.3 nm, and two runs 15 min apart repeat (C-46). The
+test at a lower brightness failed with the HeNe (spots lost below the threshold, frames rejected), which led to the
+lamp (7.7.4).
+
+#### 7.7.3 The "+ − + − +" test with the HeNe: R to ~1 % per run, but it wanders with the laser
+
+R ± standard error of each run (log 20261105 §14, 14:12-14:48):
+
+| DM mode → SHS term | A = 60 nm | A = 120 nm |
+|---|---|---|
+| 3 (defocus) → Z4 | 1.294 ± 0.019 | 1.338 (+A states at 0.90-0.94 of full scale; mean of all frames) |
+| 4 (astigmatism) → Z5 | 1.158 ± 0.018 | 1.354 ± 0.012 |
+| 5 (astigmatism) → Z6 | 1.280 ± 0.017 | 1.367 ± 0.012 |
+| 6 (coma) → Z8 | 1.057 ± 0.016 | 1.068 ± 0.003 |
+| 7 (coma) → Z7 | 1.121 ± 0.009 | 1.157 ± 0.006 |
+
+- The three differences of a run agree within their standard errors in 9 of 10 runs (χ² 0-2.3, about 2 expected); one
+  run gives R to 0.3-1.6 % (C-47).
+- The SHS sees the DM transposed (mode 6 moves Z8, mode 7 moves Z7), with sign −1 except Z6, rotated by ~3° (the two
+  astigmatisms leak into each other with opposite signs, ±0.10-0.11) (C-49; measured precisely on 6 Nov, 7.1-7.2).
+- R ≈ 1.3-1.37 for radial order 2 and 1.06-1.16 for coma: explained in 7.3. *(The 5 Nov remark "a pupil-size
+  mismatch would give a larger R for coma" considered only a measurement pupil larger than the command pupil; it was
+  refuted on 7 Nov, C-47 history.)*
+- The apparent non-linearity was the laser: an amplitude scan 30-120 nm gave R = 1.03 / 1.35 / 1.27 / 1.32 for Z5
+  while the HeNe dimmed and fluctuated (spot level 0.60-0.83, many frames rejected). On the same raw frames the
+  threshold alone (300 / 450 / 600) changes R by 5-10 % at 90-120 nm (log 20261105 §14).
+
+#### 7.7.4 The same test with the SLS201 lamp: linear and independent of the brightness
+
+The lamp (log 20261105 §15; fibre straight to the port that day): exposure 150-185 ms, spots 5 % wider than with the
+HeNe, 887-888 spots, brightness stable within ±2 % over a run; the frame-to-frame scatter of the SHS is the same as
+with the HeNe (sd 9 / 9 / 10 nm in Z4 / Z5 / Z6), so that scatter is not the laser (report `shs_repeatability` §3).
+
+![Figure 7.15. All "+ − + − +" runs of 5 Nov as response ratio R; log 20261105 §14-15. (a) R against the amplitude commanded, for the two astigmatisms: Z5 filled circles (DM mode 4), Z6 open squares (DM mode 5). Orange = HeNe runs; blue = SLS201 lamp runs at a spot level of 0.72 of full scale. Error bars = standard error of each run; points shifted sideways for visibility. The HeNe points scatter by up to 30 % because the laser brightness changed; with the lamp R is flat within ±3-5 %. (b) Lamp only: R against the spot level, changed through the exposure from 150 to 185 ms; blue = A of 120 nm, green = A of 60 nm. R stays within ±1.5 % from 0.65 to 0.83 of full scale, with no trend.](fig/fig_diff_gain.png)
+
+R ± standard error of each run, lamp (12 frames × 5 states):
+
+| A [nm] | 30 | 60 | 90 | 120 |
+|---|---|---|---|---|
+| Z5, spot level 0.72 | 1.282 ± 0.038 | 1.312 ± 0.013 | 1.331 ± 0.008 | 1.353 ± 0.007 |
+| Z6, spot level 0.72 | 1.366 ± 0.023 | 1.365 ± 0.013 | 1.355 ± 0.011 | 1.320 ± 0.008 |
+
+| R at a spot level of | 0.65 | 0.72 | 0.83 |
+|---|---|---|---|
+| Z5, A = 120 nm | 1.336 ± 0.008 | 1.353 ± 0.007 | 1.349 ± 0.008 |
+| Z6, A = 120 nm | 1.330 ± 0.009 | 1.320 ± 0.008 | 1.354 ± 0.007 |
+| Z5, A = 60 nm | 1.319 ± 0.016 | 1.312 ± 0.013 | 1.320 ± 0.013 |
+| Z6, A = 60 nm | 1.374 ± 0.017 | 1.365 ± 0.013 | 1.339 ± 0.015 |
+
+- Every state passed the gates (11-12 of 12 frames); the three differences of a run agree within 0.5-3 %.
+- **Linear within ±3-5 % from 30 to 120 nm**: Z5 rises by 5.5 % and Z6 falls by 3.4 % over the range (about 3 standard
+  errors each, not explained); their mean is constant within 1.5 % (C-47).
+- **Independent of the spot level within ±1.5 % from 0.65 to 0.83 of full scale**, at the fixed threshold of 450
+  (C-48; A-24 done for astigmatism, not for coma and defocus).
+- The rotation from the astigmatism cross-talk is 2.6-4.0° in every run, with both sources (C-49).
+- Repeated on 6 Nov with the lamp and with trefoil (Zernike order 8): the same ratios, 1.33-1.35 for radial order 2,
+  1.06 / 1.16 for the comas, 1.08-1.11 for trefoil, linear 60 / 120 nm within 1-2.5 %; rotation 3.0 ± 0.1° (7.1-7.3).
+
+Data: `data/20261105/shs_robust/dm_known.py` -> `dm_known_133205.json/.out`, `dm_known_run2.txt`;
+`data/20261105/shs_diff/dm_diff.py` -> `dm_diff_141232`, `dm_diff_163739`, `dm_diff_171023`, `dm_diff_172721`
+(`.json/.out/_analysis.out`), `offline_eval.py` + `cases_thr.json`, `diff_figs.py` (Figure 7.15), `method_fig.py`
+(Figure 7.14); `data/20261105/shs_bb/bb_check.py` -> `bb_check_154829.out`.
 
 ## 8. Open points
 
