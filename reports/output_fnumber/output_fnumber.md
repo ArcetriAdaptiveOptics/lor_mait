@@ -1,6 +1,11 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 11 Nov 2026 · sources: session logs 21 Oct – 11 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 12 Nov 2026 · sources: session logs 21 Oct – 12 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*12 Nov 2026 (log 20261112 §2): new section 4.10. A mask with five holes on the DM gives four small beams; their
+separation on the output camera grows along straight lines with the stage position, and compared with their
+separation on the SHS it gives the full-pupil F/16.98 and F/17.14 on the two axes (provisional; the two axes differ
+by 0.9 %, a systematic effect not yet explained). Consistent with the 17.0-17.1 of 11 Nov.*
 
 *11 Nov 2026 (log 20261111 §2-5): new section 4.9. (1) The model-free measurement asked by the review (focus shift per nm of defocus commanded with the DM) gives **F = 17.0 ± 0.1**; it excludes neither 16.89 nor 17.2. (2) The lamp cone scan, repeated seven times, repeats to 0.04 % in one mirror state, but its F/# changes by 0.6 % between the two DM flats (17.09 and 16.99) for a reason not understood. (3) **The 17.17 of the 6 Nov lamp scan is not reproduced**: that scan started 1.5 min after a DM command (a scan started 1 min after a command is biased by 0.7 % today) and should no longer be quoted as the cone-scan value (C-65 history, C-67, C-68).*
 
@@ -93,6 +98,7 @@ Current best value for each configuration (all at the output focus, no field len
 | ~~**same, both 6 Nov scans, all estimators**~~ *(superseded 10 Nov 2026, see next row)* | ~~7-8 Nov (stored data)~~ | ~~5 estimators x 2 sources, each corrected to the marginal-ray F/# by simulation (4.8)~~ | ~~**17.2 ± 0.35** (band 16.8-17.6)~~ | ~~16.89 (target)~~ | ~~+1.8 %, inside the band~~ |
 | **same, lamp only, every estimate with its own scale (10 Nov)** | 6 Nov lamp data (+ HeNe 30 Oct) | table of 4.8.5: Fresnel fit (whole scan, far half), SHS rim fit, simulation-corrected estimators, depth of focus | **17.04-17.17** from the methods that locate the rim directly (17.37 on the near half of the scan); 16.98-17.57 after simulated corrections; 16.7-17.2 depth of focus (HeNe) | 16.89 (target) | +0.9 % to +1.7 % for the direct methods; not a single best value |
 | **same, DM on the SHS flat / Fizeau flat (11 Nov)** | 11 Nov | defocus rate with the DM and the SHS (model-free, 4.9.1-4.9.2); seven lamp cone scans + Fresnel fit (4.9.3) | **17.0 ± 0.1** (defocus rate); **17.09 / 16.99** (cone scan, SHS flat / Fizeau flat; repeatability 0.007); the 17.17 of 6 Nov not reproduced | as above | +0.6 to +1.2 %, uncertainty of the same size |
+| **same mask geometry, 5-hole mask, DM on the Fizeau flat (12 Nov)** | 12 Nov | four-beam separation on the GC1350 against the SHS (4.10; provisional) | **16.98 / 17.14** on the two axes (0.9 % apart, unexplained) | as above | as above |
 
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
@@ -1355,6 +1361,69 @@ size. Next: a mask with five calibrated pins on the DM (A-40) to give known leng
 realigned (A-39), then the field lens (A-13). Independent quick reviews of the log sections: "plausible, to be
 verified"; their corrections are in the text above.
 
+### 4.10 Five-hole mask on the DM: beam separation on the GC1350 against the SHS (12 Nov)
+
+*New on 12 Nov 2026 (log 20261112 §2-2.2; register C-69, A-40). Provisional: one scan, quick independent check only.*
+
+**With a mask of five small holes on the DM, the four outer beams separate on the output camera along straight lines
+(residuals 0.8-1.4 µm); compared with their separation on the SHS, this gives a full-pupil F/16.98 on one axis and
+F/17.14 on the other, consistent with 17.0-17.1 (4.9). The two axes differ by 0.9 % on the camera and by 0.01 % on the
+SHS: a systematic effect not yet explained.**
+
+*Why.* Every F/# so far depended on where the "edge" of the beam is put (3.9) or on a model of the beam (3.4, 3.8). A
+mask with small holes at known places gives beams whose centres can be located without an edge definition: two beams
+from opposite holes cross at the focus, and their separation on a camera at distance z from the focus is s = z · d / f,
+with d the hole separation and f the focal length (in the pupil-to-focus geometry). On the SHS, placed after a
+collimator of focal length 50 mm, the same two beams are s_SHS apart. If the SHS scale is right (F = 50 mm / pupil
+diameter on the lenslets, C-04), the camera slope a = ds/dz must equal s_SHS / 50 mm; the ratio a / (s_SHS / 50 mm)
+corrects the SHS F/# of the full pupil, F = F_SHS / ratio. Neither the hole distances nor any edge definition enter.
+
+*Mask* (user, 12 Nov; microscope photo `data/photos/las_mask.jpg`): a centre hole (its beam goes back through the hole
+of the 45° mirror and is lost) and four holes at the corners, each about 2.3 × 1.4 mm. Hole centres fitted with
+ellipses on the photo (Figure 4.10.2): sides 10.83-10.90 mm, diagonals 15.07 and 15.67 mm.
+
+*Steps* (log 20261112 §2.1). SLS201 lamp, DM on the Fizeau flat from 15:04. (1) SHS, 10 raw frames at 15:24 and 16:07;
+(2) GC1350 on the stage at 14-50 mm in 3 mm steps, 2 frames and 2 shutter darks per position, exposure 11.1 s. Each
+beam = one of the four brightest regions, located by the centroid of its dark-subtracted counts; beams named by their
+place on the camera (T, B, L, R = top, bottom, left, right); SHS positions in mm with the lenslet pitch (75 µm =
+21.728 px, C-64). SHSWorks cannot evaluate these frames (a few lenslets per beam); only raw frames are used.
+
+![Figure 4.10.1. The four beams of the 5-hole mask (12 Nov 2026, SLS201 lamp, DM on the Fizeau flat; log 20261112 §2.1). (a) GC1350: centroid of each beam (T, B, L, R = top, bottom, left, right on the sensor) at the 11 stage positions 20-50 mm (14 and 17 mm left out: the beams overlap); the beams move apart along straight lines. (b) Separation of the two opposite pairs against the stage position (dots) with straight-line fits (lines) extended to where they meet; slopes in the legend. (c) Distance of each point from its line, µm: within ±3 µm, no curvature. (d) SHS lenslet plane, one raw frame (dark subtracted) with the four beam centroids (orange crosses): both pairs 2.318 mm apart. Conclusion: the beam geometry is linear to 1-2 µm, and the two pairs separate at rates 0.9 % apart on the camera but equal on the SHS.](fig/mask5_scan.png)
+
+| | pair T-B | pair L-R |
+|---|---|---|
+| camera: separation per mm of stage, a (± standard error, 11 positions) | 0.04684 ± 0.00005 | 0.04641 ± 0.00003 |
+| camera: stage position where the pair meets (mm) | 6.18 ± 0.03 | 6.59 ± 0.02 |
+| camera: residual about the line (µm RMS) | 1.42 | 0.82 |
+| SHS: separation on the lenslets, 15:24 / 16:07 (mm) | 2.3176 / 2.3182 | 2.3175 / 2.3185 |
+| ratio a / (s_SHS / 50 mm) | 1.0104 | 1.0011 |
+| full-pupil F = 17.16 (SHS rim fit of 11 Nov) / ratio | **16.98** | **17.14** |
+
+(Script `data/20261112/mask5/mask5_scan.py` → `mask5_scan.out`; the 17.16 is the SHS rim fit of 11 Nov,
+`data/20261111/fnum/rim_cone.json`, own arithmetic for the last row.)
+
+Reading:
+- The two pairs meet 0.41 ± 0.04 mm apart along the beam: astigmatism between the two directions (own estimate about
+  18 nm RMS at F/17, the size of the Z5/Z6 the SHS reads on this mirror state).
+- The two camera slopes differ by 0.00043 ± 0.00006 (7 standard errors), the SHS separations by 0.01 %. A sensor tilt of
+  about 8° about one axis, or an anamorphic output arm, would do it; not tested. Until then the two values are quoted
+  as a range, 16.98-17.14, not averaged: if one axis is the right one the mean is biased.
+- Not independent of earlier results: the camera slope is per mm of *reported* stage travel (scale not verified,
+  A-39), which the cone scans also use; the full-pupil F uses the pupil radius of 11 Nov, measured with the old mask
+  (the mask change may have moved the pupil); each SHS beam covers only about 5 × 3 lenslets (a centroid sampling bias
+  of about 1 % is not tested).
+
+![Figure 4.10.2. Microscope photo of the 5-hole mask (user, 12 Nov 2026) with the edge points used (green, grey level 30; points on the photo border left out), the fitted ellipses and their centres (orange crosses), and the two diagonals (white dashed). Scale 8.403 µm per pixel from the 2000 µm bar. The four corner holes form a rhombus: equal sides (10.83-10.90 mm) but diagonals of 15.07 and 15.67 mm (centres averaged over the edge levels 15-30 grey; script `data/20261112/mask5/mask5_centres.py`). Conclusion: on the SHS the two pairs are equal within 0.01 %, so the beam sees the rhombus as a square; an incidence on the DM of about 16° about the shorter diagonal would do it (own reading, to be confirmed).](fig/mask5_centres.png)
+
+*Hole distances and focal length (provisional).* If the beam sees both diagonals as 15.07 mm (tilt about that
+diagonal), the pupil magnification DM → SHS is 2.318 / 15.068 = 0.1538 and the focal length referred to the DM is
+15.068 mm / a = 321.7 mm (pair T-B) and 324.7 mm (pair L-R) (own arithmetic). Open: the DM incidence angle and tilt axis,
+and whether the mask was drawn stretched (asked to the user).
+
+*Next.* Rotate the GC1350 by 90° and repeat the scan: the 0.9 % follows either the camera or the beam. Measure the full
+pupil on the SHS again after the mask change. (12 Nov evening: the 5-hole mask was removed, the previous mask put back and the field lens mounted;
+the rotated scan needs the 5-hole mask back.)
+
 ## 5. Bench vs model
 
 *10 Nov 2026: the SHS row (19.3 mm) is corrected for the lenslet size in pixels (3.1), +7.4 % -> +6.3 %; the last
@@ -1510,6 +1579,7 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 
 ## 7. Open points
 
+- *12 Nov (4.10):* **why the two axes of the 5-hole mask differ by 0.9 % on the GC1350 and not on the SHS** (rotate the camera by 90° and repeat); the DM incidence angle and the mask drawing (user); the full pupil on the SHS after the mask change.
 - *11 Nov (4.9):* **why the cone-scan F/# differs by 0.6 % between the two DM flats** while the SHS reads the same defocus and pupil radius; **stage scale** (A-39: the interferometer needs realignment by hand); **absolute pupil scale** with a mask of five calibrated pins on the DM (A-40); rule: no cone scan earlier than 15 min after a DM command.
 - **Cone scan + Fresnel fit with the new mask in the final configuration** (new DM mount done; after the holed flat is
   re-mounted stress-free and the DM flat is final): is it F/16.89? SHS says 16.6-17.3 (cone scale, own scaling), the
@@ -1571,6 +1641,7 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 - `logs/20261026_session.md` §1-15 (new focus, 19.3 mm mask, 23 mm ring, SHS conjugation, manual camera steps, stage)
 - `logs/20261027_session.md` §1-15 (cone scans, estimators, Fresnel fit, focus distance, beam photo, model breakdown)
 - `logs/20261028_session.md` §1-14 (OTF, DM installed, PSF fit, halogen cone scans, standoff analysis, new mask, SHS check)
+- `logs/20261112_session.md` §2-2.2 (5-hole mask: `data/20261112/mask5/mask5_scan.py` -> `mask5_scan.out/.json/.png`, `mask5_centres.py` -> `mask5_centres.out/.json/.png`, GC run `fn_scan_scan2_155126/`, SHS runs `data/20261112/20261112_152419_shs_mask5_pre/`, `20261112_160734_shs_mask5_post/`)
 - `logs/20261029_session.md` §4-6, §14 (SHS F/# after the new DM mount, mask size to confirm, OpticStudio WFNO of the
   current bench); `data/20261029/zemax/README_sens.md`
 - `logs/20261030_session.md` §1 (review answers), §2 (depth-of-focus method, synthetic test, 28 Oct known case), §5

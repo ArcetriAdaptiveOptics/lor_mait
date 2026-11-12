@@ -1,6 +1,11 @@
 # SHS noise and stability
 
-*Report — status 11 Nov 2026 · sources: session logs 5-11 Nov 2026, stored data re-analysed on 11 Nov · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 12 Nov 2026 · sources: session logs 5-12 Nov 2026, stored data re-analysed on 11 Nov · prepared with Claude (Anthropic) from the bench logs*
+
+*12 Nov 2026 (log 20261112 §1): new §3.4, the first runs of the daily "morning routine" (A-41): after a mirror
+command the defocus reading starts 37-82 nm high and needs 20-25 minutes to settle; two settled readings of the same
+command one hour apart agree within 3 nm in Z5-Z8 and Z11 (5.5 nm in defocus). §1 table, §4 (settling time 20 min instead of 15)
+and §5 updated.*
 
 *11 Nov 2026: rewritten after the independent review `review/review_20261111_shs_repeatability.md` (proposal P1):
 results first, four new figures, the same DM command compared across sessions for the first time, the setting-up
@@ -34,6 +39,8 @@ same session, interleaved.
 | mean of 16 readings, 4 min | 1.5 / 2.5 / 2.1 (±25 %) | 0.6 / 1.0 / 0.9 | same run, Allan deviation (Figure 1) |
 | drift [nm/h] | **+11 ± 4** / +3 ± 5 / −4 ± 5 | −3.5 ± 2.1 / −3.2 ± 2.2 / −2.6 ± 1.2 | same run; nothing known beyond 8 min |
 | same command, same day, +2.3 h | −2 / **+19 ± 4** / −1 | +1 / −2 / +1 | lamp, 11 Nov, 3-frame readings (§3.2) |
+| same command, re-applied after 1 h, both settled | +5.5 / −2.8 / +1.5 (± 1.1) | −0.9 / +0.1 / +1.6 (± 0.3-0.6) | lamp, 12 Nov, 64-frame readings (§3.4) |
+| first minutes after a mirror command | Z4 **+37 to +82** high, settles in 20-25 min | Z8, Z11 rise by 8-10 | 3 runs, 12 Nov (§3.4, Figure 5) |
 | same command, other days (sd; range) | 11 / **22** / 4; 37 / **61** / 13 | 4 / 6 / 3; 14 / 18 / 9 | 14 readings, 4 days, 3 sources (Figure 3) |
 | threshold 450 → 300, same spots | −1 / **+34 ± 5** / −11 ± 4 | −2 / −3 / +6 | same 12 frames, offline (Figure 4a) |
 | saturated spots | +2 / **+20 ± 4** / −4 | +1 / −3 / 0 | 27 frames against 118, not paired |
@@ -186,6 +193,50 @@ in software, Appendix A.3-A.4) and the online A/B/A blocks (Appendix A.5); (b) p
   time is lamp-diode-lamp in alternate blocks within 15 minutes (A-41).
 - **Zernike order** 8 instead of 4: ≤ 2 nm (Appendix A.8).
 
+### 3.4 Settling after a mirror command, and the daily reference reading (12 Nov)
+
+**After the mirror receives a command, its SHS reading needs 20-25 minutes to settle: the defocus starts 37-82 nm high
+and Z8, Z11 start 8-10 nm low. Once settled, the same command applied again one hour later reads the same within
+3 nm in Z5-Z8 and Z11 and 5.5 nm in defocus. The first command after the mirror is switched on read Z6 about 10 nm
+higher than the two later ones (one case).**
+
+*Method* (log 20261112 §1; `scripts/morning_routine.py`, plots `scripts/morning_report.py`). The "morning routine" is
+the first mirror command of every bench day: frozen SHS configuration checked, exposure tuned to a spot level of 0.78,
+shutter dark, mirror set to the Fizeau flat, then SHS readings back to back (one every 4.4 s) until the linear drift
+over the last 8 minutes is below 3 nm in Z4-Z11 (at least 20 minutes), exposure re-tuned, then 64 readings: the
+reference of the day. Air temperature (IDS3010 sensor) and SHS camera temperature are stored with every reading.
+Frames are accepted behind the gates of §4, except the spot count, which is accepted within ±2 of the most common
+count of the run (886-887 here; the lamp gate of `golden.yaml` is out of date, A-42). On 12 Nov it ran three times
+with the SLS201 lamp (12:35, 12:59, 13:52; 1060 readings, all accepted); before each command the mirror had been
+at zero for about 5 min (since power-on), 1 min and 28 min.
+
+![Figure 5. Settling of the SHS reading after the mirror command (Fizeau flat), three runs of 12 Nov 2026 with the SLS201 lamp (log 20261112 §1.1-1.2). One panel per Zernike coefficient, nm RMS of wavefront (SHSWorks); each line = running mean of 8 consecutive readings (35 s) against the minutes since the command; dark purple = run 1 (first command after power-on), teal = run 2 (mirror at zero for 1 min before), light green = run 3 (mirror at zero for 28 min before). What to see: Z4 starts 37-82 nm high (37 nm after 1 min at zero, 75-82 nm after 5-28 min) and reaches its final value after 20-25 min; Z8 and Z11 rise by 8-10 nm in the first 10 min; Z6 of run 1 stays about 10 nm above the other two runs from the first minute. Conclusion: no SHS reading should be taken within 20 min of a mirror command.](fig/morning_settling.png)
+
+| | Z4 | Z5 | Z6 | Z7 | Z8 | Z11 |
+|---|---|---|---|---|---|---|
+| run 1 (12:35, 32 readings) | −5.0 ± 1.1 | +25.2 ± 1.2 | **+17.2 ± 1.2** | +25.1 ± 0.4 | +10.5 ± 0.6 | +11.5 ± 0.3 |
+| run 2 (12:59, 64 readings) | −6.3 ± 0.8 | +30.8 ± 0.8 | +6.4 ± 0.7 | +27.6 ± 0.3 | +11.7 ± 0.4 | +10.9 ± 0.2 |
+| run 3 (13:52, 64 readings) | −0.8 ± 0.7 | +28.0 ± 0.7 | +7.9 ± 0.8 | +26.7 ± 0.3 | +11.8 ± 0.4 | +12.5 ± 0.2 |
+| run 3 − run 2 | +5.5 ± 1.1 | −2.8 ± 1.1 | +1.5 ± 1.1 | −0.9 ± 0.4 | +0.1 ± 0.6 | +1.6 ± 0.3 |
+
+(nm RMS of wavefront; each row = mean of the reference readings ± its standard error; `data/20261112/morning/morning_history.out`.)
+Run 1 ended its settling at a fixed 20 min, before the defocus had settled; from run 2 on the drift criterion was
+used. Run 2 had a lower spot level (0.745) than runs 1 and 3 (0.784, 0.790) because the exposure was tuned with the
+mirror at zero; run 3 re-tuned before its reference and still agrees with run 2 in Z6, so the spot level does not
+explain the Z6 of run 1. The 5.5 nm of defocus between runs 2 and 3 is either the slow end of the settling (run 3
+settled later) or a real change; not separated. The ± are standard errors of readings 4.4 s apart taken while the
+reading may still drift slowly: they underestimate the true error. The Z6 of run 1 may also come from a warm-up of
+the mirror or its electronics after power-on (run 1 was also the coldest, 23.0 °C against 23.2-23.4 °C); not tested. Air temperature rose by 0.4 °C over the three runs (23.0 → 23.4 °C);
+the SHS camera stayed at 40 °C.
+
+![Figure 6. The reference readings of 12 Nov (black-edged squares, right of the black line) next to every earlier SHS reading of the same mirror command, 5-11 Nov (circles, the data of Figure 3; colour = source: red HeNe, blue lamp, orange diode; open circle = SHSWorks values unreliable). Bars = standard error. What to see: today's readings fall inside the range of the earlier lamp readings in every term; Z6 of run 1 stands 10 nm above runs 2 and 3. Conclusion: one day does not yet tell the day-to-day spread; the routine is repeated as the first command of each bench day.](fig/morning_history.png)
+
+What this means: the 10-20 nm spread between days of §3.2 cannot be explained by settled readings of the same command
+within one hour (≤ 3 nm, 5.5 nm in defocus), but readings taken soon after a mirror command can be off by tens of nm in defocus, and
+several of the readings of Figure 3 were taken 15 min or less after a command. The routine is now the first mirror
+command of each bench day (`CLAUDE.md`); with the 5-hole mask fitted from 12 Nov afternoon the SHS pupil has changed,
+so the series starts again with the next mask.
+
 ## 4. How to measure
 
 The frozen configuration `lab/shs_golden/golden.yaml` sets every SHSWorks parameter: camera gain 1 (through GenICam),
@@ -202,7 +253,8 @@ with every result (Appendix A.1-A.4 says why each value). Each source has its ow
 
 Procedure at the start of a session:
 1. SHSWorks running, TCP/IP on, state Ready, Messages off; shutter open, wheel at the source's position; DM on the
-   wanted command **for at least 15 minutes** (the mirror settles, log 20261111 §5).
+   wanted command **for at least 20 minutes** (the mirror settles, §3.4; log 20261111 §5, log 20261112 §1). At the start
+   of a bench day: `python scripts/morning_routine.py --source <source>` (about 30 min, §3.4).
 2. `python -m relay_align.lab.shs_golden apply --source <HeNe|SLS201|diode>`: must answer "OK: SHSWorks matches
    golden.yaml"; a dark is needed before the first evaluation.
 3. `... tune --source <...>`: scales the exposure to a spot level of 0.78 (never change the threshold instead); note
@@ -219,7 +271,8 @@ which SHSWorks fitted a different spot set (R-20261111-05, A-42).
 - **Between sessions** the floor is 10-20 nm in Z4-Z5 (up to 60 nm range in Z5) until a clean measurement says
   otherwise (§3.2). **A-41** (bench): first re-evaluate stored raw frames of several readings offline with the
   threshold scaled to their spot level (SHSWorks, no light needed); then the same lamp reference every day for a week
-  at the start and the end of the day; once lamp-diode-lamp within 15 minutes; once a 2-4 h run with a frame every
+  at the start and the end of the day (started 12 Nov: `scripts/morning_routine.py`, §3.4; the 5-hole mask fitted the
+  same afternoon restarts the series); once lamp-diode-lamp within 15 minutes; once a 2-4 h run with a frame every
   30 s (σ_A beyond 8 minutes, real drift).
 - **Cause of the ~10 nm per-frame scatter** unknown (§3.1). **A-43** (bench, continues A-22): at a fixed spot level,
   alternate blocks of 32 frames (i) camera gain 1 against gain 10 at a tenth of the exposure (photon noise would grow
@@ -237,7 +290,11 @@ which SHSWorks fitted a different spot set (R-20261111-05, A-42).
 ## 6. Sources
 
 - Logs: `logs/20261105_session.md` §1-§15; `logs/20261106_session.md` §1-§4, §8-§9, §11, §14-§15, §21;
-  `logs/20261109_session.md` §2-§4; `logs/20261111_session.md` §1-§2, §5.
+  `logs/20261109_session.md` §2-§4; `logs/20261111_session.md` §1-§2, §5; `logs/20261112_session.md` §1.
+- Morning routine (12 Nov): `scripts/morning_routine.py`, `scripts/morning_report.py`; runs
+  `data/20261112/20261112_123504_morning/`, `20261112_125941_morning/`, `20261112_135250_morning/` (`routine.json`,
+  `morning.out`, `morning.png`); summary `data/20261112/morning/morning_history.out`, `morning_history.png`,
+  `morning_settling.png` (Figures 5-6).
 - Analysis of 11 Nov (stored data only): `data/20261111/shs_noise/shs_noise_figs.py` -> `shs_noise_figs.out`,
   `shs_noise_figs.json`, `fig_allan.png`, `fig_timeseries.png`, `fig_sessions.png`, `fig_sensitivity.png` (Figures
   1-4); its inputs are listed in its header.
@@ -374,6 +431,11 @@ row: log 20261105 §10-11, §15; log 20261106 §11, §14-15; log 20261109 §2, �
 `data/20261111/shs_noise/shs_noise_figs.out`.)
 
 ## Appendix B. History and corrections
+
+- **12 Nov 2026**: §3.4 and Figures 5-6 added (morning routine, log 20261112 §1); settling time in §4 raised from 15
+  to 20 minutes. Quick independent check (writing session): "plausible, to be verified"; its wording corrections
+  ("within 3 nm in Z5-Z8, Z11", the start value not clearly growing with the time at zero, warm-up as an alternative
+  for Z6, standard errors too small for drifting readings) are applied.
 
 - **11 Nov 2026 (writing session), rewrite** after `review/review_20261111_shs_repeatability.md`: title "SHS
   measurements that repeat from one session to the next" changed to "SHS noise and stability", because the earlier

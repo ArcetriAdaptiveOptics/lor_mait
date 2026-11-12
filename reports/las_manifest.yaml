@@ -390,3 +390,24 @@ entries:
       11 Nov conerim_d..g SHS results (DM on the Fizeau flat, holds 175059 / 195927), and writes the four figures, .out and .json.
     paths: [data/20261111/shs_noise/, data/20261109/crosscheck/shs_dark_tune.py, data/20261109/crosscheck/shs_dark_tune_140306.out,
             data/20261109/shs_flat/, data/20261111/20261111_175059_dm_hold/, data/20261111/20261111_195927_dm_hold/]
+  # ------------------------------------------------------------------ 12 Nov 2026 (morning routine, 5-hole mask)
+  - claim: C-69
+    report: shs_repeatability §3.4, Figures 5-6; claim C-69
+    why: >-
+      12 Nov 2026 (log 20261112 §1). scripts/morning_routine.py writes each run folder (routine.json = every SHS reading
+      with Zernikes, spot data, temperatures; run.log; dm_hold.out); scripts/morning_report.py reads routine.json and
+      data/20261111/shs_noise/shs_noise_figs.json and writes morning.png / morning.out per run and the summary in
+      morning/. The raw SHS frames (.big) of the runs stay in the lab data (not needed to re-run the analysis).
+    paths: [scripts/morning_routine.py, scripts/morning_report.py, data/20261112/morning/,
+            "data/20261112/2026111*_morning/*.json", "data/20261112/2026111*_morning/*.out",
+            "data/20261112/2026111*_morning/*.png", "data/20261112/2026111*_morning/*.log"]
+  - claim: C-70
+    report: output_fnumber §4.10, Figures 4.10.1-4.10.2; claim C-70
+    why: >-
+      12 Nov 2026 (log 20261112 §2). mask5/: look.py, fn_scan.py (GC1350 scan -> fn_scan_scan2_155126/ with darks),
+      mask5_scan.py (reads the GC scan and the two SHS runs, raw .big frames + dark), mask5_centres.py (reads
+      data/photos/las_mask.jpg) and their outputs; the superseded first photo fit mask5_holes.py is kept as cited in the log.
+    paths: ["data/20261112/mask5/*.py", "data/20261112/mask5/*.out", "data/20261112/mask5/*.json",
+            "data/20261112/mask5/*.png", "data/20261112/mask5/*.txt", data/20261112/mask5/fn_scan_scan2_155126/,
+            data/20261112/mask5/fn_scan_look_150615/,
+            data/20261112/20261112_152419_shs_mask5_pre/, data/20261112/20261112_160734_shs_mask5_post/]
