@@ -122,6 +122,12 @@ SHS fit disk (SHS reads about 2 k^n per unit, k ≈ 0.82; log 20261107 §2-3); S
 | **Laser interferometer attocube IDS3010** (since 10 Nov) | 192.168.34.116, channel 1 (= axis 0 in the API) looks at the GC stage; environmental sensor connected (air index in use) | JSON-RPC on port 9090 `/api/json`, replies without an HTTP status line (plain socket, `data/20261110/stage_cal/stage_cal.py`); `com.attocube.ids.displacement.getAxisDisplacement` (pm), `adjustment.getContrastInPermille` -> [error, contrast, signal level, contrast] (permille), `system.resetError` / `system.resetAxis` (zero), `system.errorNumberToString` | 10 Nov: signal held only over 30-50 mm of the stage travel and was marginal there (count lost on moves); the user will make the set-up robust (log 20261110 §1-2) |
 | **SHS** Optocraft SHR4-075-GE + SHSWorks 12.003.3 | output beam, 889 lenslet spots (HeNe) | `relay_align/lab/shs_robust.py` (`ShsLink`, timeout 30 s), settings **only** via `python -m relay_align.lab.shs_golden apply / tune / measure --source HeNe|SLS201`; `take_dark` before evaluating (dark subtraction on) | frozen configuration `lab/shs_golden/golden.yaml` (Zernike order 8, gates: spots, max grey 0.62-0.90) |
 
+**Start of every bench day** (from 12 Nov 2026, A-41): `python scripts/morning_routine.py --source <source in the fibre>`
+before any other DM command (about 30 min: DM Fizeau flat, SHS settling curve until the drift over 8 min is < 3 nm,
+re-tune, 64 reference frames, air temperature; releases the DM at the end), then `python scripts/morning_report.py`
+(plots per run, history, settling overlay). A DM command needs about 20 min to settle (Z4 starts 40-80 nm high, log
+20261112 §1.1): no SHS or cone reading earlier.
+
 **Bench mains power**: Meross smart plug **MSS210** (the account also has an **MSS425E: never touch it**, rule 10), via the Meross
 cloud: `python -m relay_align.lab.meross_plug list | status | on | off --confirm "SPEGNI BANCO"` (credentials in
 `private/meross_login.md`, git-ignored; `truststore` for the institute certificates). **Off only at the end of the
