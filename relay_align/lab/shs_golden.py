@@ -131,7 +131,7 @@ def tune(s: ShsLink, g: dict, target_frac: float = 0.78, n: int = 4, iters: int 
     scaling the exposure (the source flux drifts by 10-15 % over hours, log 20261105 §12; the result depends on
     threshold / spot signal, so the spot level must be the same in every session). Returns the exposure [us]."""
     s.use_items(list(PF))
-    shu = float(s.cam()["SHU"])
+    shu = float(s.cam()["SHU"]); prev = None                  # (exposure, level) of the previous step
     for _ in range(iters):
         s.grab()
         mg = []
@@ -143,12 +143,34 @@ def tune(s: ShsLink, g: dict, target_frac: float = 0.78, n: int = 4, iters: int 
         print(f"tune: SHU {shu:.0f} us -> median max grey {frac:.3f} FS (target {target_frac})")
         if mg and abs(frac - target_frac) < 0.03:
             return shu
-        if not mg or frac >= 0.97:
-            shu *= 0.7
+        # 18 Nov 2026 (log 20261118 §2, §8): the level read is dark-subtracted, so saturated spots read below full
+        # scale when the dark is large, and a failed evaluation can mean too bright or too dark. In both doubtful cases
+        # the raw frame decides: raw maximum >= 0.97 of full scale = saturated.
+        # stalled: the exposure went up by r but the level by less than half of that (saturation or dark)
+        stalled = bool(mg and prev is not None and shu > 1.05 * prev[0]
+                       and frac / prev[1] - 1 < 0.5 * (shu / prev[0] - 1))
+        if not mg or stalled:
+            sat = _raw_saturated(s, g)
+            print(f"tune: {'no valid evaluation' if not mg else 'level not following the exposure'}; raw frame "
+                  f"{'saturated' if sat else 'not saturated'}")
+            prev = (shu, frac) if mg else None
+            shu *= 0.5 if sat else (2.0 if not mg else target_frac / frac)
+        elif frac >= 0.97:
+            prev = (shu, frac); shu *= 0.7
         else:
-            shu *= target_frac / frac
+            prev = (shu, frac); shu *= target_frac / frac
         s.set_cam("SHU", round(shu))
+    print(f"tune: NOT CONVERGED after {iters} steps, exposure left at {shu:.0f} us: check the frames before measuring")
     return shu
+
+
+def _raw_saturated(s: ShsLink, g: dict) -> bool:
+    """True if the raw (not dark-subtracted) SHS frame reaches 0.97 of full scale."""
+    import tempfile
+    from relay_align.lab.shs_robust import read_frame
+    p = Path(tempfile.gettempdir()) / "shs_tune_raw.big"
+    s.grab_save(p)
+    return float(read_frame(p).max()) >= 0.97 * g["full_scale"]
 
 
 def gate(ev: dict, g: dict) -> list[str]:

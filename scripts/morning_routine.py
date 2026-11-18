@@ -76,6 +76,11 @@ def main() -> None:
     ap.add_argument("--nref", type=int, default=64)
     ap.add_argument("--keep-hold", action="store_true")
     ap.add_argument("--note", default="")
+    ap.add_argument("--start-exposure-us", type=float, default=None,
+                    help="SHS exposure set (through shs_golden.apply) before the first tune")
+    ap.add_argument("--wheel", type=int, default=None, help="FW102C position to set first (default: leave as it is)")
+    ap.add_argument("--source-confirmed", action="store_true",
+                    help="the user confirmed the source: a tuned exposure far from the usual one is logged, not fatal")
     a = ap.parse_args()
     if (ROOT / ".claude" / "OFFLINE").exists():
         raise SystemExit("OFFLINE mode: no bench")
@@ -95,6 +100,12 @@ def main() -> None:
     meta = {"stamp": stamp, "source": a.source, "flat": a.flat, "settle_min": a.settle_min, "nref": a.nref,
             "note": a.note, "env_start": env()}
     p("environment", meta["env_start"])
+
+    # --- filter wheel
+    if a.wheel is not None:
+        from relay_align.lab.fw102c import FW102C
+        wc = cfg["devices"]["filter_wheel"]; fw = FW102C(wc["ftdi_serial"], wc["positions"]); fw.open()
+        meta["wheel"] = fw.move(a.wheel); fw.close(); p("filter wheel ->", meta["wheel"], "OD", wc["od"].get(a.wheel))
 
     # --- shutter
     sh = KSC101(cfg["devices"]["shutter"]["serial"]); sh.open()
@@ -116,10 +127,18 @@ def main() -> None:
                 bad = G.apply(s, g, g["camera"]["exposure_us"])
                 if bad:
                     raise RuntimeError(f"golden apply left differences: {bad}")
+            if a.start_exposure_us:
+                bad = G.apply(s, g, a.start_exposure_us)
+                p("starting exposure", a.start_exposure_us, "us set; differences left:", bad)
             meta["par_sha256"] = G.sha256()
-            meta["exposure_us"] = float(G.tune(s, g))
+            # a freshly started SHSWorks has no dark: with dark subtraction on, evaluate() stops on an error dialog
+            # (log 20261109 §2, 20261117 §1): dark at the starting exposure first
+            G.take_dark(s, cfg["devices"]["shutter"]["serial"]); s.grab()
+            meta["exposure_us"] = float(G.tune(s, g, iters=8))
             ratio = meta["exposure_us"] / g["camera"]["exposure_us"]
-            if not 0.5 < ratio < 2:
+            if not 0.5 < ratio < 2 and a.source_confirmed:
+                p(f"tuned exposure x{ratio:.2f} the usual one for {a.source} (source confirmed by the user: going on)")
+            elif not 0.5 < ratio < 2:
                 raise RuntimeError(f"tuned exposure {meta['exposure_us']:.0f} us is x{ratio:.2f} the usual one for "
                                    f"{a.source}: is that source in? (ask the user)")
             meta["camera"] = s.cam()
@@ -146,6 +165,11 @@ def main() -> None:
             if stop is None:
                 raise RuntimeError("dm_hold did not confirm within 60 s")
             t0 = time.time(); meta["t_cmd"] = dt.datetime.now().isoformat(timespec="seconds"); meta["stop_file"] = str(stop)
+            # 17 Nov: the DM command changes the spot concentration (tune done with the DM released saturated the
+            # first frames): quick re-tune and dark right after the command (about 1 min of the settling curve)
+            meta["exposure_cmd_us"] = float(G.tune(s, g, iters=8))
+            G.take_dark(s, cfg["devices"]["shutter"]["serial"]); s.grab()
+            p("exposure re-tuned after the DM command:", round(meta["exposure_cmd_us"]), "us, dark taken")
 
             # --- frames: settling, then reference
             n_settle_est = None
@@ -166,7 +190,7 @@ def main() -> None:
                           {k: round(v, 1) for k, v in dr.items()})
                         # re-tune now: the spot level must be the same in every reference (fixed threshold, C-47);
                         # the first tune was done with the DM released, whose focus gives other spot levels
-                        meta["exposure_ref_us"] = float(G.tune(s, g)); s.grab()
+                        meta["exposure_ref_us"] = float(G.tune(s, g, iters=8)); s.grab()
                         p("exposure re-tuned for the reference:", round(meta["exposure_ref_us"]), "us")
                 phase = "ref" if settled else "settle"
                 n_ref_done = sum(r["phase"] == "ref" for r in rows)

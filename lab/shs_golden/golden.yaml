@@ -17,7 +17,7 @@ full_scale: 4095                      # 12 bit
 
 camera:                               # Baumer VCXG.2-124M (IMX304)
   gain: 1.0                           # GenICam "Gain" (MID 47); the SHSWorks GAI token is NOT applied (log §6)
-  exposure_us: 32000                  # spot peak ~60-70 % FS with the wheel at position 1 (empty), 5 Nov 2026
+  exposure_us: 2200                   # default = HeNe (18 Nov 2026, after the HeNe re-coupling; was 32000, 5 Nov 2026)
   ave: 4                              # frames averaged by SHSWorks (rolling averaging off in cam0.xml)
   ash: 0                              # autoshutter off
   tri: 0                              # free run
@@ -42,9 +42,9 @@ par:
   nSFScanArea: 1                      # manual
   nSFBereich: 1                       # ellipse
   bSFMasksUseSpotpositions: 0         # mask selects reference points
-  drcSFFrame.left: 1515.9             # px: x 6.530 - 1.300 mm
+  drcSFFrame.left: 1517.2             # px: x 6.534 - 1.300 mm (18 Nov 2026: re-centred on the pupil after the DM x-y move; was 1515.9)
   drcSFFrame.right: 753.6             # px: width 2.600 mm
-  drcSFFrame.top: 1117.7              # px: y 5.156 - 1.300 mm (SHSWorks: lower edge)
+  drcSFFrame.top: 1107.2              # px: y 5.120 - 1.300 mm (SHSWorks: lower edge; 18 Nov 2026: was 1117.7, y 5.156)
   drcSFFrame.bottom: 753.6            # px: height 2.600 mm
   nSFInsideMask: 2                    # absolute inner mask
   dSFInsideAbsoluteX: 0.60            # mm
@@ -96,8 +96,8 @@ factory:
 
 # Every frame must pass these, otherwise it is rejected with the reason logged
 gates:
-  n_spots: 889                        # offline, gain-1 frames of 5 Nov (log §9); confirmed online in §10
-  n_spots_tol: 0
+  n_spots: 882                        # default = HeNe (18 Nov 2026: field lens, re-centred mask; was 889 tol 0, 5 Nov)
+  n_spots_tol: 5
   zfit_diam_mm: 2.600
   max_gray_frac: [0.62, 0.90]          # below ~0.62 FS (spot level x0.75 of golden) rim spots drop under the threshold (log §12)
   rec_rms_err_max_um: 1.0
@@ -107,9 +107,9 @@ gates:
 # The exposure is only the starting value: `tune` brings the spot level to the target in every session.
 sources:
   HeNe:                               # HeNe 632.8 nm on the LO port, wheel position 1 (empty)
-    exposure_us: 32000
-    n_spots: 889
-    n_spots_tol: 0
+    exposure_us: 2200                 # 18 Nov 2026: 2.2 ms for 0.79 FS after the HeNe re-coupling of 17-18 Nov (was 32000, before it)
+    n_spots: 882                      # 18 Nov 2026 16:13, field lens, new mask: 881-882 (was 889, tol 0: before the field lens)
+    n_spots_tol: 5
   SLS201:                             # Thorlabs SLS201 broadband lamp through the filter wheel injection, wheel position 1 (log 20261109 §3)
     exposure_us: 380000               # 380 ms for 0.76 FS on 9 Nov through the wheel; 144-185 ms on 5-6 Nov were lamp -> fibre port directly, bypassing the wheel (user, 9 Nov)
     n_spots: 875                      # 874-875 on 9 Nov (apodised pupil, edge/centre 0.34); 887-888 with the direct injection of 5-6 Nov

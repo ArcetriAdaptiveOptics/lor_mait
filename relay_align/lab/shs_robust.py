@@ -217,7 +217,7 @@ class DialogWatch:
             tops = []
             def cb(h, _):
                 p = w.DWORD(); u.GetWindowThreadProcessId(h, ctypes.byref(p))
-                if p.value == self.pid and u.IsWindowVisible(h) and cls(h) == "#32770" and txt(h) == "Error":
+                if p.value == self.pid and u.IsWindowVisible(h) and cls(h) == "#32770" and txt(h).startswith("Error"):   # also "Error in subtracting dark measurement!" (17 Nov)
                     tops.append(h)
                 return True
             u.EnumWindows(PROC(cb), 0)

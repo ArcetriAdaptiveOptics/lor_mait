@@ -1,7 +1,12 @@
 """Zernike command basis of the DM BAX699 (bench/ZernikeCmd.fits), rotated about the pupil centre in software.
 
-The SHS sees the DM transposed, with sign -1 and rotated by a few degrees (claim C-49, log 20261105 §14-15,
-20261106): a commanded astigmatism leaks into its partner as tan(m alpha). The rotation can be removed in software by
+Until 17 Nov 2026 the SHS saw the DM transposed, with sign -1 and rotated by 3.0 deg (claim C-49, log 20261105
+§14-15, 20261106). Since the SHS / GC swap (SHS direct after the focus, GC in reflection; log 20261118 §8) there is
+one reflection fewer: the SHS sees the DM rotated by 90 deg with sign -1, plus 3.4 +- 0.1 deg; the measured
+cross-talk angles changed sign. Correction (18 Nov 18:30): the cancelling angle is NOT +3.4 (that doubled the
+cross-talk to -6.76 / +6.71 deg, dm_diff --rot 3.4): predicted alpha = -3.4, same sign as before, not yet run
+(log 20261118 §8).
+A commanded astigmatism leaks into its partner as tan(m alpha). The rotation can be removed in software by
 mixing each cos / sin pair of the command basis (exact for ideal Zernike commands of a linear DM):
 
     f(rho, phi - alpha):  cos(m(phi - alpha)) = cos(m alpha) cos(m phi) + sin(m alpha) sin(m phi)

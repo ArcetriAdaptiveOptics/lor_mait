@@ -16,6 +16,7 @@ most common value of the run (the SLS201 gate in golden.yaml is out of date, A-4
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -107,8 +108,9 @@ def analyse(run: Path) -> dict:
     b = a.twinx(); b.plot(t, nsp, "-", color="#e67e22", lw=1); b.set_ylabel("spot count", color="#e67e22")
     a.set_title("spot level (dots) and spot count (orange line)", fontsize=10)
     a.set_xlabel("minutes since the DM command")
-    fig.suptitle(f"Morning routine {run.name[:15]}: DM Fizeau flat read by the SHS ({meta['source']}), "
-                 f"{len(ok)} frames", fontsize=11)
+    when = dt.datetime.strptime(run.name[:15], "%Y%m%d_%H%M%S").strftime("%d %b %Y %H:%M")
+    fig.suptitle(f"Morning routine of {when}, source {meta['source']}: DM Fizeau flat read by the SHS, {len(ok)} frames"
+                 + (f"\n{meta['note']}" if meta.get("note") else ""), fontsize=11)   # rule 13: date and condition in the image
     fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(run / "morning.png", dpi=120); plt.close(fig)
     return res
 
@@ -171,6 +173,7 @@ def history(R: list[dict], runs: list[Path], out: Path) -> None:
 def main() -> None:
     runs = [Path(a) for a in sys.argv[1:]] or sorted(ROOT.glob("data/*/*_morning"))
     runs = [r for r in runs if (r / "routine.json").exists()]
+    runs = [r for r in runs if json.loads((r / "routine.json").read_text())["rows"]]   # 18 Nov: skip aborted runs (no frames)
     R = [analyse(r) for r in runs]
     out = runs[-1].parent / "morning"; out.mkdir(exist_ok=True)
     history(R, runs, out)

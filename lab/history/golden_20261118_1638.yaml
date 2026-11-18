@@ -1,0 +1,120 @@
+# Frozen SHS configuration (Optocraft SHR4-075-GE SN0124072119 + SHSWorks 12.003.3), LAS bench, HeNe 632.8 nm.
+# Master file: relay_align/lab/shs_golden.py generates golden.par from it, imports it (MID 06), verifies every value
+# (MID 26 / MID 09 / GenICam MID 46) and gates every frame. Why each value: log 20261105 §8-§10,
+# reports/shs_repeatability/shs_repeatability.md. Change only with a dated line below and a new validation.
+#
+# History
+# 2026-11-05  first version (log 20261105 §9-§12): validated online (A/B/A, 40-min stability, DM steps); max-grey gate 0.62-0.90.
+# 2026-11-06  nRECZernikeOrder 4 -> 8 (Fringe C0-C24: adds trefoil, secondary astigmatism / coma, quadrafoil) for the
+#             DM-SHS rotation test. Same 16 raw frames of 5 Nov re-evaluated offline: order 8 - order 4 = Z4 +1.2 (max 1.8),
+#             Z11 -1.7 (max 2.1), Z5-Z8 < 0.5 nm; differences between DM states unchanged (log 20261106 §2;
+#             data/20261106/zorder/offline_order_120137.out).
+# 2026-11-06  `sources:` block (HeNe, SLS201): exposure and spot-count gate per source (A-29).
+
+shsworks_version: "12.003.3"          # MID 21 must start with this (pass-fail item numbering, manual 3.5)
+shsworks_version_par: "12.003.3"
+full_scale: 4095                      # 12 bit
+
+camera:                               # Baumer VCXG.2-124M (IMX304)
+  gain: 1.0                           # GenICam "Gain" (MID 47); the SHSWorks GAI token is NOT applied (log §6)
+  exposure_us: 32000                  # spot peak ~60-70 % FS with the wheel at position 1 (empty), 5 Nov 2026
+  ave: 4                              # frames averaged by SHSWorks (rolling averaging off in cam0.xml)
+  ash: 0                              # autoshutter off
+  tri: 0                              # free run
+source:
+  wheel_position: 1                   # FW102C position (1 = empty)
+
+# Written to SHSWorks (golden.par). Units as in the .par file: pixels, mm, rad.
+par:
+  # Spotfind: nothing automatic, nothing relative (log §7-§8)
+  bSFAutoOffset: 0
+  bSFAutoThreshold: 0
+  bSFAutoSpotSize: 0
+  bSFDynamicAdaption: 0
+  bSFDynamicAdaptionOffset: 0
+  nSFOffset: 10                       # grey levels subtracted; dark 1.4 +- 0.4 ADU at gain 1; 3-20 equivalent (log §8)
+  nSFSpotThreshold: 450               # in the gap of the spot-peak histogram (good spots 800-3000 ADU)
+  nSFSize: 15                         # centroid window [px]; FWHM 5-6 px, pitch 21.7 px
+  dSFIntClipping: 0                   # no relative elimination of dark spots
+  dSFClipSpotsBrightMultiple: 1000    # bright-spot elimination effectively off
+  bSFUnwrap: 1                        # extended spot assignment
+  # Mask: fixed ellipse inside the pupil, fixed inner mask over the hole shadow (log §8-§9)
+  nSFScanArea: 1                      # manual
+  nSFBereich: 1                       # ellipse
+  bSFMasksUseSpotpositions: 0         # mask selects reference points
+  drcSFFrame.left: 1515.9             # px: x 6.530 - 1.300 mm
+  drcSFFrame.right: 753.6             # px: width 2.600 mm
+  drcSFFrame.top: 1117.7              # px: y 5.156 - 1.300 mm (SHSWorks: lower edge)
+  drcSFFrame.bottom: 753.6            # px: height 2.600 mm
+  nSFInsideMask: 2                    # absolute inner mask
+  dSFInsideAbsoluteX: 0.60            # mm
+  dSFInsideAbsoluteY: 0.60            # mm
+  nSFSpotAzimutalCorr: 2              # manual
+  dSFSpotAzimutalCorrValue: 7.44155503e-06   # factory value; Auto vs fixed < 1 nm (log §8 C)
+  bSFTiltCorr: 0                      # Auto origin of the grid (required with the absolute tilt, manual 2.5.2.2)
+  bHotPixelCorr: 0
+  # Test equipment
+  nTestEquipmentType: 1
+  dTestEquipmentApplyFactor: 1.0
+  dRECScaleX: 1.0
+  dRECScaleY: 1.0
+  dRECScaleZ: 0.0006328               # HeNe 632.8 nm (was 635 nm: +0.35 % on the wavefront scale)
+  # Reconstruction and Zernikes
+  nRECType: 2                         # zonal, as used since October
+  nRECRefType: 8                      # dark subtraction (field 34, taken by shs_golden.measure); no spot reference
+  nRECDegree: 10
+  nRECDimWf: 0
+  bRECLSQExtrapolation: 0
+  nRECWavefrontType: 1                # as used since October
+  bRECBadSpotCorrection: 0
+  nRECZernikeType: 1                  # ISO 10110-5 (Fringe), converted to Noll RMS by relay_align
+  nRECZernikeOrder: 8                 # 25 Fringe terms (was 4 = 9 terms until 6 Nov 2026, see History)
+  nRECZernikeAreaType: 1              # manual: the normalisation pupil is the mask (2.600 mm)
+  bRECCorrTerms0: 1
+  bRECCorrTerms1: 1
+  bRECCorrTerms2: 1
+  bRECCorrTerms3: 0
+  bSanityCheck: 0
+  bPassFail: 1
+
+# Verified, never written (factory calibration of the sensor head; manual 2.5.2)
+factory:
+  nCCDBits: 12
+  nCCDDimX: 3008
+  nCCDDimY: 3000
+  dCCDPixelXOriginal: 3.45
+  dMLPitchXOriginal: 0.075
+  dMLPitchYOriginal: 0.075
+  dMLFocallengthOriginal: 1.7018
+  dSysCorr_X2: 3.52898918e-06
+  dSysCorr_Y2: -0.00015626423371
+  dSysCorr_XY: -3.713643184e-05
+  nATType: 2
+  dATKalPosX: 7.66073716436896
+  dATKalPosY: 5.17129124450485
+  dATSearchRadius: 0.5
+
+# Every frame must pass these, otherwise it is rejected with the reason logged
+gates:
+  n_spots: 889                        # offline, gain-1 frames of 5 Nov (log §9); confirmed online in §10
+  n_spots_tol: 0
+  zfit_diam_mm: 2.600
+  max_gray_frac: [0.62, 0.90]          # below ~0.62 FS (spot level x0.75 of golden) rim spots drop under the threshold (log §12)
+  rec_rms_err_max_um: 1.0
+
+# Per-source overrides (A-29, 6 Nov 2026): `--source NAME` on the command line (or load(source=NAME)) replaces the
+# camera exposure and the gates listed here; everything else (the .par parameters) is the same for all sources.
+# The exposure is only the starting value: `tune` brings the spot level to the target in every session.
+sources:
+  HeNe:                               # HeNe 632.8 nm on the LO port, wheel position 1 (empty)
+    exposure_us: 32000
+    n_spots: 889
+    n_spots_tol: 0
+  SLS201:                             # Thorlabs SLS201 broadband lamp through the filter wheel injection, wheel position 1 (log 20261109 §3)
+    exposure_us: 380000               # 380 ms for 0.76 FS on 9 Nov through the wheel; 144-185 ms on 5-6 Nov were lamp -> fibre port directly, bypassing the wheel (user, 9 Nov)
+    n_spots: 875                      # 874-875 on 9 Nov (apodised pupil, edge/centre 0.34); 887-888 with the direct injection of 5-6 Nov
+    n_spots_tol: 2
+  diode:                              # laser diode 632 nm (6 Nov 2026), wheel position 2 (OD 1.21) (log 20261106 §14-15)
+    exposure_us: 110000               # 106-114 ms for a spot level of ~0.72 at wheel 2 (13 ms at wheel 1); power drifts x1.6 / 30 min
+    n_spots: 864                      # 861-872 spots: strongly apodised, mottled pupil (edge/centre 0.37), rim spots near threshold
+    n_spots_tol: 5

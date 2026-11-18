@@ -63,3 +63,38 @@ def test_noll_higher_orders():
     z = noll_nm(c)
     assert abs(z["Z10"] + 1) < 1e-12 and abs(z["Z14"] + 1) < 1e-12 and z["Z9"] == 0 and z["Z15"] == 0
     assert len(noll_nm(c[:9])) == 6                               # order 4: C0-C8 only
+
+
+class _FakeShs:
+    """SHS with a linear spot level that saturates at the raw full scale and a dark of `dark` grey levels; SHSWorks
+    reports the dark-subtracted level and fails (code 2) when nothing is above `fail_below`."""
+    def __init__(self, shu, rate, dark, fail_below=0.0, full=4095):
+        self.shu, self.rate, self.dark, self.fail_below, self.full = shu, rate, dark, fail_below, full
+
+    def use_items(self, items): pass
+    def cam(self): return {"SHU": self.shu}
+    def set_cam(self, k, v): self.shu = float(v)
+    def grab(self, field=33): pass
+    def _raw(self): return min(self.full, self.dark + self.rate * self.shu)
+
+    def evaluate(self):
+        lvl = self._raw() - self.dark
+        return {"code": 1, "items": {"max_gray": lvl}} if lvl >= self.fail_below else {"code": 2, "items": {}}
+
+    def grab_save(self, p, field=33):
+        a = np.full((2, 2), self._raw(), dtype="<i4")
+        Path(p).write_bytes(np.array([2, 2, 4], "<i2").tobytes() + np.array([0], "<i4").tobytes() + a.tobytes())
+        return p
+
+
+def test_tune_saturated_with_large_dark():
+    # 18 Nov 2026: at 5 s the dark was ~1300 grey, spots saturated, level read ~0.65: the tune must go down
+    g = sg.load(); f = _FakeShs(shu=4.4e6, rate=4095 * 0.78 / 380000, dark=1300)
+    e = sg.tune(f, g, target_frac=0.78, iters=8)
+    assert e < 1e6
+
+
+def test_tune_failed_evaluation_too_dark_goes_up():
+    g = sg.load(); f = _FakeShs(shu=200, rate=4095 * 0.78 / 2200, dark=40, fail_below=400)
+    e = sg.tune(f, g, target_frac=0.78, iters=8)
+    assert 1500 < e < 3000
