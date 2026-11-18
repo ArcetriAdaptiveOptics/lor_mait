@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 12 Nov 2026 · sources: session logs 21 Oct – 12 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 18 Nov 2026 · sources: session logs 21 Oct – 18 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*18 Nov 2026 (log 20261118 §5, §11): new section 4.11, **field lens in**. The beam at the output is clean, with one focus and no astigmatism. With the HeNe laser the cone scan does **not** give a reliable F-number (diffraction rings, non-uniform pupil): the edge methods give 18.3-18.9 depending on the method and the range. Provisional own estimate from the SHS pupil: **F ≈ 18.0**, about 1.6 % slower than the OpticStudio value 17.71 (≈ 1.6 sigma of the SHS scale): **not decided**. A measurement that does not use the beam edge (defocus rate) is planned.*
 
 *12 Nov 2026 (log 20261112 §2): new section 4.10. A mask with five holes on the DM gives four small beams; their
 separation on the output camera grows along straight lines with the stage position, and compared with their
@@ -100,6 +102,7 @@ Current best value for each configuration (all at the output focus, no field len
 | **same, DM on the SHS flat / Fizeau flat (11 Nov)** | 11 Nov | defocus rate with the DM and the SHS (model-free, 4.9.1-4.9.2); seven lamp cone scans + Fresnel fit (4.9.3) | **17.0 ± 0.1** (defocus rate); **17.09 / 16.99** (cone scan, SHS flat / Fizeau flat; repeatability 0.007); the 17.17 of 6 Nov not reproduced | as above | +0.6 to +1.2 %, uncertainty of the same size |
 | **same mask geometry, 5-hole mask, DM on the Fizeau flat (12 Nov)** | 12 Nov | four-beam separation on the GC1350 against the SHS (4.10; provisional) | **16.98 / 17.14** on the two axes (0.9 % apart, unexplained) | as above | as above |
 
+| **field lens in, same DM mask, DM moved x-y (18 Nov)** | 18 Nov | SHS pupil 50 % edge (provisional); HeNe cone scan not valid (4.11) | **≈ 18.0** (17.91 / 18.01; SHS scale ±1 %) | 17.71 (field lens, 632.8 nm) | ≈ +1.6 %, not decided |
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
 *Note (8 Nov): the rows of this table are not all the same quantity.* Only the Fresnel-fit rows estimate the
@@ -1423,6 +1426,49 @@ and whether the mask was drawn stretched (asked to the user).
 *Next.* Rotate the GC1350 by 90° and repeat the scan: the 0.9 % follows either the camera or the beam. Measure the full
 pupil on the SHS again after the mask change. (12 Nov evening: the 5-hole mask was removed, the previous mask put back and the field lens mounted;
 the rotated scan needs the 5-hole mask back.)
+
+### 4.11 Field lens in: first F-number reading, HeNe (17-18 Nov)
+
+*18 Nov 2026 (log 20261118 §1-§11). New section.*
+
+**In short: the beam with the field lens is clean, but today's laser data do not give a reliable F-number. The
+best present number is F ≈ 18.0 from the wavefront-sensor pupil, against 17.71 in OpticStudio: not decided.**
+
+What changed on the bench (user, 12-18 Nov): field lens mounted, previous DM mask back, assembly raised for the new
+focal distance; SHS and GC swapped (the SHS now takes the beam directly after the focus, the GC in reflection on
+pellicle 2); source HeNe 632.8 nm, re-coupled into the fibre; on 18 Nov the DM was moved sideways to centre the hole
+shadow in the pupil and the sphere re-tilted to put the crosshair back on the hole.
+
+**Step 1: the beam is clean.** The output camera was moved through focus from 0 to 50 mm (51 positions). The beam has a
+single focus at 12.0 mm, with the same width along x and y on both sides: no astigmatism, no line foci (Figure 4.11.1).
+
+![Figure 4.11.1. GC1350 beam through focus, 18 Nov 2026 18:08, HeNe, field lens in, DM on the SHS flat of 18 Nov. Top: frames at stage 6-22 mm (dark subtracted, 0.5 x 0.5 mm, each normalised to its own peak); rings come from the coherent laser. Bottom: beam radius (second moment) along the camera x (red) and y (blue) against stage position: one focus at 12.0 mm, x and y equal.](fig/focus_montage_fl_hene_18nov.png)
+
+**Step 2: the edge fit does not work with this laser beam.** The reference method of this report (Fresnel fit of the
+beam edge, 3.4) assumes a smooth edge. With the HeNe the edge carries rings and the pupil is strongly non-uniform
+(edge/centre 0.48 against ~0.7 with the lamp). The fit misses the profiles, its F drifts from 18.0 to 20.9 along the
+scan, and the ratio R_g / R50 drifts from 1.12 to 1.01 when it should stay constant (Figure 4.11.2). The result of that
+fit (18.91 ± 0.13, 23-50 mm) is not used. The simpler 50 % edge line gives 18.31-18.80 depending on the range; with the
+lamp on 11 Nov this line read 5 % slower than the true F.
+
+![Figure 4.11.2. Fresnel fit of the beam edge on the far side of focus (23-50 mm), 18 Nov 2026, HeNe, field lens in. Top: measured radial profiles at 25, 37 and 49 mm (grey dots) and the fit (orange): the rings are not reproduced. Bottom left: fit residuals up to 20 µm (lamp, 11 Nov: 2 µm). Bottom centre: F-number fitted in a sliding 10 mm window, 18.0-20.9, not constant. Bottom right: R_g / R50, drifting from 1.12 to 1.01 instead of constant. The fit is not valid here.](fig/fresnel_fit_fl_hene_18nov.png)
+
+**Step 3: the SHS pupil.** The wavefront sensor sees the pupil sharply (Figure 4.11.3). Its 50 % edge diameter,
+37.21 lenslets in the morning and 37.02 after the DM move, gives F/17.91 and F/18.01 on the SHS scale
+(F = 50 mm / (D x 0.075 mm), ±1 %; own reading). This assumes the 50 mm SHS collimator; the 0.2-0.6 % agreement
+between SHS and cone scan (C-65) was measured before the SHS / GC swap and is not yet re-checked.
+
+![Figure 4.11.3. SHS irradiance, 18 Nov 2026 16:13, HeNe, field lens in, after the re-alignment. Red lines = crosshair shadow, orange x = hole shadow centre, white circle = pupil centre (50 % edge). The hole and the crosshair are within ~1 % of the pupil diameter of the pupil centre.](fig/shs_pupil_fl_hene_18nov.png)
+
+**All the numbers on one plot** (Figure 4.11.4): the SHS values sit 1-2 % above the model 17.71; the cone-scan edge
+values are higher and method-dependent; all are well above the 17.0-17.1 measured without the field lens.
+
+![Figure 4.11.4. Output F-number with the field lens, 18 Nov 2026, HeNe: blue = SHS pupil 50 % edge before and after the DM move (±1 % SHS scale); orange = 50 % edge line of the cone scan on two ranges; grey x = Fresnel fit, not valid; green line = OpticStudio 17.71 (field lens, 632.8 nm); grey band = measured without the field lens, 11 Nov (17.0-17.1).](fig/fnum_fl_summary_18nov.png)
+
+**Limits and next step.** One day, one source; the SHS scale is not re-checked after the swap. The deciding measurement
+is the defocus rate (4.9: a known DM defocus moves the focus by an amount set by F only, no beam edge involved), with
+the HeNe; the SHS and the GC need different filter-wheel positions, so the script must switch the wheel between the
+readings. Claim C-71.
 
 ## 5. Bench vs model
 

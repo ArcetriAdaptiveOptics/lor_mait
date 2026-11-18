@@ -411,3 +411,24 @@ entries:
             "data/20261112/mask5/*.png", "data/20261112/mask5/*.txt", data/20261112/mask5/fn_scan_scan2_155126/,
             data/20261112/mask5/fn_scan_look_150615/,
             data/20261112/20261112_152419_shs_mask5_pre/, data/20261112/20261112_160734_shs_mask5_post/]
+  - claim: C-71
+    report: output_fnumber §4.11, Figures 4.11.1-4.11.4; claim C-71
+    why: >-
+      18 Nov 2026 (log 20261118 §5, §11). fnum/: fn_scan.py (GC1350 cone scan with darks -> fn_scan_fl_hene_180811/),
+      fn_scan_fit.py, fresnel_fit_dark.py (reads the scan FITS and darks), focus_montage.py, fnum_fl_summary.py and
+      their outputs; illum/: pupil_quality.py and crosshair.py on the raw SHS frames + dark of the routine and of the
+      snapshots.
+    paths: ["data/20261118/fnum/*.py", "data/20261118/fnum/*.png", "data/20261118/fnum/*.json", "data/20261118/fnum/*.out",
+            "data/20261118/fnum/*.txt", data/20261118/fnum/fn_scan_fl_hene_180811/,
+            "data/20261118/illum/*.py", "data/20261118/illum/*.png", "data/20261118/illum/*.json", "data/20261118/illum/*.out",
+            data/20261118/20261118_161258_shs_snapshot_hene_realigned/,
+            data/20261118/20261118_111932_morning/dark.big, data/20261118/20261118_111932_morning/frame_504.big,
+            data/20261118/20261118_111932_morning/frame_525.big, data/20261118/20261118_111932_morning/frame_546.big,
+            data/20261118/20261118_111932_morning/frame_567.big, "data/20261118/20261118_111932_morning/*.json",
+            "data/20261118/20261118_111932_morning/*.png", "data/20261118/20261118_111932_morning/*.out"]
+  - claim: C-72
+    report: claim C-72 (DM-SHS mapping after the SHS / GC swap)
+    why: >-
+      18 Nov 2026 (log 20261118 §8). registration/: dm_diff.py (day copy), its json/out and console files, rot_reanalyse.py
+      (reads dm_diff_164200.json) and its output.
+    paths: ["data/20261118/registration/*"]

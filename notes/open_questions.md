@@ -34,3 +34,11 @@ Listed at session start by `.claude/hooks/session_start.py`.
 - Provisional assumption: the fibre / lamp coupling was touched (or the lamp warmed up differently); today's data use today's exposure and today's pupil radius only.
 - If the assumption is wrong: look for another cause of a x1.6 flux change (wheel position read-back, lamp setting) before comparing lamp data across days.
 - Answer (user, 2026-11-11 17:30): the lamp was not touched between 10 and 11 Nov. So the provisional assumption does not hold for that interval; the x1.6 flux change against 9 Nov is unexplained (not yet checked: 9 to 10 Nov, lamp warm-up, wheel read-back). Kept open; lamp data of different days are compared only through quantities that do not depend on the flux.
+
+## Q-003 Is wheel position 1 still empty (OD 0)?
+- Opened: 2026-11-18 · Context: log 20261118 §12: on the GC1350 with HeNe every ND position reads 0.29 OD less than
+  `lab_config.yaml` relative to position 1, while the ND positions agree with each other within 0.06.
+- Why it matters: exposures moved between wheel positions are off by x2 (e.g. the "Alvium x2400 vs SHS x24" of 17 Nov).
+- Provisional assumption: the relative ODs of positions 2-6 are right; position 1 transmits about half of what the
+  table implies (something in it, or the 4 Nov reference was taken differently).
+- If the assumption is wrong: the camera reading at short exposure is biased; re-check with the SHS at positions 1-2.
