@@ -432,3 +432,35 @@ entries:
       18 Nov 2026 (log 20261118 §8). registration/: dm_diff.py (day copy), its json/out and console files, rot_reanalyse.py
       (reads dm_diff_164200.json) and its output.
     paths: ["data/20261118/registration/*"]
+  - claim: C-73
+    report: output_fnumber §4.12, Figure 4.12.1; claim C-73
+    why: >-
+      25 Nov 2026 (log 20261125 §3). p2_defocus/: p2_run_v4.py / p2_run_v5.py (DM + SHS + GC1350 + stage + wheel ->
+      run_171012/, run_173441/ with states.json and gc_NN_scan.npz), p2_analysis_v4.py and p2_quadcheck.py (read the run
+      folders and rim_today.json), rim_today.py (reads the raw SHS frames + dark of 20261125_165512_shs_p2rim/ with the
+      functions of data/20261107/fnum_checks/shs_rim.py), fnum_fl_result.py (summary figure), console files; pupil/:
+      pupil_quality.py and crosshair.py on the raw SHS frames + dark of the two morning routines; the HeNe morning run.
+    paths: ["data/20261125/p2_defocus/*.py", "data/20261125/p2_defocus/*.txt", "data/20261125/p2_defocus/*.json",
+            "data/20261125/p2_defocus/*.out", "data/20261125/p2_defocus/*.png", data/20261125/p2_defocus/run_171012/,
+            data/20261125/p2_defocus/run_173441/, data/20261125/20261125_165512_shs_p2rim/,
+            data/20261107/fnum_checks/shs_rim.py,
+            "data/20261125/pupil/*", data/20261125/20261125_162921_morning/dark.big,
+            data/20261125/20261125_162921_morning/frame_000.big, "data/20261125/20261125_162921_morning/*.json",
+            "data/20261125/20261125_162921_morning/*.png", "data/20261125/20261125_162921_morning/*.out",
+            data/20261125/20261125_123409_morning/dark.big, data/20261125/20261125_123409_morning/frame_411.big,
+            data/20261125/20261125_123409_morning/frame_432.big, "data/20261125/20261125_123409_morning/*.json",
+            "data/20261125/20261125_123409_morning/*.png", "data/20261125/20261125_123409_morning/*.out",
+            "data/20261125/routine/*", "data/20261125/morning/*", reports/plans/20261125_p2_defocus_fieldlens.md]
+  - claim: C-72
+    report: dm_calibration §7.8; claim C-72 (25 Nov rotation runs)
+    why: >-
+      25 Nov 2026 (log 20261125 §2). registration/: dm_diff.py (unchanged day copy of 18 Nov), consoles and json/out of
+      the -3.4 / -3.7 deg runs (lamp) and of the -3.4 deg HeNe run.
+    paths: ["data/20261125/registration/*"]
+  - claim: none (last records before the Alvium and the GC1350 are removed; stage interferometer check)
+    report: log 20261125 §1.2, §4
+    why: >-
+      25 Nov 2026. final/: alvium_pos.py, spot_shape.py, fn_scan.py (-> fn_scan_fl_hene_final_184403/ with darks),
+      focus_montage.py, evening_chain.sh, chain.txt and outputs; check/: device_check.py, show_frames.py and outputs;
+      stage_cal/: ids_start.py, stage_cal.py and outputs.
+    paths: ["data/20261125/final/*", "data/20261125/check/*", "data/20261125/stage_cal/*"]

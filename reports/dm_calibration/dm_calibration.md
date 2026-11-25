@@ -1,5 +1,7 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 11 Nov 2026 · sources: session logs 14 Oct – 11 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 25 Nov 2026 · sources: session logs 14 Oct – 25 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*25 Nov 2026 (logs 20261118 §8, 20261125 §2): new section 7.8. After the SHS / GC swap the software rotation is **-3.4°** (was +3.0°): it reduces the astigmatism leak from 24 % to about 1 %; the best angle is about -3.5° (between -3.3° and -3.7°); a HeNe run after the fibre re-alignment read a larger residual, not yet understood.*
 
 *11 Nov 2026 (evening, writing session): new section 7.7, the DM used as a known test signal for the SHS on 5 Nov ("+ − + − +" test, HeNe and lamp; Figures 7.14-7.15), moved here unchanged in substance from report `shs_repeatability` (former §3.8, §4.7-4.9) after the review `review/review_20261111_shs_repeatability.md` (R-20261111-06). No number changed. Glossary pointers to the old sections updated.*
 
@@ -990,6 +992,41 @@ Data: `data/20261105/shs_robust/dm_known.py` -> `dm_known_133205.json/.out`, `dm
 `data/20261105/shs_diff/dm_diff.py` -> `dm_diff_141232`, `dm_diff_163739`, `dm_diff_171023`, `dm_diff_172721`
 (`.json/.out/_analysis.out`), `offline_eval.py` + `cases_thr.json`, `diff_figs.py` (Figure 7.15), `method_fig.py`
 (Figure 7.14); `data/20261105/shs_bb/bb_check.py` -> `bb_check_154829.out`.
+
+### 7.8 After the SHS / GC swap: new mapping and the -3.4° correction (18-25 Nov)
+
+*25 Nov 2026 (logs 20261118 §8, §12 and 20261125 §2). New section. Claim C-72.*
+
+**In short: since the SHS and the output camera were swapped (12-17 Nov) the SHS sees the mirror with one reflection
+fewer, so the software rotation of 7.2 had to change sign. With the basis rotated by -3.4° the leak between the two
+astigmatisms falls from 24 % to about 1 %: the correction works. The best angle is between -3.3° and -3.7°, about
+-3.5°; -3.4° is kept.**
+
+*What changed (18 Nov).* With the SHS taking the beam directly after the focus, the SHS sees the DM rotated by 90°
+with sign -1 instead of transposed (7.2), turned by a further 3.4 ± 0.1°. The rotation +3.4° (the sign used before the
+swap) doubled the cross-talk: the angles went from -3.36 / +3.31° to -6.76 / +6.71°, so the cancelling rotation is
+-3.4°.
+
+*Method (as 7.1).* Each astigmatism mode is pushed to +120 / -120 nm five times (+ - + - +, 8 SHS frames per state);
+the change of the other astigmatism term divided by the change of the target term gives a ratio r, and the residual
+rotation is 0.5 atan(r). The "rotation part" R is half the difference of the two modes' angles (a rotation turns
+them in opposite directions); half their sum is a common part that a rotation does not produce.
+
+| run (25 Nov 2026, DM on the Fizeau flat) | mode 4 angle | mode 5 angle | R | gains |
+|---|---|---|---|---|
+| -3.4°, lamp, 1 min after the command | -0.35 ± 0.12° | +0.22 ± 0.16° | +0.29 ± 0.10° | 1.443 / 1.442 |
+| -3.4°, lamp, settled | +0.12 ± 0.18° | +0.59 ± 0.12° | +0.24 ± 0.11° | 1.456 / 1.436 |
+| -3.7°, lamp, settled | +0.29 ± 0.15° | -0.44 ± 0.13° | -0.37 ± 0.10° | 1.459 / 1.442 |
+| -3.4°, HeNe (new tube), after the user re-aligned the fibre | -1.09 ± 0.13° | +0.65 ± 0.19° | +0.87 ± 0.12° | 1.418 / 1.431 |
+
+(Angles in degrees; R own arithmetic; errors from three A-B-A differences per mode, which underestimate the scatter
+between runs: the common part moved by up to 0.4° between runs.)
+
+*Reading.* R changes sign between -3.4° and -3.7°: the zero lies at about -3.5 ± 0.15° (interpolation, own
+arithmetic). -3.7° does not give a smaller |R| than -3.4°, so -3.4° is kept. The HeNe run after the re-alignment
+gives a larger R (+0.87°), but source, alignment and noise changed together (two states of the mode-5 block show
+flux jumps of 15-35 nm in other terms): it is not used to change the correction and is to be repeated with a steady
+source before any closed loop on the SHS.
 
 ## 8. Open points
 

@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 18 Nov 2026 · sources: session logs 21 Oct – 18 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 25 Nov 2026 · sources: session logs 21 Oct – 25 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*25 Nov 2026 (log 20261125 §3): new section 4.12. **With the field lens the output F-number from the defocus rate is F/18.06 ± 0.03 (statistical) ± about 0.2 (systematic, mostly the SHS gain)**, HeNe, two runs that agree. It is 2.0 % slower than OpticStudio 17.71, but the model value is 1.6 uncertainties away and is not excluded. The provisional SHS-pupil estimate of 18 Nov (≈ 18.0) is confirmed.*
 
 *18 Nov 2026 (log 20261118 §5, §11): new section 4.11, **field lens in**. The beam at the output is clean, with one focus and no astigmatism. With the HeNe laser the cone scan does **not** give a reliable F-number (diffraction rings, non-uniform pupil): the edge methods give 18.3-18.9 depending on the method and the range. Provisional own estimate from the SHS pupil: **F ≈ 18.0**, about 1.6 % slower than the OpticStudio value 17.71 (≈ 1.6 sigma of the SHS scale): **not decided**. A measurement that does not use the beam edge (defocus rate) is planned.*
 
@@ -1469,6 +1471,66 @@ values are higher and method-dependent; all are well above the 17.0-17.1 measure
 is the defocus rate (4.9: a known DM defocus moves the focus by an amount set by F only, no beam edge involved), with
 the HeNe; the SHS and the GC need different filter-wheel positions, so the script must switch the wheel between the
 readings. Claim C-71.
+
+### 4.12 Field lens in: F-number from the defocus rate, HeNe (25 Nov)
+
+*25 Nov 2026 (log 20261125 §3). New section.*
+
+**In short: with the field lens the output beam is F/18.06 ± 0.03 (statistical), with a systematic uncertainty of about
+± 0.2 (± 1 %, mostly the wavefront-sensor gain). That is 2.0 % slower than OpticStudio (17.71), but the model value is
+only 1.6 uncertainties away, so it is not excluded. Without the field lens the same method gave 17.0 ± 0.1 (4.9).**
+
+**Method.** The method of 4.9, which does not need any definition of the beam edge (and so is not disturbed by the
+rings of the HeNe beam, 4.11). The deformable mirror adds known steps of defocus (16 steps, -200 to +200 nm of
+mirror surface, three returns to zero to see drifts). For each step:
+1. the wavefront sensor (SHS) measures the curvature c of the wavefront: a paraboloid W = c r² fitted on the lenslet
+   grid, c in nm per lenslet² (r in lenslets of 75 µm);
+2. the output camera (GC1350), moved along the beam in 17 steps of 0.15 mm, finds the position x of best focus: the
+   vertex of one parabola through the squared beam radius (second moment) against stage position;
+3. the SHS reads c again, so that a drift of the mirror during the scan is seen.
+
+A focus shift dx in a beam of F-number F is equivalent to a curvature dc = dx / (8 F² R²), with R the radius of the
+pupil on the SHS in lenslets. So F = sqrt(|dx/dc| / (8 R²)). Neither the camera pixel nor the SHS collimator focal
+length enters; the stage scale, the SHS wavefront gain (the lenslet focal length used by SHSWorks) and R do.
+R = 18.632 lenslets was fitted the same day on raw SHS frames (rim fit of 4.8.4; the 50 % edge radius is 0.5 %
+smaller). With the HeNe laser the SHS reads at filter-wheel position 1 and the camera near focus needs position 6:
+the script switches the wheel between the two readings. Plan written before the run:
+`reports/plans/20261125_p2_defocus_fieldlens.md`.
+
+**Run 1 and run 2.** In run 1 the camera scan started 20 s after each mirror command. The SHS curvature still moved
+between the reading before and after the scan (0.13 nm/lenslet² on average): using the "before" or the "after" reading
+changes F by ± 1.5 %. Run 2 waited 120 s: the creep halved, the scatter of the points fell from 52 to 30 µm, and the
+slight curvature of the line seen in run 1 disappeared (it was the mirror creep, not optics). The two runs agree
+(18.105 ± 0.054 and 18.056 ± 0.030).
+
+![Figure 4.12.1. Left: GC1350 stage position of best focus against the SHS defocus curvature c, 25 Nov 2026, field lens in, HeNe (new tube), DM on the Fizeau flat plus defocus steps; orange = run 1 (20 s settling after each command), blue = run 2 (120 s); lines = straight-line fits. Right: output F-number with the field lens: green = OpticStudio 17.71 (632.8 nm); grey = SHS pupil 50 % edge on 18 Nov before and after the DM move (± 1 % SHS scale); orange and blue = defocus rate, runs 1 and 2 (statistical errors), blue band = ± 0.7 % (largest single systematic item of run 2); black = defocus rate without field lens, 11 Nov (17.0 ± 0.1), for scale.](fig/fnum_fl_result_25nov.png)
+
+| estimate (25 Nov) | run 1 (20 s) | run 2 (120 s) |
+|---|---|---|
+| **primary: radius focus, c at the time of focus** | 18.105 ± 0.054 | **18.056 ± 0.030** |
+| sharpness focus (cross-check) | 18.159 ± 0.048 | 18.141 ± 0.028 |
+| c read before / after the scan only | 18.385 / 17.835 | 18.187 / 17.936 |
+| residual scatter of the 16 foci | 52 µm | 30 µm |
+
+**Uncertainty (listed, not added).** In run 2, choosing the curvature reading before or after the scan moves F by
+± 0.7 %. The mirror creep follows the sign of the command, so the true value is probably nearer the "after" reading,
+which makes F slightly lower. Other terms: focus estimator +0.5 % (sharpness), R definition +0.5 % (50 % edge
+radius), stage scale -0.15 to -0.4 % (C-66), and the SHS wavefront gain ± 1 % in F (± 2 % in c, not calibrated; the
+largest term). The pupil on the SHS is slightly elliptical (axis ratio 1.02), so F along the two axes is about 17.9
+and 18.2. The SHS-scale value of the same day from the rim fit (F = 50 mm / (2 R × 0.075 mm)) is 17.89, 0.9 % lower,
+inside its ± 1 % collimator scale.
+
+**Compared with the model.** 18.06 is 2.0 % above the OpticStudio 17.71. With ± 0.2 combined uncertainty this is
+1.6 uncertainties: by the 2-uncertainty rule of the plan, the model value is **not excluded**. A ratio that cancels
+the SHS gain and the stage scale (same SHS, stage, method and rim fit): with / without field lens = 18.056 / 17.029 =
+1.060 ± 0.010, against 17.71 / 16.89 = 1.049 in the model: 1.1 % apart, 1.2 uncertainties, also not decisive (own
+arithmetic, log 20261125 §3.5 and review note there). Without the field lens the bench was 0.6-1 % slower than the
+model; with it, about 2 %.
+
+**Limits.** One day, one source (HeNe with a new tube; its flux fluctuated by about ± 10 % frame to frame, 40 % of the
+SHS frames were above the brightness gate during the morning routine and the exposure was lowered for this run). The
+SHS gain is not calibrated, and the stage scale could not be checked (the laser interferometer signal was too weak,
+3 % contrast, log 20261125 §4). The GC1350 is removed from the bench on 26 Nov. Claim C-73.
 
 ## 5. Bench vs model
 
