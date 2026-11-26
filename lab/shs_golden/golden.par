@@ -16,9 +16,9 @@ SHS_PAR start
 [nSFScanArea]1
 [nSFBereich]1
 [bSFMasksUseSpotpositions]0
-[drcSFFrame.left]1517.20000000000005
+[drcSFFrame.left]1520.20000000000005
 [drcSFFrame.right]753.60000000000002
-[drcSFFrame.top]1107.20000000000005
+[drcSFFrame.top]1146.20000000000005
 [drcSFFrame.bottom]753.60000000000002
 [nSFInsideMask]2
 [dSFInsideAbsoluteX]0.60000000000000

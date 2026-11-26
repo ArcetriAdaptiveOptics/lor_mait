@@ -1,0 +1,51 @@
+SHSWorks Version 12.003.3
+English numeric format
+SHS_PAR start
+
+[bSFAutoOffset]0
+[bSFAutoThreshold]0
+[bSFAutoSpotSize]0
+[bSFDynamicAdaption]0
+[bSFDynamicAdaptionOffset]0
+[nSFOffset]10
+[nSFSpotThreshold]450
+[nSFSize]15
+[dSFIntClipping]0
+[dSFClipSpotsBrightMultiple]1000
+[bSFUnwrap]1
+[nSFScanArea]1
+[nSFBereich]1
+[bSFMasksUseSpotpositions]0
+[drcSFFrame.left]1517.20000000000005
+[drcSFFrame.right]753.60000000000002
+[drcSFFrame.top]1107.20000000000005
+[drcSFFrame.bottom]753.60000000000002
+[nSFInsideMask]2
+[dSFInsideAbsoluteX]0.60000000000000
+[dSFInsideAbsoluteY]0.60000000000000
+[nSFSpotAzimutalCorr]2
+[dSFSpotAzimutalCorrValue]0.00000744155503
+[bSFTiltCorr]0
+[bHotPixelCorr]0
+[nTestEquipmentType]1
+[dTestEquipmentApplyFactor]1.00000000000000
+[dRECScaleX]1.00000000000000
+[dRECScaleY]1.00000000000000
+[dRECScaleZ]0.00063280000000
+[nRECType]2
+[nRECRefType]8
+[nRECDegree]10
+[nRECDimWf]0
+[bRECLSQExtrapolation]0
+[nRECWavefrontType]1
+[bRECBadSpotCorrection]0
+[nRECZernikeType]1
+[nRECZernikeOrder]8
+[nRECZernikeAreaType]1
+[bRECCorrTerms0]1
+[bRECCorrTerms1]1
+[bRECCorrTerms2]1
+[bRECCorrTerms3]0
+[bSanityCheck]0
+[bPassFail]1
+SHS_PAR end

@@ -42,9 +42,9 @@ par:
   nSFScanArea: 1                      # manual
   nSFBereich: 1                       # ellipse
   bSFMasksUseSpotpositions: 0         # mask selects reference points
-  drcSFFrame.left: 1517.2             # px: x 6.534 - 1.300 mm (18 Nov 2026: re-centred on the pupil after the DM x-y move; was 1515.9)
+  drcSFFrame.left: 1520.2             # px: x 6.545 - 1.300 mm (26 Nov 2026: centred by the user by eye in SHSWorks; was 1517.2 since 18 Nov, 1515.9 before)
   drcSFFrame.right: 753.6             # px: width 2.600 mm
-  drcSFFrame.top: 1107.2              # px: y 5.120 - 1.300 mm (SHSWorks: lower edge; 18 Nov 2026: was 1117.7, y 5.156)
+  drcSFFrame.top: 1146.2              # px: y 5.255 - 1.300 mm (26 Nov 2026: centred by the user by eye in SHSWorks; was 1107.2 since 18 Nov, 1117.7 before). The 18 Nov note "SHSWorks y from the lower edge" is in doubt (log 20261126 §6): with y from the top this centre is row 1523, 7 px from the raw-frame pupil centre 1516
   drcSFFrame.bottom: 753.6            # px: height 2.600 mm
   nSFInsideMask: 2                    # absolute inner mask
   dSFInsideAbsoluteX: 0.60            # mm
