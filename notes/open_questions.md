@@ -28,17 +28,45 @@ Listed at session start by `.claude/hooks/session_start.py`.
 - Also needed: the Fizeau pixel scale (mm / px) or the verified DM actuator pitch (catalogue 2.5 mm assumed) for the
   geometric k.
 
-## Q-002 Was the SLS201 lamp injection changed between 9 and 11 Nov?
+## Q-002 Was the SLS201 lamp injection changed between 9 and 11 Nov? [closed]
 - Opened: 2026-11-11 · Context: log 20261111 §1. Same wheel position (1, empty), SHS exposure for the same signal 240 ms on 11 Nov against 380 ms on 9 Nov (884 against 875 spots).
 - Why it matters: lamp references of 9 Nov (flux, pupil illumination) may not be comparable with today's.
 - Provisional assumption: the fibre / lamp coupling was touched (or the lamp warmed up differently); today's data use today's exposure and today's pupil radius only.
 - If the assumption is wrong: look for another cause of a x1.6 flux change (wheel position read-back, lamp setting) before comparing lamp data across days.
 - Answer (user, 2026-11-11 17:30): the lamp was not touched between 10 and 11 Nov. So the provisional assumption does not hold for that interval; the x1.6 flux change against 9 Nov is unexplained (not yet checked: 9 to 10 Nov, lamp warm-up, wheel read-back). Kept open; lamp data of different days are compared only through quantities that do not depend on the flux.
+- **Answer (user, 26 Nov 2026):** the source was moved several times in that period (and again on 25 Nov), so the
+  injection may well have changed. Closed as: the lamp coupling is not stable from day to day and cannot be
+  reconstructed afterwards. Standing rule kept: flux and pupil illumination are never compared across days or across
+  source moves; each day uses its own exposure, its own dark and its own reference frames (morning routine).
 
-## Q-003 Is wheel position 1 still empty (OD 0)?
+## Q-003 Is wheel position 1 still empty (OD 0)? [closed]
 - Opened: 2026-11-18 · Context: log 20261118 §12: on the GC1350 with HeNe every ND position reads 0.29 OD less than
   `lab_config.yaml` relative to position 1, while the ND positions agree with each other within 0.06.
 - Why it matters: exposures moved between wheel positions are off by x2 (e.g. the "Alvium x2400 vs SHS x24" of 17 Nov).
 - Provisional assumption: the relative ODs of positions 2-6 are right; position 1 transmits about half of what the
   table implies (something in it, or the 4 Nov reference was taken differently).
 - If the assumption is wrong: the camera reading at short exposure is biased; re-check with the SHS at positions 1-2.
+- **Answer (user, 26 Nov 2026):** yes, position 1 is still empty. So nothing in the wheel explains the 0.29 OD
+  offset of 18 Nov. It stays open as a measurement question: the table ODs of positions 2-6 (4 Nov, Alvium) may be
+  0.29 too low on the GC path, or the camera reading at the short exposure of position 1 (saturation, auto-exposure)
+  is biased. Next check: the same spot at positions 1 and 2 on the SHS, at matched peak levels.
+  *Correction (26 Nov 14:05): "0.29 too low" above should read "0.29 too high" (the GC read the ND positions 0.29 OD
+  below the table).* Check done 26 Nov 12:33 (log 20261126 §5.2): SHS, HeNe, OD(2) - OD(1) = 1.0 ± 0.05 against the
+  table 1.21: the table also reads too high on the SHS, so the camera-artefact explanation is unlikely.
+  *Correction (26 Nov 15:45): withdrawn. With the bias of the local-floor method (room light on the SHS) the
+  SHS test gives OD(2) - OD(1) between about 1.0 and 1.3: inconclusive (log 20261126 §5.2, correction). Suspects: the
+  position-1 readings at very short exposure (Alvium 183 µs on 4 Nov; GC 1.6-1.9 ms on 18 Nov). Next: room dark,
+  SHS linearity between the two exposures.*
+
+## Q-004 Does SHSWorks count the mask y (drcSFFrame.top) from the top or from the bottom of the camera frame?
+- Opened: 2026-11-26 · Context: log 20261126 §6. The user centred the evaluation ellipse by eye: centre SHSWorks y 1523 px.
+  The raw-frame pupil centre is row 1515.6 counted from the top (numpy). "From the top" fits within 7 px; "from the bottom"
+  leaves 39 px. The 18 Nov re-centring assumed "from the bottom" (log 20261118 §8). Against: the 5 Nov Auto-mask centre
+  (SHSWorks y 1494.5 px) fits the 12 Nov raw pupil (row 1503) better "from the bottom" (2.5 px) than "from the top" (8.5 px),
+  but those are different days.
+- Why it matters: if "from the top", the SHS ellipse of 18-26 Nov was 32 px (1.5 lenslets) off the pupil centre and
+  reached beyond the 50 % edge on one side; the Zernike readings of that period carry that offset.
+- Provisional assumption: "from the top" (the user's visual centring is right); golden.yaml has the user's values.
+- If the assumption is wrong: the new ellipse is 39 px off; re-centre on SHSWorks y 1484. Test (by the user or with
+  explicit permission, it changes SHSWorks parameters): move drcSFFrame.top by -80 / -40 / 0 / +40 / +80 px and read the
+  spot count, or look at where SHSWorks draws the ellipse on a frame whose pupil position is known.

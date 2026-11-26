@@ -464,3 +464,33 @@ entries:
       focus_montage.py, evening_chain.sh, chain.txt and outputs; check/: device_check.py, show_frames.py and outputs;
       stage_cal/: ids_start.py, stage_cal.py and outputs.
     paths: ["data/20261125/final/*", "data/20261125/check/*", "data/20261125/stage_cal/*"]
+  - claim: C-73
+    report: output_fnumber §4.13, Figure 4.13.1; claim C-73 (26 Nov history)
+    why: >-
+      26 Nov 2026 (log 20261126 §2). zemax/: list_surfaces.py, zemax_fn_check.py (reads the field-lens and no-lens models
+      of data/20261102/zemax/ and data/20261021/zemax/, read-only) -> zemax_fn_check.json / .out / console, figure script
+      zemax_fn_check_fig.py -> .png, zemax_fl_asbuilt.py (as-built lens) -> .out; the supplier's acceptance test and glass
+      certificate of the field lens given by the user (data/field lens/).
+    paths: ["data/20261126/zemax/*", "data/field lens/*.pdf"]
+  - claim: C-72
+    report: dm_calibration §7.8 (26 Nov), Figure 7.8.1; claim C-72 (26 Nov history)
+    why: >-
+      26 Nov 2026 (log 20261126 §1, §3, §5.1, §5.3, §6b). registration/: dm_diff.py (unchanged day copy), rot_chain.sh,
+      hene_chain.sh, consoles and json/out of the lamp and HeNe runs, rot_summary.py -> .png / .out; mask/: SHSWorks check
+      before / after the user's mask change, spot_count.py and outputs; pupil/: grab_hene.py, pupil_quality.py and outputs
+      (raw frames stay in the lab); the morning routine (lamp) with its reference frames.
+    paths: ["data/20261126/registration/*", "data/20261126/mask/*", "data/20261126/pupil/*.py", "data/20261126/pupil/*.json",
+            "data/20261126/pupil/*.png", "data/20261126/pupil/*.txt", "data/20261126/routine/*",
+            "data/20261126/20261126_101445_morning/*.out", "data/20261126/20261126_101445_morning/*.png",
+            "data/20261126/20261126_101445_morning/*.json", lab/history/golden_20261126_1359.yaml, lab/history/golden_20261126_1359.par]
+  - claim: none (wheel test inconclusive; camera swap and fibre connector; USB webcam focus)
+    report: log 20261126 §5.2, §10, §11
+    why: >-
+      26 Nov 2026. wheel/: wheel_ratio.py, wheel_reanalyse.py, floor_bias.py, diag_light.py and their outputs (raw frames
+      stay in the lab: 1.6 GB); swap/: swap_compare.py and outputs, the three SHS measure runs; usbcam_focus/: grab_uvc.py,
+      uvc_worker.py, usbcam_focus_scan.py, uvc_live.py, uvc_jitter.py and outputs; final/: plug log.
+    paths: ["data/20261126/wheel/*.py", "data/20261126/wheel/*.out", "data/20261126/wheel/*.json", "data/20261126/wheel/*.png",
+            "data/20261126/wheel/*.txt", "data/20261126/swap/*", "data/20261126/20261126_142555_shs_before_swap/result.json",
+            "data/20261126/20261126_145441_shs_after_swap/result.json", "data/20261126/20261126_150058_shs_after_fibre/result.json",
+            "data/20261126/usbcam_focus/*.py", "data/20261126/usbcam_focus/*.out", "data/20261126/usbcam_focus/*.json",
+            "data/20261126/usbcam_focus/*.png", "data/20261126/final/*"]

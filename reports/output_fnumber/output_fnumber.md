@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 25 Nov 2026 · sources: session logs 21 Oct – 25 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 26 Nov 2026 · sources: session logs 21 Oct – 26 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*26 Nov 2026 (log 20261126 §2): new section 4.13. **OpticStudio cross-check of the expected value with the field lens: the design model gives F/17.71 by three methods; with the lens as built (acceptance test of the supplier) F/17.66. Scaled to the bench through the value measured without the lens (17.0, same DM mask), the bench is expected at 17.78 ± 0.10; the measured 18.06 is 1.6 % slower, 1.2-1.4 uncertainties: consistent.** Correction to 4.12: the "F along the two axes 17.9 / 18.2" is withdrawn as a per-axis F-number (see 4.13).*
 
 *25 Nov 2026 (log 20261125 §3): new section 4.12. **With the field lens the output F-number from the defocus rate is F/18.06 ± 0.03 (statistical) ± about 0.2 (systematic, mostly the SHS gain)**, HeNe, two runs that agree. It is 2.0 % slower than OpticStudio 17.71, but the model value is 1.6 uncertainties away and is not excluded. The provisional SHS-pupil estimate of 18 Nov (≈ 18.0) is confirmed.*
 
@@ -1517,7 +1519,9 @@ slight curvature of the line seen in run 1 disappeared (it was the mirror creep,
 which makes F slightly lower. Other terms: focus estimator +0.5 % (sharpness), R definition +0.5 % (50 % edge
 radius), stage scale -0.15 to -0.4 % (C-66), and the SHS wavefront gain ± 1 % in F (± 2 % in c, not calibrated; the
 largest term). The pupil on the SHS is slightly elliptical (axis ratio 1.02), so F along the two axes is about 17.9
-and 18.2. The SHS-scale value of the same day from the rim fit (F = 50 mm / (2 R × 0.075 mm)) is 17.89, 0.9 % lower,
+and 18.2. *Correction (26 Nov 2026, log 20261126 §2): these two numbers are not per-axis F-numbers; in the
+model the defocus rate taken per pupil axis differs from the per-axis cone by ± 1.8 % (4.13), so only the mean is
+meaningful.* The SHS-scale value of the same day from the rim fit (F = 50 mm / (2 R × 0.075 mm)) is 17.89, 0.9 % lower,
 inside its ± 1 % collimator scale.
 
 **Compared with the model.** 18.06 is 2.0 % above the OpticStudio 17.71. With ± 0.2 combined uncertainty this is
@@ -1531,6 +1535,53 @@ model; with it, about 2 %.
 SHS frames were above the brightness gate during the morning routine and the exposure was lowered for this run). The
 SHS gain is not calibrated, and the stage scale could not be checked (the laser interferometer signal was too weak,
 3 % contrast, log 20261125 §4). The GC1350 is removed from the bench on 26 Nov. Claim C-73.
+
+### 4.13 Expected value with the field lens: OpticStudio cross-check (26 Nov)
+
+*26 Nov 2026 (log 20261126 §2). New section; own computation in OpticStudio 26.1.4, reviewed by an independent
+reviewer subagent.*
+
+**In short: the optical model with the field lens gives F/17.71 at 632.8 nm by three independent methods, and the
+method used on the bench in 4.12 recovers it when it is simulated inside the model. With the field lens as built
+the model gives F/17.66. The model fixes the beam size with the fibre cone, the bench with the DM mask; through the
+ratio with / without the lens (1.046, independent of the beam size) and the value measured without the lens (17.0,
+same mask, untouched since 11 Nov: user), the bench is expected at 17.78 ± 0.10. The measured 18.06 is 1.6 % slower,
+1.2-1.4 uncertainties: consistent; the uncalibrated SHS gain is what would decide.**
+
+**Method (step by step).** Models: the field-lens design at 632.8 nm (`LAS_final_FL105_633nm_align`, lens 105 mm after
+the fold mirror) and the same system without the lens (`LAS_final_noFL_633nm_align`); aperture = fibre cone (object
+NA 0.07345), beam on the DM 19.7 x 20.6 mm (elliptical: the DM is tilted). In each model, after re-focusing:
+1. the program's working F-number (WFNO);
+2. the F-number from the angle between opposite extreme rays at the focus, in x and in y;
+3. a simulation of the bench method: the DM is given a weak curvature (radius ±100 and ±200 m), the defocus a added to
+   the wavefront is read at the old focus (edge minus centre), the focus is found again (shift dz), and
+   F = sqrt(|dz / a| / 8) from a straight-line fit (geometry of a defocused cone: dz = 8 F² a).
+Then the field lens is moved between 95 and 115 mm, and its as-built radii and thickness are put in.
+
+| quantity, 632.8 nm | field lens in | field lens out | ratio |
+|---|---|---|---|
+| WFNO | 17.707 | 16.892 | 1.0483 |
+| extreme-ray cone, x / y / mean | 17.80 / 17.62 / 17.71 | 16.98 / 16.81 / 16.89 | 1.0483 |
+| simulated defocus rate (mean of the two axes) | 17.706 | 16.887 | 1.0485 |
+| **lens as built** (R1 190.161, R2 196.843, thickness 15.17 mm; design 190 / 196.86 / 15) | **17.663** | - | **1.0456** |
+
+The lens position changes F by 0.0005 per mm (95-115 mm); the index of the glass melt (n_d 0.00033 below the
+catalogue, emulated by a 10 nm longer wavelength) by less than 0.0001. The lens is the supplier's part
+12-26-03-801-01 (Pecchioli Research, acceptance test TR_12-26-03-801-01_OC432.26, Schott N-BK7 melt certificate; documents given by the
+user, 26 Nov).
+
+![Figure 4.13.1. OpticStudio, 632.8 nm, 26 Nov 2026 (design field lens, fibre-cone aperture). (a) Simulated defocus-rate measurement: focus shift against the defocus added by a curved DM, field lens in (blue) and out (grey); the F-number from the slope equals the working F-number. (b) Working F-number against the field-lens distance after the fold mirror. (c) Output F-number with the field lens: model (green, design lens 17.71), the model ratio applied to the bench value without lens of 11 Nov (purple, design lens; 17.78 with the as-built lens), and the 25 Nov measurement with HeNe (blue).](fig/zemax_fn_check_26nov.png)
+
+**Expected bench value.** 17.0 ± 0.1 (C-67, no lens, same mask) x 1.0456 = **17.78 ± 0.10**. Measured (4.12): 18.06 ±
+0.03 (stat.) ± 0.2 (syst.): 1.6 % slower, about 1.2 uncertainties (stage scale and focus estimator are common to the
+two bench values and partly cancel). The cleaner test is the bench ratio, 18.056 / 17.029 = 1.060 ± 0.010, against
+1.046: 1.4 uncertainties. Not decisive either way.
+
+**Limits.** The simulated defocus rate equals the cone F-number only for the mean of the two pupil axes: per axis it
+gives 18.12 / 17.32 against the cones 17.80 / 17.62, because the x and y foci move by different amounts. So the
+simulation shows that the geometry of the method is right, not that every bench step (Zernike fit, rim radius, SHS
+gain) is validated. The no-lens value C-67 was measured with the lamp; the system without the lens is all mirrors,
+so this does not matter.
 
 ## 5. Bench vs model
 

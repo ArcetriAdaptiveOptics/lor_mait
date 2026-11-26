@@ -1,5 +1,7 @@
 # DM BAX699 (ALPAO DM97-25): calibration, flattening on the SHS and stability
-*Report — status 25 Nov 2026 · sources: session logs 14 Oct – 25 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 26 Nov 2026 · sources: session logs 14 Oct – 26 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*26 Nov 2026 (log 20261126 §3, §5.3, §6b): section 7.8 extended. Two more lamp runs at -3.4° give a residual rotation of +0.37° and +0.07° (four lamp runs: +0.24 on average): **the re-alignment of 25 Nov did not change the DM-SHS rotation; -3.4° is kept, optimum between -3.3° and -3.7°.** The HeNe value of 25 Nov (+0.87°) stays **unexplained** (outvoted by the lamp runs, not explained); two HeNe repeats on 26 Nov gave no result and an undecided +0.51 ± 0.19°. The SHS evaluation mask was re-centred by the user (26 Nov, 13:55).*
 
 *25 Nov 2026 (logs 20261118 §8, 20261125 §2): new section 7.8. After the SHS / GC swap the software rotation is **-3.4°** (was +3.0°): it reduces the astigmatism leak from 24 % to about 1 %; the best angle is about -3.5° (between -3.3° and -3.7°); a HeNe run after the fibre re-alignment read a larger residual, not yet understood.*
 
@@ -1027,6 +1029,37 @@ arithmetic). -3.7° does not give a smaller |R| than -3.4°, so -3.4° is kept. 
 gives a larger R (+0.87°), but source, alignment and noise changed together (two states of the mode-5 block show
 flux jumps of 15-35 nm in other terms): it is not used to change the correction and is to be repeated with a steady
 source before any closed loop on the SHS.
+
+*26 Nov 2026 (log 20261126 §3, §5.3, §6b; reviewed by an independent reviewer subagent).* Prediction written before
+the runs: if the re-alignment of 25 Nov did not rotate anything, R ≈ +0.24 with the lamp; if it did, R ≈ +0.87.
+Two lamp runs after 20 min of settling, then the HeNe:
+
+| run (26 Nov 2026, -3.4°, DM on the Fizeau flat) | mode 4 angle | mode 5 angle | R | gains |
+|---|---|---|---|---|
+| lamp, run 1 (11:08) | -0.59 ± 0.14° | +0.15 ± 0.10° | +0.37 ± 0.09° | 1.428 / 1.415 |
+| lamp, run 2 (11:15) | -0.27 ± 0.14° | -0.14 ± 0.10° | +0.07 ± 0.09° | 1.436 / 1.436 |
+| HeNe (12:39), flux varying x2 | no valid frame | no valid frame | - | - |
+| HeNe (14:01), **new SHS mask**, flux 22 % rms | -0.43 ± 0.36° (one triple) | +0.58 ± 0.11° | +0.51 ± 0.19° | 1.486 / 1.481 |
+
+![Figure 7.8.1. DM-SHS rotation test with the -3.4° correction: residual astigmatism angles (left, red = mode 4, blue = mode 5, green band = success criterion |angle| < 0.5°) and rotation part R (right), 25 Nov 2026 (lamp at 15:06; HeNe new tube at 19:05 after the user's re-alignment) and 26 Nov 2026 (lamp, two runs).](fig/rot_summary_26nov.png)
+
+*Reading.* With the lamp the four runs at -3.4° give R = +0.29, +0.24, +0.37, +0.07°: mean +0.24°, scatter between
+runs 0.13° (larger than the in-run errors: one run is good to about ± 0.15°). **The re-alignment did not change the
+rotation; -3.4° is kept; the optimum stays between -3.3° and -3.7°** (the response of R to the correction angle
+measured on 25 Nov is not one-for-one, so a single run does not fix the optimum better). The HeNe +0.87° of 25 Nov is
+about 4 scatters away and was not affected only in mode 5: it is outvoted, **not explained**; a source-dependent bias
+(e.g. the one-sided HeNe pupil illumination of that day) is not excluded. The HeNe run of 14:01 is undecided (1.4
+and 1.5 uncertainties from the two values) and mixes two changes: the source and the new SHS mask. With the new mask
+the gains are 3-4 % higher and mode 5 moves Z4 by -22 nm (lamp, old mask: -10 nm). The common part (m4 + m5)/2
+(-0.21° on 26 Nov) lies inside the range seen on 25 Nov (-0.08 to +0.36°). Next: a lamp run with the new mask, then a
+HeNe run with a steady flux.
+
+*SHS evaluation mask (26 Nov).* The user re-centred the SHS ellipse by eye: `drcSFFrame.left` 1517.2 -> 1520.2 px,
+`top` 1107.2 -> 1146.2 px (configuration copied to `lab/history/golden_20261126_1359.*` first). The beam edge on the raw
+SHS frames did not move (centre (1897.6, 1515.6) px). The user's setting agrees with it only if SHSWorks counts the
+mask y from the top of the frame; the 18 Nov re-centring assumed the opposite, in which case the ellipse was about
+32 px (1.5 lenslets) off-centre in y from 18 to 26 Nov. Not proven (open question Q-004); SHS readings after 26 Nov
+13:55 use the new mask and are not directly comparable with the earlier ones.
 
 ## 8. Open points
 
