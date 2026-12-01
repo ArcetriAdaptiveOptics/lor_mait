@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 26 Nov 2026 · sources: session logs 21 Oct – 26 Nov 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 1 Dec 2026 · sources: session logs 21 Oct – 1 Dec 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*1 Dec 2026 (log 20261201 §2): new section 4.14, field lens in, **SLS201 lamp**. The defocus rate gives **F/17.99 ± 0.05**, confirming the HeNe 18.06 with a second source (ratio 0.9965 ± 0.003). The cone scan with the Fresnel fit, now valid with the lamp, gives **F/17.69 and 17.72** (two scans), on OpticStudio (17.71) and inside the expected 17.78 ± 0.10. **The two methods disagree by 1.6 %** with the field lens, while they agreed without it (11 Nov); not decided, hypotheses in 4.14.*
 
 *26 Nov 2026 (log 20261126 §2): new section 4.13. **OpticStudio cross-check of the expected value with the field lens: the design model gives F/17.71 by three methods; with the lens as built (acceptance test of the supplier) F/17.66. Scaled to the bench through the value measured without the lens (17.0, same DM mask), the bench is expected at 17.78 ± 0.10; the measured 18.06 is 1.6 % slower, 1.2-1.4 uncertainties: consistent.** Correction to 4.12: the "F along the two axes 17.9 / 18.2" is withdrawn as a per-axis F-number (see 4.13).*
 
@@ -107,6 +109,7 @@ Current best value for each configuration (all at the output focus, no field len
 | **same mask geometry, 5-hole mask, DM on the Fizeau flat (12 Nov)** | 12 Nov | four-beam separation on the GC1350 against the SHS (4.10; provisional) | **16.98 / 17.14** on the two axes (0.9 % apart, unexplained) | as above | as above |
 
 | **field lens in, same DM mask, DM moved x-y (18 Nov)** | 18 Nov | SHS pupil 50 % edge (provisional); HeNe cone scan not valid (4.11) | **≈ 18.0** (17.91 / 18.01; SHS scale ±1 %) | 17.71 (field lens, 632.8 nm) | ≈ +1.6 %, not decided |
+| **field lens in, SLS201 lamp, DM Fizeau flat (1 Dec)** | 25 Nov / 1 Dec | defocus rate (4.12 HeNe, 4.14 lamp); lamp cone scan + Fresnel fit (4.14) | **17.99 ± 0.05** (defocus rate, lamp; HeNe 18.06 ± 0.03); **17.69 / 17.72** (cone scan, two scans) | 17.71 (design lens), 17.66 (as built) | defocus rate +1.6-1.9 %; cone scan 0.0 to +0.3 %; the methods differ by 1.6 %, not decided |
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
 *Note (8 Nov): the rows of this table are not all the same quantity.* Only the Fresnel-fit rows estimate the
@@ -1583,6 +1586,59 @@ simulation shows that the geometry of the method is right, not that every bench 
 gain) is validated. The no-lens value C-67 was measured with the lamp; the system without the lens is all mirrors,
 so this does not matter.
 
+### 4.14 Field lens in: defocus rate and cone scan with the SLS201 lamp (1 Dec)
+
+*1 Dec 2026 (log 20261201 §2). Plan `reports/plans/20261201_fnumber_lamp_fieldlens.md`, written before the run.
+Same bench as 4.12 (field lens in, DM mask untouched), lamp re-injected by the user in the morning.*
+
+**In short: with the lamp the defocus rate gives F/17.99 ± 0.05, the same as the HeNe 18.06 within 0.4 %. The cone scan
+with the Fresnel fit, which did not work with the HeNe (4.11), works with the lamp and gives F/17.69 and F/17.72 in two
+scans: equal to OpticStudio (17.71) and inside the expected 17.78 ± 0.10. Without the field lens the two methods agreed
+(17.0 and 16.99, 4.9); with the lens they differ by 1.6 %, about 1.3 combined systematic errors. Not decided.**
+
+**Pupil on the SHS (lamp).** Rim fit R = 18.671 ± 0.016 lenslets (8 frames), SHS-scale F 17.85; 50 % edge diameter
+37.06 lenslets, SHS-scale F 17.99; axis ratio 1.021, edge / centre 0.62 (HeNe 0.48).
+
+![Figure 4.14.1. SHS pupil with the SLS201 lamp and the field lens, 1 Dec 2026: (a) irradiance smoothed over one lenslet with the 50 % edge; (b) radial profile of 8 frames. Smoother than with the HeNe (edge/centre 0.62 against 0.48).](fig/shs_pupil_fl_lamp_1dec.png)
+
+**Defocus rate** (method 4.12, scripts unchanged except the source label; 16 DM states, 14:34-15:28). All plan checks
+passed: slope error 0.51 % (≤ 0.9 %), all foci bracketed, the four zero-defocus foci within 2 single-focus errors.
+
+| fit | F |
+|---|---|
+| primary (r2 focus, c interpolated to the focus time) | **17.992 ± 0.046** (residual 46 µm) |
+| c = mean of before / after | 17.987 |
+| sharpness focus | 17.958 |
+| c before only / after only (DM creep bracket) | 18.076 / 17.893 |
+| HeNe, 25 Nov (4.12) | 18.056 ± 0.030 |
+
+Lamp / HeNe 0.9965 ± 0.0030: the source does not matter. With / without lens (17.029, 11 Nov): 1.057, model 1.046.
+
+![Figure 4.14.2. Defocus rate with the lamp, 1 Dec 2026: best focus on the GC1350 against the SHS defocus curvature (16 states, line F = 17.99) and residuals labelled in order of acquisition, no trend.](fig/fnum_fl_lamp_defocus_1dec.png)
+
+**Cone scan + Fresnel fit** (method 3.4, scripts unchanged; GC1350 22-50 mm behind focus, 29 of 39 images used:
+no saturated pixel and diameter ≥ 0.5 mm; DM Fizeau flat held 15 min).
+
+| scan | geometric F (Fresnel) | focus | R_g residual | edge F (50 % line) |
+|---|---|---|---|---|
+| rep1 15:44 | **17.694 ± 0.041** | 12.36 mm | 2.9 µm | 18.82 |
+| rep2 15:54 | **17.717 ± 0.039** | 12.28 mm | 2.7 µm | 18.83 |
+
+Mean 17.71, the two scans 0.13 % apart. A 10 mm sliding window gives 17.1 (near end) to 17.9; the far end 17.73. With /
+without lens: 17.71 / 16.99 (11 Nov, Fizeau flat) = 1.042, model 1.046. Edge F / geometric F = 1.063 (11 Nov: 1.055).
+
+![Figure 4.14.3. Fresnel fit of lamp cone scan rep1 with the field lens, 1 Dec 2026: edge profiles and model at 24, 36, 49 mm (top); R_g residuals (±4 µm except the two nearest images), F in a sliding 10 mm window, R_g over the 50 % radius (bottom). F = 17.69 ± 0.04.](fig/fresnel_fit_fl_lamp_1dec.png)
+
+![Figure 4.14.4. Every output F-number with the field lens: defocus rate (lamp, blue; HeNe 25 Nov, red), lamp cone scans (orange), SHS-scale values (green); grey band = expected 17.78 ± 0.10; dashed / dotted = OpticStudio design / as built. Statistical bars only. The two defocus-rate values sit at 18.0, the two cone scans at 17.7.](fig/fnum_fl_methods_1dec.png)
+
+**Reading.** Without the lens the methods agreed; with the lens the cone scan follows the model ratio (1.042 against
+1.046) and the defocus rate does not (1.057), with both sources. Common to both defocus-rate runs and absent from the
+cone scan: the SHS gain and the SHS rim R used as the pupil size. Hypotheses, none tested: (a) with the field lens the
+pupil seen by the SHS (rim R) and the wavefront curvature c no longer refer to the same pupil; (b) the Fresnel fit is
+biased low by the less uniform lens pupil (window spread 17.1-17.9); (c) SHS gain or stage scale, which however would
+also have shown without the lens. **Best statement today: F with the field lens is between 17.7 and 18.0, the model
+(17.71) at the lower end; the requirement F/17.7 is met if the cone scan is right, missed by 1.6 % if the defocus rate is.**
+
 ## 5. Bench vs model
 
 *10 Nov 2026: the SHS row (19.3 mm) is corrected for the lenslet size in pixels (3.1), +7.4 % -> +6.3 %; the last
@@ -1790,8 +1846,11 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 - Apodization of the pupil (edge at 45-55 % of the centre with the HeNe fiber) vs the uniform ELT pupil. *(6 Nov:
   measured per source on the SHS: 0.59 lamp, 0.37 laser diode, 0.30 HeNe, 4.7; it depends on the source and fibre.)*
 - Field lens: the final requirement (F/17.7 at 1.5 µm) has to be verified with the field lens in (HeNe: 37.7 lenslets).
+  *(1 Dec: with the lens, the defocus rate gives 17.99-18.06 and the lamp cone scan 17.71; the 1.6 % between the
+  two methods is open, 4.14.)*
 
 ## 8. Sources
+- `logs/20261201_session.md` §1 (morning routine), §2 (field lens, lamp: rim, defocus rate, cone scans, comparison); plan `reports/plans/20261201_fnumber_lamp_fieldlens.md`; data and scripts in `data/20261201/fnum/` (`run_143417/p2_analysis_v4.*`, `fresnel_fit_fn_scan_fl_lamp_rep{1,2}_*`, `edgefit_*.out`, `fnum_summary_1dec.py`)
 
 - `logs/20261021_session.md` §2 (F/# history, OpticStudio set-up, final design §2.8-2.9)
 - `logs/20261022_session.md` §5 (SHS F/#, raw frame, sphere RoC fits, beam photos)

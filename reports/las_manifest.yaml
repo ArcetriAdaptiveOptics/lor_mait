@@ -494,3 +494,21 @@ entries:
             "data/20261126/20261126_145441_shs_after_swap/result.json", "data/20261126/20261126_150058_shs_after_fibre/result.json",
             "data/20261126/usbcam_focus/*.py", "data/20261126/usbcam_focus/*.out", "data/20261126/usbcam_focus/*.json",
             "data/20261126/usbcam_focus/*.png", "data/20261126/final/*"]
+  - claim: C-73
+    report: output_fnumber §4.14, Figures 4.14.1-4.14.4; claim C-73 (1 Dec history)
+    why: >-
+      1 Dec 2026 (log 20261201 §1-2). fnum/: day copies p2_run_v6.py (DM + SHS + GC1350 + stage + wheel -> run_143417/),
+      p2_analysis_v4.py (reads run_143417/ and rim_today.json), rim_today.py (reads the raw SHS frames + dark of
+      20261201_142918_shs_p2rim/ with data/20261107/fnum_checks/shs_rim.py), pupil_quality.py, fn_scan.py (writes the two
+      cone-scan folders: x<pos>.fits, dark/, scan.jsonl), fresnel_fit_dark.py and fn_scan_fit.py (read them),
+      fnum_summary_1dec.py (summary figure), launchers and consoles; the lamp morning routine and its reference frames;
+      plan of the day.
+    allow_large: true
+    paths: ["data/20261201/fnum/*.py", "data/20261201/fnum/*.sh", "data/20261201/fnum/*.txt", "data/20261201/fnum/*.out",
+            "data/20261201/fnum/*.json", "data/20261201/fnum/*.png", data/20261201/fnum/run_143417/,
+            data/20261201/fnum/fn_scan_fl_lamp_rep1_154435/, data/20261201/fnum/fn_scan_fl_lamp_rep2_155441/,
+            data/20261201/20261201_142918_shs_p2rim/, data/20261201/morning/,
+            data/20261201/20261201_111923_morning/dark.big, data/20261201/20261201_111923_morning/frame_000.big,
+            "data/20261201/20261201_111923_morning/*.json", "data/20261201/20261201_111923_morning/*.out",
+            "data/20261201/20261201_111923_morning/*.png", data/20261201/20261201_111923_morning/run.log,
+            reports/plans/20261201_fnumber_lamp_fieldlens.md]
