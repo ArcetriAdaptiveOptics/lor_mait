@@ -176,7 +176,7 @@ the lab `data/`), every file either cited in a report or with a self-explaining 
 
 ## Git backup (user policy, 30 Oct 2026)
 
-Private GitHub remote `origin`, branch `main`. Back up the light, important material: code (`relay_align/`,
+Private GitHub remote `origin`, branch `main`. Back up the light, important material: code (`relay_align/`, the day scripts of `data/` mirrored to `scripts/day_code/` by `python scripts/sync_day_code.py` before each backup commit (user, 2 Dec 2026),
 `scripts/`, `tools/`, `tests/`), config (`lab/`, `bench/`), reports (Markdown + `fig/`, `claims.md`, `plans/`,
 `tasks/`, `summaries/`, `archive/`; **not** the regenerable `reports/<topic>/*.html` / `*.pdf`), `review/`, `docs/`,
 `guide/`, `CLAUDE.md`, `.claude/skills/`, `README.md`, `pyproject.toml`. **Never** `data/`, `logs/`, `references/`,

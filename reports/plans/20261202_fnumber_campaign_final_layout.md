@@ -7,6 +7,11 @@ sls201 (richiede intervento operatore) ... salva anche dati raw ... dati - log c
 risultati - report di summary con confronto metodologie e risultati finali"). Session type: BENCH + WRITING (preparation
 offline first, then the bench days, then the writing). Date of the bench days: to be decided by the user.
 
+**Revision (2 Dec 2026, 15:45 CET, writing session, user request "chiarisci quali devono essere fatte con sls201 o con
+hene e raggruppale per diversi run").** No change to the methods or to the criteria of §5. Added: the T2 result in §5
+(it was analysed after this plan was written), its consequences for M3 (§5, last bullet), and §11, which assigns every
+method to a source with the reason and groups the work into runs A1, A2 (SLS201), B1, B2 (HeNe) and optional C (SLS201).
+
 Reads first: `reports/output_fnumber/output_fnumber.md` (§3 methods, §4.8-4.14), `reports/claims.md` (C-64..C-73),
 `reports/plans/20261202_fnumber_discrepancy.md` and log `logs/20261202_session.md` (tests O1-O4, T1-T3, T2).
 
@@ -104,6 +109,21 @@ measurement.
   reported with the scale or model that would have to be wrong, and by how much.
 - Source dependence: the same method with HeNe and lamp within 2 combined statistical errors (1 Dec / 25 Nov defocus
   rate: 0.35 %). A larger difference is reported as a finding.
+- *Added 15:45, after T2 was analysed (log 20261202 §2.5, report 4.15 Step 4; values of 2 Dec, lamp, field lens):*
+  defocus rate T2 **18.098 ± 0.049** (c interpolated, primary), **18.054 ± 0.029** (c read during the scan), 18.109 ±
+  0.035 (sharpness focus); 1 Dec 17.99 ± 0.05; tilt calibration T1 17.79 ± 0.08; cone scan of 1 Dec corrected for the
+  Fresnel-fit bias 17.79. |dx/dc| = 0.913 against 2 (f_eff / p)² = 0.8825 from T1: ratio 1.035; the excess appeared
+  between 11 and 25 Nov and is not explained by the timing of the SHS reading. **Prediction for the campaign, written
+  now:** with no hardware change the defocus rate will again read 1-2 % above the tilt calibration and the cone scan,
+  with both sources (25 Nov HeNe ratio 1.026-1.032, so the excess is not expected to depend on the source). The
+  campaign is therefore expected to reproduce the discrepancy, not to resolve it; the deciding test needs hardware
+  (§4.3). The summary report states this.
+- *Consequences of T2 for M3 v8:* (1) c read at every stage position is kept, and c *during* becomes the primary
+  definition (statistical error 0.29 % in F against 0.54 % with c interpolated; T2 is the only run with both), c
+  interpolated the cross-check; (2) a warm-up state (0 nm, not analysed) before state 0: in T2 the first state was the
+  zero-defocus outlier (+86 µm); (3) the analysis is one parabola through the whole r2 curve (v4), never the online
+  5-point vertices of `run.log`; (4) r2 curves with jumps > 5 px² between neighbouring positions are flagged (T2 states
+  10, 12).
 - The analysis scripts (§7) are written and tested on the stored data of 1-2 Dec **before** the campaign; any change
   after the data is seen is logged with time and reason, and the pre-campaign version is kept.
 
@@ -196,3 +216,79 @@ repetitions of the main methods at different times of day, so that a drift shows
 - Whether the full raw set (40-80 GB) goes to the LAS shared Drive or only the runs the report cites.
 - Whether a third, optional half day repeats M3 and M4 with the lamp after day B (a check that the bench did not move
   across the source swap).
+
+## 11. Runs by source (added 2 Dec 2026, 15:45 CET)
+
+**In plain words.** Each method is assigned to the lamp, to the laser or to both, with the reason. The work is then
+grouped into four runs (two per source) plus an optional fifth. Each run can be started and checked on its own. The
+source is swapped by the operator once, between the lamp runs and the laser runs. The optional fifth run needs a
+second swap, back to the lamp.
+
+### 11.1 Which source for which method
+
+| id | method | SLS201 lamp | HeNe 632.8 nm | why |
+|---|---|---|---|---|
+| M1 | SHS pupil (rim fit, 50 % edge) | **yes** | **yes** | Cheap (raw frames). The pupil profile differs between sources (edge/centre about 0.7 lamp, 0.48 HeNe, 4.11), so the pair measures how much R depends on the profile. M3 and M4 use R. |
+| M2 | Cone scan + Fresnel fit (+ 50 % edge, second moment, O4 correction) | **primary** | record only | HeNe edge carries coherent rings: on 18 Nov the fit drifted from 18.0 to 20.9 along the scan (4.11). Lamp edge smooth, fit validated by simulation (β = 0.995, 4.15). |
+| M3 | Defocus rate v8 (c during the scan) | **yes, 2 runs** | **yes, 2 runs** | Centroid / curvature method, not sensitive to flicker or edge shape. Both sources test the source dependence of the 1-2 % excess (25 Nov HeNe ratio 1.026-1.032 vs 1 Dec lamp 1.023). |
+| M4 | Tilt calibration (f_eff) | **yes** | **yes** | Centroids only. Does not use the stage. It is the reference against which M3 shows its excess. Two sources give two independent f_eff (the collimator is achromatic to < 0.1 % expected, to be checked). |
+| M5 | Depth of focus / phase diversity | exploratory | **primary** | The model is monochromatic: a single λ is needed. Lamp spectrum not measured. |
+| M6 | OTF cut-off, 2-D PSF fit | yes (secondary) | **primary** | Cut-off frequency = 1 / (λ F). Exact only for one λ. Lamp gives an upper limit with an effective λ. |
+| S1 | SHS map vs raw spots | **yes** | **yes** | Scale check, 15 min. Repeating it with the HeNe excludes a source-dependent SHS scale. |
+| S2 | Lenslet pitch | from M1 | from M1 | No extra time. |
+| S3-S5 | ratios from M3 / M4 | derived | derived | No extra time. |
+
+### 11.2 Runs
+
+Before every run: `list_kinesis()` shows KSC101 68800503, KDC101 27005591 and FW102C. MTS50 is homed. DM on the
+Fizeau flat held for ≥ 20 min (or the morning routine just finished). SHS darks at the exposure in use. Every run
+writes `data/YYYYMMDD/fn_campaign/<method>_<source>_<HHMMSS>/` (§8).
+
+**Run A1 — SLS201, morning (about 3.5 h).** Wheel 1 for the SHS and the GC1350. SHS about 380 ms (`shs_golden tune
+--source SLS201`; read back).
+1. Bench snapshot, `shs_golden apply` (0 differences), `morning_routine.py --source SLS201`, homing check (60 min).
+2. M1 start of day: 20 raw SHS frames + dark (10 min).
+3. M2 cone scan, repetition 1, far 18-50 mm and near 0-11 mm (25 min).
+4. M3 defocus rate v8, run 1: warm-up state, then 16 states, c at every stage position (90 min).
+5. 20 min Fizeau hold, then M4 tilt calibration, 36 states A/B/A (60 + 20 min).
+
+**Run A2 — SLS201, afternoon (about 3.5 h).** Same settings.
+1. S1 map vs raw spots, ± 200 nm Noll 4 (15 min).
+2. 20 min Fizeau hold, M3 defocus rate v8, run 2 (110 min).
+3. M2 cone scan, repetition 2; M6 lamp frames at best focus, 500-1000 frames + darks (35 min).
+4. M1 end of day, bench snapshot (15 min).
+
+**Source swap by the operator (end of day A or start of day B):** SLS201 out, HeNe in. Nothing else is touched. Check
+the fibre connector seat (26 Nov: +740 nm defocus jump after a re-injection). Then `shs_golden tune --source HeNe`
+(exposure only, expected 21-30 ms at wheel 1 with the present tube). Find the GC1350 wheel position with peak 0.4-0.6
+at best focus and record it. The scripts switch the wheel between SHS and GC readings as in v5/v6.
+
+**Run B1 — HeNe, morning (about 3.5 h).**
+1. Bench snapshot, `shs_golden apply`, `morning_routine.py --source HeNe`, homing check (60 min).
+2. M1 start of day (10 min).
+3. M3 defocus rate v8, run 1, wheel switched for each camera (90 min).
+4. 20 min Fizeau hold, then M4 tilt calibration, 36 states (80 min). GC wheel position fixed for the whole run.
+
+**Run B2 — HeNe, afternoon (about 3.5 h).**
+1. S1 map vs raw spots (15 min).
+2. M5 depth of focus: stack ± 3 mm around focus, 0.05 mm steps; SHS intensity map before and after (40 min).
+3. M6 HeNe frames at best focus (20 min).
+4. 20 min Fizeau hold, M3 defocus rate v8, run 2 (110 min).
+5. M2 cone scan (record only), M1 end of day, bench snapshot (40 min).
+
+**Run C — SLS201 again, optional half day (about 3 h, second swap HeNe → SLS201).** Morning routine, M1, M3 (one
+run), M4. Purpose: show that the bench did not change across the swap. The lamp values of A1/A2 and C must agree
+within 2 combined statistical errors. Without run C, a lamp/HeNe difference cannot be told apart from a change of the
+bench between the days.
+
+**If only one day is available:** A1 then the swap then B1. That gives M1, M3 (one run per source), M4 (both sources)
+and M2 lamp. M5, M6, S1 and the repetitions are left out, and the report says so.
+
+## 12. Dates (user, 2 Dec 2026, about 15:50 CET)
+
+Run A (A1 + A2, SLS201) starts at once, 2 Dec from 15:53 (the lamp has been in since the morning). In the evening the
+first part of the report is written and the bench is switched off. On 3 Dec in the morning the user swaps the source to
+the HeNe and runs B1 and B2 follow. Run C (SLS201) is wanted, after B; it needs a second swap by the user. The offline
+preparation of §7 is cut down to what run A needs (log 20261202 §5): the scripts of 1-2 Dec unchanged, plus the
+defocus-rate v8 and the OTF grab. The per-method analysis scripts are written while run A runs and are tested on the
+1-2 Dec data before they are applied to run A.
