@@ -1,0 +1,173 @@
+"""Review P2 variant b (plan reports/plans/20261110_p2_defocus_rate.md, log 20261110 Â§3): output F-number from the
+defocus rate. Source SLS201 lamp, wheel 1 (user, 10 Nov); SHS and GC1350 see the beam together through the pellicle.
+
+Per state of ORDER (DM = SHS flat + amp x Noll 4 of bench/ZernikeCmd.fits rotated by -3 deg; amp in nm RMS of mirror
+surface, the unit of the basis), in one DM hold:
+  1. SHS: K maps (fixed mask from state 0), own fit of W = piston + tilts + c r^2 + two astigmatisms on the lenslet grid
+     (c in nm per lenslet^2), plus the SHSWorks Z4;
+  2. GC1350 focus scan on the MTS50: sharpness S and second-moment radius per position (3 frames each); best focus =
+     parabola vertex of S (5 points around the peak) and of r2 (5 points around the minimum);
+  3. SHS again: K maps.
+The first state of each sign gets a coarse scan (+-3 mm in 0.25 mm) before the fine scan (+-0.6 mm in 0.1 mm); later
+states are centred on the linear prediction from the states already measured.
+Prerequisite (separate commands, logged): shs_golden apply --source SLS201; shs_golden measure 3 p2rim --source SLS201
+(dark into field 34, raw frames for the rim fit). The shutter must be open.
+Output: run_<HHMMSS>/ (run.log line by line, states.json after every state, gc_<k>_scan.npz with the S / r2 curves).
+The DM is reset to zero at the end (driver).
+Version 2 (11 Nov, log 20261111 §1; v1 = p2_run.py): the v1 scatter (108 um) came from the focus estimate (scan +-0.6 mm,
+5-point vertex, 3 frames) and the DM defocus drifted inside a hold. Changes: scan +-1.2 mm in 0.15 mm, 6 frames per
+position, one SHS map at every stage position (time stamped, c_scan), 10 s settling after each DM step, start
+positions from v1 (no coarse scan). The analysis fits one parabola to the whole curve.
+usage: python p2_run_v2.py [--K 2]
+"""
+import argparse
+import datetime as dt
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "data/20261109/strehl"))
+import aberr_bench as ab  # noqa: E402
+from dm_flatten_shs import ShsWavefront  # noqa: E402
+from relay_align.lab import dm_modes  # noqa: E402
+from relay_align.lab.devices import AlpaoDM  # noqa: E402
+from relay_align.lab.ksc101 import KSC101  # noqa: E402
+from relay_align.lab.mts50 import MTS50, default_serial  # noqa: E402
+
+ORDER = [0, 200, -100, -200, 100, 0, -200, 100, 200, -100, 0, 100, -200, -100, 200, 0]
+BASE = "bench/flat_shs_20261106.fits"
+FINE_HALF, FINE_STEP, COARSE_HALF, COARSE_STEP, NFR = 1.2, 0.15, 3.0, 0.25, 6
+XP = {0: 5.65, 200: 2.75, -100: 6.98, -200: 8.33, 100: 4.27}   # mean best focus per step in run_120850 (v1)
+SETTLE_S = 10.0
+ab.LAM_UM = 0.65                      # only sets the window radius of spot_metrics (8 lambda F)
+
+
+def r2_metric(img):
+    """Second-moment radius^2 [px^2] in the window: border-median background, 5 % threshold, about the centroid."""
+    b = np.r_[img[:8].ravel(), img[-8:].ravel(), img[:, :8].ravel(), img[:, -8:].ravel()]
+    w = img - np.median(b); w[w < 0.05 * w.max()] = 0
+    Y, X = np.indices(w.shape); t = w.sum(); cy, cx = (w * Y).sum() / t, (w * X).sum() / t
+    return float((w * ((X - cx) ** 2 + (Y - cy) ** 2)).sum() / t)
+
+
+def vertex(x, y, kind):
+    """Parabola vertex through the 5 points around the extremum (max for S, min for r2); None if not bracketed."""
+    k = int(np.argmax(y) if kind == "max" else np.argmin(y))
+    sel = slice(max(k - 2, 0), min(k + 3, len(x)))
+    p = np.polyfit(x[sel], y[sel], 2)
+    ok = (p[0] < 0) if kind == "max" else (p[0] > 0)
+    v = -p[1] / (2 * p[0]) if ok else x[k]
+    return float(v), bool(ok and 0 < k < len(x) - 1)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--K", type=int, default=2); ap.add_argument("--x0", type=float, default=5.9)
+    a = ap.parse_args()
+    cfg = yaml.safe_load((ROOT / "lab" / "lab_config.yaml").read_text(encoding="utf-8"))
+    out = HERE / f"run_{dt.datetime.now():%H%M%S}"; out.mkdir(); say = ab.Log(out / "run.log")
+    zc = dm_modes.rotate_basis(dm_modes.load_zernike_cmd(), -3.0); base = ab.load_cmd(ROOT / BASE)
+    res = {"order": ORDER, "base": BASE, "K": a.K, "unit": "amp in nm RMS of mirror surface (ZernikeCmd basis)", "states": []}
+    sh = KSC101(cfg["devices"]["shutter"]["serial"]); sh.open()
+    try:
+        say(f"shutter open: {sh.is_open()}")
+        if not sh.is_open():
+            sh.shutter_open(0.5); say(f"shutter opened: {sh.is_open()}")
+    finally:
+        sh.close()
+    dm = AlpaoDM(cfg["devices"]["dm"]); wfs = ShsWavefront(cfg["devices"]["shs"], 1); wfs.max_missing = 0.08
+    st = MTS50(default_serial())
+    from vimba import Vimba
+    try:
+        say("DM: " + dm.open()); say("SHS: " + str(wfs.open())); say("stage: " + st.open())
+        if not st.is_homed():
+            raise RuntimeError("stage not homed")
+        dm.send(base); time.sleep(1.0)
+        n = wfs.set_mask(n=5, erode=1); yy, xx = np.nonzero(wfs.mask); xc, yc = xx.mean(), yy.mean()
+        X, Y = xx - xc, yy - yc
+        A = np.column_stack([np.ones_like(X), X, Y, X ** 2 + Y ** 2, X ** 2 - Y ** 2, 2 * X * Y]).astype(float)
+        say(f"SHS mask {n} lenslets, centre ({xc:.2f}, {yc:.2f}) on the canvas")
+        res["mask_n"] = n
+
+        def shs_block(tag):
+            cs, z4 = [], []
+            wfs.acquire_map(1)                                           # drop one
+            for _ in range(a.K):
+                v = wfs.acquire_map(1); c, *_ = np.linalg.lstsq(A, v, rcond=None)
+                cs.append(c); z4.append(wfs.last_zernikes.get("Z4", np.nan))
+            cs = np.array(cs)
+            say(f"  SHS {tag}: c = {cs[:, 3].mean():+.4f} +- {cs[:, 3].std(ddof=1):.4f} nm/lenslet^2 (K {a.K}), "
+                f"astig {cs[:, 4].mean():+.4f} / {cs[:, 5].mean():+.4f}, SHSWorks Z4 {np.nanmean(z4):+.1f} nm")
+            return {"c": cs[:, 3].tolist(), "astig0": cs[:, 4].tolist(), "astig45": cs[:, 5].tolist(), "z4_shsworks_nm": z4}
+
+        with Vimba.get_instance() as vmb:
+            cam = ab.Cam(vmb, "gc")
+            try:
+                for k, amp in enumerate(ORDER):
+                    t0 = time.time()
+                    dm.send(base + dm_modes.command(zc, {4: amp})); time.sleep(SETTLE_S)
+                    s1 = shs_block("before")
+                    known = [(s["amp"], s["x_S"]) for s in res["states"] if s.get("x_S") is not None]
+                    amps_known = {q[0] for q in known}
+                    if False:
+                        pp = np.polyfit([q[0] for q in known], [q[1] for q in known], 1); xp = float(np.polyval(pp, amp))
+                    else:
+                        xp = XP[amp]
+                    coarse = None
+                    if False:
+                        xs = np.round(np.arange(xp - COARSE_HALF, xp + COARSE_HALF + 1e-6, COARSE_STEP), 3)
+                        xs = xs[(xs > 0.1) & (xs < 49.9)]
+                        st.move_to_mm(float(xs[len(xs) // 2])); cam.locate(); cam.autoexp(0.25, 0.5)
+                        S = []
+                        for x in xs:
+                            st.move_to_mm(float(x)); time.sleep(0.2)
+                            S.append(float(np.mean([ab.spot_metrics(f, cam.c, cam.table)["S"] for f in cam.frames(2)])))
+                        xp = float(xs[int(np.argmax(S))]); coarse = {"x": xs.tolist(), "S": S}
+                        say(f"  coarse scan {xs[0]:.2f}..{xs[-1]:.2f} mm: S peak at {xp:.2f} mm")
+                    for attempt in range(2):
+                        st.move_to_mm(float(np.clip(xp, 0.1, 49.9))); time.sleep(0.3)
+                        cam.locate(); e = cam.autoexp(0.35, 0.6)
+                        xs = np.round(np.arange(xp - FINE_HALF, xp + FINE_HALF + 1e-6, FINE_STEP), 3)
+                        xs = xs[(xs > 0.1) & (xs < 49.9)]
+                        S, R2, enc, nsat, cscan, tscan = [], [], [], 0, [], []
+                        for x in xs:
+                            st.move_to_mm(float(x)); time.sleep(0.2); enc.append(st.position_mm())
+                            fr = cam.frames(NFR)
+                            if max(f.max() for f in fr) >= ab.FULL:
+                                nsat += 1; cam.ex.set(max(cam.lo, cam.ex.get() * 0.6)); fr = cam.frames(NFR)
+                            S.append(float(np.mean([ab.spot_metrics(f, cam.c, cam.table)["S"] for f in fr])))
+                            R2.append(float(np.mean([r2_metric(f) for f in fr])))
+                            v = wfs.acquire_map(1); cc, *_ = np.linalg.lstsq(A, v, rcond=None)
+                            cscan.append(float(cc[3])); tscan.append(time.time())
+                        xS, okS = vertex(np.array(enc), np.array(S), "max"); xR, okR = vertex(np.array(enc), np.array(R2), "min")
+                        if True:
+                            break
+                        say(f"  fine scan not bracketed (S peak at the edge, {xS:.3f}); re-centred"); xp = xS
+                    np.savez(out / f"gc_{k:02d}_scan.npz", x=np.array(enc), S=np.array(S), r2=np.array(R2), c=np.array(cscan), t=np.array(tscan))
+                    s2 = shs_block("after")
+                    rec = {"k": k, "amp": amp, "t": dt.datetime.now().strftime("%H:%M:%S"), "shs_before": s1, "shs_after": s2,
+                           "x_pred": xp, "x_S": xS, "ok_S": okS, "x_r2": xR, "ok_r2": okR, "exposure_us": float(cam.ex.get()),
+                           "n_sat_positions": nsat, "c_scan": cscan, "t_scan": tscan, "coarse": coarse, "dur_s": round(time.time() - t0, 1)}
+                    res["states"].append(rec)
+                    cm = np.mean(s1["c"] + s2["c"])
+                    say(f"[{k:2d} amp {amp:+4d}] focus S {xS:.4f} mm ({'ok' if okS else 'EDGE'}), r2 {xR:.4f} mm "
+                        f"({'ok' if okR else 'EDGE'}), SHS c {cm:+.4f} (before-after {np.mean(s1['c']) - np.mean(s2['c']):+.4f}), "
+                        f"exposure {cam.ex.get():.0f} us, sat {nsat}, {rec['dur_s']} s")
+                    (out / "states.json").write_text(json.dumps(res, indent=1, default=float))
+            finally:
+                cam.close()
+    finally:
+        try:
+            st.close()
+        finally:
+            wfs.close(); dm.close(); say("DM reset to zero and released; stage and SHS released")
+            (out / "states.json").write_text(json.dumps(res, indent=1, default=float))
+    say(f"done, results in {out}")
+
+
+if __name__ == "__main__":
+    main()
