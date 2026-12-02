@@ -1,4 +1,4 @@
-"""[1 Dec 2026: copy of data/20261125/p2_defocus/rim_today.py, day folder 20261201, lamp; log 20261201 §2.] Rim radius R (lenslets) of the pupil on the SHS today (25 Nov 2026, copy of data/20261111/p2_defocus/rim_today.py; log 20261125 §3), for the P2 analysis.
+"""[2 Dec 2026: day folder switched to 20261202, campaign run A rims.] [1 Dec 2026: copy of data/20261125/p2_defocus/rim_today.py, day folder 20261201, lamp; log 20261201 §2.] Rim radius R (lenslets) of the pupil on the SHS today (25 Nov 2026, copy of data/20261111/p2_defocus/rim_today.py; log 20261125 §3), for the P2 analysis.
 
 Same fit as data/20261107/fnum_checks/shs_rim.py (its functions are executed from that file, unchanged): affine spot
 lattice, lenslet powers, elliptical rim model; R = area-equivalent radius in lattice units.
@@ -16,7 +16,7 @@ src = (ROOT / "data/20261107/fnum_checks/shs_rim.py").read_text().split("\nlines
 ns = {"__file__": str(ROOT / "data/20261107/fnum_checks/shs_rim.py")}; exec(compile(src, "shs_rim_funcs", "exec"), ns)
 res, lines = {}, []
 for run in sys.argv[1:]:
-    d = ROOT / "data/20261201" / run; dark = ns["read_frame"](d / "dark.big"); out = []
+    d = ROOT / "data/20261202" / run; dark = ns["read_frame"](d / "dark.big"); out = []
     for f in sorted(d.glob("frame_*.big")):
         L = ns["lenslet_powers"](ns["read_frame"](f) - dark)
         q, e, rms, w = ns["fit"](L["i"], L["j"], L["P"], ns["start"](L))

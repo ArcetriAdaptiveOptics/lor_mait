@@ -26,7 +26,7 @@ from relay_align.lab.mts50 import MTS50, default_serial  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--x", type=float, required=True); ap.add_argument("--source", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--x", type=float, nargs="?", default=None, const=None); ap.add_argument("--source", required=True)
     ap.add_argument("--n", type=int, default=500); ap.add_argument("--wheel", type=int, default=1)
     a = ap.parse_args()
     from astropy.io import fits
@@ -42,6 +42,12 @@ def main():
         fw.close()
     sh = KSC101(cfg["devices"]["shutter"]["serial"]); sh.open(); st = MTS50(default_serial())
     from vimba import Vimba
+    if a.x is None:  # 21:3x fix: run_A.sh x_focus globbed run_* and hit run_A_launcher.out, so --x came empty
+        import glob as _g
+        r = sorted(p for p in _g.glob(str(Path(__file__).resolve().parent / "run_[0-9]*")) if Path(p).is_dir())[-1]
+        st_ = json.load(open(Path(r) / "states.json"))["states"]
+        a.x = float(np.mean([q["x_r2"] for q in st_ if q["amp"] == 0 and not q.get("warmup")]))
+        say(f"--x empty: best focus {a.x:.3f} mm from {Path(r).name} (amp-0 states, warm-up excluded)")
     meta = {"x_mm": a.x, "source": a.source, "wheel": a.wheel, "n": a.n}
     try:
         if not sh.is_open():
