@@ -1,6 +1,8 @@
 # Output F-number of the LAS: measurement methods, results, model comparison and DM-mask sizing
 
-*Report — status 1 Dec 2026 · sources: session logs 21 Oct – 1 Dec 2026 · prepared with Claude (Anthropic) from the bench logs*
+*Report — status 2 Dec 2026 · sources: session logs 21 Oct – 2 Dec 2026 · prepared with Claude (Anthropic) from the bench logs*
+
+*2 Dec 2026 (log 20261202 §1-2.5): new section 4.15, tests of the 1.6 % between the defocus rate and the cone scan with the field lens. **A tilt calibration that uses neither the stage nor a beam-edge model gives F/17.79 ± 0.08; the cone scan of 1 Dec corrected for the simulated bias of its edge fit (0.5 %) also gives 17.79.** The defocus rate, repeated with the wavefront sensor read during the camera scan, gives 18.05-18.10: the mirror creep is not the main cause; its excess appeared between 11 and 25 Nov (field lens in, SHS and output camera swapped) and is not explained. **Best value with the field lens: F/17.79**, 0.5 % above OpticStudio 17.71 and inside the expected 17.78 ± 0.10. The hypotheses at the end of 4.14 are replaced by the reading of 4.15.*
 
 *1 Dec 2026 (log 20261201 §2): new section 4.14, field lens in, **SLS201 lamp**. The defocus rate gives **F/17.99 ± 0.05**, confirming the HeNe 18.06 with a second source (ratio 0.9965 ± 0.003). The cone scan with the Fresnel fit, now valid with the lamp, gives **F/17.69 and 17.72** (two scans), on OpticStudio (17.71) and inside the expected 17.78 ± 0.10. **The two methods disagree by 1.6 %** with the field lens, while they agreed without it (11 Nov); not decided, hypotheses in 4.14.*
 
@@ -110,6 +112,7 @@ Current best value for each configuration (all at the output focus, no field len
 
 | **field lens in, same DM mask, DM moved x-y (18 Nov)** | 18 Nov | SHS pupil 50 % edge (provisional); HeNe cone scan not valid (4.11) | **≈ 18.0** (17.91 / 18.01; SHS scale ±1 %) | 17.71 (field lens, 632.8 nm) | ≈ +1.6 %, not decided |
 | **field lens in, SLS201 lamp, DM Fizeau flat (1 Dec)** | 25 Nov / 1 Dec | defocus rate (4.12 HeNe, 4.14 lamp); lamp cone scan + Fresnel fit (4.14) | **17.99 ± 0.05** (defocus rate, lamp; HeNe 18.06 ± 0.03); **17.69 / 17.72** (cone scan, two scans) | 17.71 (design lens), 17.66 (as built) | defocus rate +1.6-1.9 %; cone scan 0.0 to +0.3 %; the methods differ by 1.6 %, not decided |
+| **field lens in, SLS201 lamp, DM Fizeau flat (2 Dec)** | 1-2 Dec | tilt calibration (4.15, new: no stage, no edge model); cone scan of 1 Dec corrected for the Fresnel-fit bias; defocus rate with c read during the scan | **17.79 ± 0.08** (tilt); **17.79** (cone, corrected); 18.05-18.10 (defocus rate, excess unexplained) | 17.71 (design lens), 17.66 (as built) | **+0.5 % (+0.7 % as built)**, inside the expected 17.78 ± 0.10; best value 17.79 |
 Target: **F/16.89** (HeNe, no field lens). Errors of single fits are statistical; systematics are discussed per method.
 
 *Note (8 Nov): the rows of this table are not all the same quantity.* Only the Fresnel-fit rows estimate the
@@ -1638,6 +1641,121 @@ pupil seen by the SHS (rim R) and the wavefront curvature c no longer refer to t
 biased low by the less uniform lens pupil (window spread 17.1-17.9); (c) SHS gain or stage scale, which however would
 also have shown without the lens. **Best statement today: F with the field lens is between 17.7 and 18.0, the model
 (17.71) at the lower end; the requirement F/17.7 is met if the cone scan is right, missed by 1.6 % if the defocus rate is.**
+*(2 Dec: tested in 4.15; the hypotheses (a)-(c) are replaced by the reading given there.)*
+
+### 4.15 Field lens in: why the defocus rate and the cone scan disagree (2 Dec)
+
+*2 Dec 2026 (log 20261202 §1-2.5). Plan `reports/plans/20261202_fnumber_discrepancy.md`, written before the bench
+tests, with the predictions of each test. Same bench as 4.14, SLS201 lamp, no hardware change.*
+
+**In short: a third method that uses neither the stage nor a model of the beam edge, the tilt calibration, gives
+F/17.79 ± 0.08; the cone scan of 1 Dec, corrected for the small bias of its edge fit, also gives 17.79. The defocus
+rate stays 1.1-1.7 % higher (18.05-18.10 today), also when the wavefront sensor is read during the camera scan, so the
+creep of the mirror is not the main cause. The extra 2-3.5 % in the defocus-rate constant appeared between 11 Nov and
+25 Nov, when the field lens went in and the wavefront sensor and the output camera were swapped. Its cause is open.
+Best value with the field lens: F/17.79, 0.5 % above OpticStudio (17.71, as built 17.66) and inside the expected
+17.78 ± 0.10 (4.13).**
+
+**Terms used here.** *c*: defocus curvature of the wavefront measured by the SHS, W = c r² with r in lenslets of 75 µm,
+in nm per lenslet². *dx/dc*: shift of the best focus on the GC1350 stage per unit c, in mm per nm/lenslet²; the
+defocus-rate F is sqrt(|dx/dc| / 8) / R, R the rim radius of the pupil on the SHS (18.670 lenslets, 1 Dec). Own
+derivation (Newton's equation for the SHS collimator of focal length f_c, nominal 50 mm): **dx/dc = 2 (f_c / p)²,
+p = 75 µm, i.e. 0.889 for the nominal collimator, a constant of the instrument that does not depend on the beam
+F-number nor on the field lens**. *f_eff*: effective focal length of the SHS collimator seen by the GC1350, measured
+below. *Fresnel-fit bias β*: the ratio between the F-number returned by the cone-scan fit on simulated scans of known F
+and the true F.
+
+**Step 1: stored data (no hardware).**
+- *Definition of c.* On 11 Nov c was read during the GC scan, on 25 Nov and 1 Dec before and after it and
+  interpolated to the time of focus. Re-analysing 11 Nov with the later definition changes its F by +0.1 to +0.4 %
+  only (log 20261202 §1.1).
+- *Stage axis.* The spot walks sideways by 15.7 µm per mm of stage on 1 Dec (axis 0.9° from the beam): a 0.01 % effect
+  (log §1.3).
+- *Fresnel-fit bias.* Synthetic cone scans of a beam of known F = 17.70, with the lamp pupil profile and the rim width
+  measured on the SHS on 1 Dec, rendered on the GC1350 pixels at the 1 Dec stage positions and analysed with the bench
+  programs, give 17.61: **β = 0.995**. The bench value 17.705 corrected is **17.79**. On 11 Nov the same bias was
+  0.6-0.9 %, so this explains about 0.3 of the 1.6 percentage points (log §1.5).
+- *The constant dx/dc changed.* 11 Nov: 0.882-0.891; 25 Nov to 2 Dec: 0.902-0.913 (Figure 4.15.3). Since it should not
+  depend on the lens, the change points to the swap of the SHS and the GC1350 on 18 Nov (log §1.2).
+
+**Step 2: tilt calibration (new method; log §2.2-2.3).** The deformable mirror tilts the beam (Noll 2 and Noll 3,
+± 300 and ± 600 nm of mirror surface, 36 states in A/B/A order, 60 s settling). For each state: (1) the SHS raw frames
+give the beam angle after the collimator as the mean displacement of 941 spots divided by the lenslet focal length
+(1.7018 mm, manufacturer); (2) the GC1350, parked 3 mm past focus and not moved, gives the centroid of the spot
+(dark subtracted, iterative window). The spot shift on the camera per unit angle is the effective collimator focal
+length f_eff, fitted as a 2 × 2 matrix with offset and drift (f_eff = sqrt of its determinant, jackknife errors). Then
+**F_tilt = f_eff / (2 R p)**. The scale comes from the camera pixel (4.65 µm) and the lenslet focal length; neither
+the stage nor any model of the beam edge enters. Predictions written before the run: f_eff 49.58 mm if the cone scan
+is right, 50.00 nominal, 50.39 if the defocus rate is right.
+
+![Figure 4.15.1. Tilt calibration, 2 Dec 2026 10:49-11:46, field lens in, SLS201 lamp, DM on the Fizeau flat plus tilts, GC1350 fixed at 15.000 mm (3 mm past focus). (a) Beam angle after the SHS collimator from the raw SHS frames, every state: the arms are the two tilt directions, the cluster near the centre the zero states. (b) Spot shift on the GC1350 measured against the shift predicted from the SHS angle by the fitted matrix (offset and drift removed); black line = equality. (c) Residuals in order of acquisition, within ± 2.7 µm, no trend. What to see: one straight relation over ± 90 µm. Conclusion: f_eff = 49.82 ± 0.23 mm, F_tilt = 17.79 ± 0.08.](fig/tilt_cal_fl_lamp_2dec.png)
+
+| fit | f_eff [mm] | F_tilt (R 18.670) |
+|---|---|---|
+| ± 300 nm only (18 states) | 50.39 ± 0.63 | 17.99 |
+| ± 600 nm only (18 states) | 49.68 ± 0.26 | 17.74 |
+| **all 36 states** | **49.82 ± 0.23** | **17.79 ± 0.08** |
+
+f_eff is 1.0 standard error above the cone-scan prediction and 2.5 below the defocus-rate one. Limits: the two
+amplitudes differ by 1.4 % and the two axes by 2 % (singular values 50.36 / 49.28 mm), against 0.5 % and 1 % wanted
+in the plan; the lenslet focal length is a manufacturer value. *Side finding (C-75):* the absolute tilt reported by
+SHSWorks changed by 1.45 times the angle from the raw spots and erratically from state to state, while on 11 Nov the
+two agreed; it is not used for any F-number here.
+
+**Step 3: the two SHS chains have the same scale (log §2.4).** The SHSWorks wavefront map (source of c) and the raw
+spot displacements (source of the tilt angle) were compared on ± 200 nm of DM defocus, 36 grabs: slope
+**0.9994 ± 0.0023**. The 2 % in dx/dc is therefore not a scale difference between the two SHS outputs.
+
+**Step 4: defocus rate with c read during the scan (log §2.5).** The 1 Dec run repeated (16 states, 120 s settling) with
+one SHS reading at every stage position, as on 11 Nov. The analysis of 4.14 is unchanged; c at the focus is taken in
+three ways: interpolated between before and after (primary), mean of before and after, or from a straight line through
+the readings during the scan (assumes c changes linearly during the scan).
+
+| 2 Dec, defocus rate | \|dx/dc\| | F |
+|---|---|---|
+| primary (spot-size focus, c interpolated) | 0.9134 ± 0.0049 | **18.098 ± 0.049** |
+| c read during the scan | 0.9090 ± 0.0029 | **18.054 ± 0.029** |
+| sharpness focus, c interpolated | 0.9145 ± 0.0036 | 18.109 ± 0.035 |
+| c before only / after only | 0.928 / 0.897 | 18.24 / 17.93 |
+
+![Figure 4.15.2. Defocus rate with the SHS read during the scan, 2 Dec 2026 12:42-13:49, SLS201 lamp, field lens in, DM Fizeau flat plus Noll 4 steps of ± 100 / ± 200 nm. Left: best focus on the GC1350 stage against the SHS curvature c interpolated to the time of focus, line F = 18.10. Right: residuals labelled with the state number (order of acquisition), 49 µm RMS, no trend. What to see: the same straight line and scatter as on 1 Dec (4.14.2). Conclusion: a valid run, F = 18.10 ± 0.05.](fig/fnum_fl_lamp_defocus_t2_2dec.png)
+
+Against the criteria written before the run: dx/dc within 0.7 % of 1 Dec (0.903): not met (+1.2 %, 1.6 standard
+errors); "during" against "interpolated" within 0.4 % in dx/dc: formally not met (0.48 %, 0.8 standard errors, same
+foci). **Changing the definition of c moves dx/dc by at most 0.5 %, against an excess of about 3 %: the creep of the
+mirror and the time at which c is read are not the main cause.**
+
+![Figure 4.15.3. (a) Focus shift per unit SHS curvature, |dx/dc|, of every defocus-rate run: 11 Nov 2026 (no field lens, SLS201 lamp, SHS in reflection, GC1350 direct), 25 Nov (field lens, HeNe, SHS direct, GC1350 in reflection), 1 Dec and 2 Dec (field lens, lamp, same layout as 25 Nov); green c read during the scan, blue mean of before / after, orange interpolated; dashed the nominal 2 (f_c / p)²; red band 2 (f_eff / p)² from the tilt calibration of 2 Dec. (b) F-number with the field lens by method, 1-2 Dec 2026, SLS201 lamp, statistical bars; green dashed OpticStudio 17.71, grey band the expected 17.78 ± 0.10. What to see: the 11 Nov runs sit on the tilt-calibration band whatever the definition of c; every run after 18 Nov sits 2-3.5 % above it; tilt calibration and corrected cone scan coincide at 17.79, the defocus rate is 1.1-1.7 % higher. Conclusion: the excess appeared between 11 and 25 Nov and does not depend on how c is timed.](fig/fnum_fl_methods_2dec.png)
+
+**Reading (own algebra of the plan, §3).** Write σ for the stage scale, g for the SHS wavefront gain, m for the lateral
+magnification between the focus seen by the GC1350 and by the SHS, ρ for measured / true rim radius, β for the
+Fresnel-fit bias. Then F_DR = F m sqrt(σ / g) / ρ, F_tilt = F m / (g ρ), F_cone = F m σ β, and dx/dc divided by
+2 (f_eff / p)² equals σ g.
+- σ g = **1.023-1.035** after the swap, 0.99-1.00 on 11 Nov (the latter assumes f_eff unchanged by the swap).
+- A stage error alone is disfavoured: F_tilt does not use the stage (the camera is only parked), F_cone is proportional
+  to σ, and the two agree within 0.5 %; the stage check of C-66 gives σ = 0.996-0.9985.
+- An SHS gain error alone does not fit either: together with the agreement of cone and tilt it would require the rim
+  radius to be 3 % too small, which the rim fit does not suggest.
+- Settling alone is disfavoured: 25 Nov run 1 (20 s, as on 11 Nov) gives the same dx/dc as the 120 s runs.
+- So no single factor of the algebra explains all three methods. Either two factors changed together in the swap of
+  18 Nov, or the algebra misses a term of the defocus-rate chain: the best-focus estimator on a beam seen in reflection
+  on pellicle 2, the longitudinal coupling between the GC1350 and SHS foci, or an SHS defocus gain different from its
+  tilt gain. **Open.** A deciding test needs a hardware change (GC1350 back in the direct beam, or pellicle 2 out of the
+  GC arm; register A-49): proposed, not done, the user wants no hardware change now.
+
+| method, field lens in, lamp | F | depends on |
+|---|---|---|
+| tilt calibration (2 Dec) | **17.79 ± 0.08** | camera pixel, lenslet focal length, R |
+| cone scan + Fresnel fit (1 Dec), corrected for β = 0.995 | **17.79** (17.69 / 17.72 uncorrected) | camera pixel, stage, edge model |
+| defocus rate (1 Dec / 2 Dec) | 17.99 / 18.05-18.10 | stage, SHS gain, R |
+| SHS pupil, nominal collimator (1 Dec) | 17.85 | f_c, R |
+| OpticStudio design / as built | 17.71 / 17.66 | model |
+
+**Best value with the field lens (2 Dec): F/17.79**, from two methods with different scales that agree; the defocus
+rate is not used until its excess is understood. Limits: one day, one source for the tilt calibration; scales of the
+camera pixel and the lenslet focal length are manufacturer values. A campaign that repeats every method on this layout
+with both sources and keeps all raw data is planned (`reports/plans/20261202_fnumber_campaign_final_layout.md`,
+register A-48). Claims C-73 (history 2 Dec), C-74, C-75.
 
 ## 5. Bench vs model
 
@@ -1794,6 +1912,11 @@ The new mask was mounted on 28 Oct (16:30) at the same standoff (log 20261028 §
 
 ## 7. Open points
 
+- *2 Dec (4.15):* **why the defocus-rate constant dx/dc is 2-3.5 % above the tilt calibration since the 18 Nov swap**
+  (no single scale explains it; candidates: focus estimator on the reflected beam, GC ↔ SHS focus coupling through
+  pellicle 2, SHS defocus gain against tilt gain); deciding test needs hardware (A-49, not agreed). **Why SHSWorks'
+  absolute tilt reads 1.45 × the raw spot displacement** (C-75; maybe the 26 Nov software mask, Q-004). The
+  final-layout campaign with every method and both sources (A-48, plan written).
 - *12 Nov (4.10):* **why the two axes of the 5-hole mask differ by 0.9 % on the GC1350 and not on the SHS** (rotate the camera by 90° and repeat); the DM incidence angle and the mask drawing (user); the full pupil on the SHS after the mask change.
 - *11 Nov (4.9):* **why the cone-scan F/# differs by 0.6 % between the two DM flats** while the SHS reads the same defocus and pupil radius; **stage scale** (A-39: the interferometer needs realignment by hand); **absolute pupil scale** with a mask of five calibrated pins on the DM (A-40); rule: no cone scan earlier than 15 min after a DM command.
 - **Cone scan + Fresnel fit with the new mask in the final configuration** (new DM mount done; after the holed flat is

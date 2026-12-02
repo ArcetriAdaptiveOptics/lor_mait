@@ -29,6 +29,16 @@ fixed:
     paths: [bench/, lab/lab_config.yaml, out/dsm_las_v1_align.npz, out/dsm_las_v1_align.nominal.json]
 
 not_copied:
+  - path: data/20261108/...cone_sim_rim*
+    why: shorthand in the 2 Dec plan (test O4) for the 8 Nov simulation folders, which are copied under C-61; not a real path
+  - path: data/20261202/discrepancy/run_
+    why: placeholder run_<HHMMSS> in the 2 Dec handover brief; the run is data/20261202/discrepancy/run_124214/ (copied)
+  - path: data/20261202/discrepancy/tilt_104908
+    why: the raw SHS frames of the 2 Dec tilt calibration (4.9 GB, 144 frames, read by tilt_cal_analysis.py) stay in the lab data/; its GC frames and outputs are copied (C-74)
+  - path: data/20261202/discrepancy/defraw_114926
+    why: the raw SHS frames of the 2 Dec map-against-raw check (1.3 GB, 36 frames) stay in the lab data/; maps and outputs are copied (C-73)
+  - path: data/20261202/discrepancy/tilt_104403
+    why: the 2 raw SHS frames of the 2 Dec first tilt check (69 MB) stay in the lab data/; the rest is copied (C-75)
   - path: data/20261106/shs_diff/frames_120712
     why: raw SHS frames of the 6 Nov differential run (4.8 GB of .big), read by data/20261107/a28_subpupil/raw_slopes.py; kept in the lab data/, the reduced centroids/ are copied (C-58)
   - path: data/20261106/shs_diff/frames_141946
@@ -512,3 +522,34 @@ entries:
             "data/20261201/20261201_111923_morning/*.json", "data/20261201/20261201_111923_morning/*.out",
             "data/20261201/20261201_111923_morning/*.png", data/20261201/20261201_111923_morning/run.log,
             reports/plans/20261201_fnumber_lamp_fieldlens.md]
+  - claim: C-73
+    report: output_fnumber §4.15, Figures 4.15.1-4.15.3; claims C-73 (2 Dec history), C-74, C-75
+    why: >-
+      2 Dec 2026 (log 20261202 §1-3). discrepancy/: stored-data checks c_definition_check.py, dm_response_compare.py
+      (read the defocus-rate runs of 11 Nov, 25 Nov, 1 Dec and run_124214/; morning outputs kept as *_0945.*),
+      cone_walk.py (reads the cone scans of 1 Dec and 11 Nov), cone_sim_fl.py (simulated cone scans, cone_sim_rim_*.json);
+      bench scripts tilt_cal.py (-> tilt_104403/, tilt_104908/: GC mean frames .npy, raw SHS frames, states.json),
+      map_vs_raw_defocus.py (-> defraw_114926/: SHSWorks maps .npy, raw frames), p2_run_v7.py (-> run_124214/);
+      analysis tilt_cal_analysis.py and shs_raw_tilt.py (read the raw frames and .npy of the tilt runs), p2_analysis_v4.py
+      (reads run_124214/ and rim_today.json), t2_summary.py (reads c_definition_check.out), label_fig.py (report
+      figure header); launchers and consoles; the morning routine of 2 Dec (report outputs and reference frames);
+      plans of the day. The raw SHS frames of the three runs (6.3 GB) stay in the lab data/ (not_copied); the GC
+      frames and the reduced outputs are copied.
+    allow_large: true
+    paths: ["data/20261202/discrepancy/*.py", "data/20261202/discrepancy/*.sh", "data/20261202/discrepancy/*.txt",
+            "data/20261202/discrepancy/*.out", "data/20261202/discrepancy/*.json", "data/20261202/discrepancy/*.png",
+            data/20261202/discrepancy/run_124214/,
+            "data/20261202/discrepancy/tilt_104403/*.npy", "data/20261202/discrepancy/tilt_104403/*.json",
+            "data/20261202/discrepancy/tilt_104403/*.out", "data/20261202/discrepancy/tilt_104403/*.png",
+            data/20261202/discrepancy/tilt_104403/run.log,
+            "data/20261202/discrepancy/tilt_104908/*.npy", "data/20261202/discrepancy/tilt_104908/*.json",
+            "data/20261202/discrepancy/tilt_104908/*.out", "data/20261202/discrepancy/tilt_104908/*.png",
+            data/20261202/discrepancy/tilt_104908/run.log,
+            "data/20261202/discrepancy/defraw_114926/*.npy", "data/20261202/discrepancy/defraw_114926/*.json",
+            "data/20261202/discrepancy/defraw_114926/*.out", data/20261202/discrepancy/defraw_114926/run.log,
+            data/20261202/morning/, "data/20261202/20261202_095112_morning/*.json",
+            "data/20261202/20261202_095112_morning/*.out", "data/20261202/20261202_095112_morning/*.png",
+            data/20261202/20261202_095112_morning/run.log, data/20261202/20261202_095112_morning/dark.big,
+            data/20261202/20261202_095112_morning/frame_000.big, data/20261202/20261202_095312_dm_hold/,
+            data/20261202/20261202_120045_dm_hold/, data/20261202/20261202_122158_dm_hold/,
+            reports/plans/20261202_fnumber_discrepancy.md, reports/plans/20261202_fnumber_campaign_final_layout.md]

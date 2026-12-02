@@ -5,7 +5,7 @@ Build: `python reports/build_reports.py` (Markdown -> HTML, PDF via Edge, `*_art
 
 | topic | source | PDF | online (claude.ai artifact, private until shared) | status |
 |---|---|---|---|---|
-| Output F-number: methods, results, model comparison, DM-mask sizing | [output_fnumber.md](output_fnumber/output_fnumber.md) | [PDF](output_fnumber/output_fnumber.pdf) | <https://claude.ai/artifact/SCpz3ap7SJKEH9TdmEsi4z> | 1 Dec 2026 |
+| Output F-number: methods, results, model comparison, DM-mask sizing | [output_fnumber.md](output_fnumber/output_fnumber.md) | [PDF](output_fnumber/output_fnumber.pdf) | <https://claude.ai/artifact/SCpz3ap7SJKEH9TdmEsi4z> | 2 Dec 2026 |
 | DM BAX699: calibration, flattening, stability, DM in the relay | [dm_calibration.md](dm_calibration/dm_calibration.md) | [PDF](dm_calibration/dm_calibration.pdf) | <https://claude.ai/artifact/8wyTJ6YDdSFrQWiz1hTNwf> | 11 Nov 2026 |
 | LAS bench: layout, FARO metrology, alignment, DM centring | [bench_alignment.md](bench_alignment/bench_alignment.md) | [PDF](bench_alignment/bench_alignment.pdf) | <https://claude.ai/artifact/PPpoQDoZcqGaaExefmVFtC> | 6 Nov 2026 |
 | SHS noise and stability: noise per frame, averaging, the same state across sessions, what moves the result (frozen SHSWorks configuration in Appendix A) | [shs_repeatability.md](shs_repeatability/shs_repeatability.md) | [PDF](shs_repeatability/shs_repeatability.pdf) | <https://claude.ai/artifact/B14KP5UCiji89UMUSqsx7r> | 12 Nov 2026 |
