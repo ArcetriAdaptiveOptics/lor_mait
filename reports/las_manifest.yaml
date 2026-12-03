@@ -553,3 +553,17 @@ entries:
             data/20261202/20261202_095112_morning/frame_000.big, data/20261202/20261202_095312_dm_hold/,
             data/20261202/20261202_120045_dm_hold/, data/20261202/20261202_122158_dm_hold/,
             reports/plans/20261202_fnumber_discrepancy.md, reports/plans/20261202_fnumber_campaign_final_layout.md]
+  - claim: C-73
+    report: fnumber_final_layout §4-5, Figures 1-2; claims C-73 and C-74 (history 2-3 Dec)
+    why: >-
+      F-number campaign on the final layout, runs A (2 Dec, SLS201 lamp) and B (3 Dec, HeNe). Whole campaign folders
+      (user, 3 Dec: "copy all", so that an external agent can re-run every analysis from the raw data): day scripts and
+      launchers, every run folder with its raw data (GC FITS / npz, raw SHS frames .big of the tilt calibrations and of
+      the map-against-raw checks, cone scans, OTF cubes and stack.npy, depth-of-focus cubes), analysis outputs (*_v8/,
+      *.log, *.json, *.png), the rim frames of each run (read by rim_today.py), morning routines, DM holds and bench
+      snapshots of the two days.
+    allow_large: true
+    paths: [data/20261202/fn_campaign/, data/20261203/fn_campaign/,
+            data/20261202/20261202_163703_shs_fnc_A1_rim/, data/20261202/20261202_215700_shs_fnc_A2_rim/,
+            "data/20261202/20261202_15*/", data/20261202/20261202_215851_snapshot/, "data/20261202/2026120*_dm_hold/",
+            "data/20261203/20261203_*/"]

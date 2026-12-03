@@ -1,9 +1,9 @@
 # Output F-number on the final layout: all methods, one campaign
 
 relay_align bench, MORFEO LOR relay. Campaign of 2-3 Dec 2026, layout frozen (field lens in).
-**Status: part 1 of 2, written 2 Dec 2026, 22:xx CET, after run A (lamp).** Runs B (HeNe laser, 3 Dec) and C (lamp
-again) follow; part 2 adds them, the laser-only methods and the final comparison.
-Sources: log `logs/20261202_session.md` §4-5, plan `reports/plans/20261202_fnumber_campaign_final_layout.md`,
+**Status: part 1 written 2 Dec 2026, 22:xx CET, after run A (lamp); section 5 (run B, HeNe laser) added 3 Dec 2026,
+23:xx CET.** Run C (lamp again) is not scheduled; the final comparison waits for it (section 6).
+Sources: log `logs/20261202_session.md` §4-5, log `logs/20261203_session.md` §2-3, plan `reports/plans/20261202_fnumber_campaign_final_layout.md`,
 claims C-73 / C-74 in `reports/claims.md`. Earlier history of every method: report `output_fnumber`.
 
 ## 1. Summary
@@ -29,6 +29,14 @@ not known and the campaign was not designed to find it (that needs a hardware ch
 the two image-based methods (OTF and PSF fit) were taken at 22:20, after a failure in the sequence; with the lamp
 they are a record only, the laser run gives these methods.
 
+**Run B (3 Dec, 14:32-19:58, HeNe laser, unattended) gives larger values with every method** (Figure 2): defocus rate
+18.10 and 18.16, tilt calibration 18.11 ± 0.17, depth of focus 18.19 (exploratory), and 18.4-18.9 from the methods
+that use the camera pixel size. Against run A with the same definitions: defocus rate +0.8 %, tilt calibration +2.0 %
+(1.9 standard errors). The pupil size on the wavefront sensor did not change (0.03 %). On 1 Dec the defocus rate gave
+the same value with both sources, so this difference was not expected. **It is not explained, and the run B values
+are not used for a best value until it is.** Run C (lamp, same sequence) would tell whether the bench changed between
+2 and 3 Dec or the source matters.
+
 ## 2. Glossary
 
 | term | meaning | value / unit |
@@ -47,6 +55,12 @@ they are a record only, the laser run gives these methods.
 | hold | keeping the DM at the Fizeau flat for 20 min before a measurement, so that its slow creep has settled | 20 min |
 | SLS201 | Thorlabs white-light (halogen) lamp, through filter wheel position 1 | - |
 | β (beta) | bias of the cone-scan fit found by simulation: the fit reads 0.5 % too fast, the result is divided by 0.995 | 0.995 |
+| HeNe | helium-neon laser, 632.8 nm, single wavelength; through the same fibre and filter wheel as the lamp | - |
+| filter wheel position | wheel with neutral-density filters in the source path; position 1 empty, 4 = optical density 2.27, 6 = 3.65 | - |
+| c interpolated / c during | two ways to assign the SHS curvature to a defocus state: interpolated between readings before and after the camera scan, or read during the scan; with the HeNe only the first is possible (the SHS and the camera need different filters) | - |
+| F_def, F_scale | depth-of-focus fit: F from the rate at which the spot defocuses along the stage (F_def, independent of the pixel size) and from the size of the spot on the camera (F_scale, depends on the pixel size) | - |
+| OTF cut-off | highest spatial frequency transmitted to the camera, 1 / (wavelength × F) | cycles per mm |
+| χ²_red | reduced chi-square of a fit: about 1 when the model describes the data within their noise | - |
 | ± | one standard error of the fit or of the mean, statistical only, unless stated | - |
 
 ## 3. Methods (what each measures and on which scales it depends)
@@ -79,6 +93,8 @@ length f_eff, and F = f_eff / (2 R p). It uses neither the stage nor an edge mod
 shifts. With 9 defocus states (±200 nm), the curvature from the maps is compared with the curvature from the raw spots. A
 ratio of 1 means the two read-outs share one scale.
 
+**Depth of focus (M5).** With the laser only (the model is monochromatic). The camera takes 20 frames at each of 121 positions over ± 3 mm around focus. A diffraction model of the spot (elliptical pupil, Gaussian apodisation, low-order aberrations) is fitted to all images together: the rate at which the spot defocuses along the stage gives F_def (stage scale and wavelength only), the size of the spot gives F_scale (camera pixel size). On 30 Oct the apodisation model alone moved the result by 3-6 %, so this method is exploratory.
+
 **OTF / PSF fit (M6).** 500 frames at best focus; the cut-off of the optical transfer function and a fit of the spot
 shape give F. The lamp spectrum is not measured, so with the lamp this is a check only; the HeNe laser (run B) is
 the primary source.
@@ -110,13 +126,55 @@ Remarks:
   in T2 it was about 1.5 %. The plan predicted 1-2 %, with no hardware change.
 - The pupil rim values (17.86) depend on the nominal collimator focal length and are not used for F.
 
-## 5. Still to do
+## 5. Run B: results (3 Dec 2026, HeNe laser)
+
+**Every method gives a larger F-number with the laser than with the lamp the day before (Figure 2, Table 2).**
+
+How it was run (log 20261203 §2): the user swapped the lamp for the HeNe laser and cleaned dust from the injection fibre;
+morning routine (DM flat, SHS settling, 37 min); then the same sequence as run A, with the camera at the output focus
+reading through filter position 6 and the SHS through position 1 (the wheel turns between the two), plus the two
+laser-only methods: a through-focus stack of 121 positions over ± 3 mm (M5) and 500 frames at best focus (M6). Two
+sequence faults, both handled during the run: the focus stage had lost its reference with the overnight power-off (it
+was homed and the run resumed, no data lost), and one pupil-rim measurement ran through the dark filter and failed
+(it was repeated 5 min later, at the right filter, with the DM still flat).
+
+![Figure 2. Output F-number per method, run A (blue: 2 Dec 2026, SLS201 lamp, filter wheel 1) and run B (red: 3 Dec 2026, HeNe laser 632.8 nm, SHS at filter wheel 1, focus camera at wheel 6), field lens in, final layout (logs 20261202 §5.2 and 20261203 §3). Dots with bars: statistical standard error; open squares: no error bar shown (pupil rim: depends on the nominal 50 mm collimator; depth of focus: exploratory, model systematic 3-6 %; OTF and PSF: pixel-scale methods, PSF fit poor). Defocus rate: same definition (c interpolated) for both runs. Lamp cone scans corrected for the simulated fit bias (divided by 0.995); the HeNe cone scan is uncorrected and a record only. Grey band: expected from OpticStudio, 17.78 ± 0.10. Look at the red points: all to the right of the blue ones of the same method. Conclusion: with the laser every method reads 0.8-2 % higher; the cause is open.](fig/fig_runB_fnumber.png)
+
+Table 2 lists each measurement of run B: method, data set, F-number, statistical error. Values from the analysis
+programs named in log 20261203 §3; the tilt-calibration error is my own scaling of the f_eff error.
+
+| method | data set (time) | F | ± (statistical) | notes |
+|---|---|---|---|---|
+| Pupil rim, 4 times | 20 SHS frames each (14:32, 18:05, 18:18, 19:56) | 17.862-17.867 | - | R = 18.6619 / 18.6577 / 18.6583 / 18.6562 lenslets (sd 0.003-0.004); run A 18.660-18.664; nominal collimator |
+| Defocus rate, run 1 | 16 states (14:56-15:51) | 18.096 | 0.083 | c interpolated; residual 83 µm; run A same definition 17.955 |
+| Defocus rate, run 2 | 16 states (18:37-19:31) | 18.160 | 0.066 | c interpolated; residual 65 µm; run A 18.008 |
+| Tilt calibration | 36 states (16:13-17:15) | 18.111 | 0.168 | f_eff = 50.70 ± 0.47 mm (run A 49.67 ± 0.28); ±300 nm only 17.57, ±600 nm only 18.26 |
+| SHS read-outs (S1) | 9 states (17:15-17:45) | - | - | ratio 0.9916 ± 0.0029 (run A 0.9944 ± 0.0021) |
+| Cone scan (record only) | 18-50 mm, filter 4 (19:51) | 18.56 | 0.08 | edge fit not valid with the laser; focus 11.25 mm, residual 5.2 µm (lamp 2.5-2.7) |
+| Depth of focus (exploratory) | 121 positions, ± 3 mm (18:06) | 18.19 | - | mean of the two axes of F_def; long axis 17.78; fitted pupil 4.4 % elliptical, not seen by the SHS; F_scale 17.87; χ²_red 2.2 |
+| OTF cut-off | 500 frames at best focus (18:16) | 18.42 | - | fit of the cut-off, median over directions; threshold estimate 19.17; depends on the pixel size |
+| PSF fit | same frames | 18.89 | - | mean of the axes; χ²_red 432: the model does not describe the spot |
+
+Remarks (own divisions of the values in Tables 1 and 2):
+- Same definition, lamp to laser: defocus rate +0.8 % (means 17.98 and 18.13), tilt calibration +2.0 % (1.9 standard
+  errors). The pupil radius changed by less than 0.04 % and the two SHS read-outs agree as on 2 Dec, so neither the
+  pupil nor the SHS map scale explains it.
+- On 1 Dec the defocus rate gave lamp / laser 0.9965 ± 0.003 (claim C-73), i.e. no source dependence; on 3 Dec the ratio
+  is about 0.99. The tilt calibration, which uses neither the stage nor an edge model, moved more than the defocus rate.
+- The laser data scatter more: focus residuals 65-83 µm against 42-44 µm with the lamp (same definition).
+- The three image-based methods (depth of focus, OTF, PSF) are new on this layout. They depend on models (apodisation,
+  pixel size) whose systematics are several per cent and are not yet validated with this pupil; they are shown, not
+  used.
+- The cause of the lamp / laser difference is not investigated yet. Run C (lamp again) would separate a change of the
+  bench between 2 and 3 Dec from a dependence on the source.
+
+## 6. Still to do
 
 - Run A: the 500 frames at best focus (22:20, log 20261202 §5.1) are kept, not analysed (lamp spectrum not
   measured). The near-side cone scans (0-11 mm) were taken but their analysis is not
   validated and is not reported.
-- Run B (3 Dec, HeNe laser, after the source swap by the user): defocus rate, tilt calibration, pupil rim, SHS
-  read-outs, depth of focus and OTF / PSF (the laser-primary methods).
+- Run B: done (section 5). Its difference from run A (0.8-2 %, all methods) is open: a systematic check of the
+  possible causes comes before any explanation.
 - Run C (lamp again): repeatability of run A after the laser run.
 - Part 2: comparison of the methods through the scales they do not share (plan §5), one best value, the open
   discrepancy of the defocus rate.
