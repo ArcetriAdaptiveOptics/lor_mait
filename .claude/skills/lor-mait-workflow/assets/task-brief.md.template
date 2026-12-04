@@ -25,9 +25,9 @@ Brief for a separate session (user, <dd Mon YYYY>). Role: <WRITING / analysis on
 ## Method and rules
 
 - Every number from a script that re-runs on the stored data; scripts in `data/<today>/<topic>/` next to their
-  outputs, or `scripts/` if general; a test for new analysis functions.
+  outputs, or `las/scripts/` / `dummy_wfs/scripts/` / `lor_mait/` if general; a test for new analysis functions.
 - Verified numbers only; own computations labelled; OpticStudio with ray aiming Real.
-- Do not open any instrument. Do not modify `data/` of earlier days, `references/`, `logs/`, `bench/`.
+- Do not open any instrument. Do not modify `data/` of earlier days, `references/`, `logs/`, `las/calibration/`.
 - Do not touch: <files of other sessions>.
 - Validate the method on a known case before trusting it.
 - Deliverables: <script, figures, a section for reports/<topic>/..., proposed claims and history lines>.

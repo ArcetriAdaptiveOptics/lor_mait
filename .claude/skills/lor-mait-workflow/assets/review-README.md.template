@@ -1,4 +1,4 @@
-<!-- Template of review/README.md for relay_align (adapted from lab-experiment-workflow). The live copy is review/README.md; keep the two in step when the checklist changes. -->
+<!-- Template of review/README.md for lor_mait (adapted from lab-experiment-workflow). The live copy is review/README.md; keep the two in step when the checklist changes. -->
 
 # Independent review: instructions for the reviewer
 
@@ -16,10 +16,10 @@ Output of each round: `review/review_YYYYMMDD_<scope>.md`, with the reviewer's s
 
 ## How to start a round
 
-Open a new session in `C:\Users\labot\git\relay_align` and paste:
+Open a new session in `C:\Users\labot\git\lor_mait` and paste:
 
 ```text
-You are the independent reviewer (REVIEW session) of the relay_align project, the LAS test-source bench
+You are the independent reviewer (REVIEW session) of the lor_mait project (LAS test-source bench and Dummy LOR bench)
 of the MORFEO LOR WFS. Read, in this order: CLAUDE.md, review/README.md (follow the "Reviewer rules"
 and the "Checklist"), reports/claims.md, then the reports in scope, then the log sections and the
 analysis scripts that the claims and reports cite. Scope of this round: <all claims | C-xx..C-yy |
@@ -47,7 +47,7 @@ findings per severity and the three most important.
    "cannot check (reason)", "suspicious (reason)".
 5. Independence: for the decisive claims (★ in the checklist) recompute with your own code, not by re-running the
    author's script only.
-6. Sources are the repository (`reports/`, `logs/`, `data/`, `bench/`, scripts) and `references/`. Conversations are
+6. Sources are the repository (`reports/`, `logs/`, `data/`, `las/calibration/`, scripts) and `references/`. Conversations are
    not a source.
 7. Own computations of the reviewer are labelled as such; model values only from OpticStudio outputs already in
    `data/` (or a run the user authorised).
@@ -79,7 +79,7 @@ against the report tables; V x H vs major x minor conventions consistent.
 
 **E. DM stroke and flats.** KL units (um RMS of surface; the 2x factor is an inference), stroke relative to the
 membrane flat (`data/20261029/aberr/stroke_kl.py`), WF vs surface (factor 2), max / rms command, clip 0.3; saved
-flats in `bench/` match their `.json` provenance.
+flats in `las/calibration/` match their `.json` provenance.
 
 **F. SR model.** Pixel-integrated Airy at the same sub-pixel position, F/# assumed (16.9 GC, 6.78 Alvium), pixel
 pitch (4.65 / 2.74 um), Alvium undersampling, saturation; are SR values used as more than a ranking?

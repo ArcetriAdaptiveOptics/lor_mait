@@ -1,17 +1,25 @@
 ---
-name: relay-align-workflow
-description: The relay_align / LAS-bench version of the lab-experiment-workflow method (INAF-Arcetri, MORFEO LOR test source with the ALPAO DM BAX699, SHS, Alvium and GC1350 cameras, MTS50 stage, OpticStudio models). Inside this repository it must be preferred to the generic lab-experiment-workflow skill. Use it whenever a session in relay_align plans or runs bench measurements, analyses data in data/YYYYMMDD/, writes or updates the day log, a topic report, reports/claims.md, a plan, a task brief, a phase summary or the compendium, organises or answers an independent review in review/, compares bench and OpticStudio, closes the working day (report rebuild, git backup), or when the user asks which kind of session (bench, writing, review) may do what.
+name: lor-mait-workflow
+description: The lor_mait version of the lab-experiment-workflow method (INAF-Arcetri, MAIT of the MORFEO LOR WFS module on two benches - LAS, the LOR AO Simulator test source with the ALPAO DM BAX699, SHS, GC1350 on the MTS50 stage, USB camera, OpticStudio models; Dummy LOR, the REF WFS / LO WFS mock-up with the Alvium, S330 PSM, L505 FCO, G-034). Inside this repository it must be preferred to the generic lab-experiment-workflow skill. Use it whenever a session in lor_mait (formerly relay_align) plans or runs bench measurements, analyses data in data/YYYYMMDD/, writes or updates the day log, a topic report, reports/claims.md, a plan, a task brief, a phase summary or the compendium, organises or answers an independent review in review/, compares bench and OpticStudio, closes the working day (report rebuild, LAS backup, git backup), or when the user asks which kind of session (bench, writing, review) may do what.
 ---
 
-# relay_align workflow
+# lor_mait workflow
 
 The method of the generic `lab-experiment-workflow` skill (membrane mirror, INAF-Arcetri 2026), adapted to the
-LAS bench and to the layout of this repository. Where they differ, this skill and `CLAUDE.md` win.
+benches of the MORFEO LOR WFS module MAIT and to the layout of this repository (formerly `relay_align`, renamed
+4 Dec 2026). Where they differ, this skill and `CLAUDE.md` win. The plan of the work is the MAIT plan in
+`docs/reference/`.
 
-The bench: the LAS test source of the MORFEO LOR WFS module (fibers, OAP1, DM BAX699 with its pupil mask, OAP2,
-45 deg holed flat, sphere, fold), camera 1 (Alvium) at the intermediate focus, Optocraft SHS and GC1350 on the MTS50
-stage at the output focus; models in OpticStudio 26.1.4 (zospy). Goal: reproduce the MORFEO output beam (F/17.7,
-exit pupil -14 m at 1.5 um with the field lens; F/16.89 at 632.8 nm without it).
+The benches (recaps in `las/CLAUDE.md`, `dummy_wfs/CLAUDE.md`; every log section names its bench):
+- **LAS**, the test source of the MORFEO LOR WFS module (fibres, filter wheel, shutter, OAP1, DM BAX699 with its
+  pupil mask, OAP2, 45 deg holed flat, sphere, fold); USB camera at the intermediate focus (the Alvium until 26 Nov
+  2026), Optocraft SHS and GC1350 on the MTS50 stage at the output focus; models in OpticStudio 26.1.4 (zospy),
+  `las/zemax/`. Goal: reproduce the MORFEO output beam (F/17.7, exit pupil -14 m at 1.5 um with the field lens;
+  F/16.89 at 632.8 nm without it).
+- **Dummy LOR**: Alvium at the REF WFS focal plane after the lenslet array, S330 as pupil steering mirror (PSM),
+  L505 as focus compensator (FCO), Allied G-034 at the LO WFS focal plane.
+
+The lessons and examples below come mostly from the LAS (Oct-Nov 2026); they apply to both benches.
 
 ## Why this method
 
@@ -20,7 +28,7 @@ from the evidence, nobody can reproduce a number a week later, and a wrong state
 written down once. The habits:
 
 1. **Every number comes from a script that re-runs on stored data**: the day's analysis script in
-   `data/YYYYMMDD/<topic>/` next to its outputs, or reusable code in `scripts/` / `relay_align/`. A number with no
+   `data/YYYYMMDD/<topic>/` next to its outputs, or reusable code in `las/scripts/`, `dummy_wfs/scripts/` / `lor_mait/`. A number with no
    script is a rumour. Model numbers come only from OpticStudio; own computations are labelled "own".
 2. **Facts, conclusions and narratives are kept apart:**
    - the **day log** `logs/YYYYMMDD_session.md` records facts: what ran, with which script, where the data are, and
@@ -40,7 +48,7 @@ written down once. The habits:
 
 | session | may | must not |
 |---|---|---|
-| **BENCH** | open the instruments (DM BAX699, Alvium, GC1350, SHS / SHSWorks, MTS50); write `logs/` and `data/YYYYMMDD/`; save flats in `bench/` (`.fits` + `.json` provenance) | write reports, claims or reviews; run while another program holds the same device |
+| **BENCH** | open the instruments (LAS: DM BAX699, GC1350, SHS / SHSWorks, MTS50, shutter, USB camera; Dummy LOR: Alvium, S330, L505, G-034); write `logs/` and `data/YYYYMMDD/`; save flats in `las/calibration/` (`.fits` + `.json` provenance) | write reports, claims or reviews; run while another program holds the same device |
 | **WRITING** | read `logs/` and `data/`; re-run analysis scripts on stored data; write `reports/` (topic reports, `claims.md`, `plans/`, `tasks/`, `summaries/`); answer reviews (answer lines in `review/` files only); rebuild reports; git backup | open any instrument; edit the logs except to add a correction line the user asked for |
 | **REVIEW** | read everything; re-run analysis scripts on stored data, read-only, outputs to `review/checks/`; write `review/review_YYYYMMDD_<scope>.md` | open instruments; edit reports, claims, logs, data or code; work in the lab |
 
@@ -61,7 +69,7 @@ Read only the reference that matches the request.
 | plan a bench session, run it, analyse, write the day log, fold it into the reports, close the day | `references/daily-cycle.md` |
 | maintain `reports/claims.md`, organise or answer a review, write a phase summary, brief a separate session, the compendium | `references/synthesis-review.md` |
 | compare bench and OpticStudio, use a sensitivity matrix, own models (SR, Fresnel fit, mask geometry) | `references/model-comparison.md` |
-| where data and code go, run folders, FITS headers, flats in `bench/`, tests without hardware, git backup | `references/infrastructure.md` |
+| where data and code go, run folders, FITS headers, flats in `las/calibration/`, tests without hardware, git backup | `references/infrastructure.md` |
 
 Templates in `assets/` (adapt, do not fill mechanically):
 
@@ -85,7 +93,7 @@ Templates in `assets/` (adapt, do not fill mechanically):
 2. **Verified numbers only.** Measured, or OpticStudio. Own computations (paraxial, own SR model, own scaling,
    own geometry) are labelled as such; no home ray-trace numbers as model values.
 3. **Device safety.** Never touch the other bench's Manta G-419B, Goldeye G-130, ALPAO BAX751 (192.168.34.100).
-   Our devices by explicit IP: GC1350 192.168.34.111, Alvium 192.168.35.114, DM BAX699 192.168.34.112.
+   Our devices by explicit IP: LAS GC1350 192.168.34.111, DM BAX699 192.168.34.112; Dummy LOR Alvium 192.168.35.114.
    Never change SHSWorks settings or the SHS integration time from code. Kinesis closed when scripts use the stage.
 4. **Never modify raw data** (FITS frames, run folders) or `references/`. Analysis products go next to the day's
    script in `data/YYYYMMDD/<topic>/`.

@@ -9,7 +9,7 @@
 - **Controls**:
   - a noise block: SHS reading-to-reading std over ~10 readings with the DM on a known command; camera dark /
     background at the exposure used;
-  - a reference in the same session: the same DM command (membrane flat `bench/flatPosition.fits`) or the same
+  - a reference in the same session: the same DM command (membrane flat `las/calibration/flatPosition.fits`) or the same
     stop measured the same day, so the test is compared to today's bench, not to last week's;
   - interleaved A/B/A when comparing commands, mounts or masks over more than a few minutes.
 - **How each step will be judged**: the number, how it is computed, the threshold that decides, written before the
@@ -33,14 +33,14 @@ and attenuation) are listed as questions to ask at the start, not changed from c
 - **When the user reports a bench event** (moved a mount, changed an ND, restarted SHSWorks), log it with the time
   and check the recorded data before assuming a link.
 - **Change one thing between two readings** when looking for a cause; if two things changed, say so.
-- **After a script exits the DM is at zero**: re-hold the command (`tools/dm_flat.bat` or `scripts/dm_hold.py`)
+- **After a script exits the DM is at zero**: re-hold the command (`las/tools/dm_flat.bat` or `las/scripts/dm_hold.py`)
   and log it.
-- **Save good DM commands** in `bench/` with a `.json` provenance (source run, time, metric, how to reload).
+- **Save good DM commands** in `las/calibration/` with a `.json` provenance (source run, time, metric, how to reload).
 
 ## 3. Analyse
 
 - One topic subfolder per experiment: `data/YYYYMMDD/<topic>/`, scripts write next to themselves
-  (`OUT = Path(__file__).resolve().parent`). A script reused on another day is copied there, or moved to `scripts/`
+  (`OUT = Path(__file__).resolve().parent`). A script reused on another day is copied there, or moved to `las/scripts/` / `dummy_wfs/scripts/`
   if general.
 - **Reuse the earlier analysis functions** (`shs_fnumber_raw.py`, `fresnel_fit.py`, `aberr_bench.py`,
   `stroke_kl.py`...): a number computed two ways will disagree.
@@ -104,7 +104,7 @@ links (index in `reports/README.md`).
 3. **LAS backup** (WRITING): add the new evidence to `reports/las_manifest.yaml`, `python scripts/backup_las.py
    --dry-run` (lint must pass), then `python scripts/backup_las.py` (`references/infrastructure.md` §6b).
 4. **Git backup** (WRITING, or the user): code and documents in separate commits when practical; never `data/`,
-   `logs/`, `references/`, Zemax files, `out/` scratch, or the regenerated report HTML/PDF
+   `logs/`, `references/`, Zemax files, `las/sim/` scratch, or the regenerated report HTML/PDF
    (`references/infrastructure.md` §6).
 5. Tell the user in a few lines: what was learned; what is ready next, with the exact command; what decision is
    theirs.

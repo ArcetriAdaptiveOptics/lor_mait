@@ -11,8 +11,8 @@ Computing tools: `.claude/skills/conventions-audit/scripts/zernike_tools.py` (`s
 - **Fringe** (SHSWorks "ISO 10110-5", University of Arizona): peak normalisation (1 at the rim), ordered by groups.
   Z5 = astigmatism 0 deg, Z6 = astigmatism 45 deg: **order swapped with respect to Noll**.
 - Peak -> RMS: a_Noll = a_Fringe / N, N = sqrt(2(n+1)) if m != 0, sqrt(n+1) if m = 0 (defocus sqrt3, astigmatism
-  sqrt6, coma sqrt8, spherical sqrt5). Bench converters: `relay_align/lab/shs_robust.noll_nm` (C0-C17) and
-  `relay_align/lab/devices.ShsWorksSensor.ISO_TO_NOLL` (C0-C8), tested by `tests/test_conventions.py`.
+  sqrt6, coma sqrt8, spherical sqrt5). Bench converters: `lor_mait/las/shs_robust.noll_nm` (C0-C17) and
+  `lor_mait/las/devices.ShsWorksSensor.ISO_TO_NOLL` (C0-C8), tested by `tests/test_conventions.py`.
 - Direction of θ, starting axis, sign (Zemax or other) and image orientation change between programs: verify them
   with a pure mode, never from the name.
 

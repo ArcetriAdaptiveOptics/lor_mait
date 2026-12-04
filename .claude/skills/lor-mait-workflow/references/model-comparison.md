@@ -1,12 +1,12 @@
 # The model: OpticStudio, own computations, and the bench
 
-The models here are OpticStudio files of the DSM_LAS relay (`references/zemax/`, never modified, never committed),
-the sensitivity matrices built with `relay_align/` (zospy), and a few own models (pixel-integrated Airy for SR,
+The models here are OpticStudio files of the DSM_LAS relay (`las/zemax/`, versioned since 4 Dec 2026, never edited in place; external originals in `las/zemax/originals/`),
+the sensitivity matrices built with `lor_mait/model/` (zospy), and a few own models (pixel-integrated Airy for SR,
 Fresnel/Debye edge fit, mask standoff geometry, KL stroke projection). Treat each as an instrument with known limits.
 
 ## 1. Model values: only from OpticStudio
 
-- Run OpticStudio 26.1.4 on the lab PC (zospy, `relay_align_lab` env). One licence session per script; never loop
+- Run OpticStudio 26.1.4 on the lab PC (zospy, `relay_align_lab` env (LAS PC; `bronte` on the Dummy LOR PC)). One licence session per script; never loop
   or retry connections.
 - **Ray aiming Real** always (the DMS_LAS files have it Off, which gives wrong F/# and exit pupil with the OAPs and
   the tilted folds).
@@ -40,7 +40,7 @@ Each own model carries its caveats into every number derived from it:
 
 ## 4. Use the model for decisions
 
-- **Sensitivity matrices** (`scripts/run_sensitivity.py`, `relay_align/sensitivity.py`): which DoF produce which
+- **Sensitivity matrices** (`las/scripts/run_sensitivity.py`, `lor_mait/model/sensitivity.py`): which DoF produce which
   Zernike at which focus; null modes (rank-deficient pairs such as LO fiber x vs OAP1 x); best compensators.
 - **Sizing** (mask, stops): size from the bench calibration, not from the model, when the two disagree; state
   which calibration was chosen and why, and what measurement decides.

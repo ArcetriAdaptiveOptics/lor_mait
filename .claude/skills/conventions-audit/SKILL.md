@@ -34,7 +34,7 @@ names > memory. Cite the source of each entry.
 Generate a known input, pass it through the function or chain under test, compare with an independent computation.
 The bench Fringe -> Noll converters are covered by `tests/test_conventions.py` against
 `scripts/zernike_tools.py` (independent numerical projection); it re-runs automatically after every edit of
-`relay_align/lab/devices.py` or `relay_align/lab/shs_robust.py` (post-edit hook, `.claude/lab_policy.json`).
+`lor_mait/las/devices.py` or `lor_mait/las/shs_robust.py` (post-edit hook, `.claude/lab_policy.json`).
 
 ```python
 import zernike_tools as zt          # .claude/skills/conventions-audit/scripts/

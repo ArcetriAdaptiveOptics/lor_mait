@@ -13,7 +13,7 @@ Build: `python reports/build_reports.py` (Markdown -> HTML, PDF via Edge, `*_art
 
 Earlier reports (frozen): [archive/](archive/README.md) — summary 20-23 Oct (EN, PDF + Claude Docs), F/# summary 26-27 Oct (IT).
 
-Other documents in this folder (written by the writing session; method in `.claude/skills/relay-align-workflow/`):
+Other documents in this folder (written by the writing session; method in `.claude/skills/lor-mait-workflow/`):
 
 | file / folder | what | name |
 |---|---|---|

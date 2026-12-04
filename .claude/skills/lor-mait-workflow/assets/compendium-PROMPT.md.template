@@ -3,7 +3,7 @@
 <!-- reports/compendium/PROMPT.md. Give this whole file as the prompt to a new WRITING session.
      Re-run when enough new knowledge exists; start from the previous edition and update it. -->
 
-You are writing the **compendium** of the LAS test-source bench (relay_align): one document (Markdown, built
+You are writing the **compendium** of the LOR WFS MAIT benches (lor_mait: LAS and Dummy LOR): one document (Markdown, built
 like the topic reports, in English) for an optical / AO expert who has not followed the project. Conversation
 with the user in <language>. You do not open any instrument.
 

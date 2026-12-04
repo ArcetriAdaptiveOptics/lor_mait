@@ -27,6 +27,6 @@
 ## n. Final state of the day (HH:MM)
 
 - DM: <holds ... / at zero, released at HH:MM>.
-- Good commands: `bench/<...>.fits` (<what, metric>).
+- Good commands: `las/calibration/<...>.fits` (<what, metric>).
 - Stage x = <...> mm; cameras <...>; bench <on / off>.
 - Open for tomorrow: <...>.

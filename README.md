@@ -1,83 +1,74 @@
-# relay_align
+# lor_mait
 
-Model-based alignment toolkit for custom optical relays: Zemax sensitivity
-matrices of the mechanical degrees of freedom, conditioning analysis (null
-modes, best compensators) and, next, alignment sequences and reports.
+Code, configuration, optical models and documentation of the **MAIT (manufacturing, assembly, integration and test)
+work on the MORFEO LOR WFS module** at INAF-Arcetri. The plan of the work is the MAIT plan,
+[`docs/reference/E-MAO-PN0-INA-PLA-001_03 MORFEO LOR WFS Module MAIT Plan.md`](docs/reference/).
 
-First bench: MORFEO LOR – DSM simulator (`bench/dsm_las_v1.yaml`).
+Two benches are in use (December 2026):
 
-## Usage
+| bench | folder | what it is |
+|---|---|---|
+| **LAS**, LOR AO Simulator (MAIT plan PN0-SEq-04, §9.4) | [`las/`](las/README.md) | the test source that will feed the LOR WFS units: fibre source (HeNe, laser diode, broadband lamp) through a filter wheel and a shutter, OAP1, ALPAO DM BAX699 in the pupil, OAP2, holed fold, spherical mirror, F/17.7 output beam with the MORFEO pupil position. Today: USB camera at the first focus, Shack-Hartmann sensor (collimated, 50 mm) and GC1350 camera on a motorised stage at the second focus |
+| **Dummy LOR** | [`dummy_wfs/`](dummy_wfs/README.md) | a mock-up of the LOR WFS board optics: Alvium G1-2040m at the focal plane of the reference WFS (REF WFS) after the lenslet array, S330 tip-tilt as pupil steering mirror (PSM), L505 as focus compensator (FCO), Allied G-034 at the focal plane of the low-order WFS (LO WFS) |
 
-Always run inside the activated conda env, otherwise MKL/LAPACK DLLs are not
-found (crash 0xC06D007F on any SVD):
-
-```
-conda run -n zemax_env python -m pytest -q                       # offline tests
-conda run -n zemax_env python scripts/run_sensitivity.py bench/dsm_las_v1.yaml out/dsm_las_v1 --smoke
-conda run -n zemax_env python scripts/run_sensitivity.py bench/dsm_las_v1.yaml out/dsm_las_v1
-conda run -n zemax_env python scripts/analyse.py bench/dsm_las_v1.yaml out/dsm_las_v1
-conda run -n zemax_env python scripts/run_mc.py bench/dsm_las_v1.yaml out/dsm_las_v1 2000 1 32   # linear MC, 1/32-turn tilts
-```
-
-Zemax-in-the-loop Monte Carlo: start `scripts/zemax_worker.py <jobs_dir>` (one licence
-connection), drop a job setting `ctx["mc"] = {"n": 30, "seed": 11, "turn_fraction": 16}`
-then a copy of `scripts/mc_zemax_job.py`.
-
-(set `PYTHONPATH=.` or `pip install -e .` first)
-
-**OpticStudio licence:** it may be reached through a VPN that blocks bursts of
-connections. Each script opens exactly one session; never loop or retry.
+Logs, reports, the claims register, reviews, open questions and the day data are common to both benches.
 
 ## Layout
 
-- `relay_align/zmodel.py` – loads a private copy of the model, wraps each element
-  with coordinate breaks so every DoF is a rigid motion about its mechanical
-  pivot; fibers move via per-configuration CB and object thickness.
-- `relay_align/observables.py` – simulated lab measurements: Zernike, spot
-  centroid, chief-ray angle, beam footprint on DM and on the holed flat.
-- `relay_align/sensitivity.py` – Jacobian, scaled SVD, truncated solve (no Zemax).
-- `relay_align/montecarlo.py` – closed alignment loop (noise, mount quantization,
-  deadband, tolerance stop, relative "a - b" targets) on a linear or Zemax bench.
-- `bench/*.yaml` – bench description: elements, DoF, mounts, measurement planes.
+| folder | contents |
+|---|---|
+| `las/`, `dummy_wfs/` | one folder per bench: `README.md`, `CLAUDE.md` (bench recap for agent sessions), `zemax/` (OpticStudio models), `docs/`, `config/`, `scripts/`, `tools/` (double-click launchers); LAS also `calibration/` (DM basis, flats, Zemax bench description) and `sim/` (simulator outputs of 12 Oct 2026) |
+| `lor_mait/` | the Python package: `paths` (repository root, configuration and run folders), `common/` (Vimba GigE camera, image analysis, darks, KSC101 shutter, GUI helpers), `model/` (Zemax model wrapper, observables, sensitivity, Monte Carlo), `las/` (LAS drivers, viewers, guided alignment program), `dummy_wfs/` |
+| `relay_align/` | compatibility package: the old import paths `relay_align.*` and `python -m relay_align.lab.<tool>` resolve to `lor_mait` |
+| `scripts/` | common infrastructure (`backup_las.py`, `sync_day_code.py`), `day_code/` (git mirror of the day scripts in `data/`) and forwarders that keep `python scripts/<name>.py` working for scripts moved into the bench folders |
+| `logs/`, `data/` | day logs and day data of both benches (not in git; reviewer copy on the MORFEO shared Drive) |
+| `reports/` | topic reports, `claims.md`, plans, task briefs, summaries |
+| `review/`, `notes/` | independent reviews; open questions |
+| `docs/` | `reference/` (the MAIT plan), `ZOSPY_KNOWHOW.md` |
+| `tests/` | offline tests (no hardware) |
 
-## Guided alignment at the bench (students)
+The rules on where every file goes, the logs, reports and backups are in [`CLAUDE.md`](CLAUDE.md).
 
-A desktop program walks a student through the alignment of the DSM_LAS relay in
-the lab configuration (HeNe 632.8 nm, no field lens, 50/50 plate): each step
-explains why, how to set up the hardware and what to do; it measures with
-camera 1 and the SHS, says which knob to turn and by how much, and unlocks
-**Next** only when the goal is reached. Printable guide (separate from the
-report): `docs/guide/dsm_las_student_guide.html` (`scripts/render_guide.py`).
+## History and compatibility
 
-### Lab PC, one time
-1. Install Miniforge, **Vimba X** (Allied Vision, GigE transport layer) and the
-   Thorlabs Kinesis/FTDI drivers (KDC101 stage and KSC101 shutter behind the Exsys EX6002 USB server, vendor
-   "USB Server" utility set to connect them automatically); SHSWorks with TCP/IP enabled (port 29800).
-2. `git clone` this repository, double-click `setup_lab_env.bat`.
-3. Double-click `run_alignment_guide_SIMULATION.bat` and run a full session to
-   check the installation (no hardware needed).
+Until 4 Dec 2026 this repository was `relay_align` (`https://github.com/mbonaglia/relay_align`, frozen at tag
+`pre-lor_mait`). The git history is kept (`git log --follow <file>`). Folder moves:
 
-### Before the first real session (teacher)
-Edit `lab/lab_config.yaml`:
-- `devices.stages.serials`: serial numbers of the two KMTS50E/M (cascade, 100 mm).
-- `devices.cam1.camera_id` (or leave `null` for the first camera found);
-  camera 1 is used **without magnifier** (it must see the whole 5 mm hole).
-- `devices.cam1_slide.hole_plane_reading_mm`: slide reading that puts camera 1
-  at the hole plane (measure once, ±0.1 mm is enough).
-- `devices.shs.zernike_names` / `zernike_units_to_nm`: order and units of the
-  SHSWorks Zernike items (the Connect step logs the names SHSWorks reports).
-- `knobs.*.label`: the labels written on the mounts; stick a 32-mark dial
-  (printable guide) on every tilt knob.
+| old (relay_align) | new (lor_mait) |
+|---|---|
+| `lab/` | `las/config/` |
+| `bench/` | `las/calibration/` |
+| `out/` | `las/sim/` |
+| `tools/` | `las/tools/` |
+| `zemax/README.md` | `las/zemax/README.md` |
+| `docs/guide/`, `docs/report/` | `las/docs/guide/`, `las/docs/report/` |
+| `scripts/<LAS script>.py` | `las/scripts/` (forwarder left in `scripts/`) |
+| `scripts/alvium_viewer.py` | `dummy_wfs/scripts/` (forwarder left in `scripts/`) |
+| `relay_align/{zmodel,observables,sensitivity,montecarlo}.py` | `lor_mait/model/` |
+| `relay_align/lab/{analysis,darks,shutter_panel,guiutil,ksc101}.py` | `lor_mait/common/` |
+| `relay_align/lab/*` (the rest) | `lor_mait/las/` |
 
-Then double-click `run_alignment_guide.bat`. Every session writes
-`logs/<date_time>/session.jsonl` and `summary.html`.
+What still works unchanged: `import relay_align.lab.devices` (same module object as `lor_mait.las.devices`),
+`python -m relay_align.lab.shs_golden ...`, `python scripts/dm_hold.py ...`, and paths in old configuration files
+starting with `lab/`, `bench/` or `out/` (`lor_mait.paths.resolve`). Day scripts of `data/` that build paths such as
+`ROOT / "lab" / ...` by hand do not; re-run those from relay_align at tag `pre-lor_mait`.
 
-### How the program decides
-- Knob directions, camera orientation and the hole position on camera 1 are
-  **not assumed**: each loop step starts with a short *poke* calibration
-  (turn a knob a few steps and back) and the hole centre is found by feeling
-  its edges with the SHS light. The Zemax matrix (`out/dsm_las_v1_align.npz`)
-  only sizes the pokes and flags implausible responses.
-- Corrections: truncated SVD weighted by each goal, whole-move scaling,
-  Broyden update after every move and adaptive gain.
-- `tests/test_lab_guide.py` runs the whole guide on the simulated bench.
+## Setup
+
+```
+git clone https://github.com/ArcetriAdaptiveOptics/lor_mait.git
+cd lor_mait
+pip install -e .            # or set PYTHONPATH to the repository root
+python -m pytest -q         # offline tests
+```
+
+- **LAS bench PC**: `setup_lab_env.bat` creates the conda environment `relay_align_lab` from
+  `las/config/environment.yml`; launchers in `las/tools/` (see `las/tools/README.md`). Vimba X, Thorlabs Kinesis /
+  FTDI drivers, SHSWorks with TCP/IP (port 29800). Details and the guided alignment program: `las/README.md`.
+- **Dummy LOR PC**: Vimba 6 / VimbaPython (conda environment `bronte`) and a network card with jumbo frames for the
+  Alvium; launchers in `dummy_wfs/tools/` (set `LOR_MAIT_PY` to another python if needed). Details:
+  `dummy_wfs/README.md`.
+- **OpticStudio** (model scripts): conda environment with `zospy`; each script opens exactly one session (the licence
+  may be behind a VPN that blocks bursts of connections). Know-how: `docs/ZOSPY_KNOWHOW.md`.
+- `LOR_MAIT_ROOT` overrides the repository root that `lor_mait.paths` finds (needed only for scripts executed outside
+  the repository, e.g. Zemax jobs run by `zemax_worker`).
