@@ -4,14 +4,19 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# Zemax models are institutional data: never commit them (work on local copies)
+# Zemax models: versioned only in the bench folders (user decision, 4 Dec 2026: las/zemax/, dummy_wfs/zemax/);
+# anywhere else (day folders, scratch) they stay out of git
 *.zmx
 *.zos
 *.ZDA
 *.zda
+!/las/zemax/**/*.zmx
+!/las/zemax/**/*.ZDA
+!/dummy_wfs/zemax/**/*.zmx
+!/dummy_wfs/zemax/**/*.ZDA
 
 # local scratch
-out/*.tmp
+las/sim/*.tmp
 
 # session logs of the guided alignment
 logs/
@@ -20,10 +25,10 @@ logs/
 data/
 
 # Git backup policy (user, 30 Oct 2026): see CLAUDE.md "Git backup".
-# third-party inputs (manuals, datasheets, MAIT plan, Zemax models): read-only, never committed
+# third-party inputs (manuals, datasheets, Zemax masters): read-only, never committed (the MAIT plan is versioned in docs/reference/)
 /references/
 
-# out/: old simulator scratch of 12 Oct. Its 23 files are already tracked, so out/ is NOT ignored here
+# las/sim/ (was out/): old simulator scratch of 12 Oct. Its 23 files are tracked, so it is NOT ignored here
 # (only *.tmp above); do not add new files to it.
 
 # topic reports: the HTML / PDF / *_artifact.html are rebuilt by reports/build_reports.py; keep the Markdown + fig/

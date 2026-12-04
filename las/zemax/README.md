@@ -3,8 +3,9 @@
 All OpticStudio models of the LAS bench in one folder (user request, 2 Nov 2026). The files here are **copies**.
 Each day's models are still written by that day's script into `data/YYYYMMDD/zemax/`, which stays the provenance
 (the script, its outputs, its log section). Copies are named `YYYYMMDD_<original name>` (the `.ZDA` next to each
-`.zmx`). The external originals are copied into `originals/`. Their masters stay read-only in `references/zemax/`.
-The `.zmx` / `.ZDA` files are never committed (`.gitignore`); only this README is.
+`.zmx`). The external originals are copied into `originals/`. Their masters stay read-only in `references/zemax/` (not versioned).
+Since 4 Dec 2026 (repository lor_mait, user decision) the `.zmx` / `.ZDA` files of this folder are versioned in git;
+the copies of 4 Dec 2026 come from the MORFEO shared Drive (`Lor Ao Simulator/relay_align/zemax/`).
 
 **Do not edit a file here.** To change a model, copy it to `data/<today>/zemax/`, change it with a script, then copy
 the result here and add a row below.
