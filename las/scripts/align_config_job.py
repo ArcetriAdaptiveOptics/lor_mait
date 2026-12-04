@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-ROOT = Path(r"H:\My Drive\git\relay_align")
+ROOT = Path(__import__("os").environ.get("LOR_MAIT_ROOT", r"C:\Users\labot\git\lor_mait"))  # exec()d by zemax_worker, no __file__; was H:\My Drive\git\relay_align
 sys.path.insert(0, str(ROOT))
 import relay_align.observables as ob  # noqa: E402
 import relay_align.sensitivity as se  # noqa: E402
@@ -36,8 +36,8 @@ def focus_shift(model, wave):
 
 
 work = Path(tempfile.mkdtemp(prefix="ra_align_"))
-design = yaml.safe_load(open(ROOT / "bench/dsm_las_v1.yaml", encoding="utf-8"))
-align = yaml.safe_load(open(ROOT / "bench/dsm_las_v1_align.yaml", encoding="utf-8"))
+design = yaml.safe_load(open(ROOT / "las/calibration/dsm_las_v1.yaml", encoding="utf-8"))
+align = yaml.safe_load(open(ROOT / "las/calibration/dsm_las_v1_align.yaml", encoding="utf-8"))
 
 # focus of the design and of the alignment configuration (unwrapped models)
 for tag, b in (("design", design), ("align", align)):
@@ -70,10 +70,10 @@ names = ob.observable_names(channels, planes)
 dofs = se.dof_list(align)
 steps = [se.step_for(d, align) for _, d in dofs]
 J = se.jacobian(bm.set_dof, lambda: ob.measure(bm, channels, planes), dofs, steps, names)
-np.savez(ROOT / "out/dsm_las_v1_align.npz", J=J, names=np.array(names),
+np.savez(ROOT / "las/sim/dsm_las_v1_align.npz", J=J, names=np.array(names),
          dofs=np.array([f"{e}.{d}" for e, d in dofs]))
-json.dump(nominal, open(ROOT / "out/dsm_las_v1_align.nominal.json", "w"), indent=1)
-Jd = np.load(ROOT / "out/dsm_las_v1.npz")["J"]
+json.dump(nominal, open(ROOT / "las/sim/dsm_las_v1_align.nominal.json", "w"), indent=1)
+Jd = np.load(ROOT / "las/sim/dsm_las_v1.npz")["J"]
 diff = np.abs(J - Jd) / (np.abs(Jd) + 1e-3)
 worst = np.unravel_index(np.argmax(np.where(np.abs(Jd) > 0.05 * np.abs(Jd).max(axis=1, keepdims=True), diff, 0)), J.shape)
 print("J align saved", J.shape, "; largest relative change vs design:",

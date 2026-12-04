@@ -26,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 ZS = ["Z4", "Z5", "Z6", "Z7", "Z8", "Z11"]
 NAME = {"Z4": "Z4 defocus", "Z5": "Z5 astigmatism 45°", "Z6": "Z6 astigmatism 0°", "Z7": "Z7 coma y",
         "Z8": "Z8 coma x", "Z11": "Z11 spherical"}

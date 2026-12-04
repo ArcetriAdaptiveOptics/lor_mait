@@ -89,7 +89,7 @@ from scipy.linalg import hadamard
 
 from opticalib.dmutils import make_modal_base
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 IM_DIR = Path(
     r"C:\Users\labot\Downloads\BAX699_IM_20261015_134515-20261016T153621Z-1-001"
     r"\20261015_134515"
@@ -98,7 +98,7 @@ IF_DIR = Path(
     r"C:\Users\labot\Downloads\BAX699_IF_20261015_134515-20261016T153534Z-1-001"
     r"\20261015_134515"
 )
-OUT_DIR = ROOT / "bench" / "KL_20261015"
+OUT_DIR = ROOT / "las" / "calibration" / "KL_20261015"
 # Drop singular values below this fraction of the largest one.
 SV_RCOND = 1e-3
 DM97_ROWS = (5, 7, 9, 11, 11, 11, 11, 11, 9, 7, 5)

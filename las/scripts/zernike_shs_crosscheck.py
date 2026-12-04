@@ -30,7 +30,7 @@ import yaml
 from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
 from relay_align.lab.vendor.read_write_big_bix import read_bix
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_hold import load_cmd, read_fits
 
@@ -128,9 +128,9 @@ def scaled_mode(Z: np.ndarray, i: int, amp_m: float, max_cmd: float) -> tuple[np
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
-    ap.add_argument("--zernike", default=str(ROOT / "bench" / "ZernikeCmd.fits"))
-    ap.add_argument("--flat", default=str(ROOT / "bench" / "flatPosition.fits"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
+    ap.add_argument("--zernike", default=str(ROOT / "las" / "calibration" / "ZernikeCmd.fits"))
+    ap.add_argument("--flat", default=str(ROOT / "las" / "calibration" / "flatPosition.fits"))
     ap.add_argument("--amp-nm", type=float, default=200.0,
                     help="push-pull amplitude of each IF mode (nm of modal WF)")
     ap.add_argument("--settle", type=float, default=1.5)

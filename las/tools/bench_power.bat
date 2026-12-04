@@ -5,9 +5,9 @@ rem "off" asks for the confirmation text and refuses while a program holds the D
 call "%~dp0_env.bat" || (pause & exit /b 1)
 if /i not "%1"=="off" goto other
 set /p ANS=Type SPEGNI BANCO to switch the bench off: 
-"%RA_PY%" -m relay_align.lab.meross_plug off --confirm "%ANS%"
+"%RA_PY%" -m lor_mait.las.meross_plug off --confirm "%ANS%"
 goto end
 :other
-"%RA_PY%" -m relay_align.lab.meross_plug %*
+"%RA_PY%" -m lor_mait.las.meross_plug %*
 :end
 pause

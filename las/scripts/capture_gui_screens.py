@@ -83,10 +83,10 @@ def run_until(app, step_id, predicate, max_presses=400):
     raise RuntimeError(f"state not reached in {step_id}")
 
 
-def main(out_dir=ROOT / "docs" / "guide" / "img"):
+def main(out_dir=ROOT / "las" / "docs" / "guide" / "img"):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    app = GuideApp(True, ROOT / "lab/lab_config.yaml", ROOT / "guide/dsm_las_student_guide.yaml")
+    app = GuideApp(True, ROOT / "las/config/lab_config.yaml", ROOT / "las/guide/dsm_las_student_guide.yaml")
     win = app.gui.window()
     win.resize(1500, 950)
     win.show()

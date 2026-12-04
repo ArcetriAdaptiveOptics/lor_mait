@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_hold import load_cmd
 
@@ -555,7 +555,7 @@ def release(alpao, shs, say: Log) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--flat", default=str(DEFAULT_FLAT), help="97-command file to hold")
     ap.add_argument("--interval", type=float, default=30.0, help="seconds between samples")
     ap.add_argument("--hours", type=float, default=None,

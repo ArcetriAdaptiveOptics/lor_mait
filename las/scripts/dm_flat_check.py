@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_hold import load_cmd
 
@@ -42,8 +42,8 @@ def try_readback(dm: AlpaoDM) -> None:
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
-    ap.add_argument("--flat", default=str(ROOT / "bench" / "flatPosition.fits"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
+    ap.add_argument("--flat", default=str(ROOT / "las" / "calibration" / "flatPosition.fits"))
     ap.add_argument("--hold-flat", action="store_true",
                     help="end on flat and keep SDK open (Ctrl+C to release)")
     ap.add_argument("--dwell", type=float, default=3.0, help="seconds between states")

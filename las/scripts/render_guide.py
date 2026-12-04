@@ -12,8 +12,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 GLOSSARY = [
     ("Focus", "the point where the light is squeezed into the smallest dot, like the bright dot a magnifying glass makes in the sun."),
     ("Pupil", "the round patch of light the beam makes on a mirror; the SHS sees it as a disc of light."),
@@ -67,7 +66,7 @@ def esc(x: str) -> str:
 
 def img(name: str, alt: str) -> str:
     """Screenshot from docs/guide/img embedded in the page (scripts/capture_gui_screens.py)."""
-    f = ROOT / "docs" / "guide" / "img" / name
+    f = ROOT / "las" / "docs" / "guide" / "img" / name
     if not f.exists():
         return ""
     b = base64.b64encode(f.read_bytes()).decode()
@@ -207,8 +206,8 @@ figcaption {{ font-size: 14px; color: var(--muted); }}
 </div>"""
 
 
-def main(guide=ROOT / "guide/dsm_las_student_guide.yaml", cfg=ROOT / "lab/lab_config.yaml",
-         out=ROOT / "docs/guide/dsm_las_student_guide.html"):
+def main(guide=ROOT / "las/guide/dsm_las_student_guide.yaml", cfg=ROOT / "las/config/lab_config.yaml",
+         out=ROOT / "las/docs/guide/dsm_las_student_guide.html"):
     g = yaml.safe_load(open(guide, encoding="utf-8"))
     c = yaml.safe_load(open(cfg, encoding="utf-8"))
     out = Path(out)

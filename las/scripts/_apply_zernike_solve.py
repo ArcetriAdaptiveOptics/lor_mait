@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_hold import load_cmd, read_fits
 from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
@@ -23,11 +23,11 @@ RUN = ROOT / "data" / "20261016" / "20261016_173102_zernike_shs_xcheck"
 
 
 def main():
-    cfg = yaml.safe_load(open(ROOT / "lab" / "lab_config.yaml", encoding="utf-8"))
+    cfg = yaml.safe_load(open(ROOT / "las" / "config" / "lab_config.yaml", encoding="utf-8"))
     max_cmd = float(cfg["devices"]["dm"]["max_cmd"])
-    _, Z = read_fits(ROOT / "bench" / "ZernikeCmd.fits")
+    _, Z = read_fits(ROOT / "las" / "calibration" / "ZernikeCmd.fits")
     Z = np.asarray(Z, float)
-    flat, _ = load_cmd(ROOT / "bench" / "flatPosition.fits")
+    flat, _ = load_cmd(ROOT / "las" / "calibration" / "flatPosition.fits")
     s = json.loads((RUN / "summary.json").read_text())
     A = np.load(RUN / "coupling_nm_per_m.npy")
     z = s["after_push_pull"]["zernike_nm"]

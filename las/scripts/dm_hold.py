@@ -23,7 +23,7 @@ import yaml
 
 from relay_align.lab.devices import AlpaoDM
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 BITPIX = {8: ">u1", 16: ">i2", 32: ">i4", 64: ">i8", -32: ">f4", -64: ">f8"}
 
 
@@ -54,7 +54,7 @@ def load_cmd(path: Path) -> tuple[np.ndarray, dict]:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd_file")
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--note", default="")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))

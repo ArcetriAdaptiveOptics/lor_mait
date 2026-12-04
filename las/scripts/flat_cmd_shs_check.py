@@ -18,13 +18,11 @@ import yaml
 from dm_hold import load_cmd
 from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("command_file", help="97-value .txt or .fits command for BAX699")
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--setup", default="20261019_las")
     ap.add_argument("--hold", action="store_true")
     ap.add_argument("--ref-field43-nm", type=float, default=None,

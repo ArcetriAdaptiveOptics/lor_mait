@@ -30,7 +30,7 @@ import numpy as np
 import yaml
 from astropy.io import fits
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_flatten_shs import ShapeDM, ShsWavefront, actuator_xy, measure, rms, stroke
 from dm_hold import load_cmd, read_fits
@@ -47,7 +47,7 @@ def save_vector_fits(path: Path, vec: np.ndarray, **header) -> None:
 
 def load_kl() -> tuple[np.ndarray, dict]:
     """KLCmd_1um: shape (n_modes, 97), command per 1 um RMS."""
-    path = ROOT / "bench" / "KL_20261015" / "KLCmd_1um.fits"
+    path = ROOT / "las" / "calibration" / "KL_20261015" / "KLCmd_1um.fits"
     with fits.open(path) as hdul:
         kl = np.array(hdul[0].data, dtype=float)
     meta = json.loads((path.parent / "kl_meta.json").read_text(encoding="utf-8"))
@@ -120,7 +120,7 @@ def main() -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--gain", type=float, default=0.5)
     ap.add_argument("--max-iter", type=int, default=12)
     ap.add_argument("--settle", type=float, default=0.4)
@@ -128,12 +128,12 @@ def main() -> None:
     ap.add_argument("--svd", type=float, default=0.05)
     ap.add_argument("--max-modes", type=int, default=30)
     ap.add_argument("--max-missing", type=float, default=0.08)
-    ap.add_argument("--bias", default=str(ROOT / "bench" / "flatPosition.fits"),
+    ap.add_argument("--bias", default=str(ROOT / "las" / "calibration" / "flatPosition.fits"),
                     help="operating-point command (.fits or .txt) for IM and loop")
     ap.add_argument("--setup", default="20261019_las", help="SHSWorks setup loaded after connect")
     ap.add_argument("--im-dir", default=None,
                     help="load saved IM pack (im.fits, mask.fits, meta.json); skip push-pull")
-    ap.add_argument("--save-im-dir", default=str(ROOT / "bench" / "kl_im_shs"),
+    ap.add_argument("--save-im-dir", default=str(ROOT / "las" / "calibration" / "kl_im_shs"),
                     help="where to copy the reusable IM pack after calibration")
     ap.add_argument("--append-session", type=Path, default=None,
                     help="append result section to this markdown session log")

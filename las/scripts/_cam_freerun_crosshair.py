@@ -14,9 +14,7 @@ from PIL import Image, ImageDraw, ImageTk
 from relay_align.lab.analysis import spot_stats
 from relay_align.lab.devices import VimbaCamera
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 def freerun(cfg: dict, snap: dict) -> None:
     c = cfg["devices"]["cam1"]
     pix = c["pixel_um"] / c["magnification"]
@@ -95,7 +93,7 @@ def freerun(cfg: dict, snap: dict) -> None:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--snapshot",
                     default=str(ROOT / "data" / "20261013" / "20261013_170045_snapshot"))
     a = ap.parse_args()

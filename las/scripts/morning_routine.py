@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT))
 from relay_align.lab import shs_golden as G  # noqa: E402
 from relay_align.lab.ksc101 import KSC101  # noqa: E402
@@ -84,7 +84,7 @@ def main() -> None:
     a = ap.parse_args()
     if (ROOT / ".claude" / "OFFLINE").exists():
         raise SystemExit("OFFLINE mode: no bench")
-    cfg = yaml.safe_load((ROOT / "lab" / "lab_config.yaml").read_text())
+    cfg = yaml.safe_load((ROOT / "las" / "config" / "lab_config.yaml").read_text())
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     out = ROOT / cfg["session"]["log_dir"] / stamp[:8] / f"{stamp}_morning"
     out.mkdir(parents=True)

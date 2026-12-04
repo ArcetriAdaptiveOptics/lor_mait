@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 OUT = ROOT / "data" / "20261016" / "20261016_iff_flat_session"
 sys.path.insert(0, str(ROOT / "scripts"))
 from dm_hold import load_cmd
@@ -32,7 +32,7 @@ def cmd_to_grid(cmd: np.ndarray) -> np.ndarray:
 
 
 def plot_stroke_compare(out: Path) -> None:
-    iff, _ = load_cmd(ROOT / "bench" / "flatPosition.fits")
+    iff, _ = load_cmd(ROOT / "las" / "calibration" / "flatPosition.fits")
     shs_flat = np.loadtxt(ROOT / "data" / "20261014" / "20261014_191419_dm_flatten" / "flat_cmd.txt")
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     x = np.arange(97)
@@ -125,7 +125,7 @@ def save_wf_png(shs, out: Path, name: str, cfg: dict) -> dict:
 def dm_motion_shs(out: Path, cfg: dict) -> None:
     from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
 
-    flat, _ = load_cmd(ROOT / "bench" / "flatPosition.fits")
+    flat, _ = load_cmd(ROOT / "las" / "calibration" / "flatPosition.fits")
     zero = np.zeros(97)
     poke = flat.copy()
     poke[49] = np.clip(flat[49] + 0.25, -cfg["devices"]["dm"]["max_cmd"],
@@ -188,7 +188,7 @@ def main():
     ap.add_argument("--dm-motion", action="store_true", help="needs exclusive DM (stop dm_hold)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    cfg = yaml.safe_load(open(ROOT / "lab" / "lab_config.yaml", encoding="utf-8"))
+    cfg = yaml.safe_load(open(ROOT / "las" / "config" / "lab_config.yaml", encoding="utf-8"))
     plot_stroke_compare(OUT)
     plot_sdk_lifecycle(OUT)
     if a.plots_only:

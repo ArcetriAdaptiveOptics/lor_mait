@@ -19,12 +19,10 @@ import yaml
 
 from relay_align.lab.devices import AlpaoDM
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--sim", action="store_true", help="SDK simulated interface")
     ap.add_argument("--poke", type=float, default=0.05, help="normalised poke amplitude")
     ap.add_argument("--dwell", type=float, default=0.2, help="seconds on each poke")

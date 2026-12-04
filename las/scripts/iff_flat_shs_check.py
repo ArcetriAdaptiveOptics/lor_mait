@@ -18,13 +18,13 @@ import yaml
 from dm_hold import read_fits
 from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 REF_FIELD43_NM = 55.947296368  # data/20261016/20261016_181312_kl_flatten/run.log
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--hold", action="store_true", help="start dm_hold after measurement")
     ap.add_argument("--setup", default="20261019_las",
                     help="SHSWorks setup name (window title suffix); load before grab")
@@ -42,7 +42,7 @@ def main() -> None:
         logf.flush()
 
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
-    iff_path = ROOT / "bench" / "flatPosition.fits"
+    iff_path = ROOT / "las" / "calibration" / "flatPosition.fits"
     _, iff = read_fits(iff_path)
     iff = np.asarray(iff, float).ravel()
     shutil.copy2(iff_path, out / "flatPosition.fits")

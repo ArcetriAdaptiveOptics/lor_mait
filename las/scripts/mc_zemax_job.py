@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(r"H:\My Drive\git\relay_align")
+ROOT = Path(__import__("os").environ.get("LOR_MAIT_ROOT", r"C:\Users\labot\git\lor_mait"))  # exec()d by zemax_worker, no __file__; was H:\My Drive\git\relay_align
 sys.path.insert(0, str(ROOT))
 import relay_align.montecarlo as mc  # noqa: E402
 import relay_align.observables as ob  # noqa: E402
@@ -27,7 +27,7 @@ for mod in (mc, ob, zm, rm):
 cfg = ctx.get("mc", {"n": 30, "seed": 7, "turn_fraction": 16})  # noqa: F821
 PREFIX = cfg.get("prefix", "dsm_las_v1")
 bench, J, names, dofs, nominal, spec, J_sub = rm.setup(
-    str(ROOT / f"bench/{cfg.get('bench', 'dsm_las_v1')}.yaml"), str(ROOT / f"out/{PREFIX}"),
+    str(ROOT / f"las/calibration/{cfg.get('bench', 'dsm_las_v1')}.yaml"), str(ROOT / f"las/sim/{PREFIX}"),
     cfg["turn_fraction"], cfg.get("alignment", "alignment"))
 profile = cfg.get("profile", "placement_sigma")
 spec.max_iter = cfg.get("max_iter", spec.max_iter)
@@ -74,7 +74,7 @@ a = rm.summarize(trials, f"ZEMAX bench, tilt step 1/{cfg['turn_fraction']} turn,
 print(f"failed trials: {failed}")
 tag = f"t{cfg['turn_fraction']}" + ("" if profile == "placement_sigma" else "_" + profile.split("_")[-1])
 tag += "" if cfg.get("alignment", "alignment") == "alignment" else "_" + cfg["alignment"].split("_")[-1]
-np.save(ROOT / f"out/{PREFIX}.mc_zemax_{tag}.npy", a)
+np.save(ROOT / f"las/sim/{PREFIX}.mc_zemax_{tag}.npy", a)
 json.dump([{"errors": t.errors, "iterations": t.iterations, "converged": t.converged,
             "history": t.history} for t in trials],
-          open(ROOT / f"out/{PREFIX}.mc_zemax_{tag}.json", "w"))
+          open(ROOT / f"las/sim/{PREFIX}.mc_zemax_{tag}.json", "w"))

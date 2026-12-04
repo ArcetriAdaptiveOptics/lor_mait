@@ -23,9 +23,7 @@ import yaml
 from relay_align.lab import analysis as an
 from relay_align.lab.devices import ShsWorksSensor, VimbaCamera
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 def camera(c: dict, n: int, out: Path) -> dict:
     cam = VimbaCamera(c)
     res = {"device": cam.open()}
@@ -126,7 +124,7 @@ def _png_shs(m, res, path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--no-cam", action="store_true")
     ap.add_argument("--no-shs", action="store_true")

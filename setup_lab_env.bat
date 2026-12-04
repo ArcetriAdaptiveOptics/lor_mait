@@ -5,9 +5,9 @@ call "%~dp0_find_conda.bat" || (pause & exit /b 1)
 call "%CONDA_ACT%"
 call conda env list | findstr /b "relay_align_lab " >nul
 if errorlevel 1 (
-  call conda env create -f lab\environment.yml
+  call conda env create -f las\config\environment.yml
 ) else (
-  call conda env update -f lab\environment.yml --prune
+  call conda env update -f las\config\environment.yml --prune
 )
 call conda activate relay_align_lab
 python -m pip install -e .

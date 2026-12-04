@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 sys.path.insert(0, str(ROOT / "scripts"))
 from bench_snapshot import shs as shs_snapshot          # noqa: E402
 from relay_align.lab.analysis import spot_stats_robust  # noqa: E402
@@ -35,7 +35,7 @@ HALF = 60   # zoom half size [px]
 
 
 def camera(c: dict, n: int, out: Path) -> dict:
-    xh = Crosshairs(ROOT / "lab" / "cam1_crosshairs.yaml")
+    xh = Crosshairs(ROOT / "las" / "config" / "cam1_crosshairs.yaml")
     act = xh.get(xh.active)
     cam = Camera(c)
     res = {"device": cam.open()}
@@ -131,7 +131,7 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--no-cam", action="store_true")
     ap.add_argument("--no-shs", action="store_true")
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     a = ap.parse_args()
     cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
     t = dt.datetime.now()

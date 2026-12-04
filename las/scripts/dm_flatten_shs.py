@@ -32,7 +32,7 @@ import yaml
 
 from relay_align.lab.devices import AlpaoDM, ShsWorksSensor
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repo root (script moved to las/scripts/ on 4 Dec 2026)
 # Prima (github.com/ArcetriAdaptiveOptics/prima) cloned next to relay_align. Only the
 # numpy-only pipeline module is loaded: the package __init__ imports opticalib/BMC drivers.
 PRIMA_PIPELINE = ROOT.parent / "prima" / "prima" / "flattening" / "pipeline.py"
@@ -350,7 +350,7 @@ def plots(out: Path, wfs: ShsWavefront, before: dict, after: dict, cmd: np.ndarr
 # =============================================================== main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(ROOT / "las" / "config" / "lab_config.yaml"))
     ap.add_argument("--amp", type=float, default=0.05, help="push-pull amplitude (normalised)")
     ap.add_argument("--nframes", type=int, default=2, help="SHS frames averaged per measurement")
     ap.add_argument("--settle", type=float, default=0.2, help="seconds after each DM command")
