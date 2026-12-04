@@ -10,8 +10,10 @@ lor_mait.dummy_wfs.shs.analyse.
 Pupil loop. Error = fractional position of the pupil centre in its lenslet cell minus the target (0.5, 0.5 = lenslet
 corner, the design position), wrapped to [-0.5, 0.5) lenslet: it does not depend on the arbitrary integer origin of
 the lenslet indices. Correction dV = -gain M^-1 error (M = `matrix` of the calibration, lenslets per V), clipped to the
-PSM travel. Converged when |error| < tol on both axes. With the open-loop S-330 the repeatability is about
-+-0.03 lenslet (4 Dec 2026, log 20261204 section 11), hence tol 0.04 by default.
+PSM travel. Converged when |error| < tol on both axes. Gain 1 on the first step, `gain_after_first` (0.5) after
+it: on 4 Dec 2026 small corrections (about 0.1 V) moved the pupil about twice as much as the matrix predicts
+(open-loop piezo), and with gain 1 one trial out of four oscillated at +-0.025 lenslet (log 20261204 section 11.10).
+Holding, the pupil is stable to about 0.005 lenslet RMS; tol 0.04 by default, 0.02 reachable.
 
 Focus loop. Z4 from the spot pitch with the fixed pupil radius of the calibration (`z4_from_pitch`); correction
 dx = gain (target - Z4) / slope, clipped to the FCO travel. Status OK (|error| < tol_nm), LIMIT (the stage is at the
@@ -45,7 +47,8 @@ def measure(grab: Callable[[], np.ndarray], full_scale: float, nframes: int = 3,
 
 
 def centre_pupil(psm, grab, full_scale: float, cal: dict, target_frac=(0.5, 0.5), tol: float = 0.04,
-                 max_iter: int = 5, gain: float = 1.0, nframes: int = 3, log: Callable = print) -> dict:
+                 max_iter: int = 6, gain: float = 1.0, gain_after_first: float = 0.5, nframes: int = 3,
+                 log: Callable = print) -> dict:
     axes = [str(a) for a in cal["psm_axes"]]
     M = np.asarray(cal["matrix"], float)
     lim = psm.limits()
@@ -63,7 +66,8 @@ def centre_pupil(psm, grab, full_scale: float, cal: dict, target_frac=(0.5, 0.5)
             break
         if k == max_iter:
             break
-        Vn = V + gain * np.linalg.solve(M, -err)
+        g = gain if k == 0 else gain_after_first
+        Vn = V + g * np.linalg.solve(M, -err)
         Vc = np.array([np.clip(v, *lim[a]) for v, a in zip(Vn, axes)])
         if np.allclose(Vc, V) and not np.allclose(Vn, V):
             status = "LIMIT"

@@ -61,7 +61,10 @@ def unwrap(pts):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--write", action="store_true")
+    ap.add_argument("--psm-scan", default="155025_psm", help="16:16: also 161445_psm (FCO 0 mm, around the set point)")
+    ap.add_argument("--psm-only", action="store_true", help="write only the psm calibration")
+    a = ap.parse_args()
     res = {}
     # ---------------- FCO
     sc = [("154744_fco", "full frame, 147 us"), ("154931_fco", "ROI 2496 x 2500, 82.5 us")]
@@ -97,35 +100,36 @@ def main():
                   "pupil_radius_mm": A_MM, "f_mm": L.f_mm, "p0_px": P0}
     print("FCO", res["fco"])
     # ---------------- PSM
-    pts = load("155025_psm")["points"]
+    scan = load(a.psm_scan); pts = scan["points"]
+    V0 = np.array([scan["psm_start"]["A"], scan["psm_start"]["B"]])
     V = np.array([[q["psm"]["A"], q["psm"]["B"]] for q in pts])
     U = unwrap(pts)
     X = np.array([q["pupil_px"] for q in pts])
-    M_ = np.column_stack([np.ones(len(V)), V - 5.0])
+    M_ = np.column_stack([np.ones(len(V)), V - V0])
     cu, *_ = np.linalg.lstsq(M_, U, rcond=None); u0, Mu = cu[0], cu[1:].T     # Mu[:, k] = du/dV_k
-    ru = U - (u0 + (V - 5.0) @ Mu.T); urms = float(np.sqrt((ru ** 2).sum(axis=1).mean()))
+    ru = U - (u0 + (V - V0) @ Mu.T); urms = float(np.sqrt((ru ** 2).sum(axis=1).mean()))
     cx, *_ = np.linalg.lstsq(M_, X, rcond=None); Mx = cx[1:].T
     # target: nearest lenslet corner (frac 0.5, 0.5), the design position (OpticStudio surface 51)
     corner = np.floor(u0) + 0.5
-    dV = np.linalg.solve(Mu, corner - u0); Vt = np.array([5.0, 5.0]) + dV
-    res["psm"] = {"u0_at_5V": u0.tolist(), "matrix_lenslet_per_V": Mu.tolist(), "fit_rms_lenslet": urms,
+    dV = np.linalg.solve(Mu, corner - u0); Vt = V0 + dV
+    res["psm"] = {"scan": a.psm_scan, "V0": V0.tolist(), "u0_at_V0": u0.tolist(), "matrix_lenslet_per_V": Mu.tolist(), "fit_rms_lenslet": urms,
                   "matrix_px_per_V": Mx.tolist(), "cond": float(np.linalg.cond(Mu)), "n": len(V),
                   "corner_target": corner.tolist(), "V_target": Vt.tolist()}
     print("PSM", res["psm"])
     fig, ax = plt.subplots(1, 2, figsize=(12, 5))
     for k, (axn, col) in enumerate((("A", "C0"), ("B", "C1"))):
-        sel = np.abs(V[:, 1 - k] - 5.0) < 1e-6
+        sel = np.abs(V[:, 1 - k] - V0[1 - k]) < 2e-3
         for j, nm in enumerate(("i (x)", "j (y)")):
             ax[k].plot(V[sel, k], U[sel, j], "os"[j], mfc="none", color=f"C{j}", label=f"pupil {nm}")
-            vv = np.linspace(2.5, 7.5, 10)
-            ax[k].plot(vv, u0[j] + Mu[j, k] * (vv - 5.0), "-", color=f"C{j}", lw=0.8,
+            vv = np.linspace(V[:, k].min() - 0.3, V[:, k].max() + 0.3, 10)
+            ax[k].plot(vv, u0[j] + Mu[j, k] * (vv - V0[k]), "-", color=f"C{j}", lw=0.8,
                        label=f"fit d{nm[0]}/d{axn} = {Mu[j, k]:+.3f} lenslet/V")
-        ax[k].set_xlabel(f"PSM {axn} (V at the AFG; the other axis at 5 V)")
+        ax[k].set_xlabel(f"PSM {axn} (V at the AFG; the other axis at {V0[1 - k]:.3f} V)")
         ax[k].set_ylabel("pupil centre on the lenslet grid (lenslets)")
         ax[k].set_title(f"Dummy LOR, 4 Dec 2026, HeNe, FCO 13 mm\npupil centre vs PSM {axn}")
         ax[k].legend(fontsize=8); ax[k].grid(alpha=0.3)
-    fig.tight_layout(); fig.savefig(OUT / "psm_pupil_fit.png", dpi=110); plt.close(fig)
-    (OUT / "fit_calib.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    fig.tight_layout(); fig.savefig(OUT / ("psm_pupil_fit.png" if a.psm_scan == "155025_psm" else f"psm_pupil_fit_{a.psm_scan}.png"), dpi=110); plt.close(fig)
+    (OUT / ("fit_calib.json" if a.psm_scan == "155025_psm" else f"fit_calib_{a.psm_scan}.json")).write_text(json.dumps(res, indent=1), encoding="utf-8")
     if a.write:
         now = dt.datetime.now()
         stamp = f"{now:%Y%m%d_%H%M}"
@@ -139,18 +143,18 @@ def main():
                         f"travel 0-26 mm (extrapolated); minimum |Z4| inside the travel at 0 mm "
                         f"({cz[1]:.0f} nm). Pitch slope {c[0]:+.4f} px/mm. Log 20261204 section 11.")}
         psm = {"kind": "psm_pupil", "created": f"{now:%Y-%m-%dT%H:%M}",
-               "source": "data/20261204/dummy_calib/155025_psm/ (scan_v2.json; fit_calib.py)", "supersedes": "20261204_1552_psm.yaml",
+               "source": f"data/20261204/dummy_calib/{a.psm_scan}/ (fit_calib.py --psm-scan {a.psm_scan})", "supersedes": "20261204_1552_psm.yaml" if a.psm_scan == "155025_psm" else "20261204_1557_psm.yaml",
                "psm_axes": ["A", "B"], "psm_units": "V", "pupil_units": "lenslet",
-               "reference_psm": {"A": 5.0, "B": 5.0}, "reference_pupil": [round(float(v), 4) for v in u0],
+               "reference_psm": {"A": round(float(V0[0]), 4), "B": round(float(V0[1]), 4)}, "reference_pupil": [round(float(v), 4) for v in u0],
                "matrix": [[round(float(v), 5) for v in row] for row in Mu],
                "pupil_target": [round(float(v), 4) for v in corner],
                "fit_rms": round(urms, 4),
                "note": ("Pupil centre = flux-weighted centroid of the lenslet indices of the REF WFS spots, lenslet "
-                        "units, integer origin of the 15:50 frames at A = B = 5 V (only the fractional part is "
+                        f"units, integer origin of the frames of {a.psm_scan} at the reference PSM (only the fractional part is "
                         "meaningful on another day). Target = nearest lenslet corner (OpticStudio: optical axis on a "
-                        "subaperture corner). FCO 13 mm. Matrix in camera px per V: "
+                        f"subaperture corner). FCO {pts[0]['fco']:.1f} mm. Matrix in camera px per V: "
                         f"{[[round(float(v), 2) for v in r] for r in Mx]}. Log 20261204 section 11.")}
-        for loop, d in (("fco", fco), ("psm", psm)):
+        for loop, d in ((("psm", psm),) if a.psm_only else (("fco", fco), ("psm", psm))):
             f = ROOT / "dummy_wfs" / "calibration" / loop / f"{stamp}_{loop}.yaml"
             f.write_text("# Dummy LOR loop calibration (dummy_wfs/calibration/README.md). Never edited.\n"
                          + yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding="utf-8")

@@ -25,7 +25,8 @@ hardware. Setup files and calibration files are never edited: a change is a new 
 
 **State on 4 Dec 2026, 16:10** (log 20261204 §11): all devices driven. Default setup `20261204_1554_pupil_centred_fco_min_z4`
 (FCO 0.0 mm, PSM A 6.42 V B 6.553 V, Mono12 ROI [528, 784, 2496, 2500], 82.5 us). Calibrations
-`calibration/psm|fco/20261204_1557_*.yaml`: pupil moves (-0.091, -0.166) lenslet/V with A and (-0.237, +0.066) with B;
+`calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261204_1557_fco.yaml`: pupil moves
+(-0.122, -0.190) lenslet/V with A and (-0.245, +0.066) with B; the pupil loop converges to 0.02 lenslet in 1-2 steps;
 spot pitch -0.407 px/mm of FCO, Z4 about -180 nm/mm (pupil radius 2.4 mm). **Z4 = 0 is not reachable with the FCO**
 (it extrapolates to about -9 mm, travel 0-26 mm): at 0 mm Z4 is -1.6 to -2.2 um RMS (Q-007; **only if the mounted
 lenslet pitch is the design 0.384 mm**, not verified). Pupil on the lenslet corner
