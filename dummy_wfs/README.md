@@ -41,3 +41,5 @@ use another one.
 
 - OpticStudio model of the dummy (`zemax/`) and its documentation (`docs/`): not yet in the repository.
 - Drivers of the S330, L505 and G-034 when they are first used (IP / serial, driver, settings in `CLAUDE.md`).
+  Manuals already in `references/` (not versioned): S-330 user manual (PZ270E), E-500 piezo controller manual
+  (PZ62E); which controller drives the S330 on this bench is still to be confirmed.
