@@ -27,7 +27,8 @@ re-tune, 64 reference frames, air temperature; releases the DM at the end), then
 
 **Bench mains power**: Meross smart plug **MSS210** (the account also has an **MSS425E: never touch it**, rule 10), via the Meross
 cloud: `python -m lor_mait.las.meross_plug list | status | on | off --confirm "SPEGNI BANCO"` (credentials in
-`private/meross_login.md`, git-ignored; `truststore` for the institute certificates). **Off only at the end of the
+`%USERPROFILE%/.lor_mait/secrets/meross.env`, outside the repository, see the root README "Credentials"; the old
+`private/meross_login.md` is still read if present; `truststore` for the institute certificates). **Off only at the end of the
 work and only when the user asks: once off, the DM cannot be switched on again until the user is on site** (user,
 6 Nov). `off` refuses while a program holds the DM: release `dm_hold` first (STOP file).
 

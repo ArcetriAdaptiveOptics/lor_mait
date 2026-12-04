@@ -70,5 +70,11 @@ python -m pytest -q         # offline tests
   `dummy_wfs/README.md`.
 - **OpticStudio** (model scripts): conda environment with `zospy`; each script opens exactly one session (the licence
   may be behind a VPN that blocks bursts of connections). Know-how: `docs/ZOSPY_KNOWHOW.md`.
+- **Credentials** (Meross cloud and any other service with a login): never in this repository, which is public. On
+  the lab PC they live in `%USERPROFILE%/.lor_mait/secrets/`, one `<service>.env` file per service with lines
+  `NAME=value` (`meross.env`: `MEROSS_EMAIL`, `MEROSS_PASSWORD`; `_template.env` to copy for a new service); the user
+  environment variable `LOR_MAIT_SECRETS` points at the folder. In code: `from lor_mait.common.credentials import
+  get; get("MEROSS_EMAIL")` (an environment variable of the same name wins). `python -m lor_mait.common.credentials`
+  lists which names are set, never the values.
 - `LOR_MAIT_ROOT` overrides the repository root that `lor_mait.paths` finds (needed only for scripts executed outside
   the repository, e.g. Zemax jobs run by `zemax_worker`).

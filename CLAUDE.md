@@ -170,6 +170,7 @@ material: code (`lor_mait/`, `relay_align/`, the day scripts of `data/` mirrored
 reports (Markdown + `fig/`, `claims.md`, `plans/`, `tasks/`, `summaries/`, `archive/`; **not** the regenerable
 `reports/<topic>/*.html` / `*.pdf`), `review/`, `docs/`, `las/docs/`, the `CLAUDE.md` files, `.claude/skills/`, the
 `README.md` files, `pyproject.toml`. **Never** `data/`, `logs/`, `references/`, `private/` (`.gitignore` enforces
-these), nor new files in `las/sim/`. A backup commit at the end of each working day (after the report rebuild) or when
+these), nor new files in `las/sim/`. **The repository is public: logins and passwords only in
+`%USERPROFILE%/.lor_mait/secrets/<service>.env`** (read with `lor_mait.common.credentials.get`; user, 4 Dec 2026). A backup commit at the end of each working day (after the report rebuild) or when
 the user asks; separate commits for code and documents when practical; check `git status --short` for large files
 before committing.

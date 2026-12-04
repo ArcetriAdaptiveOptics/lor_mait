@@ -4,7 +4,7 @@ Every old import path keeps working and returns the *same module object* as the 
 monkeypatching and exception classes are shared), and `python -m relay_align.lab.<tool>` still runs the tool:
 
     relay_align.zmodel | observables | sensitivity | montecarlo -> lor_mait.model.<name>
-    relay_align.lab.analysis | darks | shutter_panel | guiutil | ksc101 | vimba_camera -> lor_mait.common.<name>
+    relay_align.lab.analysis | darks | shutter_panel | guiutil | ksc101 | vimba_camera | credentials -> lor_mait.common.<name>
     relay_align.lab.<anything else> (incl. vendor.*)              -> lor_mait.las.<name>
 
 New code should import lor_mait directly.
@@ -16,7 +16,7 @@ import importlib.abc
 import importlib.util
 import sys
 
-COMMON = {"analysis", "darks", "shutter_panel", "guiutil", "ksc101", "vimba_camera"}
+COMMON = {"analysis", "darks", "shutter_panel", "guiutil", "ksc101", "vimba_camera", "credentials"}
 MODEL = {"zmodel", "observables", "sensitivity", "montecarlo"}
 _REAL = {"relay_align", "relay_align.lab"}          # these two are real (this file and lab/__init__.py)
 

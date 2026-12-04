@@ -4,9 +4,11 @@ WARNING (user, 6 Nov 2026): once the bench is switched off, the DM BAX699 cannot
 (it needs the user on site). "off" is therefore guarded: it needs the exact confirmation text, refuses while a
 program holds the DM (dm_hold or an analysis script) and is never used "to try".
 
-Credentials: never in the repository. `private/meross_login.md` (git-ignored), else MEROSS_EMAIL and MEROSS_PASSWORD (user level:
-`setx MEROSS_EMAIL ...`), read at run time. Plug: `devices.bench_power` in lab/lab_config.yaml (name as in the
-Meross app, cloud region).
+Credentials: never in the repository (it is public). Since 4 Dec 2026: `MEROSS_EMAIL` / `MEROSS_PASSWORD` in
+`%USERPROFILE%\\.lor_mait\\secrets\\meross.env` (folder named by the user variable LOR_MAIT_SECRETS; see
+`lor_mait.common.credentials`). Still accepted, in this order: `private/meross_login.md` (git-ignored), the
+environment variables of the same names, the secrets file, the plico_io_server configuration. Read at run time,
+never printed. Plug: `devices.bench_power` in las/config/lab_config.yaml (name as in the Meross app, cloud region).
 
 usage: python -m lor_mait.las.meross_plug list            (all Meross devices of the account, read only)
        python -m lor_mait.las.meross_plug status          (bench plug: online, on / off)
@@ -38,8 +40,8 @@ PLICO_CONF = (Path(os.environ.get("LOCALAPPDATA", "")) / "INAF Arcetri Adaptive 
 
 
 def _creds() -> tuple[str, str]:
-    """MEROSS_EMAIL / MEROSS_PASSWORD, else the Meross section of the local plico_io_server configuration (the
-    user's existing Meross setup, outside this repository). Never printed."""
+    """private/meross_login.md, else MEROSS_EMAIL / MEROSS_PASSWORD (environment, then the secrets folder), else the
+    Meross section of the local plico_io_server configuration (outside this repository). Never printed."""
     login = ROOT / "private" / "meross_login.md"            # git-ignored; lines "username: ..." / "password: ..."
     if login.exists():
         kv = {}
@@ -48,7 +50,8 @@ def _creds() -> tuple[str, str]:
             kv[k.strip().lower()] = v.strip()
         if kv.get("username") and kv.get("password"):
             return kv["username"], kv["password"]
-    e, p = os.environ.get("MEROSS_EMAIL"), os.environ.get("MEROSS_PASSWORD")
+    from lor_mait.common.credentials import get      # environment first, then ~/.lor_mait/secrets/*.env
+    e, p = get("MEROSS_EMAIL"), get("MEROSS_PASSWORD")
     if e and p:
         return e, p
     if PLICO_CONF.exists():
@@ -57,7 +60,9 @@ def _creds() -> tuple[str, str]:
         for s in cp.sections():
             if cp[s].get("model", "").lower() == "meross" and cp[s].get("email") and cp[s].get("password"):
                 return cp[s]["email"], cp[s]["password"]
-    raise SystemExit("Meross credentials not found: set MEROSS_EMAIL / MEROSS_PASSWORD or configure plico_io_server")
+    from lor_mait.common.credentials import secrets_dir
+    raise SystemExit("Meross credentials not found: fill MEROSS_EMAIL / MEROSS_PASSWORD in "
+                     f"{secrets_dir() / 'meross.env'} (or set the environment variables of the same names)")
 
 
 def dm_holders() -> list[str]:
