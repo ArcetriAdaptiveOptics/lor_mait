@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Guided alignment window (guietta / PyQt5).
 
-usage: python -m relay_align.lab.app [--simulate] [--config lab/lab_config.yaml]
+usage: python -m lor_mait.las.app [--simulate] [--config lab/lab_config.yaml]
                                      [--guide guide/dsm_las_student_guide.yaml]
 
 Left: what to do and why. Right: what the instruments see. The Next button
@@ -16,10 +16,11 @@ import traceback
 
 import numpy as np
 
-from relay_align.lab.procedure import Prompt, run_step
-from relay_align.lab.session import ROOT, build
+from lor_mait.las.procedure import Prompt, run_step
+from lor_mait.las.session import ROOT, build
+from lor_mait.paths import las_config, LAS
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 
@@ -143,7 +144,7 @@ class GuideApp:
     def _draw_camera(self, ax, im, marker=None):
         """Zoom on the spot (a focused spot is ~2 pixels on the full sensor)."""
         from matplotlib.patches import Circle
-        from relay_align.lab.analysis import spot_stats
+        from lor_mait.common.analysis import spot_stats
         c = self.lab.cfg["devices"]["cam1"]
         pix = c["pixel_um"] / c["magnification"]
         s = spot_stats(im, c["pixel_um"], c["magnification"], c["full_scale"])
@@ -203,8 +204,8 @@ class GuideApp:
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--simulate", action="store_true", help="training mode, no hardware")
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
-    ap.add_argument("--guide", default=str(ROOT / "guide" / "dsm_las_student_guide.yaml"))
+    ap.add_argument("--config", default=str(las_config()))
+    ap.add_argument("--guide", default=str(LAS / "guide" / "dsm_las_student_guide.yaml"))
     a = ap.parse_args()
     GuideApp(a.simulate, a.config, a.guide).run()
 

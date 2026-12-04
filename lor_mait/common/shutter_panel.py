@@ -2,7 +2,7 @@
 
 The viewer passes callables for its latest frame (img, counter), its exposure [us], the stage position (or None) and
 optional before/after hooks (the GC1350 viewer pauses its auto-exposure loop during the dark). Device work runs in a
-thread; the KSC101 is opened per action and released (relay_align.lab.darks.ShutterSession).
+thread; the KSC101 is opened per action and released (lor_mait.common.darks.ShutterSession).
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from typing import Callable
 
 import numpy as np
 
-from relay_align.lab import darks
+from lor_mait.common import darks
 
 
 class ShutterPanel:

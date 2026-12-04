@@ -4,13 +4,13 @@ Used to move the GC1350 along the beam for the F/# measurement (beam size vs pos
 (installed with Thorlabs Kinesis) and pyft232 in relay_align_lab. Positions are handled in mm, pylablib works in metres
 with the "MTS50-Z8" scale (34304 encoder counts per mm). Every move is checked against the travel limits and waited for.
 
-Command line (from relay_align/):
-    python -m relay_align.lab.mts50 info              device, status, position
-    python -m relay_align.lab.mts50 home              home (moves to the limit switch and sets 0)
-    python -m relay_align.lab.mts50 pos               position
-    python -m relay_align.lab.mts50 move 25.0         absolute move [mm]
-    python -m relay_align.lab.mts50 step -5           relative move [mm]
-    python -m relay_align.lab.mts50 stop
+Command line (from lor_mait/):
+    python -m lor_mait.las.mts50 info              device, status, position
+    python -m lor_mait.las.mts50 home              home (moves to the limit switch and sets 0)
+    python -m lor_mait.las.mts50 pos               position
+    python -m lor_mait.las.mts50 move 25.0         absolute move [mm]
+    python -m lor_mait.las.mts50 step -5           relative move [mm]
+    python -m lor_mait.las.mts50 stop
 Option --serial (default: lab_config.yaml devices.fn_stage.serial).
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ import argparse
 from pathlib import Path
 
 import yaml
+from lor_mait.paths import las_config
 
 TRAVEL_MM = 50.0
 MARGIN_MM = 0.05                     # stay off the limit switches
@@ -31,7 +32,7 @@ class MTS50:
 
     def open(self) -> str:
         from pylablib.devices import Thorlabs
-        from relay_align.lab.ksc101 import require_kinesis
+        from lor_mait.common.ksc101 import require_kinesis
         require_kinesis(self.serial, "KDC101 stage controller")   # behind the EX6002 USB server since 3 Nov 2026
         self.m = Thorlabs.KinesisMotor(self.serial, scale=self.scale)
         units = self.m.get_scale_units()
@@ -79,7 +80,7 @@ class MTS50:
 
 
 def default_serial() -> str:
-    cfg = yaml.safe_load((Path(__file__).resolve().parents[2] / "lab" / "lab_config.yaml").read_text())
+    cfg = yaml.safe_load((las_config()).read_text())
     return str(cfg["devices"]["fn_stage"]["serial"])
 
 

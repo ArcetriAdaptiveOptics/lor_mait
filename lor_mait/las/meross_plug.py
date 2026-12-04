@@ -8,10 +8,10 @@ Credentials: never in the repository. `private/meross_login.md` (git-ignored), e
 `setx MEROSS_EMAIL ...`), read at run time. Plug: `devices.bench_power` in lab/lab_config.yaml (name as in the
 Meross app, cloud region).
 
-usage: python -m relay_align.lab.meross_plug list            (all Meross devices of the account, read only)
-       python -m relay_align.lab.meross_plug status          (bench plug: online, on / off)
-       python -m relay_align.lab.meross_plug on
-       python -m relay_align.lab.meross_plug off --confirm "SPEGNI BANCO"
+usage: python -m lor_mait.las.meross_plug list            (all Meross devices of the account, read only)
+       python -m lor_mait.las.meross_plug status          (bench plug: online, on / off)
+       python -m lor_mait.las.meross_plug on
+       python -m lor_mait.las.meross_plug off --confirm "SPEGNI BANCO"
 """
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT, las_config
 CONFIRM = "SPEGNI BANCO"
 API = {"eu": "https://iotx-eu.meross.com", "us": "https://iotx-us.meross.com", "ap": "https://iotx-ap.meross.com"}
 
 
 def plug_cfg() -> dict:
-    cfg = yaml.safe_load((ROOT / "lab" / "lab_config.yaml").read_text())
+    cfg = yaml.safe_load((las_config()).read_text())
     return cfg["devices"].get("bench_power", {})
 
 

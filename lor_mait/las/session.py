@@ -5,21 +5,21 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from relay_align.lab.devices import make_devices
-from relay_align.lab.labmodel import LabModel, load_yaml
-from relay_align.lab.procedure import Lab
-from relay_align.lab.simbench import SimBench
+from lor_mait.las.devices import make_devices
+from lor_mait.las.labmodel import LabModel, load_yaml
+from lor_mait.las.procedure import Lab
+from lor_mait.las.simbench import SimBench
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT, resolve
 
 
 def placement_sigma(cfg: dict) -> dict[str, float]:
     sim = cfg["simulation"]
-    bench = load_yaml(ROOT / sim["bench"])
+    bench = load_yaml(resolve(sim["bench"]))
     ps = bench[sim["placement"]]
     out = {}
     for el, spec in bench["elements"].items():

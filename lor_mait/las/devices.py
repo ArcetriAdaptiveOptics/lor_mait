@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 
@@ -148,8 +148,8 @@ class ShsWorksSensor:
     def golden_check(self) -> list[str]:
         """Differences between SHSWorks and the frozen configuration lab/shs_golden/golden.yaml (A-26, 6 Nov 2026);
         a tuned exposure is allowed. Uses its own short TCP/IP connection, before the sensor connects."""
-        from relay_align.lab import shs_golden as sg
-        from relay_align.lab.shs_robust import ShsLink
+        from lor_mait.las import shs_golden as sg
+        from lor_mait.las.shs_robust import ShsLink
         s = ShsLink(host=self.cfg["host"], port=self.cfg["port"], timeout_s=self.cfg.get("timeout_s", 30))
         s.connect()
         try:
@@ -158,12 +158,12 @@ class ShsWorksSensor:
             s.close()
 
     def open(self) -> str:
-        from relay_align.lab.vendor.shsworks_tcpip import ShsClient
+        from lor_mait.las.vendor.shsworks_tcpip import ShsClient
         if self.cfg.get("require_golden", False):
             bad = self.golden_check()
             if bad:
                 raise RuntimeError("SHSWorks is not on the frozen configuration (run "
-                                   "'python -m relay_align.lab.shs_golden apply', then 'tune'): " + "; ".join(bad))
+                                   "'python -m lor_mait.las.shs_golden apply', then 'tune'): " + "; ".join(bad))
         self._c = ShsClient(server_port=self.cfg["port"], server_host=self.cfg["host"], quiet=True)
         self._c.connect()
         # the vendor client waits forever: a hung SHSWorks must become an error
@@ -202,10 +202,10 @@ class ShsWorksSensor:
         return bool(self._c.get_shs_freerun_state())
 
     def intensity_map(self) -> np.ndarray:
-        from relay_align.lab.vendor.read_write_big_bix import read_bix
+        from lor_mait.las.vendor.read_write_big_bix import read_bix
         tmp = Path(self.cfg.get("temp_dir") or tempfile.gettempdir())
         tmp.mkdir(parents=True, exist_ok=True)
-        f = tmp / "relay_align_intensity.bix"
+        f = tmp / "lor_mait_intensity.bix"
         self._c.select_field(self.cfg["intensity_field"])
         self._c.save_file(str(f), "ORG")
         data, *_ = read_bix(str(f))

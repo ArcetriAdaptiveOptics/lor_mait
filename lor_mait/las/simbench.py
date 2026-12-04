@@ -12,9 +12,9 @@ import math
 
 import numpy as np
 
-from relay_align.lab.labmodel import LabModel
+from lor_mait.las.labmodel import LabModel
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 

@@ -8,11 +8,11 @@ Why each value: log 20261105 and reports/shs_repeatability/shs_repeatability.md.
 parameter, every write read back, the camera gain through GenICam (the SHSWorks GAI token is not applied).
 
 Command line (from the repo root, relay_align_lab env, SHSWorks running with TCP/IP on, Messages off):
-    python -m relay_align.lab.shs_golden write-par        regenerate golden.par from golden.yaml
-    python -m relay_align.lab.shs_golden check            compare SHSWorks + camera with golden.yaml (no write)
-    python -m relay_align.lab.shs_golden apply            import golden.par, set the camera, verify
-    python -m relay_align.lab.shs_golden tune             exposure so that the max grey of spots is ~78 % FS (logged)
-    python -m relay_align.lab.shs_golden measure N [tag]  dark (shutter) + N gated frames -> run folder in data/
+    python -m lor_mait.las.shs_golden write-par        regenerate golden.par from golden.yaml
+    python -m lor_mait.las.shs_golden check            compare SHSWorks + camera with golden.yaml (no write)
+    python -m lor_mait.las.shs_golden apply            import golden.par, set the camera, verify
+    python -m lor_mait.las.shs_golden tune             exposure so that the max grey of spots is ~78 % FS (logged)
+    python -m lor_mait.las.shs_golden measure N [tag]  dark (shutter) + N gated frames -> run folder in data/
     --source HeNe|SLS201|diode                            per-source exposure and spot-count gate (golden.yaml `sources`)
 Workflow: apply [--source S], tune, measure N tag [--source S]; measure accepts a tuned exposure (the spot level is
 gated frame by frame instead).
@@ -31,10 +31,10 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from relay_align.lab.shs_robust import PF, DialogWatch, ShsLink, noll_nm
+from lor_mait.las.shs_robust import PF, DialogWatch, ShsLink, noll_nm
 
-ROOT = Path(__file__).resolve().parents[2]
-GDIR = ROOT / "lab" / "shs_golden"
+from lor_mait.paths import ROOT, las_config
+GDIR = las_config("shs_golden")
 GOLDEN = GDIR / "golden.yaml"
 PAR = GDIR / "golden.par"
 
@@ -167,7 +167,7 @@ def tune(s: ShsLink, g: dict, target_frac: float = 0.78, n: int = 4, iters: int 
 def _raw_saturated(s: ShsLink, g: dict) -> bool:
     """True if the raw (not dark-subtracted) SHS frame reaches 0.97 of full scale."""
     import tempfile
-    from relay_align.lab.shs_robust import read_frame
+    from lor_mait.las.shs_robust import read_frame
     p = Path(tempfile.gettempdir()) / "shs_tune_raw.big"
     s.grab_save(p)
     return float(read_frame(p).max()) >= 0.97 * g["full_scale"]
@@ -193,7 +193,7 @@ def gate(ev: dict, g: dict) -> list[str]:
 
 def take_dark(s: ShsLink, shutter_serial: str, settle_s: float = 0.5) -> None:
     """Dark into field 34 (shutter closed), same camera settings; SHSWorks subtracts it if nRECRefType has bit 8."""
-    from relay_align.lab.ksc101 import KSC101
+    from lor_mait.common.ksc101 import KSC101
     sh = KSC101(shutter_serial); sh.open(); was = sh.is_open()
     try:
         with sh.closed(settle_s):
@@ -206,7 +206,7 @@ def take_dark(s: ShsLink, shutter_serial: str, settle_s: float = 0.5) -> None:
 
 
 def measure(n: int, tag: str = "golden", save_raw: bool = True, source: str | None = None) -> Path:
-    cfg = yaml.safe_load((ROOT / "lab" / "lab_config.yaml").read_text())
+    cfg = yaml.safe_load((las_config()).read_text())
     g = load(source=source)
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     out = ROOT / cfg["session"]["log_dir"] / stamp[:8] / f"{stamp}_shs_{tag}"

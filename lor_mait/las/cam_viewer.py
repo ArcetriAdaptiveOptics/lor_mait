@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Camera 1 (Alvium) live viewer with saved alignment crosshairs (tkinter).
 
-usage: python -m relay_align.lab.cam_viewer [--config lab/lab_config.yaml] [--crosshairs lab/cam1_crosshairs.yaml]
+usage: python -m lor_mait.las.cam_viewer [--config lab/lab_config.yaml] [--crosshairs lab/cam1_crosshairs.yaml]
 
 Left: full frame decimated by --scale (default: fit the screen, 6 on 1920 x 1080; max pooling, the spot stays visible)
 with the crosshairs; click on it to place the crosshair being edited. Right: 2x zoom around the active crosshair,
 exposure / frame rate, the list of saved crosshairs (sensor pixels, origin at the sensor corner), a snapshot button and
 the shutter box (SH05R/M on KSC101: open / close, "Dark" = N frames at the current exposure with the shutter closed,
-saved to data/YYYYMMDD/<stamp>_cam1_dark/; "subtract dark" acts on the displayed image only, see relay_align.lab.darks).
+saved to data/YYYYMMDD/<stamp>_cam1_dark/; "subtract dark" acts on the displayed image only, see lor_mait.common.darks).
 Launcher: tools/alvium_crosshair.bat.
 Crosshairs are kept in a YAML file, so a reference measured once is there the next time.
 """
@@ -26,15 +26,15 @@ import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageTk
 
-from relay_align.lab.shutter_panel import ShutterPanel
-from relay_align.lab.analysis import spot_stats_robust
-from relay_align.lab.guiutil import place_top_left, work_area
+from lor_mait.common.shutter_panel import ShutterPanel
+from lor_mait.common.analysis import spot_stats_robust
+from lor_mait.common.guiutil import place_top_left, work_area
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-22"
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT, las_config
 SCALE = 6                       # display decimation of the full frame (--scale)
 ZOOM_HALF, ZOOM = 80, 2         # zoom: +-80 px around the active crosshair, shown ZOOM x (--zoom)
 RED, GREY, BLUE, GREEN = (231, 76, 60), (150, 150, 150), (42, 120, 214), (46, 204, 64)
@@ -76,7 +76,7 @@ class Crosshairs:
 
     def save(self) -> None:
         text = ("# Camera 1 crosshairs, sensor pixels (origin at the sensor corner, full frame, no binning).\n"
-                "# Written by relay_align.lab.cam_viewer; editable by hand.\n")
+                "# Written by lor_mait.las.cam_viewer; editable by hand.\n")
         text += yaml.safe_dump({"active": self.active, "crosshairs": self.items}, sort_keys=False, allow_unicode=True)
         self.path.write_text(text, encoding="utf-8")
 
@@ -404,8 +404,8 @@ class ViewerApp:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
-    ap.add_argument("--crosshairs", default=str(ROOT / "lab" / "cam1_crosshairs.yaml"))
+    ap.add_argument("--config", default=str(las_config()))
+    ap.add_argument("--crosshairs", default=str(las_config("cam1_crosshairs.yaml")))
     ap.add_argument("--scale", type=int, default=0,
                     help="display decimation of the full frame (6: 752 px for 4512 px); 0 = fit the screen")
     ap.add_argument("--zoom", type=int, default=2, help="magnification of the +-80 px zoom window")

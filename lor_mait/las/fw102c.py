@@ -8,8 +8,8 @@ Positions: 1 empty, 2-6 neutral densities (OD measured at 632.8 nm in devices.fi
 Protocol (FW102C manual): 115200 8N1, commands end with CR; the wheel echoes the command, answers, and prompts "> ".
     *idn?   pos?   pos=N   pcount?   speed?   (speed 1 = high)
 
-Command line (from relay_align/):
-    python -m relay_align.lab.fw102c info | pos | set N
+Command line (from lor_mait/):
+    python -m lor_mait.las.fw102c info | pos | set N
 """
 from __future__ import annotations
 
@@ -18,8 +18,9 @@ import time
 from pathlib import Path
 
 import yaml
+from lor_mait.paths import las_config
 
-CONFIG = Path(__file__).resolve().parents[2] / "lab" / "lab_config.yaml"
+CONFIG = las_config()
 
 
 def wheel_cfg() -> dict:

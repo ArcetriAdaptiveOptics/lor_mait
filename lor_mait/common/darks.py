@@ -107,7 +107,7 @@ class ShutterSession:
         self.serial = serial
 
     def __enter__(self):
-        from relay_align.lab.ksc101 import KSC101
+        from lor_mait.common.ksc101 import KSC101
         self.sh = KSC101(self.serial)
         self.sh.open()
         return self.sh

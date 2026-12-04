@@ -2,14 +2,14 @@
 # Edit this file on the lab PC; the guide text is in guide/dsm_las_student_guide.yaml.
 
 model:
-  matrix: out/dsm_las_v1_align.npz          # Zemax sensitivity matrix (lab configuration)
-  nominal: out/dsm_las_v1_align.nominal.json
+  matrix: las/sim/dsm_las_v1_align.npz          # Zemax sensitivity matrix (lab configuration)
+  nominal: las/sim/dsm_las_v1_align.nominal.json
 
 session:
   log_dir: data                             # run folders: data/YYYYMMDD/YYYYMMDD_HHMMSS_<tag> (session notes: logs/)
 
 backup:                                     # scripts/backup_las.py: reports + evidence (reports/las_manifest.yaml) to the MORFEO shared Drive
-  las_dir: "G:/Drive condivisi/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/MAIT/Lor Ao Simulator/relay_align"
+  las_dir: "G:/Drive condivisi/MORFEO/WORKING AREA/PN0 - LOR WFS MODULE/MAIT/Lor Ao Simulator/lor_mait"
 
 # guide steps left out on this bench (no SHS stages, no field lens)
 skip_steps: [field_lens_check]
@@ -63,7 +63,7 @@ devices:
     settle_s: 0.5                           # wait after a close/open before grabbing (then one frame is dropped)
     n_dark: 10                              # frames averaged for a dark
   bench_power:                              # Meross MSS210 smart plug on the bench mains (6 Nov 2026), via the Meross cloud
-    model: MSS210                           # relay_align/lab/meross_plug.py; credentials in MEROSS_EMAIL / MEROSS_PASSWORD
+    model: MSS210                           # lor_mait/las/meross_plug.py; credentials in MEROSS_EMAIL / MEROSS_PASSWORD
     region: eu                              # cloud iotx-eu.meross.com
     name: MSS210                            # device name in the Meross app (the account also has an MSS425E: not the bench)
                                             # OFF: the DM cannot be switched on again remotely (user): end of the day only
@@ -128,4 +128,4 @@ final:
 simulation:
   seed: 3
   placement: placement_sigma                # errors left after the coarse eye alignment
-  bench: bench/dsm_las_v1_align.yaml
+  bench: las/calibration/dsm_las_v1_align.yaml

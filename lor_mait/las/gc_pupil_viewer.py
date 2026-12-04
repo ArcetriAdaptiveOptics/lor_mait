@@ -3,7 +3,7 @@
 where the beam is a defocused projection of the pupil. Used to centre the stop (DM mask) on the beam when the flat is
 swapped for the DM, in place of the SHS pupil image.
 
-usage: python -m relay_align.lab.gc_pupil_viewer [--x 45] [--stop-mm 23] [--ref lab/gc_pupil_ref.yaml] [--spot]
+usage: python -m lor_mait.las.gc_pupil_viewer [--x 45] [--stop-mm 23] [--ref lab/gc_pupil_ref.yaml] [--spot]
 --spot: focal-spot view instead (camera at focus; zoom around the peak, linear and log), e.g. --x -1 --spot.
 
 Per frame: background from the corners; beam edge = 50 % point between the level just inside the edge and the
@@ -19,7 +19,7 @@ Stage box: read / home / move to / +- step / presets (focus 5 mm with the spot v
 the stage is opened for each move and released after it. View pupil / spot can be switched while running.
 Shutter box (SH05R/M on KSC101): open / close, "Dark" = N frames at the current exposure with the shutter closed (auto
 exposure paused meanwhile), saved to data/YYYYMMDD/<stamp>_gc_dark/; "subtract dark" acts on the displayed pupil
-image only (analysis stays raw), see relay_align.lab.darks.
+image only (analysis stays raw), see lor_mait.common.darks.
 Launcher: tools/gc_stage.bat (no move at start, --x -1).
 """
 
@@ -39,13 +39,13 @@ import yaml
 from PIL import Image, ImageDraw, ImageTk
 from scipy import ndimage
 
-from relay_align.lab.shutter_panel import ShutterPanel
+from lor_mait.common.shutter_panel import ShutterPanel
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-27"
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT, las_config
 PIX_UM, FULL = 4.65, 4095.0
 RED, BLUE, GREEN, YELLOW, GREY = (231, 76, 60), (42, 120, 214), (46, 160, 67), (240, 200, 40), (150, 150, 150)
 
@@ -253,7 +253,7 @@ class App:
         threading.Thread(target=self._stage_worker, args=(cmd, val), daemon=True).start()
 
     def _stage_worker(self, cmd, val):
-        from relay_align.lab.mts50 import MTS50, default_serial
+        from lor_mait.las.mts50 import MTS50, default_serial
         st = MTS50(default_serial())
         try:
             st.open()
@@ -316,7 +316,7 @@ class App:
                     "hole_minus_edge_px": mean[4:6].round(2).tolist(), "edge_d_px": round(last["edge_d_px"], 2),
                     "edge_axes_px": [round(v, 2) for v in last["edge_axes_px"]], "camera": getattr(self.gc, "model", self.gc.ip),
                     "note": "reference written by gc_pupil_viewer (mean of the last 5 frames)"}
-        self.ref_path.write_text("# GC1350 pupil-centring reference, camera pixels (written by relay_align.lab.gc_pupil_viewer)\n"
+        self.ref_path.write_text("# GC1350 pupil-centring reference, camera pixels (written by lor_mait.las.gc_pupil_viewer)\n"
                                  + yaml.safe_dump(self.ref, sort_keys=False), encoding="utf-8")
 
     def snapshot(self):
@@ -471,11 +471,11 @@ class App:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(las_config()))
     ap.add_argument("--ip", default=None, help="GC1350 IP (default lab_config devices.gc1350.camera_id, else 192.168.34.111)")
     ap.add_argument("--x", type=float, default=45.0, help="stage position [mm] to move to at start; negative: do not move")
     ap.add_argument("--stop-mm", type=float, default=23.0, help="stop diameter, for the mm scale on the stop")
-    ap.add_argument("--ref", default=str(ROOT / "lab" / "gc_pupil_ref.yaml"))
+    ap.add_argument("--ref", default=str(las_config("gc_pupil_ref.yaml")))
     ap.add_argument("--flux-target", type=float, nargs=2, default=None, metavar=("MIN_MS", "MAX_MS"),
                     help="show whether the exposure for a 0.6 peak falls in this range (flux check for a cone scan)")
     ap.add_argument("--spot", action="store_true", help="focal-spot view (zoom around the peak, linear + log), no pupil analysis")
@@ -488,7 +488,7 @@ def main() -> None:
     ip = a.ip or cfg.get("devices", {}).get("gc1350", {}).get("camera_id", "192.168.34.111")
     stage_x = None
     if a.x >= 0:
-        from relay_align.lab.mts50 import MTS50, default_serial
+        from lor_mait.las.mts50 import MTS50, default_serial
         st = MTS50(default_serial()); print(st.open())
         try:
             stage_x = round(st.move_to_mm(a.x), 3); print(f"stage at {stage_x} mm")
@@ -496,7 +496,7 @@ def main() -> None:
             st.close()
     gc = GC(ip); gc.spot_only = a.spot
     th = threading.Thread(target=gc.run, daemon=True); th.start()
-    from relay_align.lab.guiutil import place_top_left
+    from lor_mait.common.guiutil import place_top_left
     root = tk.Tk(); place_top_left(root)
     App(root, gc, Path(a.ref), a.stop_mm, stage_x, ROOT / cfg.get("session", {}).get("log_dir", "data"), spot=a.spot,
         flux_target=tuple(a.flux_target) if a.flux_target else None, target=tuple(a.target) if a.target else None,

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """UVC webcam (Sony IMX415, 1.45 um pixels, no lens) live viewer for diagnostics (tkinter + OpenCV, no pysilico).
-usage: python -m relay_align.lab.uvc_viewer [--device 0] [--mode "640x480 YUY2"]   (launcher: tools/uvc_viewer.bat)
+usage: python -m lor_mait.las.uvc_viewer [--device 0] [--mode "640x480 YUY2"]   (launcher: tools/uvc_viewer.bat)
 
 For alignment and diagnostics only, not for measurements: the webcam output is 8 bit, processed inside the camera
 (tone curve, shading correction; log 20261126 §7) and, at sizes above 640x480 through the EX6002 network USB server,
@@ -28,7 +28,7 @@ from tkinter import ttk
 import numpy as np
 from PIL import Image, ImageDraw, ImageTk
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT
 PIXEL_UM = 1.45
 MODES = {                                    # label -> (width, height, fourcc)
     "640x480 YUY2": (640, 480, "YUY2"),
@@ -251,7 +251,7 @@ class ViewerApp:
         out.mkdir(parents=True, exist_ok=True)
         info = self.cam.read_back()
         h = fits.Header()
-        h["CAMERA"] = ("UVC IMX415 webcam", "no lens, relay_align uvc_viewer")
+        h["CAMERA"] = ("UVC IMX415 webcam", "no lens, lor_mait uvc_viewer")
         h["FOURCC"] = (info["fourcc"], "MJPG = JPEG-compressed")
         h["EXPRAW"] = (info["exposure_raw"], "DirectShow, log2 of seconds")
         h["EXPMS"] = (1000 * 2.0 ** info["exposure_raw"], "exposure, ms")

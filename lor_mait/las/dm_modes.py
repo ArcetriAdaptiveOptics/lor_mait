@@ -26,8 +26,8 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-ZCMD = ROOT / "bench" / "ZernikeCmd.fits"
+from lor_mait.paths import ROOT, las_calibration
+ZCMD = las_calibration("ZernikeCmd.fits")
 
 # (cos row, sin row, m) of ZernikeCmd: rows are Noll - 1
 PAIRS = ((1, 2, 1),          # Z2 (x tilt, cos) / Z3 (y tilt, sin)

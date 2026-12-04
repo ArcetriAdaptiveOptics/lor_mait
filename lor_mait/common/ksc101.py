@@ -11,11 +11,11 @@ APT messages (checked on the bench 3 Nov 2026, log 20261103 §1, data/20261103/s
     MOT_REQ_SOL_STATE         0x04CC -> MOT_GET_SOL_STATE 0x04CD (param2: 1 = open, 0 = closed)
 The SH05R is closed when not powered (KSC101 off or USB server disconnected).
 
-Command line (from relay_align/):
-    python -m relay_align.lab.ksc101 list       Kinesis devices seen by this PC (through the USB server)
-    python -m relay_align.lab.ksc101 info       device, mode, state
-    python -m relay_align.lab.ksc101 open | close | state
-    python -m relay_align.lab.ksc101 gui        small Open / Close window (tools/shutter.bat)
+Command line (from lor_mait/):
+    python -m lor_mait.common.ksc101 list       Kinesis devices seen by this PC (through the USB server)
+    python -m lor_mait.common.ksc101 info       device, mode, state
+    python -m lor_mait.common.ksc101 open | close | state
+    python -m lor_mait.common.ksc101 gui        small Open / Close window (tools/shutter.bat)
 Option --serial (default: lab_config.yaml devices.shutter.serial).
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ import time
 from pathlib import Path
 
 import yaml
+from lor_mait.paths import las_config
 
 CHAN = 0x01
 SET_MODE, REQ_MODE = 0x04C0, 0x04C1
@@ -33,7 +34,7 @@ SET_STATE, REQ_STATE = 0x04CB, 0x04CC
 MODE_MANUAL = 0x01
 STATE_OPEN, STATE_CLOSED = 0x01, 0x02          # values sent; read back as 1 (open) / 0 (closed)
 
-CONFIG = Path(__file__).resolve().parents[2] / "lab" / "lab_config.yaml"
+CONFIG = las_config()
 
 
 def _cfg() -> dict:
@@ -118,7 +119,7 @@ def default_serial() -> str:
 
 def gui(serial: str) -> None:
     import tkinter as tk
-    from relay_align.lab.guiutil import place_top_left
+    from lor_mait.common.guiutil import place_top_left
 
     root = tk.Tk(); root.title(f"Shutter KSC101 {serial}")
     var = tk.StringVar(value="?")

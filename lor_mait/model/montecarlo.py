@@ -14,9 +14,9 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-from relay_align.sensitivity import solve
+from lor_mait.model.sensitivity import solve
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 

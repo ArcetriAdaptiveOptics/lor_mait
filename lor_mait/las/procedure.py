@@ -17,10 +17,10 @@ from typing import Callable, Iterator
 
 import numpy as np
 
-from relay_align.lab import analysis as an
-from relay_align.sensitivity import solve
+from lor_mait.common import analysis as an
+from lor_mait.model.sensitivity import solve
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 
@@ -432,7 +432,7 @@ def step_field_lens_check(lab: Lab, spec: dict) -> Iterator[Prompt]:
 
 def step_report(lab: Lab, spec: dict) -> Iterator[Prompt]:
     yield Prompt("Press <b>Measure</b> to save the log and the summary.")
-    from relay_align.lab.summary import write_summary
+    from lor_mait.las.summary import write_summary
     path = write_summary(lab)
     yield Prompt(f"Saved in <b>{path.parent}</b>. You can switch the laser OFF.", done=True)
 

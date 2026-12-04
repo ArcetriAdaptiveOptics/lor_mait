@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Load a flat (or any 97-actuator command) on the ALPAO DM97-25 BAX699 and hold it (tkinter).
 
-usage: python -m relay_align.lab.dm_flat_gui [CMD_FILE] [--config lab/lab_config.yaml]
+usage: python -m lor_mait.las.dm_flat_gui [CMD_FILE] [--config lab/lab_config.yaml]
 Launcher: tools/dm_flat.bat.
 
 The command file (.fits primary HDU or .txt, 97 normalised values) defaults to the last command held on the DM: the
@@ -27,11 +27,11 @@ from tkinter import filedialog, messagebox, ttk
 import numpy as np
 import yaml
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-29"
 
-ROOT = Path(__file__).resolve().parents[2]
+from lor_mait.paths import ROOT, las_config, las_calibration
 DM97_ROWS = (5, 7, 9, 11, 11, 11, 11, 11, 9, 7, 5)       # DM97-25 layout, row by row (as scripts/dm_flatten_shs.py)
 CELL = 26                                                # map: px per actuator pitch
 BITPIX = {8: ">u1", 16: ">i2", 32: ">i4", 64: ">i8", -32: ">f4", -64: ">f8"}
@@ -132,7 +132,7 @@ class App:
         right = tk.Frame(root); right.pack(side="left", anchor="n", padx=6, pady=6, fill="both", expand=True)
 
         fbox = ttk.LabelFrame(right, text="Command file (97 normalised values)"); fbox.pack(fill="x")
-        refs = reference_commands(ROOT / "bench")              # bench/ reference flats on top (Fizeau first)
+        refs = reference_commands(las_calibration())              # bench/ reference flats on top (Fizeau first)
         self.recent = refs + recent_commands(self.log_dir)
         self.combo = ttk.Combobox(fbox, width=78, state="readonly", values=[r[0] for r in self.recent])
         self.combo.pack(fill="x", padx=4, pady=2)
@@ -256,7 +256,7 @@ class App:
                  f"{(np.abs(c) > mx).sum()} (would be clipped)")
         try:
             if self.dm is None:
-                from relay_align.lab.devices import AlpaoDM
+                from lor_mait.las.devices import AlpaoDM
                 dm = AlpaoDM(self.dcfg)
                 self.say("open: " + dm.open())
                 self.dm = dm
@@ -302,10 +302,10 @@ class App:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd_file", nargs="?")
-    ap.add_argument("--config", default=str(ROOT / "lab" / "lab_config.yaml"))
+    ap.add_argument("--config", default=str(las_config()))
     a = ap.parse_args()
     cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
-    from relay_align.lab.guiutil import place_top_left
+    from lor_mait.common.guiutil import place_top_left
     root = tk.Tk(); place_top_left(root, 40, 40)
     app = App(root, cfg, Path(a.cmd_file) if a.cmd_file else None)
     try:

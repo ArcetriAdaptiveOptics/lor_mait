@@ -26,7 +26,7 @@ from typing import Any
 
 import zospy as zp
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-10"
 

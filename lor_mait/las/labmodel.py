@@ -11,8 +11,9 @@ import json
 from pathlib import Path
 
 import numpy as np
+from lor_mait.paths import resolve
 
-__author__ = "relay_align contributors"
+__author__ = "lor_mait contributors"
 __version__ = "0.1.0"
 __date__ = "2026-10-11"
 
@@ -20,9 +21,9 @@ __date__ = "2026-10-11"
 class LabModel:
     def __init__(self, cfg: dict, root: Path):
         self.cfg = cfg
-        d = np.load(root / cfg["model"]["matrix"])
+        d = np.load(resolve(cfg["model"]["matrix"]))
         self.J, self.names, self.dofs = d["J"], list(d["names"]), list(d["dofs"])
-        self.nominal = json.load(open(root / cfg["model"]["nominal"]))
+        self.nominal = json.load(open(resolve(cfg["model"]["nominal"])))
         self.knobs = cfg["knobs"]
         self.obs = cfg["observables"]
 
@@ -66,4 +67,4 @@ class LabModel:
 
 def load_yaml(path: Path) -> dict:
     import yaml
-    return yaml.safe_load(open(path, encoding="utf-8"))
+    return yaml.safe_load(open(resolve(path), encoding="utf-8"))   # resolve: old lab/ bench/ out/ paths too

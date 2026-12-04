@@ -4,12 +4,12 @@ Rules (.claude/CLAUDE_SHSWorks_ripetibilita.md, log 20261105): no Auto / Dynamic
 parameter written is read back and compared; every evaluation error code is kept (never logged as a valid
 measurement); raw frames are saved so that any evaluation can be repeated offline (load the .big, evaluate).
 
-`ShsLink` subclasses the vendored SDK client (relay_align/lab/vendor/shsworks_tcpip, not edited) and adds:
+`ShsLink` subclasses the vendored SDK client (lor_mait/lab/vendor/shsworks_tcpip, not edited) and adds:
   - a JID check on every answer (the SDK does not check it) and a socket timeout;
   - `evaluate()` that returns the error code instead of raising, with the pass-fail items by index;
   - write-and-verify for .par parameters and camera tokens;
   - raw frames: `grab_save()` / `load_eval()` (field 33 ORG as .big), darks in field 34.
-The frozen configuration ("golden") is lab/shs_golden/golden.par + golden_camera.json (relay_align.lab.shs_golden).
+The frozen configuration ("golden") is lab/shs_golden/golden.par + golden_camera.json (lor_mait.las.shs_golden).
 """
 from __future__ import annotations
 
@@ -20,9 +20,9 @@ from pathlib import Path
 
 import numpy as np
 
-from relay_align.lab.vendor.shsworks_tcpip import ShsClient
-from relay_align.lab.vendor.shsworks_tcpip.answer_processing import _split_answer, _to_number
-from relay_align.lab.vendor.shsworks_tcpip.shsworks_error import SHSWorksError
+from lor_mait.las.vendor.shsworks_tcpip import ShsClient
+from lor_mait.las.vendor.shsworks_tcpip.answer_processing import _split_answer, _to_number
+from lor_mait.las.vendor.shsworks_tcpip.shsworks_error import SHSWorksError
 
 FIELD_MEAS, FIELD_DARK = 33, 34
 # pass-fail items used for the quality gating (manual 3.5, SHSWorks 11.022 and 12.x numbering)

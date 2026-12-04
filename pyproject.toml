@@ -1,7 +1,7 @@
 [project]
-name = "relay_align"
-version = "0.1.0"
-description = "Model-based alignment toolkit for custom optical relays (Zemax + lab metrology)"
+name = "lor_mait"
+version = "0.2.0"
+description = "MORFEO LOR MAIT benches (LAS test source, Dummy LOR WFS): alignment, metrology and lab tools (was relay_align)"
 requires-python = ">=3.9"
 dependencies = ["numpy", "pyyaml"]
 
@@ -14,7 +14,8 @@ lab = ["guietta", "PyQt5", "matplotlib","pylablib", "pyft232", "pyserial"]
 testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
-include = ["relay_align*"]
+# relay_align/ is the compatibility package (old import paths), kept installed with lor_mait
+include = ["lor_mait*", "relay_align*"]
 
 [tool.setuptools.package-data]
-"relay_align.lab.vendor" = ["*.md"]
+"lor_mait.las.vendor" = ["*.md"]
