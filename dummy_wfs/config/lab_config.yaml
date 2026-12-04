@@ -1,0 +1,32 @@
+# Dummy LOR bench configuration (lor_mait, created 4 Dec 2026).
+# Before changing this file copy it to dummy_wfs/config/history/lab_config_YYYYMMDD_HHMM.yaml and write in the
+# day log what changed and why (CLAUDE.md rule 12).
+
+session:
+  log_dir: data                              # common day folders: data/YYYYMMDD/
+
+devices:
+  ref_wfs_cam:                               # Alvium at the REF WFS focal plane, after the lenslet array
+    backend: vimba
+    model: Alvium G1-2040m
+    camera_id: DEV_000A471E5F3E              # select by ID, check the IP (CLAUDE.md rule 10)
+    expected_ip: 192.168.35.114
+    serial: 04T38
+    pc_nic: "Ethernet 3 (Realtek PCIe GbE, 192.168.35.111/24), Jumbo Frame 9014 bytes, MTU 9000 (4 Dec 2026)"
+    pixel_um: 2.74
+    pixel_format: Mono8                      # as found on 4 Dec 2026
+    full_scale: 255
+    exposure_us: 4987                        # as found on 4 Dec 2026 (HeNe)
+    link_limit_MBps: null                    # no limit: 61/61 complete at 5.96 frames/s; 100 -> 4.78 frames/s (log 20261204 §2)
+
+  lo_wfs_cam:                                # Allied G-034 at the LO WFS focal plane
+    backend: none                            # disconnected on 4 Dec 2026 (HeNe light in use); ID / IP to be recorded
+    model: Allied G-034
+
+  psm:                                       # pupil steering mirror
+    backend: none                            # not driven from this repo yet
+    model: S330
+
+  fco:
+    backend: none                            # not driven from this repo yet
+    model: L505

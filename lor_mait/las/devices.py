@@ -20,86 +20,38 @@ __date__ = "2026-10-11"
 
 
 # =============================================================== camera 1
-class VimbaCamera:
-    """Allied Vision camera opened directly (vmbpy for Vimba X, else VimbaPython)."""
+from lor_mait.common.vimba_camera import VimbaCamera as _VimbaBase  # noqa: E402
 
-    EXPOSURE_FEATURES = ("ExposureTime", "ExposureTimeAbs")
 
-    def __init__(self, cfg: dict):
-        self.cfg = cfg
-        self._sys = self._cam = None
+class VimbaCamera(_VimbaBase):
+    """Camera 1 of the LAS guided procedure, opened directly (vmbpy for Vimba X, else VimbaPython).
+
+    Since 4 Dec 2026 a thin layer on lor_mait.common.vimba_camera.VimbaCamera, with the behaviour it had before:
+    Mono12 forced (full_scale in the config assumes it), jumbo packets always, throughput limit only when
+    link_limit_MBps is configured, exposure clipped to the camera range, auto exposure / gain left as found."""
 
     def open(self) -> str:
-        try:
-            from vmbpy import VmbSystem as System
-        except ImportError:
-            from vimba import Vimba as System          # Vimba 6 / VimbaPython
-        self._sys = System.get_instance()
-        self._sys.__enter__()
-        cid = self.cfg.get("camera_id")
-        if not cid:                       # other benches' cameras are on the same network
+        if not self.cfg.get("camera_id"):             # other benches' cameras are on the same network
             raise RuntimeError("devices.cam1.camera_id is not set in lab_config.yaml")
+        user = self.cfg
+        self.cfg = {k: v for k, v in user.items() if k not in ("exposure_us", "fps", "full_frame")}
+        self.cfg["pixel_format"] = "Mono12"
         try:
-            self._cam = self._sys.get_camera_by_id(cid)
-        except Exception as e:
-            raise RuntimeError(f"camera {cid} not found (cable? power? Vimba Viewer closed?)") from e
-        self._cam.__enter__()
-        # full_scale in the config assumes Mono12: never fall back silently to Mono8
-        fmt = next((f for f in self._cam.get_pixel_formats() if str(f) == "Mono12"), None)
-        if fmt is None:
-            raise RuntimeError("camera does not offer Mono12")
-        self._cam.set_pixel_format(fmt)
-        self._setup_link()
+            desc = super().open()
+        finally:
+            self.cfg = user
         lo, hi = self._exposure_feature().get_range()
-        self.set_exposure_us(min(max(float(self.cfg["exposure_us"]), lo * 1.001), hi))
-        return f"camera {self._cam.get_id()} ({self._cam.get_model()})"
+        self._exposure_feature().set(min(max(float(user["exposure_us"]), lo * 1.001), hi))
+        return desc
 
-    def _setup_link(self) -> None:
-        """Jumbo packets and the throughput limit, as in cam_viewer.py: without them full Alvium frames arrive
-        incomplete (garbage rows, 6 Nov 2026, log 20261106 §14). The limit raises the minimum exposure (183 us)."""
-        c = self._cam
-        if hasattr(c, "GVSPAdjustPacketSize"):
-            c.GVSPAdjustPacketSize.run()
-            while not c.GVSPAdjustPacketSize.is_done():
-                time.sleep(0.05)
-        if "link_limit_MBps" in self.cfg and hasattr(c, "DeviceLinkThroughputLimitMode"):
-            c.DeviceLinkThroughputLimitMode.set("On")
-            c.DeviceLinkThroughputLimit.set(int(float(self.cfg["link_limit_MBps"]) * 1e6))
+    def auto_off(self) -> None:                       # the procedure never touched the auto settings
+        pass
 
-    def exposure_range_us(self) -> tuple[float, float]:
-        lo, hi = self._exposure_feature().get_range()
-        return float(lo), float(hi)
+    def _setup_link(self) -> None:                    # old name, kept for callers
+        self.setup_link()
 
-    def _exposure_feature(self):
-        for name in self.EXPOSURE_FEATURES:
-            if hasattr(self._cam, name):
-                return getattr(self._cam, name)
-        raise RuntimeError("camera has no exposure feature")
-
-    def set_exposure_us(self, us: float) -> None:
+    def set_exposure_us(self, us: float) -> None:     # returned None before; unclipped as before
         self._exposure_feature().set(float(us))
-
-    def get_exposure_us(self) -> float:
-        return float(self._exposure_feature().get())
-
-    def grab(self, tries: int = 8) -> np.ndarray:
-        """One complete frame (incomplete ones are dropped; the status is compared with the enum: str() of an IntEnum
-        is the number in Python 3.11, log 20261106 §14)."""
-        try:
-            from vmbpy import FrameStatus
-        except ImportError:
-            from vimba import FrameStatus
-        for _ in range(tries):
-            frame = self._cam.get_frame(timeout_ms=10000)
-            if frame.get_status() == FrameStatus.Complete:
-                return np.squeeze(frame.as_numpy_ndarray()).astype(float)
-        raise RuntimeError(f"camera {self.cfg.get('camera_id')}: no complete frame in {tries}")
-
-    def close(self) -> None:
-        if self._cam is not None:
-            self._cam.__exit__(None, None, None)
-        if self._sys is not None:
-            self._sys.__exit__(None, None, None)
 
 
 class SimCamera:

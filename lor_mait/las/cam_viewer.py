@@ -27,6 +27,7 @@ import yaml
 from PIL import Image, ImageDraw, ImageTk
 
 from lor_mait.common.shutter_panel import ShutterPanel
+from lor_mait.common.vimba_camera import VimbaCamera
 from lor_mait.common.analysis import spot_stats_robust
 from lor_mait.common.guiutil import place_top_left, work_area
 
@@ -81,91 +82,43 @@ class Crosshairs:
         self.path.write_text(text, encoding="utf-8")
 
 
-class Camera:
-    """Allied Vision camera streaming full frames (Mono12) into a 'latest frame' slot."""
+class Camera(VimbaCamera):
+    """Allied Vision camera streaming full frames (Mono12) into a 'latest frame' slot.
 
-    def __init__(self, cfg: dict):
-        self.cfg = cfg
-        self.latest, self.n, self.bad = None, 0, 0
-        self.lock = threading.Lock()
-        self._vimba = self.cam = None
+    Since 4 Dec 2026 a thin layer on lor_mait.common.vimba_camera.VimbaCamera with the viewer's defaults: full
+    frame, Mono12, auto exposure / gain off, exposure_us (default 2000), throughput limit link_limit_MBps (default
+    100: a full Mono12 frame is ~40 MB, without a cap every frame arrived incomplete), viewer_fps (default 2)."""
 
     def open(self) -> str:
-        from vimba import Vimba
-        self._vimba = Vimba.get_instance()
-        self._vimba.__enter__()
         cid = self.cfg["camera_id"]
+        user = self.cfg
+        self.cfg = dict(user, full_frame=True, pixel_format="Mono12",
+                        exposure_us=float(user.get("exposure_us", 2000)),
+                        link_limit_MBps=float(user.get("link_limit_MBps", 100)),
+                        fps=float(user.get("viewer_fps", 2.0)))
         try:
-            self.cam = self._vimba.get_camera_by_id(cid)
-        except Exception as e:
-            raise RuntimeError(f"camera {cid} not found (cable? power? Vimba Viewer open?)") from e
-        self.cam.__enter__()
+            super().open()
+        finally:
+            self.cfg = user
         c = self.cam
-        # the camera may come back with 576-byte packets (after a power cycle / NIC change): renegotiate jumbo packets,
-        # otherwise ~200 k packets/s at full rate and the NIC drops them (2026-10-23)
-        if hasattr(c, "GVSPAdjustPacketSize"):
-            import time
-            c.GVSPAdjustPacketSize.run()
-            while not c.GVSPAdjustPacketSize.is_done():
-                time.sleep(0.05)
-        c.OffsetX.set(0); c.OffsetY.set(0)
-        c.Width.set(c.WidthMax.get()); c.Height.set(c.HeightMax.get())
-        c.set_pixel_format(next(f for f in c.get_pixel_formats() if str(f) == "Mono12"))
-        for name, val in (("ExposureAuto", "Off"), ("GainAuto", "Off")):
-            if hasattr(c, name):
-                getattr(c, name).set(val)
-        c.ExposureTime.set(float(self.cfg.get("exposure_us", 2000)))
-        # a full Mono12 frame is ~40 MB: cap the camera output below the 1 Gbit/s link (~118 MB/s), otherwise every
-        # frame arrives incomplete; the camera then lowers its maximum frame rate by itself
-        if hasattr(c, "DeviceLinkThroughputLimitMode"):
-            c.DeviceLinkThroughputLimitMode.set("On")
-            c.DeviceLinkThroughputLimit.set(int(float(self.cfg.get("link_limit_MBps", 100)) * 1e6))
-        self.set_fps(float(self.cfg.get("viewer_fps", 2.0)))
         return f"{c.get_model()} {c.get_id()} at {cid}"
 
-    def set_fps(self, fps: float) -> float:
-        self.cam.AcquisitionFrameRateEnable.set(True)
-        lo, hi = self.cam.AcquisitionFrameRate.get_range()
-        self.cam.AcquisitionFrameRate.set(float(np.clip(fps, lo, hi)))
-        return self.cam.AcquisitionFrameRate.get()
-
     def set_exposure(self, us: float) -> float:
-        lo, hi = self.cam.ExposureTime.get_range()
-        self.cam.ExposureTime.set(float(np.clip(us, lo, hi)))
-        return self.cam.ExposureTime.get()
+        return self.set_exposure_us(us)
 
     def exposure(self) -> float:
-        return self.cam.ExposureTime.get()
+        return self.get_exposure_us()
 
     def start(self) -> None:
-        from vimba import FrameStatus
-
-        def handler(cam, frame):
-            if frame.get_status() == FrameStatus.Complete:
-                img = np.squeeze(frame.as_numpy_ndarray()).astype(np.float32)
-                with self.lock:
-                    self.latest, self.n = img, self.n + 1
-            else:
-                with self.lock:
-                    self.bad += 1
-            cam.queue_frame(frame)
-
-        self.cam.start_streaming(handler, buffer_count=6)
-
-    def frame(self):
-        with self.lock:
-            return self.latest, self.n, self.bad
+        self.start_streaming(buffer_count=6)
 
     def close(self) -> None:
         try:
             if self.cam is not None:
-                if self.cam.is_streaming():
-                    self.cam.stop_streaming()
+                self.stop_streaming()
                 self.cam.AcquisitionFrameRateEnable.set(False)
-                self.cam.__exit__(None, None, None)
         finally:
-            if self._vimba is not None:
-                self._vimba.__exit__(None, None, None)
+            super().close()
 
 
 class ViewerApp:
