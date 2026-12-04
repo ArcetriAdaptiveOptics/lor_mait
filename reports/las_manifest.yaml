@@ -1,4 +1,4 @@
-# What scripts/backup_las.py copies to the MORFEO shared Drive (backup.las_dir in lab/lab_config.yaml).
+# What scripts/backup_las.py copies to the MORFEO shared Drive (backup.las_dir in las/config/lab_config.yaml).
 # Kept by the writing session, like claims.md: when a report or a claim cites new data, add the script, the inputs it
 # reads and the outputs it writes here (repo-relative paths, folders, globs). The lint of backup_las.py fails if a
 # data/... or logs/... path cited in reports/**/*.md is neither covered here nor listed under not_copied.
@@ -19,14 +19,14 @@ fixed:
     why: independent reviews and their checks
     paths: [review/]
   - report: all
-    why: OpticStudio models (dated copies, originals, README index) and external references
-    paths: [zemax/, references/]
+    why: OpticStudio models (dated copies, originals, README index), the MAIT plan and external references
+    paths: [las/zemax/, docs/reference/, references/]
   - report: all
     why: FARO CAM2 exports and bench photos (PXL_<UTC time>.jpg)
     paths: [data/cam2/, "data/photos/*.jpg"]
   - report: all
-    why: inputs read by the day scripts from outside data/ (DM flats, KL basis, IMs, lab config, 12 Oct model matrix)
-    paths: [bench/, lab/lab_config.yaml, out/dsm_las_v1_align.npz, out/dsm_las_v1_align.nominal.json]
+    why: inputs read by the day scripts from outside data/ (DM flats, KL basis, IMs, lab config, 12 Oct model matrix; since 4 Dec 2026 in las/calibration/, las/config/, las/sim/; day scripts that read the old bench/ lab/ out/ paths need the relay_align layout)
+    paths: [las/calibration/, las/config/lab_config.yaml, las/sim/dsm_las_v1_align.npz, las/sim/dsm_las_v1_align.nominal.json]
 
 not_copied:
   - path: data/20261108/...cone_sim_rim*
@@ -146,7 +146,7 @@ entries:
   # ------------------------------------------------------------------ dm_calibration (and shared DM / alignment evidence)
   - claim: null
     report: dm_calibration §3.1, §4.1 (zonal 14 Oct, superseded, still shown)
-    why: zonal IM, runs 3/4/5 and averaged IM (scripts/dm_flatten_shs.py)
+    why: zonal IM, runs 3/4/5 and averaged IM (las/scripts/dm_flatten_shs.py)
     paths: [data/20261014/20261014_171918_dm_flatten/, data/20261014/20261014_173722_dm_flatten/,
             data/20261014/20261014_173847_dm_flatten/, data/20261014/20261014_185529_dm_flatten/,
             data/20261014/20261014_191419_dm_flatten/, data/20261014/20261014_im_avg_run3_run4/,
@@ -254,15 +254,15 @@ entries:
             "data/20261105/shs_robust/fig_*.png"]
   - claim: C-42, C-43
     report: shs_repeatability §4.5-4.6, §5
-    why: online A/B/A and stability with the frozen configuration (lab/shs_golden/golden.yaml, relay_align/lab/shs_golden.py)
+    why: online A/B/A and stability with the frozen configuration (las/config/shs_golden/golden.yaml, lor_mait/las/shs_golden.py)
     paths: [data/20261105/shs_robust/validate_golden.py, "data/20261105/shs_robust/validate_1*", "data/20261105/shs_robust/validate_run*.txt",
             data/20261105/shs_robust/sat_check.out, data/20261105/20261105_123222_shs_first/, data/20261105/shs_robust/stability.py,
-            "data/20261105/shs_robust/stability_*", lab/shs_golden/]
+            "data/20261105/shs_robust/stability_*", las/config/shs_golden/]
   - claim: C-45, C-46
     report: shs_repeatability §4.6-4.7
     why: 40-min stability and known DM aberration with the frozen configuration
     paths: [data/20261105/shs_robust/dm_known.py, "data/20261105/shs_robust/dm_known_*", "data/20261105/shs_robust/dm_hold_after_*.txt",
-            data/20261105/20261105_134139_dm_hold/, data/20261105/20261105_135147_dm_hold/, bench/ZernikeCmd.fits]
+            data/20261105/20261105_134139_dm_hold/, data/20261105/20261105_135147_dm_hold/, las/calibration/ZernikeCmd.fits]
   - claim: C-46, C-47, C-48, C-49
     report: shs_repeatability §4.7-4.9
     why: differential DM test (+ - + - +) with the HeNe and the SLS201, amplitude scans, spot-level test, offline threshold re-evaluation; raw frames (frames_*/, 4 GB per scan) stay in the lab data/
@@ -272,7 +272,7 @@ entries:
             data/20261105/shs_diff/fig_diff_gain.png, data/20261105/shs_diff/method_fig.py, data/20261105/shs_diff/fig_method_pmpmp.png,
             data/20261105/shs_bb/bb_check.py, "data/20261105/shs_bb/bb_check_*", data/20261105/20261105_144843_dm_hold/,
             data/20261105/20261105_151925_dm_hold/, data/20261105/20261105_155557_dm_hold/, data/20261105/20261105_170955_dm_hold/,
-            data/20261105/20261105_172653_dm_hold/, data/20261105/20261105_174314_dm_hold/, bench/ZernikeCmd.fits]
+            data/20261105/20261105_172653_dm_hold/, data/20261105/20261105_174314_dm_hold/, las/calibration/ZernikeCmd.fits]
 
   # ------------------------------------------------------------------ 6 Nov 2026 (all four reports, C-47..C-57)
   - claim: C-50, C-56, C-04, C-09, C-11
@@ -294,14 +294,14 @@ entries:
     why: differential DM test with trefoil (unrotated) and with the basis rotated by -3 deg; rot_compare.py reads the two json; raw frames (frames_*/, 2-5 GB) stay in the lab data/
     paths: [data/20261106/shs_diff/dm_diff.py, "data/20261106/shs_diff/dm_diff_*.json", "data/20261106/shs_diff/dm_diff_*.out",
             "data/20261106/shs_diff/dm_diff_*.txt", "data/20261106/shs_diff/dm_hold_after_*.txt", data/20261106/shs_diff/rot_compare.py,
-            data/20261106/shs_diff/rot_compare.out, bench/ZernikeCmd.fits, relay_align/lab/dm_modes.py, tests/test_dm_modes.py]
+            data/20261106/shs_diff/rot_compare.out, las/calibration/ZernikeCmd.fits, lor_mait/las/dm_modes.py, tests/test_dm_modes.py]
   - claim: C-53, C-15, C-19
     report: dm_calibration §7.4-7.6
     why: SHS flat with the laser diode (KL loop run folder, A/B/A), Strehl A/B/A on GC and Alvium (frames + darks per state, result.json), recomputation at 632 nm and PSF figure; DM holds of the day
     paths: [data/20261106/shs_flat/, data/20261106/20261106_173408_kl_flatten/, data/20261106/strehl/strehl_ab.py,
             data/20261106/strehl/aberr_bench.py, data/20261106/strehl/strehl_lambda.py, data/20261106/strehl/psf_figure.py,
             data/20261106/strehl/run_strehl.txt, data/20261106/strehl/strehl_174601/, "data/20261106/*_dm_hold/",
-            bench/flat_shs_20261106.fits, bench/flat_shs_20261106.json,
+            las/calibration/flat_shs_20261106.fits, las/calibration/flat_shs_20261106.json,
             data/20261104/20261104_155713_dm_hold/]
   - claim: C-55, C-57
     report: shs_repeatability §4.10; dm_calibration §2.5
@@ -326,15 +326,15 @@ entries:
     why: >-
       A-28 sub-pupil re-analysis of the 6 Nov differential runs (raw_slopes.py re-centroids the raw frames -> centroids/,
       raw_slopes.json; subpupil_fit.py reads dm_diff_120712/141946.json, raw_slopes.json, fizeau_pupil.json; fizeau_pupil.py
-      reads bench/ZernikeCmd.fits and the 15 Oct IMCube + cmd_matrix.fits, copied on 8 Nov from the user's Downloads into
-      bench/IM_20261015_134515/, log 20261108 §3), KL interaction-matrix check (kl_check.py reads the two im_pack/ + summary.json and
-      bench/KL_20261015/KLCmd_1um.fits) and lenslet averaging (lenslet_kl_check.py also reads kl_check.json).
+      reads las/calibration/ZernikeCmd.fits and the 15 Oct IMCube + cmd_matrix.fits, copied on 8 Nov from the user's Downloads into
+      las/calibration/IM_20261015_134515/, log 20261108 §3), KL interaction-matrix check (kl_check.py reads the two im_pack/ + summary.json and
+      las/calibration/KL_20261015/KLCmd_1um.fits) and lenslet averaging (lenslet_kl_check.py also reads kl_check.json).
       The raw SHS frames read by raw_slopes.py (data/20261106/shs_diff/frames_120712/, frames_141946/, 6.8 GB of .big)
       stay in the lab data/ like the other differential-run frames; centroids/ (3 MB) lets subpupil_fit.py re-run.
     paths: [data/20261107/a28_subpupil/, data/20261107/a28_kl_check/, data/20261107/a28_lenslet/,
             data/20261106/shs_diff/dm_diff_120712.json, data/20261106/shs_diff/dm_diff_141946.json,
             data/20261029/20261029_155552_kl_flatten/, data/20261106/20261106_173408_kl_flatten/,
-            bench/KL_20261015/, bench/ZernikeCmd.fits, bench/IM_20261015_134515/, tests/test_conventions.py]
+            las/calibration/KL_20261015/, las/calibration/ZernikeCmd.fits, las/calibration/IM_20261015_134515/, tests/test_conventions.py]
 
   # ------------------------------------------------------------------ 7-8 Nov 2026 (output_fnumber §3.9, §4.8; C-56, C-61..C-63; stored data only)
   - claim: C-61, C-62, C-63, C-56, C-01, C-50
@@ -404,11 +404,11 @@ entries:
   - claim: C-69
     report: shs_repeatability §3.4, Figures 5-6; claim C-69
     why: >-
-      12 Nov 2026 (log 20261112 §1). scripts/morning_routine.py writes each run folder (routine.json = every SHS reading
-      with Zernikes, spot data, temperatures; run.log; dm_hold.out); scripts/morning_report.py reads routine.json and
+      12 Nov 2026 (log 20261112 §1). las/scripts/morning_routine.py writes each run folder (routine.json = every SHS reading
+      with Zernikes, spot data, temperatures; run.log; dm_hold.out); las/scripts/morning_report.py reads routine.json and
       data/20261111/shs_noise/shs_noise_figs.json and writes morning.png / morning.out per run and the summary in
       morning/. The raw SHS frames (.big) of the runs stay in the lab data (not needed to re-run the analysis).
-    paths: [scripts/morning_routine.py, scripts/morning_report.py, data/20261112/morning/,
+    paths: [las/scripts/morning_routine.py, las/scripts/morning_report.py, data/20261112/morning/,
             "data/20261112/2026111*_morning/*.json", "data/20261112/2026111*_morning/*.out",
             "data/20261112/2026111*_morning/*.png", "data/20261112/2026111*_morning/*.log"]
   - claim: C-70
@@ -492,7 +492,7 @@ entries:
     paths: ["data/20261126/registration/*", "data/20261126/mask/*", "data/20261126/pupil/*.py", "data/20261126/pupil/*.json",
             "data/20261126/pupil/*.png", "data/20261126/pupil/*.txt", "data/20261126/routine/*",
             "data/20261126/20261126_101445_morning/*.out", "data/20261126/20261126_101445_morning/*.png",
-            "data/20261126/20261126_101445_morning/*.json", lab/history/golden_20261126_1359.yaml, lab/history/golden_20261126_1359.par]
+            "data/20261126/20261126_101445_morning/*.json", las/config/history/golden_20261126_1359.yaml, las/config/history/golden_20261126_1359.par]
   - claim: none (wheel test inconclusive; camera swap and fibre connector; USB webcam focus)
     report: log 20261126 §5.2, §10, §11
     why: >-

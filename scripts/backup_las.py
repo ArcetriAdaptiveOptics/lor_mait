@@ -11,9 +11,10 @@ Rules
 - Lint: every data/... or logs/... path cited in reports/**/*.md (archive excluded) must exist and be covered by the
   manifest, or be listed under `not_copied` with a reason. The backup does not run while the lint fails.
 - .npy files larger than --npy-limit-mb need `allow_large: true` on their entry (intermediate cubes stay in the lab).
-- The destination is backup.las_dir in lab/lab_config.yaml; the script stops if its drive is not mounted.
+- The destination is backup.las_dir in las/config/lab_config.yaml (Italian or English name of the shared-drives
+  folder, whichever exists on this PC); the script stops if its drive is not mounted.
 
-Usage (from relay_align/):
+Usage (from the repository root):
     python scripts/backup_las.py --dry-run     # lint + list of what would be copied, total size
     python scripts/backup_las.py               # copy, write MANIFEST.csv and README.md in the destination
     python scripts/backup_las.py --lint        # lint only
@@ -154,9 +155,10 @@ def git_head():
 
 
 def write_readme(dest, manifest, groups, files, total_mb, stamp):
-    L = [f"# relay_align: reports and evidence (backup of {stamp})", "",
-         "LAS bench, INAF-Arcetri, MORFEO LOR test source (DM BAX699, SHS, Alvium, GC1350, MTS50, OpticStudio).",
-         "This folder is written by `scripts/backup_las.py` from the git repository `relay_align`; do not edit it here,",
+    L = [f"# lor_mait: reports and evidence (backup of {stamp})", "",
+         "MAIT of the MORFEO LOR WFS module, INAF-Arcetri: LAS bench (LOR AO Simulator: DM BAX699, SHS, GC1350, MTS50,",
+         "OpticStudio) and Dummy LOR bench (REF WFS / LO WFS mock-up). Until 4 Dec 2026 the repository was `relay_align`.",
+         "This folder is written by `scripts/backup_las.py` from the git repository `lor_mait`; do not edit it here,",
          "changes are lost at the next backup. Code: git commit " + git_head() + "; a snapshot is in `code/`.", "",
          "## Start here", "",
          "- Reports (read these first): " + ", ".join(
@@ -164,7 +166,7 @@ def write_readme(dest, manifest, groups, files, total_mb, stamp):
          "- `reports/claims.md`: every conclusion C-xx with status and evidence, \"State of knowledge\" at the top.",
          "- `logs/YYYYMMDD_session.md`: day logs; reports cite them as `logs/YYYYMMDD_session.md §n`.",
          "- `data/YYYYMMDD/<topic>/`: the evidence. Same paths as cited in the reports; day scripts sit next to their",
-         "  inputs and outputs and can be re-run from a copy of this tree (they need the `relay_align` code of `code/`).",
+         "  inputs and outputs and can be re-run from a copy of this tree (they need the code of `code/`).",
          "- `MANIFEST.csv`: every file, size, sha256 and the claim / report section it supports.",
          "- `_superseded/`: files that were here earlier and are no longer evidence of a current report.", "",
          "## Evidence by claim / report section", "",
@@ -182,25 +184,41 @@ def write_readme(dest, manifest, groups, files, total_mb, stamp):
 
 
 def code_snapshot(dest, stamp):
-    """git archive of the tracked code (HEAD) -> code/relay_align_code_<hash>.zip; old snapshots superseded"""
+    """git archive of the tracked code (HEAD) -> code/lor_mait_code_<hash>.zip; old snapshots superseded"""
     h = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
                        capture_output=True, text=True, check=True).stdout.strip()
     (dest / "code").mkdir(parents=True, exist_ok=True)
-    target = dest / "code" / f"relay_align_code_{h}.zip"
-    for old in (dest / "code").glob("relay_align_code_*.zip"):
+    target = dest / "code" / f"lor_mait_code_{h}.zip"
+    for old in [*(dest / "code").glob("lor_mait_code_*.zip"), *(dest / "code").glob("relay_align_code_*.zip")]:
         if old != target:
             sup = dest / "_superseded" / stamp[:8] / "code" / old.name
             sup.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(old), str(sup))
     if not target.exists():
         subprocess.run(["git", "-C", str(ROOT), "archive", "--format=zip", "-o", str(target), "HEAD",
-                        "relay_align", "scripts", "tools", "tests", "pyproject.toml", "README.md", "lab", "bench"],
+                        "lor_mait", "relay_align", "las", "dummy_wfs", "scripts", "tests", "pyproject.toml", "README.md"],
                        check=True)
     return target
 
 
+SHARED_DRIVE_NAMES = ("Drive condivisi", "Shared drives")     # Google Drive for desktop, Italian / English Windows
+
+
+def las_dest(configured):
+    """The configured destination or, when only the other language name of the shared-drives folder exists on this
+    PC, the same path under that name (one lab PC has 'G:/Drive condivisi', another 'G:/Shared drives')."""
+    dest = Path(configured)
+    for a in SHARED_DRIVE_NAMES:
+        for b in SHARED_DRIVE_NAMES:
+            if a != b and a in dest.parts and not (Path(dest.anchor) / a).exists():
+                alt = Path(*[b if x == a else x for x in dest.parts])
+                if (Path(alt.anchor) / b).exists():
+                    return alt
+    return dest
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--lint", action="store_true", help="lint only")
     ap.add_argument("--npy-limit-mb", type=float, default=20)
@@ -221,8 +239,9 @@ def main():
     if a.lint:
         return
 
-    cfg = yaml.safe_load((ROOT / "lab" / "lab_config.yaml").read_text(encoding="utf-8"))
-    dest = Path(cfg["backup"]["las_dir"])
+    cfg = yaml.safe_load((ROOT / "las" / "config" / "lab_config.yaml").read_text(encoding="utf-8"))
+    dest = las_dest(cfg["backup"]["las_dir"])
+    print(f"destination: {dest}")
     if not Path(dest.anchor).exists():
         sys.exit(f"destination drive {dest.anchor} not mounted (Google Drive for desktop running?): {dest}")
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")

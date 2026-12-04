@@ -1,5 +1,5 @@
 @echo off
-rem Shared setup of the las	ools\*.bat launchers: relay_align_lab env, PYTHONPATH = repo root, cwd = repo root
+rem Shared setup of the las\tools\*.bat launchers: relay_align_lab env, PYTHONPATH = repo root, cwd = repo root
 rem (repo root = two levels up since the move to lor_mait, 4 Dec 2026).
 cd /d "%~dp0..\.."
 call "%~dp0..\..\_find_conda.bat" || exit /b 1

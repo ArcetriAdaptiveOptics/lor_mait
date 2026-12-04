@@ -1,6 +1,9 @@
 # Claims register
 
-Every conclusion about the LAS bench, with its evidence and history. A claim is never deleted: when it turns out
+Every conclusion about the benches of the LOR WFS MAIT, with its evidence and history. C-01 to C-74 are all about
+the LAS bench; from 4 Dec 2026 every new claim names its bench (LAS / Dummy LOR) in its title. Paths written
+before 4 Dec 2026 are those of relay_align (`bench/` = `las/calibration/`, `lab/` = `las/config/`, map in the root
+`README.md`). A claim is never deleted: when it turns out
 wrong it is marked and the correction is linked. IDs C-xx are never reused. Reports cite claims by ID; review
 findings are R-YYYYMMDD-nn; actions A-x. Written by the writing session (`CLAUDE.md`, Roles).
 

@@ -4,7 +4,7 @@ and <topic>_artifact.html (figures embedded as data URIs, page fragment for clau
 Markdown subset (as written by the reports): # ## ### headings, paragraphs, - / 1. lists (one nested level),
 pipe tables, **bold**, *italic*, `code`, [links](url), ![figures](fig/x.png) on their own line, > quotes.
 No external Python packages needed.
-Usage (from relay_align/): python reports/build_reports.py [topic ...]    (default: every reports/<topic>/<topic>.md)
+Usage (from the repository root): python reports/build_reports.py [topic ...]    (default: every reports/<topic>/<topic>.md)
 """
 import base64
 import html
@@ -151,7 +151,7 @@ def page(title, sub, body, toc, pdf_name):
     return (f'<title>{html.escape(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>{CSS}</style>\n'
             f'<div class="wrap"><header><div class="eyebrow">LAS test source · MORFEO LOR WFS bench</div><h1>{inline(title)}</h1>'
             f'<p class="sub">{inline(sub)}</p>{dl}</header>{nav}<main>{body}</main>'
-            f'<footer>Source: <code>reports/{{topic}}/{{topic}}.md</code> in relay_align, built from the session logs. '
+            f'<footer>Source: <code>reports/{{topic}}/{{topic}}.md</code> in lor_mait, built from the session logs. '
             f'Numbers are measured or from OpticStudio unless marked as own computation.</footer></div>')
 
 
@@ -171,7 +171,7 @@ def build(topic):
     pdf = d / f"{topic}.pdf"
     subprocess.run([str(EDGE), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000",
                     # own profile: with Edge already open the default profile hands the job over and no PDF is written
-                    f"--user-data-dir={Path(tempfile.gettempdir()) / 'relay_align_edge_pdf'}",
+                    f"--user-data-dir={Path(tempfile.gettempdir()) / 'lor_mait_edge_pdf'}",
                     f"--print-to-pdf={pdf}", (d / f"{topic}.html").as_uri()], check=True, capture_output=True, timeout=180)
     missing = [s for s in re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", md) if not (d / s).exists()]
     print(f"{topic}: html, artifact ({(d / f'{topic}_artifact.html').stat().st_size / 1e6:.1f} MB), pdf "
