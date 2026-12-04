@@ -70,3 +70,12 @@ Listed at session start by `.claude/hooks/session_start.py`.
 - If the assumption is wrong: the new ellipse is 39 px off; re-centre on SHSWorks y 1484. Test (by the user or with
   explicit permission, it changes SHSWorks parameters): move drcSFFrame.top by -80 / -40 / 0 / +40 / +80 px and read the
   spot count, or look at where SHSWorks draws the ellipse on a frame whose pupil position is known.
+
+## Q-005 Is the "other bench" of CLAUDE.md rule 10 (Manta G-419B, Goldeye G-130, ALPAO BAX751) a third bench, distinct from Dummy LOR?
+- Opened: 2026-12-04 · Context: log 20261204 §0. The user described two benches, LAS and Dummy LOR (Alvium, S330 PSM,
+  L505 FCO, Allied G-034). Vimba also lists a Manta and a Goldeye, on the PC card "Ethernet" (192.168.34.x), next to the
+  GC1350.
+- Why it matters: if the Manta, Goldeye or BAX751 are part of Dummy LOR, rule 10 ("never touched") would block work the
+  user may want on that bench; if they are a third bench, Dummy LOR scripts must still keep away from them.
+- Provisional assumption: a third bench, distinct from Dummy LOR; rule 10 unchanged: never opened, never sent a command.
+- If the assumption is wrong: the user updates rule 10 and the Dummy LOR table in CLAUDE.md.
