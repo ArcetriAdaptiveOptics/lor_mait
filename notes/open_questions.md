@@ -79,3 +79,39 @@ Listed at session start by `.claude/hooks/session_start.py`.
   user may want on that bench; if they are a third bench, Dummy LOR scripts must still keep away from them.
 - Provisional assumption: a third bench, distinct from Dummy LOR; rule 10 unchanged: never opened, never sent a command.
 - If the assumption is wrong: the user updates rule 10 and the Dummy LOR table in CLAUDE.md.
+
+## Q-006 Which controllers drive the S330 (PSM) and the L505 (FCO) of Dummy LOR, and how are they connected to the lab PC?
+- Opened: 2026-12-04 · Context: log 20261204 §7. The morning routine has a PI GCS backend (PIPython) for both stages,
+  but `dummy_wfs/config/lab_config.yaml` has `controller`, `interface` and `axes` null. No PI device on the lab PC
+  USB, none in the ARP table of either network card; PIPython not installed in `bronte`. Manuals in `references/`:
+  S-330 (PZ270E), E-500 (PZ62E).
+- Why it matters: without them steps 1 and 2 of the morning routine and the PSM / FCO positions of the board setup
+  are skipped; the S330 units and range and the L505 homing mode (FRF reference switch, or FNL / FPL limit switch)
+  depend on the controller.
+- Provisional assumption: PI controllers speaking GCS (e.g. E-727, or E-500 with a GCS interface module, for the S330;
+  C-663 / C-863 / C-884 for the L505), homing with FRF; backends stay `none` until confirmed.
+- If the assumption is wrong (a controller without GCS, e.g. an E-500 driven by analog voltage only): a different
+  backend in `lor_mait/dummy_wfs/stages.py`; the routine does not change.
+- Answer (user, chat, 4 Dec 2026 ~14:50): FCO (L505) = PI **C-863 Mercury** over USB; PSM (S330) = **Tektronix
+  AFG1062** over USB (voltages to the S330 chain). relay_align drove both from another PC. Still open: the C-863 driver
+  on this PC (Windows install failed), the AFG -> S330 chain (amplifier, gain, safe voltage range), axis / channel
+  mapping; log 20261204 §8.
+
+## Q-007 Dummy LOR: Z4 = 0 on the REF WFS is outside the FCO travel: which focus is the reference?
+- Opened: 2026-12-04 · Context: log 20261204 §11. The REF WFS spot pitch changes linearly with the FCO, -0.407 px/mm;
+  it equals the design lenslet pitch (0.384 mm = 140.15 px of 2.74 um, beam collimated at the lenslets, Z4 = 0) at an
+  extrapolated FCO position of about -9 mm; the travel is 0-26 mm (reference at 13 mm). At 0 mm Z4 is about -1.6 um
+  RMS (pupil radius 2.4 mm, own conversion), i.e. a focus 1.4-1.8 cm off in the F/17.74 input beam (paraxial,
+  own estimate: 9 mm of stage = 18 mm of path; Z4 / (16 sqrt(3) N^2) = 1.4 cm).
+- Why it matters: "FCO at minimum Z4" is now the end of the travel, with no margin for a focus loop on that side.
+- Provisional assumption: board setup at FCO 0.0 mm (minimum |Z4| reachable); the lenslet pitch and the pixel size are
+  the design values. Possible causes, not checked: source (pinhole / fibre) focus position, FCO or REF WFS lens
+  positions (tape-meter placement, a few mm: user), a lenslet array of another pitch (a pitch of 0.374 mm would make
+  FCO 0 mm collimated).
+- Independent check (16:12, log 20261204 §11.8): the model's REF WFS camera is a Basler ACA1920-48gm, not the Alvium,
+  so the sensor end of the model is not the bench as built; **which lenslet array is mounted (part number, pitch)?**
+  A pitch of 0.374 mm would make FCO 0 mm collimated.
+- If the assumption is wrong: if the lenslet pitch differs, Z4 = 0 moves inside the travel and the focus loop target
+  changes; if the source focus is off, moving the source by 1.4-1.8 cm (or the FCO mount) would centre Z4 = 0 in the
+  travel.
+

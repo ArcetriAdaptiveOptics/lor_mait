@@ -1,0 +1,24 @@
+# Dummy LOR board setup (lor_mait.dummy_wfs.board_setup). Never edited after it is written: a changed setup is a new
+# file YYYYMMDD_HHMM_<tag>.yaml; the default is board_setup_default in dummy_wfs/config/lab_config.yaml.
+name: 20261204_1530_hene_mono12_roi
+created: 2026-12-04T15:30
+replaces: 20261204_1439_hene_min_exposure.yaml
+note: >-
+  User (15:27): Mono12, crop to the pupil, exposure for contrast without saturation. REF WFS Mono12, ROI of the whole
+  lenslet pupil (pupil of the 14:38 frame + 120 px, read back [976, 968, 2160, 2024]; with this ROI the minimum
+  exposure is 71.8 us instead of 146.9 us), exposure 106.5 us: brightest spot 0.64-0.69 of full scale, no pixel at
+  full scale (HeNe as at 15:30, 0.18 x the 14:38 light; data/20261204/dummy_light_check/, log 20261204 §10).
+  FCO and PSM at mid travel (not driven yet).
+source: HeNe
+devices:
+  fco:
+    position: mid
+  psm:
+    position: mid
+  ref_wfs_cam:
+    pixel_format: Mono12
+    exposure_us: 106.5
+    gain_db: 0.0
+    roi: [976, 968, 2160, 2024]
+  lo_wfs_cam:
+    skip: true

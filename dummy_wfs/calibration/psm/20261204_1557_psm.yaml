@@ -1,0 +1,30 @@
+# Dummy LOR loop calibration (dummy_wfs/calibration/README.md). Never edited.
+kind: psm_pupil
+created: 2026-12-04T15:57
+source: data/20261204/dummy_calib/155025_psm/ (scan_v2.json; fit_calib.py)
+supersedes: 20261204_1552_psm.yaml
+psm_axes:
+- A
+- B
+psm_units: V
+pupil_units: lenslet
+reference_psm:
+  A: 5.0
+  B: 5.0
+reference_pupil:
+- -0.0685
+- -0.3747
+matrix:
+- - -0.09137
+  - -0.23693
+- - -0.16575
+  - 0.06602
+pupil_target:
+- -0.5
+- -0.5
+fit_rms: 0.0165
+note: 'Pupil centre = flux-weighted centroid of the lenslet indices of the REF WFS
+  spots, lenslet units, integer origin of the 15:50 frames at A = B = 5 V (only the
+  fractional part is meaningful on another day). Target = nearest lenslet corner (OpticStudio:
+  optical axis on a subaperture corner). FCO 13 mm. Matrix in camera px per V: [[-12.36,
+  -31.26], [-21.76, 9.13]]. Log 20261204 section 11.'

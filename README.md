@@ -65,7 +65,7 @@ python -m pytest -q         # offline tests
 - **LAS bench PC**: `setup_lab_env.bat` creates the conda environment `relay_align_lab` from
   `las/config/environment.yml`; launchers in `las/tools/` (see `las/tools/README.md`). Vimba X, Thorlabs Kinesis /
   FTDI drivers, SHSWorks with TCP/IP (port 29800). Details and the guided alignment program: `las/README.md`.
-- **Dummy LOR PC**: Vimba 6 / VimbaPython (conda environment `bronte`) and a network card with jumbo frames for the
+- **Dummy LOR PC**: Vimba 6 / VimbaPython (conda environment `lor_mait` (`environment.yml` at the root; `bronte` until 4 Dec 2026)) and a network card with jumbo frames for the
   Alvium; launchers in `dummy_wfs/tools/` (set `LOR_MAIT_PY` to another python if needed). Details:
   `dummy_wfs/README.md`.
 - **OpticStudio** (model scripts): conda environment with `zospy`; each script opens exactly one session (the licence

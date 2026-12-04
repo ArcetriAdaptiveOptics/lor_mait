@@ -1,0 +1,22 @@
+# Dummy LOR board setup (lor_mait.dummy_wfs.board_setup). Never edited after it is written: a changed setup is a new
+# file YYYYMMDD_HHMM_<tag>.yaml; the default is board_setup_default in dummy_wfs/config/lab_config.yaml.
+name: 20261204_1439_hene_min_exposure
+created: 2026-12-04T14:39
+replaces: 20261204_1434_initial.yaml
+note: >-
+  As 20261204_1434_initial (FCO and PSM at mid travel) but REF WFS exposure 75 us (camera minimum 74.7 us): with the
+  HeNe of 4 Dec the central lenslet spots saturate at every exposure (log 20261204 §7, data/20261204/dummy_exposure/);
+  the routine reports WARN until the light is reduced (ND filter or source power, user decision). Placeholder.
+source: HeNe
+devices:
+  fco:
+    position: mid
+  psm:
+    position: mid
+  ref_wfs_cam:
+    pixel_format: Mono8
+    exposure_us: 75
+    gain_db: 0.0
+    roi: null
+  lo_wfs_cam:
+    skip: true
