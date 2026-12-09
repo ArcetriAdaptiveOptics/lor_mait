@@ -28,8 +28,8 @@ hardware. Setup files and calibration files are never edited: a change is a new 
 `calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261204_1557_fco.yaml`: pupil moves
 (-0.122, -0.190) lenslet/V with A and (-0.245, +0.066) with B; the pupil loop converges to 0.02 lenslet in 1-2 steps;
 spot pitch -0.407 px/mm of FCO, Z4 about -180 nm/mm (pupil radius 2.4 mm). **Z4 = 0 is not reachable with the FCO**
-(it extrapolates to about -9 mm, travel 0-26 mm): at 0 mm Z4 is -1.6 to -2.2 um RMS (Q-007; **only if the mounted
-lenslet pitch is the design 0.384 mm**, not verified). Pupil on the lenslet corner
+(it extrapolates to about -9 mm, travel 0-26 mm): at 0 mm Z4 is -1.6 to -2.2 um RMS (Q-007; the mounted lenslet
+array is the design one, 0.384 mm pitch: user, 9 Dec 2026). Pupil on the lenslet corner
 within +-0.04 lenslet; the open-loop S-330 holds it to 0.006 lenslet RMS over 3 min and returns within 0.02 lenslet
 after +-1 V excursions. Hot pixel of the Alvium at full-frame (811, 2711): ignored by the saturation check.
 

@@ -114,4 +114,8 @@ Listed at session start by `.claude/hooks/session_start.py`.
 - If the assumption is wrong: if the lenslet pitch differs, Z4 = 0 moves inside the travel and the focus loop target
   changes; if the source focus is off, moving the source by 1.4-1.8 cm (or the FCO mount) would centre Z4 = 0 in the
   travel.
+- User (9 Dec 2026): the lenslet array mounted on the REF WFS **is the design one** (pitch 0.384 mm). So p0 = 140.15 px
+  stands, and Z4 = 0 is outside the FCO travel (about -9 mm): the beam at the lenslets converges at every FCO
+  position. Still open: why the focus is 1.4-1.8 cm off (source / pinhole position, FCO or REF WFS lens positions),
+  and whether to move something so that Z4 = 0 falls inside the travel. Log 20261209 section 1.
 
