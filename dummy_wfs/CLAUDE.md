@@ -25,11 +25,15 @@ hardware. Setup files and calibration files are never edited: a change is a new 
 
 **State on 4 Dec 2026, 16:10** (log 20261204 §11): all devices driven. Default setup `20261204_1554_pupil_centred_fco_min_z4`
 (FCO 0.0 mm, PSM A 6.42 V B 6.553 V, Mono12 ROI [528, 784, 2496, 2500], 82.5 us). Calibrations
-`calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261204_1557_fco.yaml`: pupil moves
+`calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261209_1505_fco.yaml` (9 Dec, corrected
+slope -166.6 nm/mm, zero -9.45 mm; supersedes 20261204_1557): pupil moves
 (-0.122, -0.190) lenslet/V with A and (-0.245, +0.066) with B; the pupil loop converges to 0.02 lenslet in 1-2 steps;
-spot pitch -0.407 px/mm of FCO, Z4 about -180 nm/mm (pupil radius 2.4 mm). **Z4 = 0 is not reachable with the FCO**
-(it extrapolates to about -9 mm, travel 0-26 mm): at 0 mm Z4 is -1.6 to -2.2 um RMS (Q-007; the mounted lenslet
-array is the design one, 0.384 mm pitch: user, 9 Dec 2026). Pupil on the lenslet corner
+spot pitch -0.378 px/mm of FCO (corrected 9 Dec, log 20261209 §3.2; the 4 Dec -0.407 and the calibration file's
+-179 nm/mm are biased by a scan offset), Z4 about -167 nm/mm (pupil radius 2.4 mm). **Z4 = 0 is not reachable with
+the FCO** with the nominal lenslet pitch 0.384 mm (it extrapolates to -9 to -11 mm, travel 0-26 mm; at 0 mm Z4 is
+-1.6 to -1.8 um RMS). The real pitch is not known (user, 9 Dec); from the stored frames 379 um (+10 / -6, log
+20261209 §3.3); Z4 = 0 is inside the travel only for a pitch of 374 um or less (Q-007). The absolute Z4 of the focus
+loop carries this uncertainty, relative changes do not. Pupil on the lenslet corner
 within +-0.04 lenslet; the open-loop S-330 holds it to 0.006 lenslet RMS over 3 min and returns within 0.02 lenslet
 after +-1 V excursions. Hot pixel of the Alvium at full-frame (811, 2711): ignored by the saturation check.
 

@@ -118,4 +118,13 @@ Listed at session start by `.claude/hooks/session_start.py`.
   stands, and Z4 = 0 is outside the FCO travel (about -9 mm): the beam at the lenslets converges at every FCO
   position. Still open: why the focus is 1.4-1.8 cm off (source / pinhole position, FCO or REF WFS lens positions),
   and whether to move something so that Z4 = 0 falls inside the travel. Log 20261209 section 1.
+- User (9 Dec 2026, 14:19): the exact pitch is not known; it "should be slightly smaller/bigger than the nominal
+  384um". Correction of the line above: Z4 = 0 is outside the FCO travel **only for a pitch of 374 um or more** (0.90
+  mm of FCO per um of pitch; table in log 20261209 §2). New sub-question: **what is the real lenslet pitch?**
+  Provisional assumption: nominal 384 um; FCO 0 mm stays the setup for any pitch of 374 um or more.
+- 9 Dec 2026, 15:30 (log 20261209 §3): from the stored 4 Dec frames the pitch is **379 um (+10 / -6)** (spot
+  diffraction gives d / p = 35.6 +- 0.4; the rest comes from the design collimator f and lenslet position). Correction:
+  the 4 Dec FCO slope was biased by the offset between the two scans; corrected -0.378 px/mm, so Z4 = 0 is inside the
+  travel only for a pitch of 372.5-374.2 um or less (0.97 mm of FCO per um), the lower edge of the estimate. To
+  settle it: the array certificate, or a shear plate in front of the REF WFS at FCO 0 and 26 mm (§3.4).
 
