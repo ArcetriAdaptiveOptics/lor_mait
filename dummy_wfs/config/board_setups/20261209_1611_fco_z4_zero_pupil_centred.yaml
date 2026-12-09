@@ -1,0 +1,29 @@
+# Dummy LOR board setup written by dummy_wfs/scripts/align_loops.py. Never edited; not the default until lab_config.yaml says so.
+name: 20261209_1611_fco_z4_zero_pupil_centred
+created: 2026-12-09T16:11
+replaces: null
+note: 'Written by align_loops (20261209_161113_align_loops): both; focus OK, pupil
+  OK. Camera as 20261204_1554_pupil_centred_fco_min_z4.yaml. 9 Dec, after the source
+  and the FCO mount were moved: FCO at Z4 = 0 (shear plate: collimated at about 8
+  mm), pupil on a lenslet corner; calibrations 20261209_1609_fco, 20261209_1611_psm;
+  beam dimmed, no saturated spot'
+source: HeNe
+devices:
+  fco:
+    position:
+      '1': 7.883
+  psm:
+    position:
+      A: 5.381
+      B: 7.289
+  ref_wfs_cam:
+    pixel_format: Mono12
+    exposure_us: 82.465
+    gain_db: 0.0
+    roi:
+    - 528
+    - 784
+    - 2496
+    - 2500
+  lo_wfs_cam:
+    skip: true

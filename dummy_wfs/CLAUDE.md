@@ -23,6 +23,18 @@ pitch, pupil position on the lenslet grid), `.loops` (pupil and focus loops).
 Run folder `data/YYYYMMDD/..._dummy_morning/`. Devices with `backend: none` are SKIPPED. `--simulate` runs without
 hardware. Setup files and calibration files are never edited: a change is a new dated file.
 
+**State on 9 Dec 2026, 16:37** (log 20261209 §5-9): the user moved the source and the FCO mount, then the REF WFS
+assembly to the collimator focal plane (lenslets 2.1 +- 0.2 mm in front of it; design 2.1 mm behind). The shear plate in
+front of the REF WFS shows a collimated beam at FCO about 8 mm. **Lenslet pitch 383.9 +- 1.9 um (nominal).** Default
+setup `20261209_1635_refwfs_at_focal_plane` (FCO 7.883 mm = Z4 0, PSM A 2.853 V B 7.772 V, Mono12 ROI [528, 784,
+2496, 2500], 82.465 us; beam dimmed by the user, brightest spot 0.51 of full scale). Calibrations
+`calibration/fco/20261209_1634_fco.yaml` (-168.6 nm/mm, zero 7.883 mm, response nearly straight) and
+`calibration/psm/20261209_1635_psm.yaml` (pupil (-0.112, -0.166) lenslet/V with A, (-0.246, +0.059) with B). Morning
+routine with `--align`: all OK. The FCO axis is tilted by about 1 deg from the beam: the spots move 4.8 um per mm of
+FCO (tip-tilt with focus) and the pupil 0.007 lenslet per mm (rerun the pupil loop after a refocus of more than about
+5 mm); aligning the FCO axis is still recommended (log §8). PSM A is at 2.85 V: re-centre the beam mechanically if it
+drifts further. Everything below (4 Dec) describes the bench before the moves.
+
 **State on 4 Dec 2026, 16:10** (log 20261204 §11): all devices driven. Default setup `20261204_1554_pupil_centred_fco_min_z4`
 (FCO 0.0 mm, PSM A 6.42 V B 6.553 V, Mono12 ROI [528, 784, 2496, 2500], 82.5 us). Calibrations
 `calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261209_1505_fco.yaml` (9 Dec, corrected

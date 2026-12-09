@@ -127,4 +127,21 @@ Listed at session start by `.claude/hooks/session_start.py`.
   the 4 Dec FCO slope was biased by the offset between the two scans; corrected -0.378 px/mm, so Z4 = 0 is inside the
   travel only for a pitch of 372.5-374.2 um or less (0.97 mm of FCO per um), the lower edge of the estimate. To
   settle it: the array certificate, or a shear plate in front of the REF WFS at FCO 0 and 26 mm (§3.4).
+- 9 Dec 2026, 15:50 (user): with a shear plate the HeNe beam is collimated at FCO about 8 mm. With the 4 Dec spot
+  pitches this needs p = 365 um (4.7 % below nominal), unless the shear plate was in another beam or the bench
+  changed since 4 Dec (log 20261209 §5: hypotheses, predictions, and the FCO scan that separates them).
+- 9 Dec 2026, 15:58 (user): the source and the FCO mount were moved since 4 Dec, so the bench changed. The shear
+  plate (collimation at about 8 mm, inside the travel) and the 4 Dec spot data no longer contradict each other. The
+  pitch can now be measured directly: spot pitch at the shear-plate collimation position = lenslet pitch (log 20261209
+  §5.4). The 4 Dec FCO / PSM calibrations and the default setup are out of date.
+- 9 Dec 2026, 16:20 (log 20261209 §6): FCO scan after the move: Z4 = 0 (nominal pitch) at FCO 7.8-7.9 mm, within
+  0.2 mm of the shear-plate collimation. **Lenslet pitch 383.9 +- 1.9 um = nominal**, if the shear plate was in front
+  of the REF WFS lenslets (to be confirmed by the user). Z4 = 0 is now inside the FCO travel.
+- 9 Dec 2026, 16:13 (log 20261209 §7): the user confirmed the shear plate was in front of the REF WFS: **lenslet pitch
+  383.9 +- 1.9 um = nominal (answered)**. New FCO and PSM calibrations and default setup with the FCO at Z4 = 0
+  (7.883 mm). Still open: the lenslets are 15-20 mm behind the collimator back focal plane (curvature of the FCO
+  response, user's ruler 120 mm vs 97.8 mm design); moving the assembly closer is recommended, not urgent (§7.5). The
+  user may close this question.
+- 9 Dec 2026, 16:37 (log 20261209 §9): the user moved the REF WFS assembly; lenslets now 2.1 mm from the collimator
+  focal plane (response nearly straight). Nothing open on the lenslet array; the user may close this question.
 
