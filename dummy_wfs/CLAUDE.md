@@ -23,6 +23,8 @@ pitch, pupil position on the lenslet grid), `.loops` (pupil and focus loops).
 Run folder `data/YYYYMMDD/..._dummy_morning/`. Devices with `backend: none` are SKIPPED. `--simulate` runs without
 hardware. Setup files and calibration files are never edited: a change is a new dated file.
 
+**9 Dec 2026, 17:15: FCO axis alignment in progress (log 20261209 §10).** The user turned the FCO stage: axis tilt from about 1 deg to 0.3-0.4 deg (spot shift 4.9 -> 1.4-2.2 um per mm of FCO; target < 0.5). The beam moved and is partly clipped (about 65 spots instead of 125). **The default setup and the PSM calibration below are out of date for the beam position**; the FCO controller was off at the end of the day. Next: finish with `dummy_wfs/scripts/fco_axis_check.py --full-frame` (readings with the light blocked are skipped) and the live plot `dummy_wfs/scripts/fco_axis_plot.py`, re-centre the beam, then FCO scan, PSM calibration, loops, new default setup.
+
 **State on 9 Dec 2026, 16:37** (log 20261209 §5-9): the user moved the source and the FCO mount, then the REF WFS
 assembly to the collimator focal plane (lenslets 2.1 +- 0.2 mm in front of it; design 2.1 mm behind). The shear plate in
 front of the REF WFS shows a collimated beam at FCO about 8 mm. **Lenslet pitch 383.9 +- 1.9 um (nominal).** Default
