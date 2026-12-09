@@ -1,0 +1,19 @@
+# Dummy LOR loop calibration (dummy_wfs/calibration/README.md). Never edited.
+kind: fco_z4
+created: 2026-12-09T15:05
+source: data/20261204/dummy_calib/ (154931_fco, 154744_fco, scan_v2.json); data/20261209/fco_calib/write_fco_calib.py
+supersedes: 20261204_1557_fco.yaml
+fco_axis: '1'
+fco_units: mm
+z4_units: nm
+slope: -166.58
+z4_zero_position: -9.446
+fit_range:
+- 0.0
+- 23.0
+fit_rms: 25.7
+note: 'Common slope of the two 4 Dec FCO scans with one offset per scan (the 1557 file fitted one line through both and
+  was tilted by their 0.6 px offset). Pitch slope -0.3779 +- 0.0027 px/mm. Zero from the 0-6 mm scan (operating ROI and
+  exposure); the 3-23 mm scan gives -11.07 mm. Z4 from the spot pitch vs the nominal lenslet pitch 140.15 px (real pitch
+  not known, 379 +10/-6 um from the stored frames: Q-007), pupil radius 2.4 mm, f 13.46 mm. Z4 = 0 outside the FCO travel
+  0-26 mm (extrapolated). Log 20261209 section 4.'
