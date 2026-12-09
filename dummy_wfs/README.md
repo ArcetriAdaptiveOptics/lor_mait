@@ -32,9 +32,15 @@ every open.
 |---|---|
 | live view with crosshair | `tools/alvium_viewer.bat` or `python dummy_wfs/scripts/alvium_viewer.py --pixel-format Mono8` |
 | link test (1500 B vs jumbo, with and without limit) | `tools/alvium_link_test.bat` or `python dummy_wfs/scripts/alvium_link_test.py`; writes a run folder `data/YYYYMMDD/YYYYMMDD_HHMMSS_alvium_link/` |
+| morning routine (FCO homing, PSM stretch, board setup, loop calibrations; `--align` adds the alignment loops) | `tools/morning_routine.bat` or `python dummy_wfs/scripts/morning_routine.py`; run folder `data/YYYYMMDD/YYYYMMDD_HHMMSS_dummy_morning/` |
+| FCO (L-505 on the C-863): status, homing, moves, test sweep | `tools/fco_move.bat [home \| move 13 \| step -0.5 \| sweep 12 14 5]` or `python dummy_wfs/scripts/fco_move.py ...`; run folder `..._fco_move/` |
+| PSM (S-330 through AFG1062 + E-504.00F): status, moves in V, test sweep, switch-off; `--frame` adds the light centroid on the REF WFS | `tools/psm_move.bat [move 5 5 \| step 0.5 0 \| sweep A 4.5 5.5 5 \| off]` or `python dummy_wfs/scripts/psm_move.py ...`; run folder `..._psm_move/` |
+| alignment loops: pupil on a lenslet corner (PSM), focus Z4 (FCO) | `tools/align_loops.bat [pupil \| focus --z4 0 \| both] [--save-setup TAG]` or `python dummy_wfs/scripts/align_loops.py ...`; run folder `..._align_loops/`; code `lor_mait/dummy_wfs/loops.py`, REF WFS analysis `lor_mait/dummy_wfs/shs.py` |
 | in code | `from lor_mait.dummy_wfs.alvium import ref_wfs_camera` -> `cam = ref_wfs_camera(); cam.open(); img = cam.grab(); cam.close()` |
+| stages (S330, L505) | `lor_mait.dummy_wfs.stages.make_stage(cfg['devices']['psm'])`: backends `pi_gcs`, `sim`, `none` |
+| board setups, calibrations | `config/board_setups/*.yaml`, `calibration/psm|fco/*.yaml` (`calibration/README.md`), `lor_mait.dummy_wfs.board_setup` |
 
-The launchers use the python of the conda environment `bronte` (Vimba 6 / VimbaPython 1.2.1); set `LOR_MAIT_PY` to
+The launchers use the python of the conda environment `lor_mait` (`environment.yml` at the root; `bronte` until 4 Dec 2026) (Vimba 6 / VimbaPython 1.2.1); set `LOR_MAIT_PY` to
 use another one.
 
 ## To be added

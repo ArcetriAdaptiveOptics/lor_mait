@@ -1,0 +1,56 @@
+# Dummy LOR bench configuration (lor_mait, created 4 Dec 2026).
+# Before changing this file copy it to dummy_wfs/config/history/lab_config_YYYYMMDD_HHMM.yaml and write in the
+# day log what changed and why (CLAUDE.md rule 12).
+
+session:
+  log_dir: data                              # common day folders: data/YYYYMMDD/
+
+# Board setup loaded by the morning routine (dummy_wfs/scripts/morning_routine.py): a file of
+# dummy_wfs/config/board_setups/ (never edited: a changed setup is a new file). --setup last = the newest file.
+board_setup_default: 20261204_1434_initial.yaml
+
+# Loop calibrations loaded by the morning routine: a file of dummy_wfs/calibration/<loop>/, null = the newest one.
+calibration_default:
+  psm: null                                  # pupil position on the REF WFS vs PSM position (none yet, 4 Dec 2026)
+  fco: null                                  # Z4 on the REF WFS vs FCO position (none yet, 4 Dec 2026)
+
+devices:
+  ref_wfs_cam:                               # Alvium at the REF WFS focal plane, after the lenslet array
+    backend: vimba
+    model: Alvium G1-2040m
+    camera_id: DEV_000A471E5F3E              # select by ID, check the IP (CLAUDE.md rule 10)
+    expected_ip: 192.168.35.114
+    serial: 04T38
+    pc_nic: "Ethernet 3 (Realtek PCIe GbE, 192.168.35.111/24), Jumbo Frame 9014 bytes, MTU 9000 (4 Dec 2026)"
+    pixel_um: 2.74
+    pixel_format: Mono8                      # as found on 4 Dec 2026
+    full_scale: 255
+    exposure_us: 4987                        # as found on 4 Dec 2026 (HeNe)
+    link_limit_MBps: null                    # no limit: 61/61 complete at 5.96 frames/s; 100 -> 4.78 frames/s (log 20261204 §2)
+
+  lo_wfs_cam:                                # Allied G-034 at the LO WFS focal plane
+    backend: none                            # disconnected on 4 Dec 2026 (HeNe light in use); ID / IP to be recorded
+    model: Allied G-034
+
+  psm:                                       # pupil steering mirror (S330 piezo tip-tilt)
+    backend: none                            # pi_gcs once the controller is known (Q-006); sim for dry runs
+    model: S330
+    controller: null                         # E-727? E-500 (manual PZ62E in references/)? to be confirmed
+    interface: null                          # tcp (host, port) | usb (serial_number) | rs232 (com_port, baud)
+    axes: null                               # e.g. [A, B]; null = all axes of the controller
+    units: mrad                              # closed-loop tilt units of PI controllers (to be checked)
+    reference_mode: null                     # piezo: no homing
+    stretch_cycles: 3                        # morning routine: end-to-end sweeps per axis (warm-up of the piezos)
+    sim_axes: [A, B]                         # only for backend sim / --simulate
+    sim_travel: {A: [-5.0, 5.0], B: [-5.0, 5.0]}   # only for backend sim / --simulate (not the real travel)
+
+  fco:                                       # focus compensator (L505 linear stage)
+    backend: none                            # pi_gcs once the controller is known (Q-006); sim for dry runs
+    model: L505
+    controller: null                         # C-663 / C-863 / C-884? to be confirmed
+    interface: null
+    axes: null                               # e.g. ["1"]
+    units: mm
+    reference_mode: FRF                      # homing at every morning routine (FRF reference switch; FNL / FPL limit switch)
+    sim_axes: ["1"]                          # only for backend sim / --simulate
+    sim_travel: {"1": [0.0, 13.0]}           # only for backend sim / --simulate (not the real travel)

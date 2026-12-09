@@ -1,0 +1,32 @@
+# Conda environment of the lor_mait project, both benches (user, 4 Dec 2026: "do not use the bronte env anymore").
+#   conda env create -f environment.yml          (update: conda env update -f environment.yml --prune)
+#   then, in the env:  python -m pip install -e .
+#   and VimbaPython (Allied Vision cameras, not on PyPI): copy
+#   "C:\Program Files\Allied Vision\Vimba_6.0\VimbaPython\Source" to a writable folder and `pip install` that copy.
+# The LAS launchers (las/tools/_env.bat) still use the older env relay_align_lab (las/config/environment.yml).
+name: lor_mait
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - matplotlib
+  - astropy
+  - pyyaml
+  - pytest
+  - pillow
+  - scikit-image
+  - opencv
+  - psutil
+  - olefile
+  - pyqt=5
+  - pyserial
+  - pip
+  - pip:
+      - guietta          # GUI (PyQt5)
+      - pylablib         # LAS: Thorlabs Kinesis stages
+      - pyft232          # LAS: FTDI access used by pylablib
+      - pyvisa           # Dummy LOR: Tektronix AFG1062 (PSM, S330) through NI-VISA
+      - pipython         # Dummy LOR: PI C-863 Mercury (FCO, L505); needs the PI GCS DLL (PI Software Suite)
+      - meross_iot       # LAS bench power plug
+      - truststore       # institute certificates for meross_iot

@@ -1,0 +1,27 @@
+# Dummy LOR board setup (lor_mait.dummy_wfs.board_setup). Never edited after it is written: a changed setup is a new
+# file YYYYMMDD_HHMM_<tag>.yaml; the default is board_setup_default in dummy_wfs/config/lab_config.yaml.
+name: 20261204_1554_pupil_centred_fco_min_z4
+created: 2026-12-04T15:54
+replaces: 20261204_1530_hene_mono12_roi.yaml
+note: >-
+  User (4 Dec): pupil centred on the REF WFS and FCO at minimum Z4. FCO 0.0 mm = minimum |Z4| inside the travel 0-26
+  mm (Z4 = 0 extrapolates to -8.9 mm, outside the travel; about -1.6 um RMS of Z4 at 0 mm, pupil radius 2.4 mm, own
+  conversion; calibration dummy_wfs/calibration/fco/20261204_1552_fco.yaml). PSM A 6.420 V, B 6.553 V = pupil centre
+  on a lenslet corner (design position), error (+0.007, -0.024) lenslet, loop repeatability about +-0.03 lenslet
+  (calibration psm/20261204_1552_psm.yaml, run data/20261204/dummy_calib/155241_centre/). REF WFS Mono12, ROI
+  [528, 784, 2496, 2500] (whole lit pupil with margin for the PSM range), exposure 82.465 us (camera minimum for
+  this ROI): second-brightest pixel 0.73-0.78 of full scale, one hot pixel at full scale. HeNe as at 15:52.
+  Log 20261204 section 11.
+source: HeNe
+devices:
+  fco:
+    position: {"1": 0.0}
+  psm:
+    position: {A: 6.420, B: 6.553}
+  ref_wfs_cam:
+    pixel_format: Mono12
+    exposure_us: 82.465
+    gain_db: 0.0
+    roi: [528, 784, 2496, 2500]
+  lo_wfs_cam:
+    skip: true

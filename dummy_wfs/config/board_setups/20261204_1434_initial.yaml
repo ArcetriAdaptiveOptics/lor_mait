@@ -1,0 +1,20 @@
+# Dummy LOR board setup (lor_mait.dummy_wfs.board_setup). Never edited after it is written: a changed setup is a new
+# file YYYYMMDD_HHMM_<tag>.yaml; the default is board_setup_default in dummy_wfs/config/lab_config.yaml.
+name: 20261204_1434_initial
+created: 2026-12-04T14:34
+note: >-
+  First setup (user, 4 Dec 2026): FCO and PSM at mid travel, REF WFS exposure as found with the HeNe source on
+  4 Dec (4987 us, Mono8, full frame, gain 0 dB). Placeholder until a measured setup is saved.
+source: HeNe
+devices:
+  fco:
+    position: mid                # middle of the travel reported by the controller
+  psm:
+    position: mid                # both axes
+  ref_wfs_cam:                   # Alvium G1-2040m
+    pixel_format: Mono8
+    exposure_us: 4987
+    gain_db: 0.0
+    roi: null                    # [x0, y0, width, height] in px; null = full frame 4512 x 4512
+  lo_wfs_cam:                    # Allied G-034, disconnected on 4 Dec 2026
+    skip: true

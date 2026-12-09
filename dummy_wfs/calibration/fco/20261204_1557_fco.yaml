@@ -1,0 +1,18 @@
+# Dummy LOR loop calibration (dummy_wfs/calibration/README.md). Never edited.
+kind: fco_z4
+created: 2026-12-04T15:57
+source: data/20261204/dummy_calib/ (154744_fco, 154931_fco, scan_v2.json; fit_calib.py)
+supersedes: 20261204_1552_fco.yaml
+fco_axis: '1'
+fco_units: mm
+z4_units: nm
+slope: -179.46
+z4_zero_position: -9.033
+fit_range:
+- 0.0
+- 23.0
+fit_rms: 103.8
+note: Z4 from the REF WFS spot pitch vs the design lenslet pitch 140.15 px (0.384
+  mm / 2.74 um), pupil radius 2.4 mm, f 13.46 mm (own conversion). Z4 = 0 is outside
+  the FCO travel 0-26 mm (extrapolated); minimum |Z4| inside the travel at 0 mm (-1621
+  nm). Pitch slope -0.4071 px/mm. Log 20261204 section 11.

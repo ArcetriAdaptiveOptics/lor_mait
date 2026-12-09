@@ -7,17 +7,40 @@ Layout (user, 4 Dec 2026): Alvium G1-2040m at the focal plane of the reference w
 lenslet array; S330 as pupil steering mirror (PSM); L505 as FCO (focus compensator); Allied G-034 camera at the focal
 plane of the low-order wavefront sensor (LO WFS). Configuration: `dummy_wfs/config/lab_config.yaml`.
 
-Tools: `dummy_wfs/tools/alvium_viewer.bat` (live view, Mono8, crosshair), `dummy_wfs/tools/alvium_link_test.bat`
-(1500-byte vs jumbo packets, run folder in `data/`); in code `lor_mait.dummy_wfs.alvium.ref_wfs_camera()`.
+Tools (`dummy_wfs/tools/`, table in `dummy_wfs/README.md`): `alvium_viewer.bat`, `alvium_link_test.bat`,
+`morning_routine.bat`, `fco_move.bat`, `psm_move.bat`, `align_loops.bat`. In code: `lor_mait.dummy_wfs.alvium`
+(camera), `.stages` (PSM / FCO backends), `.board_setup` (setups, calibrations), `.shs` (REF WFS spot grid, Z4 from the
+pitch, pupil position on the lenslet grid), `.loops` (pupil and focus loops).
+
+**Start of every bench day** (user, 4 Dec 2026): `dummy_wfs/tools/morning_routine.bat` (with `--align` since 4 Dec 16:15), or
+`python dummy_wfs/scripts/morning_routine.py [--setup default|last|<file>] [--note ...]`. Steps:
+1. FCO homing;
+2. PSM stretch (end-to-end sweeps per axis, piezo warm-up);
+3. board setup of `dummy_wfs/config/board_setups/` (`board_setup_default` in `lab_config.yaml`; positions `mid` =
+   middle of the travel; REF WFS format / ROI / exposure / gain, all read back, one frame with its saturation count);
+4. loop calibrations `dummy_wfs/calibration/psm|fco/` (format in `dummy_wfs/calibration/README.md`).
+5. (`--align`) after a 60 s wait, focus loop (FCO) and pupil loop (PSM) on the REF WFS.
+Run folder `data/YYYYMMDD/..._dummy_morning/`. Devices with `backend: none` are SKIPPED. `--simulate` runs without
+hardware. Setup files and calibration files are never edited: a change is a new dated file.
+
+**State on 4 Dec 2026, 16:10** (log 20261204 §11): all devices driven. Default setup `20261204_1554_pupil_centred_fco_min_z4`
+(FCO 0.0 mm, PSM A 6.42 V B 6.553 V, Mono12 ROI [528, 784, 2496, 2500], 82.5 us). Calibrations
+`calibration/psm/20261204_1615_psm.yaml` (at FCO 0 mm) and `calibration/fco/20261204_1557_fco.yaml`: pupil moves
+(-0.122, -0.190) lenslet/V with A and (-0.245, +0.066) with B; the pupil loop converges to 0.02 lenslet in 1-2 steps;
+spot pitch -0.407 px/mm of FCO, Z4 about -180 nm/mm (pupil radius 2.4 mm). **Z4 = 0 is not reachable with the FCO**
+(it extrapolates to about -9 mm, travel 0-26 mm): at 0 mm Z4 is -1.6 to -2.2 um RMS (Q-007; the mounted lenslet
+array is the design one, 0.384 mm pitch: user, 9 Dec 2026). Pupil on the lenslet corner
+within +-0.04 lenslet; the open-loop S-330 holds it to 0.006 lenslet RMS over 3 min and returns within 0.02 lenslet
+after +-1 V excursions. Hot pixel of the Alvium at full-frame (811, 2711): ignored by the saturation check.
 
 
 Only what is recorded so far; IPs, drivers and settings of the other devices go here when they are first used.
 
 | device | what / where | how we drive it | settings known to work |
 |---|---|---|---|
-| **Source** | HeNe on 4 Dec (user) | - | - |
-| **Alvium G1-2040m** | focal plane of the REF WFS, after the lenslet array; 192.168.35.114, ID `DEV_000A471E5F3E`, serial 04T38, firmware 11.0.9CF0C21E; lab PC card "Ethernet 3" (Realtek PCIe GbE, 192.168.35.111) with **Jumbo Frame 9014 bytes, MTU 9000** since 4 Dec | Vimba 6.0 / VimbaPython 1.2.1 (conda env `bronte`); select by ID and check the IP; run `GVSPAdjustPacketSize` at every open (the packet size is volatile, 1500 after power-off); keep only `FrameStatus.Complete` frames | 4 Dec, Mono8 4512 x 4512, exposure 4987 us, free run: **9000-byte packets, no throughput limit: 61/61 frames complete, 0 packets lost, 5.96 frames/s; with the 100 MB/s limit: 61/61, 4.78 frames/s; with 1500-byte packets 46/69 complete** (log 20261204 §2, `data/20261204/alvium_jumbo/`). Whether to keep the 100 MB/s limit of the LAS row on this bench is open |
-| **S330** | pupil steering mirror (PSM) | not yet driven from this repo | - |
-| **L505** | FCO | not yet driven from this repo | - |
+| **Source** | HeNe on 4 Dec (user) | - | 14:38: too bright for the REF WFS (central spots >= 2.1 x full scale at 74.7 us, log 20261204 §7). **15:23: the light dropped to 0.18 x, uniformly, cause unknown** (§10); since then Mono12 with a pupil ROI works without ND: 82.5 us, brightest spot 0.73-0.78 of full scale (§11). If the light comes back x 5, the REF WFS saturates again |
+| **Alvium G1-2040m** | focal plane of the REF WFS, after the lenslet array; 192.168.35.114, ID `DEV_000A471E5F3E`, serial 04T38, firmware 11.0.9CF0C21E; lab PC card "Ethernet 3" (Realtek PCIe GbE, 192.168.35.111) with **Jumbo Frame 9014 bytes, MTU 9000** since 4 Dec | Vimba 6.0 / VimbaPython 1.2.1 (conda env `lor_mait` in `%USERPROFILE%\miniforge3\envs`, `environment.yml`; was `bronte` until 4 Dec; the admin blocks anaconda conda); select by ID and check the IP; run `GVSPAdjustPacketSize` at every open (the packet size is volatile, 1500 after power-off); keep only `FrameStatus.Complete` frames | 4 Dec, Mono8 4512 x 4512, exposure 4987 us, free run: **9000-byte packets, no throughput limit: 61/61 frames complete, 0 packets lost, 5.96 frames/s; with the 100 MB/s limit: 61/61, 4.78 frames/s; with 1500-byte packets 46/69 complete** (log 20261204 §2, `data/20261204/alvium_jumbo/`). Whether to keep the 100 MB/s limit of the LAS row on this bench is open |
+| **S330** | pupil steering mirror (PSM); voltages from a **Tektronix AFG1062** (USB, VISA `USB0::0x0699::0x0353::2328557::INSTR`, NI-VISA 17.0, `pyvisa`) -> two **PI E-504.00F** amplifiers (gain 10, DC-offset knob at 0; user) -> S-330 axes; CH1 = A, CH2 = B | `AFGStage` (`lor_mait/dummy_wfs/stages.py`): DC function, offset = command, **0-10 V only** (amplifier input; 0-100 V at the piezo), ramps of at most 0.5 V, high-Z load required, stale error queue drained at open, empty answers retried; open loop (the position is the voltage) | 4 Dec: moves read back exactly; 0 <-> 10 V stretch in about 12 s; pupil response in the calibration; returns within 0.02 lenslet after +-1 V |
+| **L505** | FCO (two-mirror trombone of the design: 1 mm of stage = 2 mm of path); L-505.023212F on a **PI C-863.11 Mercury**, USB SN 0175500004, firmware 1.3.0.7, PI software installed 4 Dec | `PIStage` (`pipython`, GCS): servo on at open, `FRF` homing (reference switch at 13.0 mm, mid travel), `MOV` + on-target wait, `qPOS` read back; travel 0-26 mm | 4 Dec: homing 3-4 s; moves within 0.45 um of the target, 0.7-1 s per mm-scale move |
 | **Allied G-034** | focal plane of the LO WFS; **disconnected on 4 Dec** (HeNe in use) | not yet driven from this repo | - |
 
