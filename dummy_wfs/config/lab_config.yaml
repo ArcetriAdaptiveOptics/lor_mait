@@ -7,7 +7,7 @@ session:
 
 # Board setup loaded by the morning routine (dummy_wfs/scripts/morning_routine.py): a file of
 # dummy_wfs/config/board_setups/ (never edited: a changed setup is a new file). --setup last = the newest file.
-board_setup_default: 20261209_1635_refwfs_at_focal_plane.yaml   # 9 Dec 16:35: REF WFS assembly at the collimator focal plane, FCO at Z4 = 0, pupil on a lenslet corner (log 20261209 §9); before: _1611_fco_z4_zero_pupil_centred (9 Dec), _1554_pupil_centred_fco_min_z4 (4 Dec), _1530_hene_mono12_roi, _1439_hene_min_exposure, _1434_initial
+board_setup_default: 20261210_1303_pupil_centred_psm_midrange.yaml   # 10 Dec 13:03: pupil centred mechanically with the PSM at mid-range, then on a lenslet corner at PSM A 3.24 B 4.45 V (log 20261210 §7.3); before: _1224_fco_axis_aligned (10 Dec), _1635_refwfs_at_focal_plane (9 Dec), _1611_fco_z4_zero_pupil_centred (9 Dec), _1554_pupil_centred_fco_min_z4 (4 Dec), _1530_hene_mono12_roi, _1439_hene_min_exposure, _1434_initial
 
 # Loop calibrations loaded by the morning routine: a file of dummy_wfs/calibration/<loop>/, null = the newest one.
 calibration_default:

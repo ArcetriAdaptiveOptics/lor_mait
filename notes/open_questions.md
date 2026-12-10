@@ -144,4 +144,22 @@ Listed at session start by `.claude/hooks/session_start.py`.
   user may close this question.
 - 9 Dec 2026, 16:37 (log 20261209 §9): the user moved the REF WFS assembly; lenslets now 2.1 mm from the collimator
   focal plane (response nearly straight). Nothing open on the lenslet array; the user may close this question.
+- 10 Dec 2026, 14:38 (log 20261210 §8): user's ruler 100 +- 2 mm (design 97.8) -> e = +4.3 +- 2 mm. The curvature
+  estimate (-6 to -7 mm today, +15.3 on 9 Dec with the ruler at 120 mm) reads about 10 mm low: only its changes
+  are usable. The "2.1 mm from the focal plane" of 9 Dec 16:37 came from it and is therefore not absolute.
 
+
+## Q-008 Dummy LOR: where on the REF WFS camera should the pupil be centred? [closed]
+- Opened: 2026-12-10 · Context: the user centres the pupil mechanically with the PSM at mid-range (5 V, 5 V), using
+  `dummy_wfs/scripts/pupil_viewer.py` (log 20261210 §7). The viewer needs a target position on the camera.
+- Why it matters: the pupil should sit on the REF WFS axis (OpticStudio: optical axis on a lenslet corner); if the
+  lenslet array is not centred on the sensor, the sensor centre is the wrong target and the edge lenslets may clip.
+- Provisional assumption: the centre of the sensor, (2256, 2256) px of the full frame (`--target-px` changes it).
+- Also (12:55, log 20261210 §7.1): which centre is "the pupil"? The HeNe illumination is Gaussian with no stop
+  (spot flux 9 % of the centre at 6 lenslets); the flux-weighted centre and the centre of the outline of the
+  detected spots differ by 0.2 lenslet. Provisional: the flux-weighted centre. Is there (or should there be) a
+  pupil stop on the Dummy LOR, overfilled by the beam?
+- If the assumption is wrong: rerun the viewer with the right `--target-px` and repeat the mechanical centring; the
+  PSM calibration and the default setup follow in any case.
+- **Answer (user, 10 Dec 14:38, in chat): "sensor center is fine".** The pupil is defined by the user's low / high
+  thresholds (top hat; `pupil_viewer.py`, log 20261210 §7.2). Closed on the user's answer.

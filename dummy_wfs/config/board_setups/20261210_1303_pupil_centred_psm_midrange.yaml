@@ -1,0 +1,27 @@
+# Dummy LOR board setup written by dummy_wfs/scripts/align_loops.py. Never edited; not the default until lab_config.yaml says so.
+name: 20261210_1303_pupil_centred_psm_midrange
+created: 2026-12-10T13:03
+replaces: null
+note: 'Written by align_loops (20261210_130316_align_loops): both; focus OK, pupil
+  OK. Camera as 20261210_1224_fco_axis_aligned.yaml. 10 Dec, after the mechanical
+  pupil centring with the PSM at mid-range (log 20261210 section 7.3)'
+source: HeNe
+devices:
+  fco:
+    position:
+      '1': 8.788
+  psm:
+    position:
+      A: 3.237
+      B: 4.446
+  ref_wfs_cam:
+    pixel_format: Mono12
+    exposure_us: 82.465
+    gain_db: 0.0
+    roi:
+    - 528
+    - 784
+    - 2496
+    - 2500
+  lo_wfs_cam:
+    skip: true
