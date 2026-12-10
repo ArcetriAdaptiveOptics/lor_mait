@@ -15,6 +15,7 @@ its bench. Reports written before 4 Dec 2026 use the relay_align paths: `bench/`
 | DM BAX699: calibration, flattening, stability, DM in the relay | LAS | [dm_calibration.md](dm_calibration/dm_calibration.md) | [PDF](dm_calibration/dm_calibration.pdf) | <https://claude.ai/artifact/8wyTJ6YDdSFrQWiz1hTNwf> | 11 Nov 2026 |
 | LAS bench: layout, FARO metrology, alignment, DM centring | LAS | [bench_alignment.md](bench_alignment/bench_alignment.md) | [PDF](bench_alignment/bench_alignment.pdf) | <https://claude.ai/artifact/PPpoQDoZcqGaaExefmVFtC> | 6 Nov 2026 |
 | SHS noise and stability: noise per frame, averaging, the same state across sessions, what moves the result (frozen SHSWorks configuration in Appendix A) | LAS | [shs_repeatability.md](shs_repeatability/shs_repeatability.md) | [PDF](shs_repeatability/shs_repeatability.pdf) | <https://claude.ai/artifact/B14KP5UCiji89UMUSqsx7r> | 12 Nov 2026 |
+| Dummy LOR REF WFS: drivers, calibrations and alignment (lenslet pitch, FCO and PSM calibrations, FCO axis, pupil centring), 4-10 Dec | Dummy LOR | [dummy_refwfs.md](dummy_refwfs/dummy_refwfs.md) | [PDF](dummy_refwfs/dummy_refwfs.pdf) | <https://claude.ai/artifact/CADJjjEWCPevRm3CWDbAf8> | new 10 Dec 2026 |
 
 Earlier reports (frozen): [archive/](archive/README.md) — summary 20-23 Oct (EN, PDF + Claude Docs), F/# summary 26-27 Oct (IT).
 

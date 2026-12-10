@@ -567,3 +567,46 @@ entries:
             data/20261202/20261202_163703_shs_fnc_A1_rim/, data/20261202/20261202_215700_shs_fnc_A2_rim/,
             "data/20261202/20261202_15*/", data/20261202/20261202_215851_snapshot/, "data/20261202/2026120*_dm_hold/",
             "data/20261203/20261203_*/"]
+  # ------------------------------------------------------------------ dummy_refwfs (Dummy LOR bench)
+  - claim: C-76..C-83
+    report: dummy_refwfs (all sections), claims C-76..C-83
+    why: >-
+      Dummy LOR REF WFS, 4-10 Dec 2026. Day scripts with their json / png outputs; the scan, loop, morning-routine,
+      FCO axis check and pupil viewer folders cited by the report. The raw FITS cubes are copied only for the scans the
+      main claims rest on: 155320_fco and 160730_fco (lenslet pitch, C-76), 122015_fco (FCO calibration, C-77),
+      130224_psm (PSM calibration, C-79); the other scan folders (500 MB-1.6 GB each) keep their FITS in the lab data/
+      and are copied as scan.json / scan_v2.json / run.log (analyse_scan.py, collimator_check.py, fco_tilt.py and
+      fit_calib.py read the FITS cubes). Also the Dummy LOR calibration files, board setups and configuration read by
+      the morning routine and the loops. No .npy.
+    paths: ["data/20261204/dummy_calib/*.py", "data/20261204/dummy_calib/*.json", "data/20261204/dummy_calib/*.png",
+            "data/20261204/dummy_calib/*_fco/*.json", "data/20261204/dummy_calib/*_fco/run.log",
+            "data/20261204/dummy_calib/*_psm/*.json", "data/20261204/dummy_calib/*_psm/run.log",
+            "data/20261204/dummy_calib/155241_centre/*.json", "data/20261204/dummy_calib/155241_centre/run.log",
+            data/20261204/dummy_calib/155956_stability/, data/20261204/dummy_calib/160405_stability/,
+            data/20261204/dummy_calib/160937_stability/,
+            "data/20261204/dummy_exposure/*.py", "data/20261204/dummy_exposure/*.json", "data/20261204/dummy_exposure/*.png",
+            "data/20261204/dummy_light_check/*.py", "data/20261204/dummy_light_check/*.json",
+            "data/20261204/dummy_light_check/*.png",
+            data/20261204/20261204_161833_dummy_morning/,
+            "data/20261209/lenslet_pitch/*.py", "data/20261209/lenslet_pitch/*.json", "data/20261209/lenslet_pitch/*.png",
+            data/20261209/fco_calib/,
+            "data/20261209/fco_shear_check/*.py", "data/20261209/fco_shear_check/*.json",
+            "data/20261209/fco_shear_check/*.png",
+            data/20261209/fco_shear_check/155320_fco/, data/20261209/fco_shear_check/160730_fco/,
+            "data/20261209/fco_shear_check/16*_fco/*.json", "data/20261209/fco_shear_check/16*_fco/run.log",
+            "data/20261209/fco_shear_check/16*_psm/*.json", "data/20261209/fco_shear_check/16*_psm/run.log",
+            data/20261209/20261209_161113_align_loops/, data/20261209/20261209_163549_align_loops/,
+            data/20261209/20261209_163603_dummy_morning/, data/20261209/20261209_164436_fco_axis_check/,
+            "data/20261210/20261210_114926_fco_axis_check/*.json", data/20261210/20261210_114926_fco_axis_check/run.log,
+            "data/20261210/20261210_115214_fco_axis_check/*.json", "data/20261210/20261210_115214_fco_axis_check/*.png",
+            data/20261210/20261210_115214_fco_axis_check/run.log,
+            "data/20261210/fco_recal/*.py", "data/20261210/fco_recal/*.json", "data/20261210/fco_recal/*.png",
+            data/20261210/fco_recal/122015_fco/, data/20261210/fco_recal/130224_psm/,
+            data/20261210/fco_recal/122142_fco/scan.json, data/20261210/fco_recal/122142_fco/run.log,
+            data/20261210/fco_recal/122352_psm/scan.json, data/20261210/fco_recal/122352_psm/run.log,
+            data/20261210/20261210_122437_align_loops/, data/20261210/20261210_130316_align_loops/,
+            data/20261210/20261210_130342_dummy_morning/,
+            data/20261210/laser_power/, data/20261210/pupil_check/,
+            data/20261210/20261210_124754_pupil_viewer/, data/20261210/20261210_130012_pupil_viewer/,
+            dummy_wfs/calibration/, dummy_wfs/config/board_setups/, dummy_wfs/config/lab_config.yaml,
+            dummy_wfs/config/history/]
