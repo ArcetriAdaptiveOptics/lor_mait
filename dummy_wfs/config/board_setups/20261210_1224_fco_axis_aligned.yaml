@@ -1,0 +1,28 @@
+# Dummy LOR board setup written by dummy_wfs/scripts/align_loops.py. Never edited; not the default until lab_config.yaml says so.
+name: 20261210_1224_fco_axis_aligned
+created: 2026-12-10T12:24
+replaces: null
+note: 'Written by align_loops (20261210_122437_align_loops): both; focus OK, pupil
+  OK. Camera as 20261209_1635_refwfs_at_focal_plane.yaml. 10 Dec, after the FCO axis
+  alignment (axis within 0.04 deg of the beam): FCO at Z4 = 0, pupil on a lenslet
+  corner; calibrations 20261210_1223_fco, 20261210_1224_psm'
+source: HeNe
+devices:
+  fco:
+    position:
+      '1': 8.788
+  psm:
+    position:
+      A: 3.851
+      B: 9.222
+  ref_wfs_cam:
+    pixel_format: Mono12
+    exposure_us: 82.465
+    gain_db: 0.0
+    roi:
+    - 528
+    - 784
+    - 2496
+    - 2500
+  lo_wfs_cam:
+    skip: true

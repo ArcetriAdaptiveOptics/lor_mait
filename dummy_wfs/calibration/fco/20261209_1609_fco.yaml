@@ -1,0 +1,19 @@
+# Dummy LOR loop calibration (dummy_wfs/calibration/README.md). Never edited.
+kind: fco_z4
+created: 2026-12-09T16:09
+source: data/20261209/fco_shear_check/160730_fco/ (analyse_scan_160730_fco.json); data/20261209/fco_calib/write_fco_calib_1607.py
+supersedes: 20261209_1505_fco.yaml
+fco_axis: '1'
+fco_units: mm
+z4_units: nm
+slope: -169.07
+z4_zero_position: 7.883
+fit_range:
+- 0.0
+- 26.0
+fit_rms: 1.6
+note: 'After the source and the FCO mount were moved (user, 9 Dec). Tangent at Z4 = 0 of a parabola fitted to the spot pitch
+  of the 16:07 scan (no saturated spot); local pitch slope -0.3835 px/mm. The tangent departs from the measured Z4 by up
+  to 177 nm at the ends of the travel (curvature: lenslets about 15 mm behind the collimator back focal point). Z4 = 0 confirmed
+  by the shear plate in front of the REF WFS (about 8 mm, user); lenslet pitch 383.9 +- 1.9 um. Pupil radius 2.4 mm, f 13.46
+  mm. Log 20261209 section 7.'
